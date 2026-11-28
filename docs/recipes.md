@@ -357,3 +357,20 @@ Fetch the latest stories from a public news publisher or sports desk:
 news, err := client.AlCom.AlcomNews(ctx, crawlora.Params{})
 sports, err := client.Sportskeeda.News(ctx, crawlora.Params{})
 ```
+
+## Recipe Search in v1.53.0
+
+Search AllRecipes through the generated client; the full endpoint contract is in [`operations.md`](operations.md).
+
+```go
+recipes, err := client.Request(ctx, "allrecipes-search", crawlora.Params{"q": "vegetarian pasta"})
+```
+
+## Racing, Golf, and Tennis in v1.53.0
+
+The current contract includes NASCAR race schedules, PGA Tour player records, MotoGP riders, and WTA player and tournament data. See [`operations.md`](operations.md) for every operation.
+
+```go
+tracks, err := client.Request(ctx, "nascar-tracks", crawlora.Params{})
+players, err := client.Request(ctx, "wta-player-search", crawlora.Params{"q": "Iga Swiatek"})
+```

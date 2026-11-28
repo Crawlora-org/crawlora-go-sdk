@@ -1,10 +1,9 @@
 # Crawlora Go SDK
 
-Go client for the public Crawlora API. Use it to call Crawlora scraping,
-search, social, developer, marketplace, datasets, reviews, travel, media, books,
-maps, retail, ticketing, baseball, jobs, global news publishers, sports, finance, prediction-market, brand, and usage endpoints
-with generated service groups, typed parameter structs, operation constants, and
-typed response aliases.
+Go client for the public Crawlora API. Use it to call structured search,
+social, news, marketplaces, travel, automotive, recipes, sports, racing, golf, tennis, games, finance,
+and other public data endpoints with generated service groups, typed parameter
+structs, operation constants, and typed response aliases.
 
 - Runtime: Go 1.22+
 - Auth: `x-api-key`
