@@ -42665,6 +42665,64 @@
       },
       "type": "object"
     },
+    "chesscom.EnumsResponse": {
+      "properties": {
+        "country_code": {
+          "type": "string"
+        },
+        "leaderboard_sections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "region_codes": {
+          "items": {
+            "$ref": "#/definitions/chesscom.RegionCode"
+          },
+          "type": "array"
+        },
+        "titles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chesscom.LeaderboardsResponse": {
+      "properties": {
+        "cache_control": {
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "etag": {
+          "type": "string"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "section": {
+          "description": "Section is the requested filter; empty when the whole source object is returned.",
+          "type": "string"
+        },
+        "sections": {
+          "description": "Sections lists every top-level section key the source returned, pinned\nsections first in their documented order, then any new keys sorted.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "chesscom.PublicDataResponse": {
       "properties": {
         "cache_control": {
@@ -42745,6 +42803,17 @@
           "$ref": "#/definitions/chesscom.PuzzleData"
         },
         "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chesscom.RegionCode": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
           "type": "string"
         }
       },
@@ -174951,12 +175020,33 @@
       },
       "type": "object"
     },
+    "lichess.EnumRange": {
+      "properties": {
+        "default": {
+          "type": "integer"
+        },
+        "maximum": {
+          "type": "integer"
+        },
+        "minimum": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "lichess.EnumsResponse": {
       "properties": {
         "cloud_evaluation_default_variant": {
           "type": "string"
         },
         "cloud_evaluation_variants": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "leaderboard_perf_types": {
+          "description": "LeaderboardPerfTypes is the closed perfType set for /lichess/leaderboard.",
           "items": {
             "type": "string"
           },
@@ -174991,7 +175081,21 @@
           },
           "type": "array"
         },
+        "ranges": {
+          "additionalProperties": {
+            "$ref": "#/definitions/lichess.EnumRange"
+          },
+          "description": "Ranges are the inclusive numeric bounds of the gap routes' size/page inputs.",
+          "type": "object"
+        },
         "standard_dtc": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "swiss_statuses": {
+          "description": "SwissStatuses is the closed status filter for /lichess/team/swiss.",
           "items": {
             "type": "string"
           },
@@ -175002,6 +175106,27 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "user_perf_types": {
+          "description": "UserPerfTypes is the closed perf set for /lichess/user/perf.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "lichess.PGNResponse": {
+      "properties": {
+        "games": {
+          "type": "integer"
+        },
+        "pgn": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -396763,6 +396888,284 @@
         ]
       }
     },
+    "/chesscom/country/{iso}/clubs": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Published-Data API URLs of the clubs Chess.com lists for one country or Chess.com region code. Feed a club URL ID to the club routes. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.",
+        "operationId": "chesscom-country-clubs",
+        "parameters": [
+          {
+            "description": "Two-character uppercase ISO 3166-1 code or Chess.com region code (region codes are listed by /chesscom/enums)",
+            "in": "path",
+            "name": "iso",
+            "required": true,
+            "type": "string",
+            "x-example": "NO"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/chesscom.PublicDataResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chess.com clubs for a country",
+        "tags": [
+          "Chess.com"
+        ]
+      }
+    },
+    "/chesscom/country/{iso}/players": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the usernames Chess.com lists for one country or Chess.com region code. The source caps large countries (the International XX list returns 10,000 usernames with a source comment). This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.",
+        "operationId": "chesscom-country-players",
+        "parameters": [
+          {
+            "description": "Two-character uppercase ISO 3166-1 code or Chess.com region code (region codes are listed by /chesscom/enums)",
+            "in": "path",
+            "name": "iso",
+            "required": true,
+            "type": "string",
+            "x-example": "NO"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/chesscom.PublicDataResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chess.com players for a country",
+        "tags": [
+          "Chess.com"
+        ]
+      }
+    },
+    "/chesscom/enums": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the closed value sets the Chess.com routes accept: the ten titles for /chesscom/titled/{title}, the eleven leaderboard sections for the leaderboards section filter, and the Chess.com region codes (XA Canary Islands, XB Basque Country, XC Catalonia, XE England, XG Galicia, XK Kosovo, XO Olympic, XP Paralympic, XS Scotland, XT Chinese Taipei, XW Wales, XX International) accepted beside ISO 3166-1 codes by the country routes. No source request is made.",
+        "operationId": "chesscom-enums",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/chesscom.EnumsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chess.com enum values",
+        "tags": [
+          "Chess.com"
+        ]
+      }
+    },
+    "/chesscom/leaderboards": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the top 50 players of every Chess.com leaderboard section (daily, daily960, live_rapid, live_blitz, live_bullet, live_bughouse, live_blitz960, live_threecheck, tactics, rush, battle) with every published field: rank, score, username, name, title, country, avatar, trend and win/loss/draw counts. The optional section filter returns one section only; the full response is about 290 KB. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.",
+        "operationId": "chesscom-leaderboards",
+        "parameters": [
+          {
+            "description": "Return only this leaderboard section; omit for all sections. Values are listed by /chesscom/enums.",
+            "enum": [
+              "daily",
+              "daily960",
+              "live_rapid",
+              "live_blitz",
+              "live_bullet",
+              "live_bughouse",
+              "live_blitz960",
+              "live_threecheck",
+              "tactics",
+              "rush",
+              "battle"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string",
+            "x-example": "live_blitz"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/chesscom.LeaderboardsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Chess.com leaderboards",
+        "tags": [
+          "Chess.com"
+        ]
+      }
+    },
     "/chesscom/live-match/{id}": {
       "get": {
         "consumes": [
@@ -398185,6 +398588,152 @@
           }
         ],
         "summary": "Chess.com random daily puzzle",
+        "tags": [
+          "Chess.com"
+        ]
+      }
+    },
+    "/chesscom/streamers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Chess.com streamer directory with every published field: username, avatar, profile URL, Twitch URL, live flag, community-streamer flag and per-platform stream and channel URLs. The response is about 235 KB. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.",
+        "operationId": "chesscom-streamers",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/chesscom.PublicDataResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chess.com streamers",
+        "tags": [
+          "Chess.com"
+        ]
+      }
+    },
+    "/chesscom/titled/{title}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the usernames of every Chess.com account holding one title (GM, WGM, IM, WIM, FM, WFM, NM, WNM, CM or WCM). Feed a username to the player routes for its profile. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.",
+        "operationId": "chesscom-titled",
+        "parameters": [
+          {
+            "description": "Chess.com title; values are listed by /chesscom/enums",
+            "enum": [
+              "GM",
+              "WGM",
+              "IM",
+              "WIM",
+              "FM",
+              "WFM",
+              "NM",
+              "WNM",
+              "CM",
+              "WCM"
+            ],
+            "in": "path",
+            "name": "title",
+            "required": true,
+            "type": "string",
+            "x-example": "GM"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/chesscom.PublicDataResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chess.com titled players",
         "tags": [
           "Chess.com"
         ]
@@ -548361,6 +548910,387 @@
         ]
       }
     },
+    "/lichess/broadcast": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one official broadcast tournament by its eight-character ID: tour metadata and description, every round with its ID, slug, start time and state, the default round ID, and player photos keyed by FIDE ID. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-broadcast",
+        "parameters": [
+          {
+            "description": "Eight-character broadcast tournament ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess broadcast tournament",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/broadcast/round": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one broadcast round by its eight-character round ID: round state and times, the parent tour, the study settings and every game with players (name, title, rating, FIDE ID, federation, clock), current FEN, last move and status. The source URL's tournament and round slugs are ignored by Lichess, so only the round ID is accepted. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-broadcast-round",
+        "parameters": [
+          {
+            "description": "Eight-character broadcast round ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess broadcast round",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/broadcast/round/pgn": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the PGN of every game in one broadcast round, with the number of games. clocks and comments (both default true) control the [%clk] and analysis comments. The export is bounded by the service's 8 MB response cap. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-broadcast-round-pgn",
+        "parameters": [
+          {
+            "description": "Eight-character broadcast round ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Include clock comments; source default true",
+            "in": "query",
+            "name": "clocks",
+            "type": "boolean"
+          },
+          {
+            "description": "Include analysis comments; source default true",
+            "in": "query",
+            "name": "comments",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.PGNResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Export a Lichess broadcast round as PGN",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/broadcasts/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Lichess's official broadcast tournaments by free-text term and returns the source paginated results (24 per page, pages 1 through 20) with tour and round records. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-broadcasts-search",
+        "parameters": [
+          {
+            "description": "Search term",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Source page 1 through 20; default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Lichess broadcasts",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/broadcasts/top": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Lichess's official over-the-board broadcast listing: active and upcoming events on page 1 and paginated past events (24 per page, pages 1 through 5; Lichess rejects deeper pages as too old). Each item carries the source tour ID, name, slug, info (format, time control, location, players), tier, dates, image and current round. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-broadcasts-top",
+        "parameters": [
+          {
+            "description": "Source page 1 through 5; default 1. Only page 1 has active broadcasts.",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List top Lichess broadcasts",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
     "/lichess/cloud-eval": {
       "get": {
         "consumes": [
@@ -548460,12 +549390,93 @@
         ]
       }
     },
+    "/lichess/crosstable": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the all-time head-to-head score of two users: each user's points and the total number of games. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-crosstable",
+        "parameters": [
+          {
+            "description": "First Lichess username",
+            "in": "query",
+            "name": "user1",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Second Lichess username",
+            "in": "query",
+            "name": "user2",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Lichess crosstable of two users",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
     "/lichess/enums": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the complete closed difficulty, side-to-move, tablebase and cloud-evaluation variant, standard DTC, and batch-size values from the current public API specification. Puzzle angle/theme is an open source string; Lichess does not expose a finite theme catalog in the REST API.",
+        "description": "Returns the complete closed difficulty, side-to-move, tablebase and cloud-evaluation variant, standard DTC, and batch-size values from the current public API specification, plus leaderboard_perf_types (the 13 /lichess/leaderboard perfType values), user_perf_types (the 14 /lichess/user/perf perf values), swiss_statuses (created, started, finished for /lichess/team/swiss) and ranges (minimum, maximum and default of every bounded numeric gap-route parameter). Puzzle angle/theme is an open source string; Lichess does not expose a finite theme catalog in the REST API.",
         "operationId": "lichess-enums",
         "produces": [
           "application/json"
@@ -548496,6 +549507,400 @@
           }
         ],
         "summary": "List Lichess public read enums",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/fide/player": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Lichess's copy of one public FIDE player record by FIDE ID: name, federation, birth year, title, gender, standard/rapid/blitz ratings and photo. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-fide-player",
+        "parameters": [
+          {
+            "description": "Numeric FIDE player ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a FIDE player record",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/fide/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Lichess's copy of the FIDE player directory by name and returns matching records with FIDE ID, name, federation, birth year, title and ratings. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-fide-search",
+        "parameters": [
+          {
+            "description": "FIDE player name search term",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search FIDE players",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/leaderboard": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the top nb (1 through 100) players of one speed or variant leaderboard. perfType is one of ultraBullet, bullet, blitz, rapid, classical, chess960, crazyhouse, antichess, atomic, horde, kingOfTheHill, racingKings, threeCheck; correspondence has no leaderboard. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-leaderboard",
+        "parameters": [
+          {
+            "description": "Speed or variant",
+            "enum": [
+              "ultraBullet",
+              "bullet",
+              "blitz",
+              "rapid",
+              "classical",
+              "chess960",
+              "crazyhouse",
+              "antichess",
+              "atomic",
+              "horde",
+              "kingOfTheHill",
+              "racingKings",
+              "threeCheck"
+            ],
+            "in": "query",
+            "name": "perfType",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Number of players 1 through 100",
+            "in": "query",
+            "name": "nb",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess leaderboard",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/leaderboards": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the top 10 players of every Lichess speed and variant (bullet, blitz, rapid, classical, ultraBullet and the variants), each with username, title and the perf's rating and progress. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-leaderboards",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Lichess top-10 leaderboards",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/opening-explorer/masters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns masters-database opening statistics for a position: white/draw/black totals, the most common next moves with average rating, the opening name and top games with player names and ratings. fen (default start position) plus optional UCI play moves select the position; since/until bound the month range; moves (0 through 256, default 12) and topGames (0 through 15, default 15) bound the lists. Anonymous in-cluster access was verified on 2026-11-28. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-opening-masters",
+        "parameters": [
+          {
+            "description": "X-FEN root position; default start position",
+            "in": "query",
+            "name": "fen",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated UCI moves from fen",
+            "in": "query",
+            "name": "play",
+            "type": "string"
+          },
+          {
+            "description": "Earliest YYYY or YYYY-MM; default 1952-01",
+            "in": "query",
+            "name": "since",
+            "type": "string"
+          },
+          {
+            "description": "Latest YYYY or YYYY-MM; default 3000-12",
+            "in": "query",
+            "name": "until",
+            "type": "string"
+          },
+          {
+            "description": "Most common moves 0 through 256; default 12",
+            "in": "query",
+            "name": "moves",
+            "type": "integer"
+          },
+          {
+            "description": "Top games 0 through 15; default 15",
+            "in": "query",
+            "name": "topGames",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Query the Lichess masters opening explorer",
         "tags": [
           "Lichess"
         ]
@@ -548965,6 +550370,80 @@
         ]
       }
     },
+    "/lichess/swiss": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Swiss tournament by its eight-character ID: creator, start time, name, clock, variant, round progress, player counts, status, next round and entry conditions. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-swiss",
+        "parameters": [
+          {
+            "description": "Eight-character Swiss tournament ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess Swiss tournament",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
     "/lichess/tablebase": {
       "get": {
         "consumes": [
@@ -549059,6 +550538,791 @@
           }
         ],
         "summary": "Query the Lichess tablebase",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/team/swiss": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a team's Swiss tournaments from the source NDJSON stream, bounded by max (1 through 100, default 100). Optional filters: status (created, started, finished), createdBy (username) and exact name. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-team-swiss",
+        "parameters": [
+          {
+            "description": "Lichess team ID (slug)",
+            "in": "query",
+            "name": "teamId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Number of tournaments 1 through 100; default 100",
+            "in": "query",
+            "name": "max",
+            "type": "integer"
+          },
+          {
+            "description": "Swiss state filter",
+            "enum": [
+              "created",
+              "started",
+              "finished"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "description": "Only tournaments created by this username",
+            "in": "query",
+            "name": "createdBy",
+            "type": "string"
+          },
+          {
+            "description": "Only tournaments with exactly this name",
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Lichess team's Swiss tournaments",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/teams": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the source's paginated list of popular teams (15 per page) with team ID, name, description, open state, leader(s), member count and flair, plus page and result counts. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-teams",
+        "parameters": [
+          {
+            "description": "Source page 1 through 40; default 1. Lichess rejects deeper pages as too old.",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List popular Lichess teams",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/teams/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Lichess teams by keyword (sent upstream as text) and returns the paginated team records (15 per page) with page and result counts. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-teams-search",
+        "parameters": [
+          {
+            "description": "Team search term",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Source page 1 through 40; default 1. Lichess rejects deeper pages as too old.",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Lichess teams",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/tournament": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Arena tournament by its eight-character ID: settings, podium, current duels, statistics and one page of the standings (page 1 through 200, 10 players per page). Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-tournament",
+        "parameters": [
+          {
+            "description": "Eight-character Arena tournament ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Standings page 1 through 200; default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess Arena tournament",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/tournament/results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an Arena tournament's ranked players (rank, score, rating, username, title, flair, performance) from the source NDJSON stream, bounded by nb (1 through 200, default 100). sheet adds each player's score sheet. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-tournament-results",
+        "parameters": [
+          {
+            "description": "Eight-character Arena tournament ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Number of ranked players 1 through 200; default 100",
+            "in": "query",
+            "name": "nb",
+            "type": "integer"
+          },
+          {
+            "description": "Add each player's score sheet; source default false",
+            "in": "query",
+            "name": "sheet",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Lichess Arena tournament results",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/tournaments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the source's created, started and finished Arena tournament lists with IDs, creator, clock, variant, perf, schedule, player counts, start/finish times and finished-event winners. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-tournaments",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List current Lichess Arena tournaments",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/tv/channels": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every Lichess TV channel (best, the speeds, the variants, bot and computer) with the featured game's ID, color, rating and player. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-tv-channels",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Lichess TV channels",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/user": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one public Lichess user: ID, username, perfs, flair, title, created/seen times, play time, counts, profile, streamer and patron state. trophies adds trophies, rank adds global ranks per perf and profile=false omits the profile block. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-user",
+        "parameters": [
+          {
+            "description": "Lichess username",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Include trophies; source default false",
+            "in": "query",
+            "name": "trophies",
+            "type": "boolean"
+          },
+          {
+            "description": "Include profile data; source default true",
+            "in": "query",
+            "name": "profile",
+            "type": "boolean"
+          },
+          {
+            "description": "Include the global rank for each perf; source default false",
+            "in": "query",
+            "name": "rank",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess user profile",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/user/perf": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one user's statistics for one perf: Glicko rating and deviation, game count, progress, rank, percentile, highest/lowest ratings, best wins, worst losses, result counts and streaks. perf is one of ultraBullet, bullet, blitz, rapid, classical, correspondence, chess960, crazyhouse, antichess, atomic, horde, kingOfTheHill, racingKings, threeCheck. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-user-perf",
+        "parameters": [
+          {
+            "description": "Lichess username",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Perf type",
+            "enum": [
+              "ultraBullet",
+              "bullet",
+              "blitz",
+              "rapid",
+              "classical",
+              "correspondence",
+              "chess960",
+              "crazyhouse",
+              "antichess",
+              "atomic",
+              "horde",
+              "kingOfTheHill",
+              "racingKings",
+              "threeCheck"
+            ],
+            "in": "query",
+            "name": "perf",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess user's perf statistics",
+        "tags": [
+          "Lichess"
+        ]
+      }
+    },
+    "/lichess/user/rating-history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one user's rating history per perf as the source's [year, month (0-based), day, rating] points. Users without rated history return an empty list. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.",
+        "operationId": "lichess-user-rating-history",
+        "parameters": [
+          {
+            "description": "Lichess username",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/lichess.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Lichess user's rating history",
         "tags": [
           "Lichess"
         ]
@@ -730629,6 +732893,213 @@
         "summary": "Get UberEats store reviews",
         "tags": [
           "UberEats"
+        ]
+      }
+    },
+    "/ufc/events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the www.ufc.com/events directory: the upcoming events list (served on page 0 only) and eight past events per page, newest first. Each event card carries the event slug (the value /ufc/events/{event} accepts), URL, site node id, headline, the displayed date line, main card, prelims and early prelims start times (displayed text and Unix seconds), venue, city, state or province and country, the event id from the card's Fight Card link when present (past events), the displayed action links, the card's bout carousel (segment, bout label and corner headshot images) and the How to Watch start times and ticket sale windows the card lists. page is the directory's own zero-based Load More page (0 to 1000); the source renders a Load More link on every page, so an empty past list marks the end of the directory (page 100 held UFC 1 on 2026-11-28). The directory has no other filters.",
+        "operationId": "ufc-events",
+        "parameters": [
+          {
+            "description": "Zero-based directory page, 0 to 1000 (default 0). The upcoming list is only served on page 0",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List UFC events from the www.ufc.com events directory",
+        "tags": [
+          "UFC"
+        ]
+      }
+    },
+    "/ufc/events/{event}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one event's complete fight card from the UFC live-stats feed the www.ufc.com event pages load (d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_fmid}.json). event is either an event page slug from /ufc/events (resolved through the event page's own drupalSettings.eventLiveStats.event_fmid) or the numeric event id directly. The feed's LiveEventDetail object is returned unchanged: event id, name, start time, time zone, status, organization and location, and the FightCard array with each fight's FightId (the value /ufc/fights/{fight_id} accepts), order, status, card segment with its start time and broadcaster, both fighters (names, birthplace, fighting-out-of, record, date of birth, age, stance, weight, height, reach, UFC athlete link, weight classes, corner, weigh-in, outcome and bonus flags), the result (method, ending round, time, strike, target, position, submission, notes, fight-of-the-night and judges' fight scores), weight class, accolades, referee, rule set and the FightNightTracking action log. An unknown slug or id is 404.",
+        "operationId": "ufc-event",
+        "parameters": [
+          {
+            "description": "Event page slug from /ufc/events (for example ufc-335) or the numeric event id (for example 1348)",
+            "in": "path",
+            "name": "event",
+            "required": true,
+            "type": "string",
+            "x-example": "ufc-fight-night-november-21-2026"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one UFC event's full fight card",
+        "tags": [
+          "UFC"
+        ]
+      }
+    },
+    "/ufc/fights/{fight_id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one fight's document from the UFC live-stats feed (d29dxerjsp82wz.cloudfront.net/api/v3/fight/live/{fight_id}.json), unchanged: the event summary, FightId, order, status, the OfficialStats flag, card segment fields, both fighters, the result including the judges' per-round RoundScores, weight class, accolades, referee, rule set, FightStats (per-fighter fight totals: knockdowns, total, significant, head, body, leg, distance, clinch and ground strikes attempted and landed with accuracy, takedowns, submission attempts, reversals and the position and control times) and RoundStats (the same statistics per fighter per round). fight_id is a FightId from a /ufc/events/{event} fight card; an upcoming fight returns empty statistics arrays and an unknown id is 404.",
+        "operationId": "ufc-fight",
+        "parameters": [
+          {
+            "description": "Numeric FightId from a /ufc/events/{event} fight card",
+            "in": "path",
+            "name": "fight_id",
+            "required": true,
+            "type": "string",
+            "x-example": "13197"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one UFC fight's live statistics",
+        "tags": [
+          "UFC"
+        ]
+      }
+    },
+    "/ufc/rankings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the www.ufc.com/rankings page's two ranking systems as the page renders them: \"media\" (the media-panel rankings, 13 tables: men's and women's pound-for-pound plus 11 weight divisions) and \"meta\" (the data-model META rankings, 11 weight-division tables). Each table carries the displayed division name, the caption athlete (the division champion with its displayed designation, or the pound-for-pound top rank), and every ranked row in page order with the displayed rank (co-ranked rows are kept, never collapsed), athlete name, athlete slug and profile URL, and the displayed movement indicator (increase or decrease with the number of places, or the NR not-previously-ranked marker). Each system also carries its displayed last-updated note and the page's own methodology text. The page has no filters or pagination.",
+        "operationId": "ufc-rankings",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the official UFC rankings",
+        "tags": [
+          "UFC"
         ]
       }
     },

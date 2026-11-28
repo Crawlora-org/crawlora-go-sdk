@@ -13277,6 +13277,23 @@ type ModelChesscomCountryProfileResponse struct {
 	SourceUrl    string                          `json:"source_url,omitempty"`
 }
 
+type ModelChesscomEnumsResponse struct {
+	CountryCode         string                    `json:"country_code,omitempty"`
+	LeaderboardSections []string                  `json:"leaderboard_sections,omitempty"`
+	RegionCodes         []ModelChesscomRegionCode `json:"region_codes,omitempty"`
+	Titles              []string                  `json:"titles,omitempty"`
+}
+
+type ModelChesscomLeaderboardsResponse struct {
+	CacheControl string         `json:"cache_control,omitempty"`
+	Data         map[string]any `json:"data,omitempty"`
+	Etag         string         `json:"etag,omitempty"`
+	LastModified string         `json:"last_modified,omitempty"`
+	Section      string         `json:"section,omitempty"`
+	Sections     []string       `json:"sections,omitempty"`
+	SourceUrl    string         `json:"source_url,omitempty"`
+}
+
 type ModelChesscomPublicDataResponse struct {
 	CacheControl string         `json:"cache_control,omitempty"`
 	Data         map[string]any `json:"data,omitempty"`
@@ -13308,6 +13325,11 @@ type ModelChesscomPuzzleResponse struct {
 	CacheControl string                  `json:"cache_control,omitempty"`
 	Data         ModelChesscomPuzzleData `json:"data,omitempty"`
 	SourceUrl    string                  `json:"source_url,omitempty"`
+}
+
+type ModelChesscomRegionCode struct {
+	Code string `json:"code,omitempty"`
+	Name string `json:"name,omitempty"`
 }
 
 type ModelChewyAnswer struct {
@@ -55390,15 +55412,31 @@ type ModelLevelsfyiTopCompaniesResponseDoc struct {
 	Msg  any                                `json:"msg,omitempty"`
 }
 
+type ModelLichessEnumRange struct {
+	Default int `json:"default,omitempty"`
+	Maximum int `json:"maximum,omitempty"`
+	Minimum int `json:"minimum,omitempty"`
+}
+
 type ModelLichessEnumsResponse struct {
-	CloudEvaluationDefaultVariant string         `json:"cloud_evaluation_default_variant,omitempty"`
-	CloudEvaluationVariants       []string       `json:"cloud_evaluation_variants,omitempty"`
-	PuzzleAngle                   string         `json:"puzzle_angle,omitempty"`
-	PuzzleBatchSizes              map[string]any `json:"puzzle_batch_sizes,omitempty"`
-	PuzzleColors                  []string       `json:"puzzle_colors,omitempty"`
-	PuzzleDifficulties            []string       `json:"puzzle_difficulties,omitempty"`
-	StandardDtc                   []string       `json:"standard_dtc,omitempty"`
-	TablebaseVariants             []string       `json:"tablebase_variants,omitempty"`
+	CloudEvaluationDefaultVariant string                           `json:"cloud_evaluation_default_variant,omitempty"`
+	CloudEvaluationVariants       []string                         `json:"cloud_evaluation_variants,omitempty"`
+	LeaderboardPerfTypes          []string                         `json:"leaderboard_perf_types,omitempty"`
+	PuzzleAngle                   string                           `json:"puzzle_angle,omitempty"`
+	PuzzleBatchSizes              map[string]any                   `json:"puzzle_batch_sizes,omitempty"`
+	PuzzleColors                  []string                         `json:"puzzle_colors,omitempty"`
+	PuzzleDifficulties            []string                         `json:"puzzle_difficulties,omitempty"`
+	Ranges                        map[string]ModelLichessEnumRange `json:"ranges,omitempty"`
+	StandardDtc                   []string                         `json:"standard_dtc,omitempty"`
+	SwissStatuses                 []string                         `json:"swiss_statuses,omitempty"`
+	TablebaseVariants             []string                         `json:"tablebase_variants,omitempty"`
+	UserPerfTypes                 []string                         `json:"user_perf_types,omitempty"`
+}
+
+type ModelLichessPgnresponse struct {
+	Games     int    `json:"games,omitempty"`
+	Pgn       string `json:"pgn,omitempty"`
+	SourceUrl string `json:"source_url,omitempty"`
 }
 
 type ModelLichessResponse struct {
@@ -112197,7 +112235,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5460
+const operationCount = 5492
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -112726,6 +112764,10 @@ const (
 	OperationChessComChesscomClubMatches                                          = "chesscom-club-matches"
 	OperationChessComChesscomClubMembers                                          = "chesscom-club-members"
 	OperationChessComChesscomCountry                                              = "chesscom-country"
+	OperationChessComChesscomCountryClubs                                         = "chesscom-country-clubs"
+	OperationChessComChesscomCountryPlayers                                       = "chesscom-country-players"
+	OperationChessComChesscomEnums                                                = "chesscom-enums"
+	OperationChessComChesscomLeaderboards                                         = "chesscom-leaderboards"
 	OperationChessComChesscomMatch                                                = "chesscom-match"
 	OperationChessComChesscomMatchBoard                                           = "chesscom-match-board"
 	OperationChessComChesscomMatchLive                                            = "chesscom-match-live"
@@ -112745,6 +112787,8 @@ const (
 	OperationChessComChesscomPlayerTournaments                                    = "chesscom-player-tournaments"
 	OperationChessComChesscomPuzzle                                               = "chesscom-puzzle"
 	OperationChessComChesscomPuzzleRandom                                         = "chesscom-puzzle-random"
+	OperationChessComChesscomStreamers                                            = "chesscom-streamers"
+	OperationChessComChesscomTitled                                               = "chesscom-titled"
 	OperationChessComChesscomTournament                                           = "chesscom-tournament"
 	OperationChessComChesscomTournamentRound                                      = "chesscom-tournament-round"
 	OperationChessComChesscomTournamentRoundGroup                                 = "chesscom-tournament-round-group"
@@ -114678,8 +114722,19 @@ const (
 	OperationLevelsFyiLevelsfyiSalaries                                           = "levelsfyi-salaries"
 	OperationLevelsFyiLevelsfyiSitemap                                            = "levelsfyi-sitemap"
 	OperationLevelsFyiLevelsfyiTopCompanies                                       = "levelsfyi-top-companies"
+	OperationLichessBroadcast                                                     = "lichess-broadcast"
+	OperationLichessBroadcastRound                                                = "lichess-broadcast-round"
+	OperationLichessBroadcastRoundPgn                                             = "lichess-broadcast-round-pgn"
+	OperationLichessBroadcastsSearch                                              = "lichess-broadcasts-search"
+	OperationLichessBroadcastsTop                                                 = "lichess-broadcasts-top"
 	OperationLichessCloudEval                                                     = "lichess-cloud-eval"
+	OperationLichessCrosstable                                                    = "lichess-crosstable"
 	OperationLichessEnums                                                         = "lichess-enums"
+	OperationLichessFidePlayer                                                    = "lichess-fide-player"
+	OperationLichessFideSearch                                                    = "lichess-fide-search"
+	OperationLichessLeaderboard                                                   = "lichess-leaderboard"
+	OperationLichessLeaderboards                                                  = "lichess-leaderboards"
+	OperationLichessOpeningMasters                                                = "lichess-opening-masters"
 	OperationLichessPuzzle                                                        = "lichess-puzzle"
 	OperationLichessPuzzleBatch                                                   = "lichess-puzzle-batch"
 	OperationLichessPuzzleDaily                                                   = "lichess-puzzle-daily"
@@ -114687,7 +114742,18 @@ const (
 	OperationLichessPuzzleNext                                                    = "lichess-puzzle-next"
 	OperationLichessPuzzleThemes                                                  = "lichess-puzzle-themes"
 	OperationLichessSimuls                                                        = "lichess-simuls"
+	OperationLichessSwiss                                                         = "lichess-swiss"
 	OperationLichessTablebase                                                     = "lichess-tablebase"
+	OperationLichessTeamSwiss                                                     = "lichess-team-swiss"
+	OperationLichessTeams                                                         = "lichess-teams"
+	OperationLichessTeamsSearch                                                   = "lichess-teams-search"
+	OperationLichessTournament                                                    = "lichess-tournament"
+	OperationLichessTournamentResults                                             = "lichess-tournament-results"
+	OperationLichessTournaments                                                   = "lichess-tournaments"
+	OperationLichessTvChannels                                                    = "lichess-tv-channels"
+	OperationLichessUser                                                          = "lichess-user"
+	OperationLichessUserPerf                                                      = "lichess-user-perf"
+	OperationLichessUserRatingHistory                                             = "lichess-user-rating-history"
 	OperationLichessVersion                                                       = "lichess-version"
 	OperationLimitlessTcgLimitlessCard                                            = "limitless-card"
 	OperationLimitlessTcgLimitlessCards                                           = "limitless-cards"
@@ -117202,6 +117268,10 @@ const (
 	OperationUberEatsUbereatsStore                                                = "ubereats-store"
 	OperationUberEatsUbereatsStoreMenu                                            = "ubereats-store-menu"
 	OperationUberEatsUbereatsStoreReviews                                         = "ubereats-store-reviews"
+	OperationUfcEvent                                                             = "ufc-event"
+	OperationUfcEvents                                                            = "ufc-events"
+	OperationUfcFight                                                             = "ufc-fight"
+	OperationUfcRankings                                                          = "ufc-rankings"
 	OperationUfcstatsStatLeaders                                                  = "ufcstats-stat-leaders"
 	OperationUltaBeautyUltaCategories                                             = "ulta-categories"
 	OperationUltaBeautyUltaCategory                                               = "ulta-category"
@@ -118211,6 +118281,10 @@ var operations = map[string]operationDefinition{
 	"chesscom-club-matches":                           operationDefinition{Method: "GET", Path: "/chesscom/club/{slug}/matches", PathParams: []string{"slug"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-club-members":                           operationDefinition{Method: "GET", Path: "/chesscom/club/{slug}/members", PathParams: []string{"slug"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-country":                                operationDefinition{Method: "GET", Path: "/chesscom/country/{iso}", PathParams: []string{"iso"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"chesscom-country-clubs":                          operationDefinition{Method: "GET", Path: "/chesscom/country/{iso}/clubs", PathParams: []string{"iso"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"chesscom-country-players":                        operationDefinition{Method: "GET", Path: "/chesscom/country/{iso}/players", PathParams: []string{"iso"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"chesscom-enums":                                  operationDefinition{Method: "GET", Path: "/chesscom/enums", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"chesscom-leaderboards":                           operationDefinition{Method: "GET", Path: "/chesscom/leaderboards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"daily", "daily960", "live_rapid", "live_blitz", "live_bullet", "live_bughouse", "live_blitz960", "live_threecheck", "tactics", "rush", "battle"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-match-live":                             operationDefinition{Method: "GET", Path: "/chesscom/live-match/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-match-live-board":                       operationDefinition{Method: "GET", Path: "/chesscom/live-match/{id}/{board}", PathParams: []string{"id", "board"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-match":                                  operationDefinition{Method: "GET", Path: "/chesscom/match/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -118230,6 +118304,8 @@ var operations = map[string]operationDefinition{
 	"chesscom-player-tournaments":                     operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/tournaments", PathParams: []string{"username"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-puzzle":                                 operationDefinition{Method: "GET", Path: "/chesscom/puzzle", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-puzzle-random":                          operationDefinition{Method: "GET", Path: "/chesscom/puzzle/random", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"chesscom-streamers":                              operationDefinition{Method: "GET", Path: "/chesscom/streamers", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"chesscom-titled":                                 operationDefinition{Method: "GET", Path: "/chesscom/titled/{title}", PathParams: []string{"title"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-tournament":                             operationDefinition{Method: "GET", Path: "/chesscom/tournament/{slug}", PathParams: []string{"slug"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-tournament-round":                       operationDefinition{Method: "GET", Path: "/chesscom/tournament/{slug}/{round}", PathParams: []string{"slug", "round"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-tournament-round-group":                 operationDefinition{Method: "GET", Path: "/chesscom/tournament/{slug}/{round}/{group}", PathParams: []string{"slug", "round", "group"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -120199,8 +120275,19 @@ var operations = map[string]operationDefinition{
 	"levelsfyi-salaries":                              operationDefinition{Method: "GET", Path: "/levelsfyi/salaries", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "job_family_slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country_ids", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "currency", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "company_slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "focus_tag_slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-sitemap":                               operationDefinition{Method: "GET", Path: "/levelsfyi/sitemap", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-top-companies":                         operationDefinition{Method: "GET", Path: "/levelsfyi/top-companies", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "job_family_slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast":                               operationDefinition{Method: "GET", Path: "/lichess/broadcast", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-round":                         operationDefinition{Method: "GET", Path: "/lichess/broadcast/round", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-round-pgn":                     operationDefinition{Method: "GET", Path: "/lichess/broadcast/round/pgn", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "comments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts-search":                       operationDefinition{Method: "GET", Path: "/lichess/broadcasts/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"lichess-broadcasts-top":                          operationDefinition{Method: "GET", Path: "/lichess/broadcasts/top", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"lichess-cloud-eval":                              operationDefinition{Method: "GET", Path: "/lichess/cloud-eval", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "multiPv", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "variant", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"standard", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck", "fromPosition"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-crosstable":                              operationDefinition{Method: "GET", Path: "/lichess/crosstable", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "user1", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "user2", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-enums":                                   operationDefinition{Method: "GET", Path: "/lichess/enums", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-fide-player":                             operationDefinition{Method: "GET", Path: "/lichess/fide/player", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-fide-search":                             operationDefinition{Method: "GET", Path: "/lichess/fide/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-leaderboard":                             operationDefinition{Method: "GET", Path: "/lichess/leaderboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "perfType", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-leaderboards":                            operationDefinition{Method: "GET", Path: "/lichess/leaderboards", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-opening-masters":                         operationDefinition{Method: "GET", Path: "/lichess/opening-explorer/masters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "play", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "since", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "until", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "topGames", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle":                                  operationDefinition{Method: "GET", Path: "/lichess/puzzle", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle-batch":                            operationDefinition{Method: "GET", Path: "/lichess/puzzle/batch", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "difficulty", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "color", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"white", "black"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle-daily":                            operationDefinition{Method: "GET", Path: "/lichess/puzzle/daily", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -120208,7 +120295,18 @@ var operations = map[string]operationDefinition{
 	"lichess-puzzle-next":                             operationDefinition{Method: "GET", Path: "/lichess/puzzle/next", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "difficulty", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "color", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"white", "black"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle-themes":                           operationDefinition{Method: "GET", Path: "/lichess/puzzle/themes", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-simuls":                                  operationDefinition{Method: "GET", Path: "/lichess/simuls", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss":                                   operationDefinition{Method: "GET", Path: "/lichess/swiss", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-tablebase":                               operationDefinition{Method: "GET", Path: "/lichess/tablebase", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "variant", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"standard", "atomic", "antichess"}}, parameterDefinition{Name: "fen", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "dtc", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"never", "auxiliary", "always"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-team-swiss":                              operationDefinition{Method: "GET", Path: "/lichess/team/swiss", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"created", "started", "finished"}}, parameterDefinition{Name: "createdBy", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-teams":                                   operationDefinition{Method: "GET", Path: "/lichess/teams", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"lichess-teams-search":                            operationDefinition{Method: "GET", Path: "/lichess/teams/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"lichess-tournament":                              operationDefinition{Method: "GET", Path: "/lichess/tournament", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"lichess-tournament-results":                      operationDefinition{Method: "GET", Path: "/lichess/tournament/results", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sheet", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournaments":                             operationDefinition{Method: "GET", Path: "/lichess/tournaments", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tv-channels":                             operationDefinition{Method: "GET", Path: "/lichess/tv/channels", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user":                                    operationDefinition{Method: "GET", Path: "/lichess/user", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "trophies", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "profile", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "rank", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-perf":                               operationDefinition{Method: "GET", Path: "/lichess/user/perf", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "perf", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "correspondence", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-rating-history":                     operationDefinition{Method: "GET", Path: "/lichess/user/rating-history", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-version":                                 operationDefinition{Method: "GET", Path: "/lichess/version", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-card":                                  operationDefinition{Method: "GET", Path: "/limitless/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "number", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "de", "fr", "it", "es", "la", "pt", "jp", "jp-en"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-cards":                                 operationDefinition{Method: "GET", Path: "/limitless/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "de", "fr", "it", "es", "la", "pt", "jp", "jp-en", "all"}}, parameterDefinition{Name: "unique", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"prints", "cards", "text"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"set", "name", "type", "usd", "eur", "pokedex", "rarity"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -122659,6 +122757,10 @@ var operations = map[string]operationDefinition{
 	"ubereats-store":                                  operationDefinition{Method: "GET", Path: "/ubereats/store/{store_id}", PathParams: []string{"store_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ubereats-store-menu":                             operationDefinition{Method: "GET", Path: "/ubereats/store/{store_id}/menu", PathParams: []string{"store_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ubereats-store-reviews":                          operationDefinition{Method: "GET", Path: "/ubereats/store/{store_id}/reviews", PathParams: []string{"store_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"ufc-events":                                      operationDefinition{Method: "GET", Path: "/ufc/events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"ufc-event":                                       operationDefinition{Method: "GET", Path: "/ufc/events/{event}", PathParams: []string{"event"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"ufc-fight":                                       operationDefinition{Method: "GET", Path: "/ufc/fights/{fight_id}", PathParams: []string{"fight_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"ufc-rankings":                                    operationDefinition{Method: "GET", Path: "/ufc/rankings", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ufcstats-stat-leaders":                           operationDefinition{Method: "GET", Path: "/ufcstats/stat-leaders/{category}", PathParams: []string{"category"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "fighter_status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"0", "1"}}, parameterDefinition{Name: "weight_class", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"HW", "LHW", "MW", "WW", "LW", "FTW", "BW", "FLW", "WBW", "WFLW", "WSW"}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"aus", "bra", "can", "chn", "jpn", "kor", "mex", "nzl", "rus", "swe", "gbr", "usa"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ulta-categories":                                 operationDefinition{Method: "GET", Path: "/ulta/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "department", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"makeup-nails", "skin-care", "hair-care", "fragrance", "body-care", "wellness", "mens-care", "tools-brushes"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ulta-category":                                   operationDefinition{Method: "GET", Path: "/ulta/category", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "filter", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -123643,6 +123745,7 @@ type Services struct {
 	Trustpilot                   *TrustpilotService
 	Twitch                       *TwitchService
 	UberEats                     *UberEatsService
+	Ufc                          *UfcService
 	Ufcstats                     *UfcstatsService
 	UltaBeauty                   *UltaBeautyService
 	Upwork                       *UpworkService
@@ -124227,6 +124330,7 @@ func initServices(c *Client) Services {
 		Trustpilot:                   &TrustpilotService{client: c},
 		Twitch:                       &TwitchService{client: c},
 		UberEats:                     &UberEatsService{client: c},
+		Ufc:                          &UfcService{client: c},
 		Ufcstats:                     &UfcstatsService{client: c},
 		UltaBeauty:                   &UltaBeautyService{client: c},
 		Upwork:                       &UpworkService{client: c},
@@ -133070,6 +133174,61 @@ func (s *ChessComService) ChesscomCountryTyped(ctx context.Context, params Chess
 	return requestTyped[ChessComChesscomCountryResponse](s.client, ctx, "chesscom-country", paramsFromStruct(params), opts...)
 }
 
+func (s *ChessComService) ChesscomCountryClubs(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "chesscom-country-clubs", params, opts...)
+}
+
+type ChessComChesscomCountryClubsParams struct {
+	Iso string `crawlora:"iso"`
+}
+
+type ChessComChesscomCountryClubsResponse = any
+
+func (s *ChessComService) ChesscomCountryClubsTyped(ctx context.Context, params ChessComChesscomCountryClubsParams, opts ...RequestOption) (ChessComChesscomCountryClubsResponse, error) {
+	return requestTyped[ChessComChesscomCountryClubsResponse](s.client, ctx, "chesscom-country-clubs", paramsFromStruct(params), opts...)
+}
+
+func (s *ChessComService) ChesscomCountryPlayers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "chesscom-country-players", params, opts...)
+}
+
+type ChessComChesscomCountryPlayersParams struct {
+	Iso string `crawlora:"iso"`
+}
+
+type ChessComChesscomCountryPlayersResponse = any
+
+func (s *ChessComService) ChesscomCountryPlayersTyped(ctx context.Context, params ChessComChesscomCountryPlayersParams, opts ...RequestOption) (ChessComChesscomCountryPlayersResponse, error) {
+	return requestTyped[ChessComChesscomCountryPlayersResponse](s.client, ctx, "chesscom-country-players", paramsFromStruct(params), opts...)
+}
+
+func (s *ChessComService) ChesscomEnums(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "chesscom-enums", params, opts...)
+}
+
+type ChessComChesscomEnumsParams struct {
+}
+
+type ChessComChesscomEnumsResponse = any
+
+func (s *ChessComService) ChesscomEnumsTyped(ctx context.Context, params ChessComChesscomEnumsParams, opts ...RequestOption) (ChessComChesscomEnumsResponse, error) {
+	return requestTyped[ChessComChesscomEnumsResponse](s.client, ctx, "chesscom-enums", paramsFromStruct(params), opts...)
+}
+
+func (s *ChessComService) ChesscomLeaderboards(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "chesscom-leaderboards", params, opts...)
+}
+
+type ChessComChesscomLeaderboardsParams struct {
+	Section *string `crawlora:"section,omitempty"`
+}
+
+type ChessComChesscomLeaderboardsResponse = any
+
+func (s *ChessComService) ChesscomLeaderboardsTyped(ctx context.Context, params ChessComChesscomLeaderboardsParams, opts ...RequestOption) (ChessComChesscomLeaderboardsResponse, error) {
+	return requestTyped[ChessComChesscomLeaderboardsResponse](s.client, ctx, "chesscom-leaderboards", paramsFromStruct(params), opts...)
+}
+
 func (s *ChessComService) ChesscomMatchLive(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "chesscom-match-live", params, opts...)
 }
@@ -133341,6 +133500,33 @@ type ChessComChesscomPuzzleRandomResponse = any
 
 func (s *ChessComService) ChesscomPuzzleRandomTyped(ctx context.Context, params ChessComChesscomPuzzleRandomParams, opts ...RequestOption) (ChessComChesscomPuzzleRandomResponse, error) {
 	return requestTyped[ChessComChesscomPuzzleRandomResponse](s.client, ctx, "chesscom-puzzle-random", paramsFromStruct(params), opts...)
+}
+
+func (s *ChessComService) ChesscomStreamers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "chesscom-streamers", params, opts...)
+}
+
+type ChessComChesscomStreamersParams struct {
+}
+
+type ChessComChesscomStreamersResponse = any
+
+func (s *ChessComService) ChesscomStreamersTyped(ctx context.Context, params ChessComChesscomStreamersParams, opts ...RequestOption) (ChessComChesscomStreamersResponse, error) {
+	return requestTyped[ChessComChesscomStreamersResponse](s.client, ctx, "chesscom-streamers", paramsFromStruct(params), opts...)
+}
+
+func (s *ChessComService) ChesscomTitled(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "chesscom-titled", params, opts...)
+}
+
+type ChessComChesscomTitledParams struct {
+	Title string `crawlora:"title"`
+}
+
+type ChessComChesscomTitledResponse = any
+
+func (s *ChessComService) ChesscomTitledTyped(ctx context.Context, params ChessComChesscomTitledParams, opts ...RequestOption) (ChessComChesscomTitledResponse, error) {
+	return requestTyped[ChessComChesscomTitledResponse](s.client, ctx, "chesscom-titled", paramsFromStruct(params), opts...)
 }
 
 func (s *ChessComService) ChesscomTournament(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -165162,6 +165348,79 @@ func (s *LevelsFyiService) LevelsfyiTopCompaniesTyped(ctx context.Context, param
 
 type LichessService struct{ client *Client }
 
+func (s *LichessService) Broadcast(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast", params, opts...)
+}
+
+type LichessBroadcastParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessBroadcastResponse = any
+
+func (s *LichessService) BroadcastTyped(ctx context.Context, params LichessBroadcastParams, opts ...RequestOption) (LichessBroadcastResponse, error) {
+	return requestTyped[LichessBroadcastResponse](s.client, ctx, "lichess-broadcast", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastRound(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast-round", params, opts...)
+}
+
+type LichessBroadcastRoundParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessBroadcastRoundResponse = any
+
+func (s *LichessService) BroadcastRoundTyped(ctx context.Context, params LichessBroadcastRoundParams, opts ...RequestOption) (LichessBroadcastRoundResponse, error) {
+	return requestTyped[LichessBroadcastRoundResponse](s.client, ctx, "lichess-broadcast-round", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastRoundPgn(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast-round-pgn", params, opts...)
+}
+
+type LichessBroadcastRoundPgnParams struct {
+	Id       string `crawlora:"id"`
+	Clocks   *bool  `crawlora:"clocks,omitempty"`
+	Comments *bool  `crawlora:"comments,omitempty"`
+}
+
+type LichessBroadcastRoundPgnResponse = any
+
+func (s *LichessService) BroadcastRoundPgnTyped(ctx context.Context, params LichessBroadcastRoundPgnParams, opts ...RequestOption) (LichessBroadcastRoundPgnResponse, error) {
+	return requestTyped[LichessBroadcastRoundPgnResponse](s.client, ctx, "lichess-broadcast-round-pgn", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastsSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcasts-search", params, opts...)
+}
+
+type LichessBroadcastsSearchParams struct {
+	Q    string `crawlora:"q"`
+	Page *int   `crawlora:"page,omitempty"`
+}
+
+type LichessBroadcastsSearchResponse = any
+
+func (s *LichessService) BroadcastsSearchTyped(ctx context.Context, params LichessBroadcastsSearchParams, opts ...RequestOption) (LichessBroadcastsSearchResponse, error) {
+	return requestTyped[LichessBroadcastsSearchResponse](s.client, ctx, "lichess-broadcasts-search", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastsTop(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcasts-top", params, opts...)
+}
+
+type LichessBroadcastsTopParams struct {
+	Page *int `crawlora:"page,omitempty"`
+}
+
+type LichessBroadcastsTopResponse = any
+
+func (s *LichessService) BroadcastsTopTyped(ctx context.Context, params LichessBroadcastsTopParams, opts ...RequestOption) (LichessBroadcastsTopResponse, error) {
+	return requestTyped[LichessBroadcastsTopResponse](s.client, ctx, "lichess-broadcasts-top", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) CloudEval(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-cloud-eval", params, opts...)
 }
@@ -165178,6 +165437,21 @@ func (s *LichessService) CloudEvalTyped(ctx context.Context, params LichessCloud
 	return requestTyped[LichessCloudEvalResponse](s.client, ctx, "lichess-cloud-eval", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) Crosstable(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-crosstable", params, opts...)
+}
+
+type LichessCrosstableParams struct {
+	User1 string `crawlora:"user1"`
+	User2 string `crawlora:"user2"`
+}
+
+type LichessCrosstableResponse = any
+
+func (s *LichessService) CrosstableTyped(ctx context.Context, params LichessCrosstableParams, opts ...RequestOption) (LichessCrosstableResponse, error) {
+	return requestTyped[LichessCrosstableResponse](s.client, ctx, "lichess-crosstable", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) Enums(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-enums", params, opts...)
 }
@@ -165189,6 +165463,81 @@ type LichessEnumsResponse = any
 
 func (s *LichessService) EnumsTyped(ctx context.Context, params LichessEnumsParams, opts ...RequestOption) (LichessEnumsResponse, error) {
 	return requestTyped[LichessEnumsResponse](s.client, ctx, "lichess-enums", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) FidePlayer(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-fide-player", params, opts...)
+}
+
+type LichessFidePlayerParams struct {
+	Id int `crawlora:"id"`
+}
+
+type LichessFidePlayerResponse = any
+
+func (s *LichessService) FidePlayerTyped(ctx context.Context, params LichessFidePlayerParams, opts ...RequestOption) (LichessFidePlayerResponse, error) {
+	return requestTyped[LichessFidePlayerResponse](s.client, ctx, "lichess-fide-player", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) FideSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-fide-search", params, opts...)
+}
+
+type LichessFideSearchParams struct {
+	Q string `crawlora:"q"`
+}
+
+type LichessFideSearchResponse = any
+
+func (s *LichessService) FideSearchTyped(ctx context.Context, params LichessFideSearchParams, opts ...RequestOption) (LichessFideSearchResponse, error) {
+	return requestTyped[LichessFideSearchResponse](s.client, ctx, "lichess-fide-search", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Leaderboard(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-leaderboard", params, opts...)
+}
+
+type LichessLeaderboardParams struct {
+	PerfType string `crawlora:"perfType"`
+	Nb       int    `crawlora:"nb"`
+}
+
+type LichessLeaderboardResponse = any
+
+func (s *LichessService) LeaderboardTyped(ctx context.Context, params LichessLeaderboardParams, opts ...RequestOption) (LichessLeaderboardResponse, error) {
+	return requestTyped[LichessLeaderboardResponse](s.client, ctx, "lichess-leaderboard", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Leaderboards(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-leaderboards", params, opts...)
+}
+
+type LichessLeaderboardsParams struct {
+}
+
+type LichessLeaderboardsResponse = any
+
+func (s *LichessService) LeaderboardsTyped(ctx context.Context, params LichessLeaderboardsParams, opts ...RequestOption) (LichessLeaderboardsResponse, error) {
+	return requestTyped[LichessLeaderboardsResponse](s.client, ctx, "lichess-leaderboards", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) OpeningMasters(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-opening-masters", params, opts...)
+}
+
+type LichessOpeningMastersParams struct {
+	Fen      *string `crawlora:"fen,omitempty"`
+	Play     *string `crawlora:"play,omitempty"`
+	Since    *string `crawlora:"since,omitempty"`
+	Until    *string `crawlora:"until,omitempty"`
+	Moves    *int    `crawlora:"moves,omitempty"`
+	TopGames *int    `crawlora:"topGames,omitempty"`
+}
+
+type LichessOpeningMastersResponse = any
+
+func (s *LichessService) OpeningMastersTyped(ctx context.Context, params LichessOpeningMastersParams, opts ...RequestOption) (LichessOpeningMastersResponse, error) {
+	return requestTyped[LichessOpeningMastersResponse](s.client, ctx, "lichess-opening-masters", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Puzzle(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -165291,6 +165640,20 @@ func (s *LichessService) SimulsTyped(ctx context.Context, params LichessSimulsPa
 	return requestTyped[LichessSimulsResponse](s.client, ctx, "lichess-simuls", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) Swiss(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-swiss", params, opts...)
+}
+
+type LichessSwissParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessSwissResponse = any
+
+func (s *LichessService) SwissTyped(ctx context.Context, params LichessSwissParams, opts ...RequestOption) (LichessSwissResponse, error) {
+	return requestTyped[LichessSwissResponse](s.client, ctx, "lichess-swiss", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) Tablebase(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-tablebase", params, opts...)
 }
@@ -165305,6 +165668,156 @@ type LichessTablebaseResponse = any
 
 func (s *LichessService) TablebaseTyped(ctx context.Context, params LichessTablebaseParams, opts ...RequestOption) (LichessTablebaseResponse, error) {
 	return requestTyped[LichessTablebaseResponse](s.client, ctx, "lichess-tablebase", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) TeamSwiss(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-team-swiss", params, opts...)
+}
+
+type LichessTeamSwissParams struct {
+	TeamId    string  `crawlora:"teamId"`
+	Max       *int    `crawlora:"max,omitempty"`
+	Status    *string `crawlora:"status,omitempty"`
+	CreatedBy *string `crawlora:"createdBy,omitempty"`
+	Name      *string `crawlora:"name,omitempty"`
+}
+
+type LichessTeamSwissResponse = any
+
+func (s *LichessService) TeamSwissTyped(ctx context.Context, params LichessTeamSwissParams, opts ...RequestOption) (LichessTeamSwissResponse, error) {
+	return requestTyped[LichessTeamSwissResponse](s.client, ctx, "lichess-team-swiss", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Teams(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-teams", params, opts...)
+}
+
+type LichessTeamsParams struct {
+	Page *int `crawlora:"page,omitempty"`
+}
+
+type LichessTeamsResponse = any
+
+func (s *LichessService) TeamsTyped(ctx context.Context, params LichessTeamsParams, opts ...RequestOption) (LichessTeamsResponse, error) {
+	return requestTyped[LichessTeamsResponse](s.client, ctx, "lichess-teams", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) TeamsSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-teams-search", params, opts...)
+}
+
+type LichessTeamsSearchParams struct {
+	Q    string `crawlora:"q"`
+	Page *int   `crawlora:"page,omitempty"`
+}
+
+type LichessTeamsSearchResponse = any
+
+func (s *LichessService) TeamsSearchTyped(ctx context.Context, params LichessTeamsSearchParams, opts ...RequestOption) (LichessTeamsSearchResponse, error) {
+	return requestTyped[LichessTeamsSearchResponse](s.client, ctx, "lichess-teams-search", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Tournament(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tournament", params, opts...)
+}
+
+type LichessTournamentParams struct {
+	Id   string `crawlora:"id"`
+	Page *int   `crawlora:"page,omitempty"`
+}
+
+type LichessTournamentResponse = any
+
+func (s *LichessService) TournamentTyped(ctx context.Context, params LichessTournamentParams, opts ...RequestOption) (LichessTournamentResponse, error) {
+	return requestTyped[LichessTournamentResponse](s.client, ctx, "lichess-tournament", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) TournamentResults(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tournament-results", params, opts...)
+}
+
+type LichessTournamentResultsParams struct {
+	Id    string `crawlora:"id"`
+	Nb    *int   `crawlora:"nb,omitempty"`
+	Sheet *bool  `crawlora:"sheet,omitempty"`
+}
+
+type LichessTournamentResultsResponse = any
+
+func (s *LichessService) TournamentResultsTyped(ctx context.Context, params LichessTournamentResultsParams, opts ...RequestOption) (LichessTournamentResultsResponse, error) {
+	return requestTyped[LichessTournamentResultsResponse](s.client, ctx, "lichess-tournament-results", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Tournaments(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tournaments", params, opts...)
+}
+
+type LichessTournamentsParams struct {
+}
+
+type LichessTournamentsResponse = any
+
+func (s *LichessService) TournamentsTyped(ctx context.Context, params LichessTournamentsParams, opts ...RequestOption) (LichessTournamentsResponse, error) {
+	return requestTyped[LichessTournamentsResponse](s.client, ctx, "lichess-tournaments", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) TvChannels(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tv-channels", params, opts...)
+}
+
+type LichessTvChannelsParams struct {
+}
+
+type LichessTvChannelsResponse = any
+
+func (s *LichessService) TvChannelsTyped(ctx context.Context, params LichessTvChannelsParams, opts ...RequestOption) (LichessTvChannelsResponse, error) {
+	return requestTyped[LichessTvChannelsResponse](s.client, ctx, "lichess-tv-channels", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) User(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user", params, opts...)
+}
+
+type LichessUserParams struct {
+	Username string `crawlora:"username"`
+	Trophies *bool  `crawlora:"trophies,omitempty"`
+	Profile  *bool  `crawlora:"profile,omitempty"`
+	Rank     *bool  `crawlora:"rank,omitempty"`
+}
+
+type LichessUserResponse = any
+
+func (s *LichessService) UserTyped(ctx context.Context, params LichessUserParams, opts ...RequestOption) (LichessUserResponse, error) {
+	return requestTyped[LichessUserResponse](s.client, ctx, "lichess-user", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserPerf(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-perf", params, opts...)
+}
+
+type LichessUserPerfParams struct {
+	Username string `crawlora:"username"`
+	Perf     string `crawlora:"perf"`
+}
+
+type LichessUserPerfResponse = any
+
+func (s *LichessService) UserPerfTyped(ctx context.Context, params LichessUserPerfParams, opts ...RequestOption) (LichessUserPerfResponse, error) {
+	return requestTyped[LichessUserPerfResponse](s.client, ctx, "lichess-user-perf", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserRatingHistory(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-rating-history", params, opts...)
+}
+
+type LichessUserRatingHistoryParams struct {
+	Username string `crawlora:"username"`
+}
+
+type LichessUserRatingHistoryResponse = any
+
+func (s *LichessService) UserRatingHistoryTyped(ctx context.Context, params LichessUserRatingHistoryParams, opts ...RequestOption) (LichessUserRatingHistoryResponse, error) {
+	return requestTyped[LichessUserRatingHistoryResponse](s.client, ctx, "lichess-user-rating-history", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Version(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -203968,6 +204481,63 @@ type UberEatsUbereatsStoreReviewsResponse = ModelUbereatsStoreReviewsResponseDoc
 
 func (s *UberEatsService) UbereatsStoreReviewsTyped(ctx context.Context, params UberEatsUbereatsStoreReviewsParams, opts ...RequestOption) (UberEatsUbereatsStoreReviewsResponse, error) {
 	return requestTyped[UberEatsUbereatsStoreReviewsResponse](s.client, ctx, "ubereats-store-reviews", paramsFromStruct(params), opts...)
+}
+
+type UfcService struct{ client *Client }
+
+func (s *UfcService) Events(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "ufc-events", params, opts...)
+}
+
+type UfcEventsParams struct {
+	Page *int `crawlora:"page,omitempty"`
+}
+
+type UfcEventsResponse = ModelAppResponse
+
+func (s *UfcService) EventsTyped(ctx context.Context, params UfcEventsParams, opts ...RequestOption) (UfcEventsResponse, error) {
+	return requestTyped[UfcEventsResponse](s.client, ctx, "ufc-events", paramsFromStruct(params), opts...)
+}
+
+func (s *UfcService) Event(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "ufc-event", params, opts...)
+}
+
+type UfcEventParams struct {
+	Event string `crawlora:"event"`
+}
+
+type UfcEventResponse = ModelAppResponse
+
+func (s *UfcService) EventTyped(ctx context.Context, params UfcEventParams, opts ...RequestOption) (UfcEventResponse, error) {
+	return requestTyped[UfcEventResponse](s.client, ctx, "ufc-event", paramsFromStruct(params), opts...)
+}
+
+func (s *UfcService) Fight(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "ufc-fight", params, opts...)
+}
+
+type UfcFightParams struct {
+	FightId string `crawlora:"fight_id"`
+}
+
+type UfcFightResponse = ModelAppResponse
+
+func (s *UfcService) FightTyped(ctx context.Context, params UfcFightParams, opts ...RequestOption) (UfcFightResponse, error) {
+	return requestTyped[UfcFightResponse](s.client, ctx, "ufc-fight", paramsFromStruct(params), opts...)
+}
+
+func (s *UfcService) Rankings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "ufc-rankings", params, opts...)
+}
+
+type UfcRankingsParams struct {
+}
+
+type UfcRankingsResponse = ModelAppResponse
+
+func (s *UfcService) RankingsTyped(ctx context.Context, params UfcRankingsParams, opts ...RequestOption) (UfcRankingsResponse, error) {
+	return requestTyped[UfcRankingsResponse](s.client, ctx, "ufc-rankings", paramsFromStruct(params), opts...)
 }
 
 type UfcstatsService struct{ client *Client }
