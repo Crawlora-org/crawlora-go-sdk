@@ -2,7 +2,7 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `5460`
+Total operations: `5492`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -554,6 +554,10 @@ Total operations: `5460`
 | ChessCom | `ChessCom.ChesscomClubMatches` | `chesscom-club-matches` | `GET /chesscom/club/{slug}/matches` | `slug` (path string required) | `ApiKeyAuth` | `ChessComChesscomClubMatchesResponse` |  |
 | ChessCom | `ChessCom.ChesscomClubMembers` | `chesscom-club-members` | `GET /chesscom/club/{slug}/members` | `slug` (path string required) | `ApiKeyAuth` | `ChessComChesscomClubMembersResponse` |  |
 | ChessCom | `ChessCom.ChesscomCountry` | `chesscom-country` | `GET /chesscom/country/{iso}` | `iso` (path string required) | `ApiKeyAuth` | `ChessComChesscomCountryResponse` |  |
+| ChessCom | `ChessCom.ChesscomCountryClubs` | `chesscom-country-clubs` | `GET /chesscom/country/{iso}/clubs` | `iso` (path string required) | `ApiKeyAuth` | `ChessComChesscomCountryClubsResponse` |  |
+| ChessCom | `ChessCom.ChesscomCountryPlayers` | `chesscom-country-players` | `GET /chesscom/country/{iso}/players` | `iso` (path string required) | `ApiKeyAuth` | `ChessComChesscomCountryPlayersResponse` |  |
+| ChessCom | `ChessCom.ChesscomEnums` | `chesscom-enums` | `GET /chesscom/enums` | none | `ApiKeyAuth` | `ChessComChesscomEnumsResponse` |  |
+| ChessCom | `ChessCom.ChesscomLeaderboards` | `chesscom-leaderboards` | `GET /chesscom/leaderboards` | `section` (query string) | `ApiKeyAuth` | `ChessComChesscomLeaderboardsResponse` |  |
 | ChessCom | `ChessCom.ChesscomMatchLive` | `chesscom-match-live` | `GET /chesscom/live-match/{id}` | `id` (path int required) | `ApiKeyAuth` | `ChessComChesscomMatchLiveResponse` |  |
 | ChessCom | `ChessCom.ChesscomMatchLiveBoard` | `chesscom-match-live-board` | `GET /chesscom/live-match/{id}/{board}` | `id` (path int required)<br>`board` (path int required) | `ApiKeyAuth` | `ChessComChesscomMatchLiveBoardResponse` |  |
 | ChessCom | `ChessCom.ChesscomMatch` | `chesscom-match` | `GET /chesscom/match/{id}` | `id` (path int required) | `ApiKeyAuth` | `ChessComChesscomMatchResponse` |  |
@@ -573,6 +577,8 @@ Total operations: `5460`
 | ChessCom | `ChessCom.ChesscomPlayerTournaments` | `chesscom-player-tournaments` | `GET /chesscom/player/{username}/tournaments` | `username` (path string required) | `ApiKeyAuth` | `ChessComChesscomPlayerTournamentsResponse` |  |
 | ChessCom | `ChessCom.ChesscomPuzzle` | `chesscom-puzzle` | `GET /chesscom/puzzle` | none | `ApiKeyAuth` | `ChessComChesscomPuzzleResponse` |  |
 | ChessCom | `ChessCom.ChesscomPuzzleRandom` | `chesscom-puzzle-random` | `GET /chesscom/puzzle/random` | none | `ApiKeyAuth` | `ChessComChesscomPuzzleRandomResponse` |  |
+| ChessCom | `ChessCom.ChesscomStreamers` | `chesscom-streamers` | `GET /chesscom/streamers` | none | `ApiKeyAuth` | `ChessComChesscomStreamersResponse` |  |
+| ChessCom | `ChessCom.ChesscomTitled` | `chesscom-titled` | `GET /chesscom/titled/{title}` | `title` (path string required) | `ApiKeyAuth` | `ChessComChesscomTitledResponse` |  |
 | ChessCom | `ChessCom.ChesscomTournament` | `chesscom-tournament` | `GET /chesscom/tournament/{slug}` | `slug` (path string required) | `ApiKeyAuth` | `ChessComChesscomTournamentResponse` |  |
 | ChessCom | `ChessCom.ChesscomTournamentRound` | `chesscom-tournament-round` | `GET /chesscom/tournament/{slug}/{round}` | `slug` (path string required)<br>`round` (path int required) | `ApiKeyAuth` | `ChessComChesscomTournamentRoundResponse` |  |
 | ChessCom | `ChessCom.ChesscomTournamentRoundGroup` | `chesscom-tournament-round-group` | `GET /chesscom/tournament/{slug}/{round}/{group}` | `slug` (path string required)<br>`round` (path int required)<br>`group` (path int required) | `ApiKeyAuth` | `ChessComChesscomTournamentRoundGroupResponse` |  |
@@ -2551,8 +2557,19 @@ Total operations: `5460`
 | LevelsFyi | `LevelsFyi.LevelsfyiSalaries` | `levelsfyi-salaries` | `GET /levelsfyi/salaries` | `job_family_slug` (query string required)<br>`country_ids` (query string)<br>`currency` (query string)<br>`company_slug` (query string)<br>`focus_tag_slug` (query string)<br>`limit` (query int) | `ApiKeyAuth` | `LevelsFyiLevelsfyiSalariesResponse` |  |
 | LevelsFyi | `LevelsFyi.LevelsfyiSitemap` | `levelsfyi-sitemap` | `GET /levelsfyi/sitemap` | `url` (query string) | `ApiKeyAuth` | `LevelsFyiLevelsfyiSitemapResponse` |  |
 | LevelsFyi | `LevelsFyi.LevelsfyiTopCompanies` | `levelsfyi-top-companies` | `GET /levelsfyi/top-companies` | `job_family_slug` (query string required)<br>`country_id` (query int required) | `ApiKeyAuth` | `LevelsFyiLevelsfyiTopCompaniesResponse` |  |
+| Lichess | `Lichess.Broadcast` | `lichess-broadcast` | `GET /lichess/broadcast` | `id` (query string required) | `ApiKeyAuth` | `LichessBroadcastResponse` |  |
+| Lichess | `Lichess.BroadcastRound` | `lichess-broadcast-round` | `GET /lichess/broadcast/round` | `id` (query string required) | `ApiKeyAuth` | `LichessBroadcastRoundResponse` |  |
+| Lichess | `Lichess.BroadcastRoundPgn` | `lichess-broadcast-round-pgn` | `GET /lichess/broadcast/round/pgn` | `id` (query string required)<br>`clocks` (query bool)<br>`comments` (query bool) | `ApiKeyAuth` | `LichessBroadcastRoundPgnResponse` |  |
+| Lichess | `Lichess.BroadcastsSearch` | `lichess-broadcasts-search` | `GET /lichess/broadcasts/search` | `q` (query string required)<br>`page` (query int) | `ApiKeyAuth` | `LichessBroadcastsSearchResponse` |  |
+| Lichess | `Lichess.BroadcastsTop` | `lichess-broadcasts-top` | `GET /lichess/broadcasts/top` | `page` (query int) | `ApiKeyAuth` | `LichessBroadcastsTopResponse` |  |
 | Lichess | `Lichess.CloudEval` | `lichess-cloud-eval` | `GET /lichess/cloud-eval` | `fen` (query string required)<br>`multiPv` (query int)<br>`variant` (query string) | `ApiKeyAuth` | `LichessCloudEvalResponse` |  |
+| Lichess | `Lichess.Crosstable` | `lichess-crosstable` | `GET /lichess/crosstable` | `user1` (query string required)<br>`user2` (query string required) | `ApiKeyAuth` | `LichessCrosstableResponse` |  |
 | Lichess | `Lichess.Enums` | `lichess-enums` | `GET /lichess/enums` | none | `ApiKeyAuth` | `LichessEnumsResponse` |  |
+| Lichess | `Lichess.FidePlayer` | `lichess-fide-player` | `GET /lichess/fide/player` | `id` (query int required) | `ApiKeyAuth` | `LichessFidePlayerResponse` |  |
+| Lichess | `Lichess.FideSearch` | `lichess-fide-search` | `GET /lichess/fide/search` | `q` (query string required) | `ApiKeyAuth` | `LichessFideSearchResponse` |  |
+| Lichess | `Lichess.Leaderboard` | `lichess-leaderboard` | `GET /lichess/leaderboard` | `perfType` (query string required)<br>`nb` (query int required) | `ApiKeyAuth` | `LichessLeaderboardResponse` |  |
+| Lichess | `Lichess.Leaderboards` | `lichess-leaderboards` | `GET /lichess/leaderboards` | none | `ApiKeyAuth` | `LichessLeaderboardsResponse` |  |
+| Lichess | `Lichess.OpeningMasters` | `lichess-opening-masters` | `GET /lichess/opening-explorer/masters` | `fen` (query string)<br>`play` (query string)<br>`since` (query string)<br>`until` (query string)<br>`moves` (query int)<br>`topGames` (query int) | `ApiKeyAuth` | `LichessOpeningMastersResponse` |  |
 | Lichess | `Lichess.Puzzle` | `lichess-puzzle` | `GET /lichess/puzzle` | `id` (query string required) | `ApiKeyAuth` | `LichessPuzzleResponse` |  |
 | Lichess | `Lichess.PuzzleBatch` | `lichess-puzzle-batch` | `GET /lichess/puzzle/batch` | `angle` (query string required)<br>`difficulty` (query string)<br>`nb` (query int)<br>`color` (query string) | `ApiKeyAuth` | `LichessPuzzleBatchResponse` |  |
 | Lichess | `Lichess.PuzzleDaily` | `lichess-puzzle-daily` | `GET /lichess/puzzle/daily` | none | `ApiKeyAuth` | `LichessPuzzleDailyResponse` |  |
@@ -2560,7 +2577,18 @@ Total operations: `5460`
 | Lichess | `Lichess.PuzzleNext` | `lichess-puzzle-next` | `GET /lichess/puzzle/next` | `angle` (query string)<br>`difficulty` (query string)<br>`color` (query string) | `ApiKeyAuth` | `LichessPuzzleNextResponse` |  |
 | Lichess | `Lichess.PuzzleThemes` | `lichess-puzzle-themes` | `GET /lichess/puzzle/themes` | none | `ApiKeyAuth` | `LichessPuzzleThemesResponse` |  |
 | Lichess | `Lichess.Simuls` | `lichess-simuls` | `GET /lichess/simuls` | none | `ApiKeyAuth` | `LichessSimulsResponse` |  |
+| Lichess | `Lichess.Swiss` | `lichess-swiss` | `GET /lichess/swiss` | `id` (query string required) | `ApiKeyAuth` | `LichessSwissResponse` |  |
 | Lichess | `Lichess.Tablebase` | `lichess-tablebase` | `GET /lichess/tablebase` | `variant` (query string required)<br>`fen` (query string required)<br>`dtc` (query string) | `ApiKeyAuth` | `LichessTablebaseResponse` |  |
+| Lichess | `Lichess.TeamSwiss` | `lichess-team-swiss` | `GET /lichess/team/swiss` | `teamId` (query string required)<br>`max` (query int)<br>`status` (query string)<br>`createdBy` (query string)<br>`name` (query string) | `ApiKeyAuth` | `LichessTeamSwissResponse` |  |
+| Lichess | `Lichess.Teams` | `lichess-teams` | `GET /lichess/teams` | `page` (query int) | `ApiKeyAuth` | `LichessTeamsResponse` |  |
+| Lichess | `Lichess.TeamsSearch` | `lichess-teams-search` | `GET /lichess/teams/search` | `q` (query string required)<br>`page` (query int) | `ApiKeyAuth` | `LichessTeamsSearchResponse` |  |
+| Lichess | `Lichess.Tournament` | `lichess-tournament` | `GET /lichess/tournament` | `id` (query string required)<br>`page` (query int) | `ApiKeyAuth` | `LichessTournamentResponse` |  |
+| Lichess | `Lichess.TournamentResults` | `lichess-tournament-results` | `GET /lichess/tournament/results` | `id` (query string required)<br>`nb` (query int)<br>`sheet` (query bool) | `ApiKeyAuth` | `LichessTournamentResultsResponse` |  |
+| Lichess | `Lichess.Tournaments` | `lichess-tournaments` | `GET /lichess/tournaments` | none | `ApiKeyAuth` | `LichessTournamentsResponse` |  |
+| Lichess | `Lichess.TvChannels` | `lichess-tv-channels` | `GET /lichess/tv/channels` | none | `ApiKeyAuth` | `LichessTvChannelsResponse` |  |
+| Lichess | `Lichess.User` | `lichess-user` | `GET /lichess/user` | `username` (query string required)<br>`trophies` (query bool)<br>`profile` (query bool)<br>`rank` (query bool) | `ApiKeyAuth` | `LichessUserResponse` |  |
+| Lichess | `Lichess.UserPerf` | `lichess-user-perf` | `GET /lichess/user/perf` | `username` (query string required)<br>`perf` (query string required) | `ApiKeyAuth` | `LichessUserPerfResponse` |  |
+| Lichess | `Lichess.UserRatingHistory` | `lichess-user-rating-history` | `GET /lichess/user/rating-history` | `username` (query string required) | `ApiKeyAuth` | `LichessUserRatingHistoryResponse` |  |
 | Lichess | `Lichess.Version` | `lichess-version` | `GET /lichess/version` | none | `ApiKeyAuth` | `LichessVersionResponse` |  |
 | LimitlessTcg | `LimitlessTcg.LimitlessCard` | `limitless-card` | `GET /limitless/card` | `set` (query string required)<br>`number` (query string required)<br>`lang` (query string) | `ApiKeyAuth` | `LimitlessTcgLimitlessCardResponse` |  |
 | LimitlessTcg | `LimitlessTcg.LimitlessCards` | `limitless-cards` | `GET /limitless/cards` | `q` (query string required)<br>`lang` (query string)<br>`unique` (query string)<br>`sort` (query string)<br>`page` (query int)<br>`per_page` (query int) | `ApiKeyAuth` | `LimitlessTcgLimitlessCardsResponse` |  |
@@ -5011,6 +5039,10 @@ Total operations: `5460`
 | UberEats | `UberEats.UbereatsStore` | `ubereats-store` | `GET /ubereats/store/{store_id}` | `store_id` (path string required) | `ApiKeyAuth` | `UberEatsUbereatsStoreResponse` |  |
 | UberEats | `UberEats.UbereatsStoreMenu` | `ubereats-store-menu` | `GET /ubereats/store/{store_id}/menu` | `store_id` (path string required) | `ApiKeyAuth` | `UberEatsUbereatsStoreMenuResponse` |  |
 | UberEats | `UberEats.UbereatsStoreReviews` | `ubereats-store-reviews` | `GET /ubereats/store/{store_id}/reviews` | `store_id` (path string required) | `ApiKeyAuth` | `UberEatsUbereatsStoreReviewsResponse` |  |
+| Ufc | `Ufc.Events` | `ufc-events` | `GET /ufc/events` | `page` (query int) | `ApiKeyAuth` | `UfcEventsResponse` |  |
+| Ufc | `Ufc.Event` | `ufc-event` | `GET /ufc/events/{event}` | `event` (path string required) | `ApiKeyAuth` | `UfcEventResponse` |  |
+| Ufc | `Ufc.Fight` | `ufc-fight` | `GET /ufc/fights/{fight_id}` | `fight_id` (path string required) | `ApiKeyAuth` | `UfcFightResponse` |  |
+| Ufc | `Ufc.Rankings` | `ufc-rankings` | `GET /ufc/rankings` | none | `ApiKeyAuth` | `UfcRankingsResponse` |  |
 | Ufcstats | `Ufcstats.StatLeaders` | `ufcstats-stat-leaders` | `GET /ufcstats/stat-leaders/{category}` | `category` (path string required)<br>`fighter_status` (query string)<br>`weight_class` (query string)<br>`country` (query string) | `ApiKeyAuth` | `UfcstatsStatLeadersResponse` |  |
 | UltaBeauty | `UltaBeauty.UltaCategories` | `ulta-categories` | `GET /ulta/categories` | `department` (query string) | `ApiKeyAuth` | `UltaBeautyUltaCategoriesResponse` |  |
 | UltaBeauty | `UltaBeauty.UltaCategory` | `ulta-category` | `GET /ulta/category` | `category` (query string required)<br>`filter` (query string)<br>`page` (query int) | `ApiKeyAuth` | `UltaBeautyUltaCategoryResponse` |  |
