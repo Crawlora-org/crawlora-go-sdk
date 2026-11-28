@@ -160624,6 +160624,84 @@
       },
       "type": "object"
     },
+    "itchio.SaleEvent": {
+      "properties": {
+        "dates": {
+          "type": "string"
+        },
+        "ends_text": {
+          "type": "string"
+        },
+        "num_pages": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "stats": {
+          "description": "Stats is the native results line, e.g. \"1000+ projects on sale match\".",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleGame": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "creator_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "discount": {
+          "description": "Discount is the card's native badge, e.g. \"-50%\".",
+          "type": "string"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "platforms": {
+          "description": "Platforms are the card's native platform labels (icon titles and the\n\"Play in browser\" flag), in source order, when the card shows them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rating": {
+          "description": "Rating is the card's native rating tooltip, e.g. \"4.96 average rating\nfrom 1944 total ratings\", when the card shows one.",
+          "type": "string"
+        },
+        "sale_path": {
+          "description": "SalePath is the native sale the discount belongs to (/s/{id}/{slug}).",
+          "type": "string"
+        },
+        "sale_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "itchio.SaleGoal": {
       "properties": {
         "progress_width": {
@@ -160738,6 +160816,15 @@
           },
           "type": "array"
         },
+        "event": {
+          "$ref": "#/definitions/itchio.SaleEvent"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/itchio.SaleGame"
+          },
+          "type": "array"
+        },
         "heading": {
           "type": "string"
         },
@@ -160747,7 +160834,11 @@
           },
           "type": "array"
         },
+        "num_games": {
+          "type": "integer"
+        },
         "num_items": {
+          "description": "NumItems counts Items (classic sale and bundle rows). During a site-wide\nsale event itch.io serves an explorer instead: Items is then empty and\nEvent plus Games carry the listing.",
           "type": "integer"
         },
         "path": {
@@ -531889,7 +531980,7 @@
     },
     "/itchio/sales": {
       "get": {
-        "description": "Reads the native sales, bundles or co-op bundles listing with the Goals filter: each promotion's id, type, title, path, author, discount, deal text, prices, end date, platforms, thumbnails and fundraising goal, plus the sales page's Editor's Picks.",
+        "description": "Reads the native sales, bundles or co-op bundles listing with the Goals filter: each promotion's id, type, title, path, author, discount, deal text, prices, end date, platforms, thumbnails and fundraising goal, plus the sales page's Editor's Picks. During site-wide sale events (such as Black Friday) itch.io replaces the default sales listing with a sale explorer; the response then carries the event header and its discounted project cards in event and games, and items is empty.",
         "operationId": "itchio-sales",
         "parameters": [
           {

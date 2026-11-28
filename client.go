@@ -23,7 +23,7 @@ import (
 )
 
 const DefaultBaseURL = "https://api.crawlora.net/api/v1"
-const Version = "1.53.0"
+const Version = "1.53.1"
 
 const (
 	ResponseAuto   = "auto"

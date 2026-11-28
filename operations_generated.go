@@ -50817,6 +50817,32 @@ type ModelItchioSale struct {
 	Url          string               `json:"url,omitempty"`
 }
 
+type ModelItchioSaleEvent struct {
+	Dates    string `json:"dates,omitempty"`
+	EndsText string `json:"ends_text,omitempty"`
+	NumPages int    `json:"num_pages,omitempty"`
+	Page     int    `json:"page,omitempty"`
+	Stats    string `json:"stats,omitempty"`
+	Title    string `json:"title,omitempty"`
+}
+
+type ModelItchioSaleGame struct {
+	Creator     string   `json:"creator,omitempty"`
+	CreatorUrl  string   `json:"creator_url,omitempty"`
+	Description string   `json:"description,omitempty"`
+	Discount    string   `json:"discount,omitempty"`
+	Genre       string   `json:"genre,omitempty"`
+	Id          string   `json:"id,omitempty"`
+	ImageUrl    string   `json:"image_url,omitempty"`
+	Platforms   []string `json:"platforms,omitempty"`
+	Price       string   `json:"price,omitempty"`
+	Rating      string   `json:"rating,omitempty"`
+	SalePath    string   `json:"sale_path,omitempty"`
+	SaleUrl     string   `json:"sale_url,omitempty"`
+	Title       string   `json:"title,omitempty"`
+	Url         string   `json:"url,omitempty"`
+}
+
 type ModelItchioSaleGoal struct {
 	ProgressWidth string                `json:"progress_width,omitempty"`
 	Stats         []ModelItchioSaleStat `json:"stats,omitempty"`
@@ -50855,11 +50881,14 @@ type ModelItchioSaleStat struct {
 }
 
 type ModelItchioSalesListing struct {
-	EditorsPicks []map[string]any     `json:"editors_picks,omitempty"`
-	Heading      string               `json:"heading,omitempty"`
-	Items        []ModelItchioSaleRow `json:"items,omitempty"`
-	NumItems     int                  `json:"num_items,omitempty"`
-	Path         string               `json:"path,omitempty"`
+	EditorsPicks []map[string]any      `json:"editors_picks,omitempty"`
+	Event        ModelItchioSaleEvent  `json:"event,omitempty"`
+	Games        []ModelItchioSaleGame `json:"games,omitempty"`
+	Heading      string                `json:"heading,omitempty"`
+	Items        []ModelItchioSaleRow  `json:"items,omitempty"`
+	NumGames     int                   `json:"num_games,omitempty"`
+	NumItems     int                   `json:"num_items,omitempty"`
+	Path         string                `json:"path,omitempty"`
 }
 
 type ModelItchioSalesResponseDoc struct {
