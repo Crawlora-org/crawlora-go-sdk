@@ -417,7 +417,7 @@ func TestOperationMetadataCount(t *testing.T) {
 	if len(operations) != operationCount {
 		t.Fatalf("operations = %d, operationCount = %d", len(operations), operationCount)
 	}
-	if operationCount != 5492 {
+	if operationCount != 5511 {
 		t.Fatalf("operationCount = %d", operationCount)
 	}
 }
@@ -453,7 +453,7 @@ func TestDocsCoverOperationsAndRecipes(t *testing.T) {
 	operationsText := string(operationsDoc)
 	recipesText := string(recipesDoc)
 	for _, want := range []string{
-		"Total operations: `5492`",
+		"Total operations: `5511`",
 		"`bing-search`",
 		"`GET /bing/search`",
 		"`Bing.Search`",
