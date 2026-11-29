@@ -12787,6 +12787,28 @@
       },
       "type": "object"
     },
+    "aptoide.InstalledApp": {
+      "properties": {
+        "package": {
+          "example": "com.whatsapp",
+          "type": "string"
+        },
+        "signature": {
+          "example": "8B:0D:EB:F9:51:6A:F0:37:C9:BE:2F:53:95:84:B9:7F:E9:78:17:64",
+          "type": "string"
+        },
+        "version_code": {
+          "example": 1000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "package",
+        "signature",
+        "version_code"
+      ],
+      "type": "object"
+    },
     "aptoide.ListResponse": {
       "properties": {
         "apps": {
@@ -13248,6 +13270,90 @@
           "description": "Total matching items as Aptoide reports it.",
           "example": 993,
           "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "aptoide.StoresResponse": {
+      "properties": {
+        "featured": {
+          "example": false,
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "Requested page size.",
+          "example": 25,
+          "type": "integer"
+        },
+        "next_offset": {
+          "description": "Offset of the next page, or null when there is none.",
+          "example": 25,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Offset of this page.",
+          "example": 0,
+          "type": "integer"
+        },
+        "order": {
+          "example": "desc",
+          "type": "string"
+        },
+        "stores": {
+          "items": {
+            "$ref": "#/definitions/aptoide.Store"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Total matching items as Aptoide reports it.",
+          "example": 993,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "aptoide.UpdatesOption": {
+      "properties": {
+        "apps": {
+          "items": {
+            "$ref": "#/definitions/aptoide.InstalledApp"
+          },
+          "type": "array"
+        },
+        "store": {
+          "example": "apps",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apps"
+      ],
+      "type": "object"
+    },
+    "aptoide.UpdatesResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of apps with a newer build.",
+          "example": 1,
+          "type": "integer"
+        },
+        "requested": {
+          "description": "Number of installed apps checked.",
+          "example": 2,
+          "type": "integer"
+        },
+        "store": {
+          "description": "Store filter, when one was passed.",
+          "example": "apps",
+          "type": "string"
+        },
+        "updates": {
+          "description": "The newer build of each app, with its uploader store, file and signer.",
+          "items": {
+            "$ref": "#/definitions/aptoide.App"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -147050,6 +147156,126 @@
       },
       "type": "object"
     },
+    "hemmings.Club": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "club_id": {
+          "type": "integer"
+        },
+        "contact": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "fax": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/hemmings.LabeledField"
+          },
+          "type": "array"
+        },
+        "make": {
+          "type": "string"
+        },
+        "members": {
+          "type": "integer"
+        },
+        "model": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.ClubSummary": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "club_id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "national": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.ClubsPage": {
+      "properties": {
+        "clubs": {
+          "items": {
+            "$ref": "#/definitions/hemmings.ClubSummary"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "order_by": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/hemmings.SortOption"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "hemmings.DealerDirectory": {
       "properties": {
         "dealers": {
@@ -147114,6 +147340,195 @@
             "type": "object"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Event": {
+      "properties": {
+        "auction_id": {
+          "type": "integer"
+        },
+        "auction_url": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/hemmings.LabeledField"
+          },
+          "type": "array"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "location_lines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "month": {
+          "type": "string"
+        },
+        "registration": {
+          "$ref": "#/definitions/hemmings.EventRegistration"
+        },
+        "schedule": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "weekday": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventFilters": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "category_values": {
+          "items": {
+            "$ref": "#/definitions/hemmings.SortOption"
+          },
+          "type": "array"
+        },
+        "default_sort": {
+          "type": "string"
+        },
+        "region_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/hemmings.SortOption"
+          },
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventRegistration": {
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Link"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventSummary": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "dates": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "weekday": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventsPage": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/hemmings.EventSummary"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Facet": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -147198,6 +147613,31 @@
       },
       "type": "object"
     },
+    "hemmings.LabeledField": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Link": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "hemmings.MetroDirectory": {
       "properties": {
         "regions": {
@@ -147205,6 +147645,131 @@
             "type": "object"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Museum": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "admission": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "fax": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/hemmings.LabeledField"
+          },
+          "type": "array"
+        },
+        "museum_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "open_hours": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MuseumFilters": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "makes": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MuseumSummary": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "museum_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MuseumsPage": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "museums": {
+          "items": {
+            "$ref": "#/definitions/hemmings.MuseumSummary"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -147400,6 +147965,17 @@
         },
         "window_years": {
           "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.SortOption": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -200326,6 +200902,100 @@
       },
       "type": "object"
     },
+    "netshort.HotResponse": {
+      "properties": {
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "page": {
+          "description": "pageNum from the payload.",
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "description": "pageSize from the payload: 20.",
+          "example": 20,
+          "type": "integer"
+        },
+        "titles": {
+          "items": {
+            "$ref": "#/definitions/netshort.HotTitle"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "totalCount from the payload: the number of hot-series entries.",
+          "example": 12191,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.HotTitle": {
+      "properties": {
+        "content_language": {
+          "description": "language the row reports for the title, e.g. en_US.",
+          "example": "en_US",
+          "type": "string"
+        },
+        "cover": {
+          "description": "Cover image with the CDN's ~tplv- resizing suffix removed.",
+          "type": "string"
+        },
+        "entry_id": {
+          "description": "id of the marketing entry (not the title id; the title id is `id`).",
+          "example": "2126707690149015554",
+          "type": "string"
+        },
+        "episode_count": {
+          "description": "totalEpisode: episode count the card prints.",
+          "example": 35,
+          "type": "integer"
+        },
+        "hot_url": {
+          "description": "The title's /hotseries/<slug>-<id> landing path (shortPlayNameUrl). `url`\nis the /episode/ path, as on every other catalogue card.",
+          "example": "/hotseries/sanxingdui-streaming-live-from-3000-years-ago-2125168377675165698",
+          "type": "string"
+        },
+        "id": {
+          "description": "shortPlayId: the title's 19-digit snowflake id, and the id every other\nendpoint takes.",
+          "example": "2112388670085812226",
+          "type": "string"
+        },
+        "is_finished": {
+          "description": "True when the card is flagged finished.",
+          "type": "boolean"
+        },
+        "labels": {
+          "description": "Labels attached to the card (the type-1 label space). Pass the id and\nname of a type-2 label (from netshort-genres) to netshort-label.",
+          "items": {
+            "$ref": "#/definitions/netshort.Label"
+          },
+          "type": "array"
+        },
+        "library_id": {
+          "description": "shortPlayLibraryId: the library (series) id the title belongs to.",
+          "example": "2112388666566791169",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display title with the upstream's match-highlight markup removed.",
+          "example": "The Dragon's Silly Captive",
+          "type": "string"
+        },
+        "synopsis": {
+          "description": "Synopsis line the card prints.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Site-relative episode path from the card, e.g. /episode/<slug>-<id>.",
+          "example": "/episode/the-dragons-silly-captive-2112388670085812226",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "netshort.Label": {
       "properties": {
         "id": {
@@ -200370,6 +201040,44 @@
           "description": "totalCount from the payload: the site's own catalogue size.",
           "example": 11575,
           "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.PopularLabel": {
+      "properties": {
+        "id": {
+          "example": "1983832036122378242",
+          "type": "string"
+        },
+        "name": {
+          "example": "Warlord",
+          "type": "string"
+        },
+        "path": {
+          "description": "Site-relative label path as the payload prints it: /drama/<name>-<id>.",
+          "example": "/drama/Warlord-1983832036122378242",
+          "type": "string"
+        },
+        "play_count": {
+          "description": "playCount the payload reports; 0 for every label on 2026-11-28.",
+          "example": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.PopularLabelsResponse": {
+      "properties": {
+        "labels": {
+          "items": {
+            "$ref": "#/definitions/netshort.PopularLabel"
+          },
+          "type": "array"
+        },
+        "language": {
+          "example": "en_US",
+          "type": "string"
         }
       },
       "type": "object"
@@ -200569,6 +201277,22 @@
       },
       "type": "object"
     },
+    "netshort.hotResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.HotResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "netshort.labelResponseDoc": {
       "properties": {
         "code": {
@@ -200593,6 +201317,22 @@
         },
         "data": {
           "$ref": "#/definitions/netshort.ListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "netshort.popularLabelsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/netshort.PopularLabelsResponse"
         },
         "msg": {
           "example": "OK",
@@ -218078,6 +218818,492 @@
       },
       "type": "object"
     },
+    "peacock.SitemapAlternate": {
+      "properties": {
+        "href": {
+          "description": "Alternate URL.",
+          "type": "string"
+        },
+        "hreflang": {
+          "description": "Language tag, e.g. en-US.",
+          "example": "en-US",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SitemapRef": {
+      "properties": {
+        "name": {
+          "description": "Name to pass to peacock-sitemap-urls, e.g. content_page_movies_us-0 or\nhelp. Empty for the blog sitemaps, which peacock-sitemap-urls does not read.",
+          "example": "content_page_movies_us-0",
+          "type": "string"
+        },
+        "scope": {
+          "description": "Application the sitemap belongs to: catalogue, help or blog.",
+          "example": "catalogue",
+          "type": "string"
+        },
+        "shard": {
+          "description": "Zero-based shard number of the type.",
+          "example": 0,
+          "type": "integer"
+        },
+        "territory": {
+          "description": "Territory suffix of the name, e.g. us; empty for territory-less sitemaps.",
+          "example": "us",
+          "type": "string"
+        },
+        "type": {
+          "description": "Sitemap type: the name without its territory and shard, e.g.\ncontent_page_entertainment, event_page_sports-replays, whats_on, help.",
+          "example": "content_page_movies",
+          "type": "string"
+        },
+        "url": {
+          "description": "Exact sitemap URL as the index lists it.",
+          "example": "https://www.peacocktv.com/sitemap-content_page_movies_us-0.xml",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SitemapURL": {
+      "properties": {
+        "alternates": {
+          "description": "Localized alternates.",
+          "items": {
+            "$ref": "#/definitions/peacock.SitemapAlternate"
+          },
+          "type": "array"
+        },
+        "changefreq": {
+          "description": "Change frequency as printed, e.g. daily.",
+          "example": "daily",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Page kind derived from the path: series, season, episode, movie, event\n(a single sports event page, /sports/<event>/<uuid>), channel or page.",
+          "example": "movie",
+          "type": "string"
+        },
+        "lastmod": {
+          "description": "Last modification time as printed, when the sitemap publishes one.",
+          "type": "string"
+        },
+        "loc": {
+          "description": "Absolute page URL as listed.",
+          "example": "https://www.peacocktv.com/watch-online/movies/clout/6c7401c8-378d-3f33-b5d2-91f122b27819",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of Loc on peacocktv.com.",
+          "example": "/watch-online/movies/clout/6c7401c8-378d-3f33-b5d2-91f122b27819",
+          "type": "string"
+        },
+        "priority": {
+          "description": "Priority as printed, e.g. 1.0.",
+          "example": "1.0",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season number parsed from a season or episode path.",
+          "example": 1,
+          "type": "integer"
+        },
+        "series_slug": {
+          "description": "Series slug of a season or episode page: the input for peacock-title, and\nwith Season for peacock-season.",
+          "example": "/tv/allo-allo/9186999739820502112",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Catalogue slug of a watch-online page (series, season, episode or movie):\nthe path without its /watch-online prefix. A series or movie slug is the\ninput for peacock-title.",
+          "example": "/movies/clout/6c7401c8-378d-3f33-b5d2-91f122b27819",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SitemapURLsResponse": {
+      "properties": {
+        "has_next_page": {
+          "description": "True when URLs remain after this page.",
+          "type": "boolean"
+        },
+        "kinds": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Number of URLs per kind in the whole sitemap.",
+          "type": "object"
+        },
+        "page": {
+          "description": "1-based page returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "description": "Page size used.",
+          "example": 1000,
+          "type": "integer"
+        },
+        "sitemap": {
+          "description": "Sitemap name that was read.",
+          "example": "content_page_movies_us-0",
+          "type": "string"
+        },
+        "total": {
+          "description": "Number of URLs in the whole sitemap.",
+          "example": 1849,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Exact sitemap URL that was read.",
+          "example": "https://www.peacocktv.com/sitemap-content_page_movies_us-0.xml",
+          "type": "string"
+        },
+        "urls": {
+          "description": "URLs in this page, in the sitemap's own order.",
+          "items": {
+            "$ref": "#/definitions/peacock.SitemapURL"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SitemapsResponse": {
+      "properties": {
+        "sitemaps": {
+          "description": "Every child sitemap, in the index's own order.",
+          "items": {
+            "$ref": "#/definitions/peacock.SitemapRef"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Number of child sitemaps.",
+          "example": 23,
+          "type": "integer"
+        },
+        "types": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Number of shards per sitemap type.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsEvent": {
+      "properties": {
+        "available": {
+          "description": "True when the event is currently available.",
+          "type": "boolean"
+        },
+        "channel": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/peacock.SportsEventChannel"
+            }
+          ],
+          "description": "Broadcaster."
+        },
+        "classification": {
+          "description": "Classification label, e.g. SPORTS.",
+          "example": "SPORTS",
+          "type": "string"
+        },
+        "content_id": {
+          "description": "Catalogue content id of the event, as the upstream prints it.",
+          "type": "string"
+        },
+        "display_end_ms": {
+          "description": "Scheduled broadcast end, epoch milliseconds.",
+          "example": 1796016600000,
+          "type": "integer"
+        },
+        "display_start_ms": {
+          "description": "Scheduled broadcast start, epoch milliseconds.",
+          "example": 1795996800000,
+          "type": "integer"
+        },
+        "duration_minutes": {
+          "description": "Scheduled duration in minutes.",
+          "example": 330,
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "description": "Scheduled duration in seconds.",
+          "example": 19800,
+          "type": "integer"
+        },
+        "extended_offer_end_ms": {
+          "description": "Extended offer window end, epoch milliseconds.",
+          "type": "integer"
+        },
+        "formats": {
+          "description": "Per-format availability exactly as the upstream publishes it (HD, UHD\nvariants): event stage, audio tracks, offer window and device list.",
+          "type": "object"
+        },
+        "genre": {
+          "description": "Primary genre as printed, e.g. Soccer.",
+          "example": "Soccer",
+          "type": "string"
+        },
+        "genre_list": {
+          "description": "Genre/subgenre pairs.",
+          "items": {
+            "$ref": "#/definitions/peacock.SportsEventGenre"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "description": "Genre labels as printed, e.g. [\"NFL\", \"Football\"].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hide_channel_logo": {
+          "description": "True when the source hides the channel logo on the tile.",
+          "type": "boolean"
+        },
+        "images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Artwork keyed by the site's own names (landscape, titleArt169, titleArt34,\nnonTitleArt34, titleLogo).",
+          "type": "object"
+        },
+        "media_type": {
+          "description": "Media type, SLE.",
+          "example": "SLE",
+          "type": "string"
+        },
+        "offer_end_ms": {
+          "description": "Offer window end, epoch milliseconds.",
+          "type": "integer"
+        },
+        "offer_start_ms": {
+          "description": "Offer window start, epoch milliseconds.",
+          "type": "integer"
+        },
+        "playable_end_ms": {
+          "description": "End of the playable window (replay availability), epoch milliseconds.",
+          "type": "integer"
+        },
+        "playable_start_ms": {
+          "description": "Start of the window in which the event is playable, epoch milliseconds.",
+          "type": "integer"
+        },
+        "segments": {
+          "description": "Content segments the event is carried in, e.g. D2C.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Event page path on peacocktv.com, /sports/<event>/<uuid>.",
+          "example": "/sports/raiders-vs.-browns/b83014e4-c886-3d96-9a8d-a0fdf38588fb",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Event stage as the upstream reports it: UPCOMING or LIVE (REPLAY once the\nevent has ended).",
+          "example": "UPCOMING",
+          "type": "string"
+        },
+        "synopsis": {
+          "description": "Long synopsis as printed.",
+          "type": "string"
+        },
+        "synopsis_brief": {
+          "description": "Brief synopsis as printed.",
+          "type": "string"
+        },
+        "synopsis_short": {
+          "description": "Short synopsis as printed.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Event title as printed, e.g. \"Raiders vs. Browns\".",
+          "example": "Raiders vs. Browns",
+          "type": "string"
+        },
+        "title_medium": {
+          "description": "Medium-length title as printed.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Upstream asset type, ASSET/SLE.",
+          "example": "ASSET/SLE",
+          "type": "string"
+        },
+        "upcoming": {
+          "description": "The upstream's own upcoming flag.",
+          "type": "boolean"
+        },
+        "url": {
+          "description": "Storefront URL path on peacocktv.com.",
+          "type": "string"
+        },
+        "visibility_start_ms": {
+          "description": "When the event became visible in the catalogue, epoch milliseconds.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsEventChannel": {
+      "properties": {
+        "id": {
+          "description": "Access-channel id.",
+          "example": "7728061817102576105",
+          "type": "string"
+        },
+        "name": {
+          "description": "Channel name as printed.",
+          "example": "National Broadcasting Company",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsEventGenre": {
+      "properties": {
+        "genre": {
+          "description": "Genre labels, e.g. [\"Sports\"].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subgenre": {
+          "description": "Subgenre labels, e.g. [\"NFL\"].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsLeague": {
+      "properties": {
+        "key": {
+          "description": "Last path segment, e.g. nfl; sports for the all-sports hub.",
+          "example": "nfl",
+          "type": "string"
+        },
+        "language": {
+          "description": "Storefront language of the hub: en-US, or es-US for the /es-us/ hubs.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "league": {
+          "description": "Hub path to pass to peacock-sports as league, e.g. sports/nfl.",
+          "example": "sports/nfl",
+          "type": "string"
+        },
+        "url": {
+          "description": "Storefront URL.",
+          "example": "https://www.peacocktv.com/sports/nfl",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsLeaguesResponse": {
+      "properties": {
+        "leagues": {
+          "description": "Every hub, the all-sports hub first, then by path.",
+          "items": {
+            "$ref": "#/definitions/peacock.SportsLeague"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Number of hubs returned.",
+          "example": 32,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsRail": {
+      "properties": {
+        "collection": {
+          "description": "Collection slug the carousel reads; empty when the CMS leaves the\ncarousel unassigned.",
+          "example": "/iceberg/iceberg-sports-sle-carousel-module",
+          "type": "string"
+        },
+        "header": {
+          "description": "Carousel header as printed, when the CMS sets one.",
+          "example": "Nonstop Live Sports and Events",
+          "type": "string"
+        },
+        "label": {
+          "description": "CMS label, e.g. \"SLE IA\".",
+          "example": "SLE IA",
+          "type": "string"
+        },
+        "name": {
+          "description": "CMS section name, e.g. section-5.",
+          "example": "section-5",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.SportsResponse": {
+      "properties": {
+        "events": {
+          "description": "Events in this page, in the site's own order.",
+          "items": {
+            "$ref": "#/definitions/peacock.SportsEvent"
+          },
+          "type": "array"
+        },
+        "has_next_page": {
+          "description": "True when this page was full, so a further page may exist. The source\npublishes no total.",
+          "type": "boolean"
+        },
+        "league": {
+          "description": "Hub path that was read.",
+          "example": "sports/nfl",
+          "type": "string"
+        },
+        "page": {
+          "description": "1-based page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "description": "Page size used.",
+          "example": 24,
+          "type": "integer"
+        },
+        "rail": {
+          "description": "Collection slug the events were read from: the first carousel with a\ncollection. Empty when the hub publishes no live or upcoming carousel.",
+          "example": "/sports/iceberg-sports-nfl",
+          "type": "string"
+        },
+        "rails": {
+          "description": "Every live-and-upcoming carousel on the hub, in page order.",
+          "items": {
+            "$ref": "#/definitions/peacock.SportsRail"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "CMS title of the hub page.",
+          "example": "NFL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "peacock.TitleRef": {
       "properties": {
         "available": {
@@ -218283,6 +219509,163 @@
       },
       "type": "object"
     },
+    "peacock.VODChannel": {
+      "properties": {
+        "access_channel": {
+          "description": "Access-channel key the catalogue uses to tag titles with this channel. A\nnumeric provider id for most studio entries, a short name (Bravo, NBC,\nSYFY) for the network hubs.",
+          "example": "Bravo",
+          "type": "string"
+        },
+        "analytics_key": {
+          "description": "Analytics key, when published.",
+          "example": "bravo",
+          "type": "string"
+        },
+        "classification": {
+          "description": "Classification labels, e.g. ENTERTAINMENT, MOVIES.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "color": {
+          "description": "Brand colour, when published, e.g. #000000.",
+          "example": "#000000",
+          "type": "string"
+        },
+        "id": {
+          "description": "Atom node id.",
+          "example": "0ec77f6a-e927-11f1-9dde-fb194f9dd9e6",
+          "type": "string"
+        },
+        "logo_height_percentage": {
+          "description": "Logo height as a percentage of the tile height.",
+          "example": 12,
+          "type": "integer"
+        },
+        "logo_hidden": {
+          "description": "The upstream's channelLogoHideValue flag as printed (\"true\" or \"false\");\nabsent when the upstream omits it.",
+          "example": "true",
+          "type": "string"
+        },
+        "logo_style": {
+          "description": "Logo style, e.g. cinema.",
+          "example": "cinema",
+          "type": "string"
+        },
+        "logos": {
+          "description": "Logo templates by variant.",
+          "items": {
+            "$ref": "#/definitions/peacock.VODChannelLogo"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Channel or brand name as printed.",
+          "example": "Bravo",
+          "type": "string"
+        },
+        "neighbors": {
+          "description": "Navigation sections with their display names.",
+          "items": {
+            "$ref": "#/definitions/peacock.VODChannelNeighbor"
+          },
+          "type": "array"
+        },
+        "order": {
+          "description": "The upstream's own display order (1-based).",
+          "example": 357,
+          "type": "integer"
+        },
+        "provider_id": {
+          "description": "Provider id. Missing upstream for one entry (measured 2026-11-28); several\nnetwork hubs share an id with a studio entry of the same brand.",
+          "example": "5861782758316682105",
+          "type": "string"
+        },
+        "section_navigation": {
+          "description": "Primary navigation section.",
+          "example": "ENTERTAINMENT",
+          "type": "string"
+        },
+        "sections": {
+          "description": "Navigation sections the channel belongs to, e.g. ENTERTAINMENT, NEWS, SPORTS.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Upstream node type, always REFDATA/vod_channel.",
+          "example": "REFDATA/vod_channel",
+          "type": "string"
+        },
+        "url_name": {
+          "description": "URL name of the brand hub, when the upstream publishes one.",
+          "example": "bravo",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.VODChannelLogo": {
+      "properties": {
+        "key": {
+          "description": "Image key to substitute for {key} in Template.",
+          "example": "skychb_bravo_darknow",
+          "type": "string"
+        },
+        "template": {
+          "description": "Image URL template with {key}, {width} and {height} placeholders.",
+          "example": "https://imageservice.disco.peacocktv.com/logo/{key}/LOGO_CHANNEL_DARK/{width}/{height}?proposition=NBCUOTT",
+          "type": "string"
+        },
+        "type": {
+          "description": "Logo variant as the upstream names it: Default, Light or Dark.",
+          "example": "Light",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.VODChannelNeighbor": {
+      "properties": {
+        "code": {
+          "description": "Section code, e.g. ENTERTAINMENT.",
+          "example": "ENTERTAINMENT",
+          "type": "string"
+        },
+        "name": {
+          "description": "Section display name, e.g. Entertainment.",
+          "example": "Entertainment",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.VODChannelsResponse": {
+      "properties": {
+        "channels": {
+          "description": "Every VOD channel, in the upstream's own display order.",
+          "items": {
+            "$ref": "#/definitions/peacock.VODChannel"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Number of channels per navigation section.",
+          "type": "object"
+        },
+        "total": {
+          "description": "Number of channels returned.",
+          "example": 357,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "peacock.channelsResponseDoc": {
       "properties": {
         "code": {
@@ -218363,6 +219746,70 @@
       },
       "type": "object"
     },
+    "peacock.sitemapURLsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/peacock.SitemapURLsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.sitemapsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/peacock.SitemapsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.sportsLeaguesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/peacock.SportsLeaguesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.sportsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/peacock.SportsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "peacock.titleResponseDoc": {
       "properties": {
         "code": {
@@ -218371,6 +219818,22 @@
         },
         "data": {
           "$ref": "#/definitions/peacock.TitleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "peacock.vodChannelsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/peacock.VODChannelsResponse"
         },
         "msg": {
           "example": "OK",
@@ -353927,6 +355390,84 @@
       },
       "type": "object"
     },
+    "zedge.CreatorItemsResponse": {
+      "properties": {
+        "content_type": {
+          "type": "string"
+        },
+        "creator_id": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/zedge.Item"
+          },
+          "type": "array"
+        },
+        "next": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "zedge.CreatorProfile": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "content_types": {
+          "description": "ContentTypes lists the creator's upload tabs in the site's order\n(profile summary), as content_type values for zedge-creator-items.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "page_url": {
+          "type": "string"
+        },
+        "profile_type": {
+          "type": "string"
+        },
+        "profile_url": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/zedge.CreatorStats"
+        }
+      },
+      "type": "object"
+    },
+    "zedge.CreatorResponse": {
+      "properties": {
+        "creator": {
+          "$ref": "#/definitions/zedge.CreatorProfile"
+        }
+      },
+      "type": "object"
+    },
+    "zedge.CreatorStats": {
+      "properties": {
+        "total_downloads": {
+          "type": "integer"
+        },
+        "total_uploads": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "zedge.CreatorsResponse": {
       "properties": {
         "creators": {
@@ -371091,6 +372632,133 @@
           }
         ],
         "summary": "Get an Aptoide store",
+        "tags": [
+          "Aptoide"
+        ]
+      }
+    },
+    "/aptoide/stores": {
+      "get": {
+        "description": "Returns one page of Aptoide's public store directory: every user-created store with its name, avatar, description, theme, creation and modification dates, and app and subscriber counts. `order=desc` (default) lists the newest stores first; `order=asc` starts from the oldest (Aptoide's own `apps` store, 2010). `featured=true` keeps only the small set of stores Aptoide features. Pass a store name to aptoide-store for its profile and apps. Private stores are not listed.",
+        "operationId": "aptoide-stores",
+        "parameters": [
+          {
+            "default": "desc",
+            "description": "Creation-date order",
+            "enum": [
+              "desc",
+              "asc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          },
+          {
+            "description": "Only featured stores",
+            "in": "query",
+            "name": "featured",
+            "type": "boolean"
+          },
+          {
+            "default": 0,
+            "description": "Store offset (use next_offset)",
+            "in": "query",
+            "maximum": 10000000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Stores per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/aptoide.StoresResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Aptoide stores",
+        "tags": [
+          "Aptoide"
+        ]
+      }
+    },
+    "/aptoide/updates": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Checks up to 100 installed apps against Aptoide and returns the newer build of each one, as Aptoide's own updater does. Send each app's package, installed `version_code` and signing-certificate SHA-1 (`signature`, 40 hex characters with or without colons; `file.signature.sha1` from aptoide-app). Only builds with a higher version code and the same signer are returned, so an app that is current, signed by another certificate or unknown to Aptoide has no row. `store` limits the check to one uploader store. Each update carries its uploader store, version, md5, size, signer and malware rank; APK download links are never returned.",
+        "operationId": "aptoide-updates",
+        "parameters": [
+          {
+            "description": "Installed apps to check",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/aptoide.UpdatesOption"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/aptoide.UpdatesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Check Aptoide app updates",
         "tags": [
           "Aptoide"
         ]
@@ -518330,6 +519998,170 @@
         ]
       }
     },
+    "/hemmings/clubs": {
+      "get": {
+        "description": "List one page (20 rows) of the public Hemmings car club directory with club id, name, national/international flag and city/state, plus the total match count. Filter by make and model slug (from hemmings-catalog), state or club name text and sort by club name or city.",
+        "operationId": "hemmings-clubs",
+        "parameters": [
+          {
+            "description": "Make slug from hemmings-catalog",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "ford"
+          },
+          {
+            "description": "Model slug; requires make",
+            "in": "query",
+            "name": "model",
+            "type": "string",
+            "x-example": "mustang"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MI"
+          },
+          {
+            "description": "Club name text",
+            "in": "query",
+            "name": "club_name",
+            "type": "string",
+            "x-example": "mustang"
+          },
+          {
+            "description": "Sort column",
+            "enum": [
+              "clubname",
+              "city"
+            ],
+            "in": "query",
+            "name": "order_by",
+            "type": "string"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.ClubsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Hemmings car club directory",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/clubs/lookup": {
+      "get": {
+        "description": "Get one club's public Hemmings directory entry: name, address, city, state, zip, country, phone, fax, contact person, club type, member count, make and model, plus every label/value row the page shows. Unknown ids return 404.",
+        "operationId": "hemmings-club",
+        "parameters": [
+          {
+            "description": "Club id from hemmings-clubs",
+            "in": "query",
+            "name": "club_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1429528"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Club"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings car club",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
     "/hemmings/dealers": {
       "get": {
         "description": "List the public dealer directory with native dealer records, inventory slugs, and previous and next page numbers. Use an inventory slug with Hemmings classifieds search.",
@@ -518500,6 +520332,297 @@
           }
         ],
         "summary": "Read the Hemmings dealer showroom",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/events": {
+      "get": {
+        "description": "List one page of the public Hemmings events calendar: car shows, swap meets, auctions, conventions and other collector-car events with listing id, title, start date, date range, location, event type and description. Filter by date range, event type, state or region and sort by date or state; discover live facet counts with hemmings-events-filters.",
+        "operationId": "hemmings-events",
+        "parameters": [
+          {
+            "description": "First event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2027-01-01"
+          },
+          {
+            "description": "Last event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2027-03-31"
+          },
+          {
+            "description": "Event type",
+            "enum": [
+              "auction",
+              "car show",
+              "convention",
+              "flea market",
+              "other",
+              "swap meet",
+              "toy show",
+              "truck show"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "PA"
+          },
+          {
+            "description": "Region",
+            "enum": [
+              "Mid-Atlantic",
+              "Midwest",
+              "New England",
+              "South",
+              "Southwest",
+              "West"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "default": "date",
+            "description": "Sort order",
+            "enum": [
+              "date",
+              "state"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.EventsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings calendar events",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/events/filters": {
+      "get": {
+        "description": "List the events calendar's live event-type, state and region facets with counts for an optional date range or filter scope, plus every accepted category, region and sort value for hemmings-events.",
+        "operationId": "hemmings-events-filters",
+        "parameters": [
+          {
+            "description": "First event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2027-01-01"
+          },
+          {
+            "description": "Last event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2027-12-31"
+          },
+          {
+            "description": "Event type",
+            "enum": [
+              "auction",
+              "car show",
+              "convention",
+              "flea market",
+              "other",
+              "swap meet",
+              "toy show",
+              "truck show"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "PA"
+          },
+          {
+            "description": "Region",
+            "enum": [
+              "Mid-Atlantic",
+              "Midwest",
+              "New England",
+              "South",
+              "Southwest",
+              "West"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.EventFilters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings calendar filters",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/events/lookup": {
+      "get": {
+        "description": "Get one public Hemmings calendar listing: title, date badge, schedule, full description, when, location lines, cost, registration text and links (including any organizer contact text) and the linked auction showroom id. Unknown or expired listings return 404.",
+        "operationId": "hemmings-event",
+        "parameters": [
+          {
+            "description": "Calendar listing id from hemmings-events",
+            "in": "query",
+            "name": "listing_id",
+            "required": true,
+            "type": "string",
+            "x-example": "66856"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Event"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings calendar event",
         "tags": [
           "Hemmings"
         ]
@@ -519050,6 +521173,268 @@
           }
         ],
         "summary": "List Hemmings metro groups and city selectors",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/museums": {
+      "get": {
+        "description": "List one page (15 rows) of the public Hemmings car museum directory with museum id, name, location and description excerpt. Filter by keyword, museum name, featured make, state, country or region using the facet values from hemmings-museums-filters.",
+        "operationId": "hemmings-museums",
+        "parameters": [
+          {
+            "description": "Keyword",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "tucker"
+          },
+          {
+            "description": "Museum name text",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "gilmore"
+          },
+          {
+            "description": "Featured-make facet value",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "Ford"
+          },
+          {
+            "description": "State facet value",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MI"
+          },
+          {
+            "description": "Country facet value",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          },
+          {
+            "description": "Region facet value",
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "Midwest"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.MuseumsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Hemmings car museum directory",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/museums/filters": {
+      "get": {
+        "description": "List the museum directory's country, state, region and featured-make facets with counts, optionally scoped by the same filters hemmings-museums takes. Use a facet value as that filter.",
+        "operationId": "hemmings-museums-filters",
+        "parameters": [
+          {
+            "description": "Keyword",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "tucker"
+          },
+          {
+            "description": "Museum name text",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "gilmore"
+          },
+          {
+            "description": "Featured-make facet value",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "Ford"
+          },
+          {
+            "description": "State facet value",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MI"
+          },
+          {
+            "description": "Country facet value",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Region facet value",
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "Midwest"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.MuseumFilters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings museum directory filters",
+        "tags": [
+          "Hemmings"
+        ]
+      }
+    },
+    "/hemmings/museums/lookup": {
+      "get": {
+        "description": "Get one museum's public Hemmings directory entry: name, address, city, state, zip, country, phone, fax, e-mail, website, open hours, admission and description, plus every label/value row the page shows. Unknown ids return 404.",
+        "operationId": "hemmings-museum",
+        "parameters": [
+          {
+            "description": "Museum id from hemmings-museums",
+            "in": "query",
+            "name": "museum_id",
+            "required": true,
+            "type": "string",
+            "x-example": "12510"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Museum"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings car museum",
         "tags": [
           "Hemmings"
         ]
@@ -549911,7 +552296,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one public puzzle by its source ID with puzzle themes and solution. Associated player names and game IDs are omitted.",
+        "description": "Returns one public puzzle by its source ID with puzzle themes, solution, the source game ID, player names and PGN headers.",
         "operationId": "lichess-puzzle",
         "parameters": [
           {
@@ -549985,7 +552370,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns puzzles selected by an open-ended source theme/angle. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black; nb is 1 through 50, default 15. The response may be an array. Player names, account identifiers, and PGN identity headers are omitted.",
+        "description": "Returns puzzles selected by an open-ended source theme/angle. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black; nb is 1 through 50, default 15. The response may be an array. Each puzzle keeps its source game ID, player names, account IDs and PGN headers.",
         "operationId": "lichess-puzzle-batch",
         "parameters": [
           {
@@ -550070,7 +552455,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the public daily tactic. Player names, account identifiers, and PGN identity headers are omitted. The service sends a project/contact User-Agent, serializes requests across replicas, and observes Lichess's one-request-at-a-time and 60-second 429 cooldown guidance.",
+        "description": "Returns the public daily tactic with its source game ID, player names, account IDs, ratings and full PGN headers. The service sends a project/contact User-Agent, serializes requests across replicas, and observes Lichess's one-request-at-a-time and 60-second 429 cooldown guidance.",
         "operationId": "lichess-puzzle-daily",
         "produces": [
           "application/json"
@@ -550123,7 +552508,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns up to 50 public puzzles identified by a comma-separated source ID list. Player records, game cross-references, and PGN identity headers are omitted. Requests are serialized and the source's 429 cooldown is observed.",
+        "description": "Returns up to 50 public puzzles identified by a comma-separated source ID list, each with its source game ID, player records and PGN headers. Requests are serialized and the source's 429 cooldown is observed.",
         "operationId": "lichess-puzzle-many",
         "parameters": [
           {
@@ -550179,7 +552564,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the next public puzzle and optional upstream theme, side-to-move, and difficulty filters. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black. The angle/theme value is open text in the upstream API, not a closed enum. Player identity fields are omitted.",
+        "description": "Returns the next public puzzle and optional upstream theme, side-to-move, and difficulty filters. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black. The angle/theme value is open text in the upstream API, not a closed enum. The source game ID, players and PGN headers are returned as published.",
         "operationId": "lichess-puzzle-next",
         "parameters": [
           {
@@ -599454,6 +601839,94 @@
         ]
       }
     },
+    "/netshort/hot": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of NetShort's (netshort.com) hot-series index, the site's own marketing list at /hotseries: 20 titles per page with the site's own totalCount (12,191 entries for English on 2026-11-28, so 610 pages), page number and page size. Each row is a catalogue card (shortPlayId, library id, name, episode path, cover, synopsis, episode count) plus the marketing entry id, the title's /hotseries/ landing path and the language the row reports. It is a different list from the four toplist boards: page 1 shared no title with trending-short-dramas on 2026-11-28. Take a title id to netshort-title. Pages are 1-based path segments and page 0 is rejected locally; a page past the end answers HTTP 404 upstream, so walk until a 404. Pass language for one of the site's 17 locale catalogues; each locale has its own list and total.",
+        "operationId": "netshort-hot",
+        "parameters": [
+          {
+            "description": "Locale, defaults to en (the un-prefixed default)",
+            "enum": [
+              "en",
+              "ar",
+              "cn",
+              "de",
+              "es",
+              "fr",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ms",
+              "pt",
+              "th",
+              "tr",
+              "vi",
+              "zh"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "1-based page of 20 titles, defaults to 1; a page past the end is a 404",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.hotResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one page of NetShort's hot-series index",
+        "tags": [
+          "NetShort"
+        ]
+      }
+    },
     "/netshort/label": {
       "get": {
         "consumes": [
@@ -599615,6 +602088,66 @@
           }
         ],
         "summary": "List one page of NetShort's whole catalogue",
+        "tags": [
+          "NetShort"
+        ]
+      }
+    },
+    "/netshort/popular-labels": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns NetShort's (netshort.com) popular-label strip, read through the site's own encrypted XHR (queryPopularLabelList/cascade_label) with the key material taken from the site's public bundle at runtime and never pinned. Each label has its labelId, labelName, the site path the payload prints and its play count. The strip held five labels on 2026-11-28 (Warlord, Son-in-Law, Tycoon, Soldier King, Immortal), every play count was 0, and the route has no paging. These are the type-1 label space, the labels attached to cards (path /drama/name-id); netshort-label serves the type-2 navigation labels from netshort-genres instead, so these ids are not accepted there. language selects the locale: ja_JP returns the same five concepts with Japanese names, distinct ids and /ja/drama/ paths.",
+        "operationId": "netshort-popular-labels",
+        "parameters": [
+          {
+            "description": "Locale sent as content-language",
+            "enum": [
+              "en_US",
+              "ja_JP"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en_US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/netshort.popularLabelsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NetShort's popular labels",
         "tags": [
           "NetShort"
         ]
@@ -623640,6 +626173,248 @@
         ]
       }
     },
+    "/peacock/sitemap-urls": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the URLs one Peacock (peacocktv.com) sitemap lists, in the sitemap's own order: each URL with its path, a page kind derived from the path (series, season, episode, movie, event, channel or page), the catalogue slug and series slug to pass to peacock-title and peacock-season, the season number, lastmod, changefreq, priority and localized alternates, plus the sitemap's exact URL total and its count per kind. Take the sitemap name from peacock-sitemaps (content_page_entertainment_us-0, content_page_movies_us-0, event_page_live-and-upcoming_us-0, channels_us-0, whats_on-0, published-0, help, ...); an unknown name is a 404. A shard holds up to 10,000 URLs and is read whole, so the page window (1-1000 URLs, default 1000) is applied locally and the total is exact. One upstream read.",
+        "operationId": "peacock-sitemap-urls",
+        "parameters": [
+          {
+            "description": "Sitemap name exactly as peacock-sitemaps returns it",
+            "in": "query",
+            "name": "sitemap",
+            "required": true,
+            "type": "string",
+            "x-example": "content_page_movies_us-0"
+          },
+          {
+            "description": "1-based page of the sitemap's URL list",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "URLs per page, 1-1000 (default 1000)",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 1000
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/peacock.sitemapURLsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the URLs of one Peacock sitemap",
+        "tags": [
+          "Peacock"
+        ]
+      }
+    },
+    "/peacock/sitemaps": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every child sitemap of Peacock's (peacocktv.com) sitemap index, in the index's own order, with its name, type, territory, shard number, scope (catalogue, help or blog) and URL, plus the number of shards per type. The types are content_page_entertainment, content_page_movies, content_page_news and content_page_sports (series, season, episode and movie pages), event_page_live-and-upcoming and event_page_sports-replays (single sports event pages), channels, whats_on (genre storefronts), published (CMS pages), custom_widget, the help centre's help sitemap and the separate blog application's sitemaps. This is the discovery endpoint for the sitemap parameter of peacock-sitemap-urls: pass a listed name. The blog sitemaps are listed for completeness but carry no name, because they belong to a separate application and one is itself a nested index. One upstream read.",
+        "operationId": "peacock-sitemaps",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/peacock.sitemapsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Peacock's sitemaps",
+        "tags": [
+          "Peacock"
+        ]
+      }
+    },
+    "/peacock/sports": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the live and upcoming sports events a Peacock (peacocktv.com) sports hub schedules: every event of the hub's live-events carousel, in the site's own order, with its title, event page path, stage (UPCOMING, LIVE or REPLAY), broadcaster, genres, synopses, artwork, the broadcast, playable, visibility and offer windows in epoch milliseconds, the duration and the per-format availability. The default hub is sports, the all-sports schedule; take any other hub path (sports/nfl, sports/premier-league, es-us/sports/bundesliga, ...) from peacock-sports-leagues. A hub that does not resolve is a 404, and a hub that publishes no live-events carousel (golf, mlb, wwe, ...) returns an empty event list. The page size is one of 24, 30 or 100; the source publishes no total, so has_next_page reports only that the page was full. Two upstream reads (the hub, then its carousel).",
+        "operationId": "peacock-sports",
+        "parameters": [
+          {
+            "description": "Sports hub path without a leading slash, as peacock-sports-leagues returns it; default sports",
+            "in": "query",
+            "name": "league",
+            "type": "string",
+            "x-example": "sports/nfl"
+          },
+          {
+            "description": "1-based page number; the offset is derived from this number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Page size: 24 (default), 30 or 100",
+            "enum": [
+              24,
+              30,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/peacock.sportsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Peacock sports hub's live and upcoming events",
+        "tags": [
+          "Peacock"
+        ]
+      }
+    },
+    "/peacock/sports/leagues": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every sports hub page Peacock (peacocktv.com) publishes: the all-sports hub, the English-language league and sport hubs (sports/nfl, sports/nba, sports/premier-league, sports/golf, ...) and the Spanish-language hubs (es-us/sports/bundesliga, es-us/sports/serie-a, ...), each with its hub path, key, storefront language and URL. This is the discovery endpoint for the league parameter of peacock-sports. The list is read from the site's own published-pages sitemap, so it follows the site as hubs are added or retired; matchup and article pages under a hub are not hubs and are left out. Two upstream reads (the sitemap index, then the published-pages sitemap).",
+        "operationId": "peacock-sports-leagues",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/peacock.sportsLeaguesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every Peacock sports hub",
+        "tags": [
+          "Peacock"
+        ]
+      }
+    },
     "/peacock/title": {
       "get": {
         "consumes": [
@@ -623698,6 +626473,47 @@
           }
         ],
         "summary": "Get one Peacock title with its seasons and episodes",
+        "tags": [
+          "Peacock"
+        ]
+      }
+    },
+    "/peacock/vod-channels": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Peacock's (peacocktv.com) complete on-demand channel list: every studio, network and label the catalogue groups titles under (Bravo, NBC, SYFY, DreamWorks, A24, ...), with its id, access-channel key, provider id, display order, classification, navigation sections, logo templates by light, dark and default variant, logo style and, where published, its URL name, analytics key and brand colour. These on-demand groupings are distinct from the linear channels peacock-channels returns. Each logo template carries {key}, {width} and {height} placeholders. A fixed catalogue (357 entries on 2026-11-28) read in one request from Peacock's Atom catalogue host.",
+        "operationId": "peacock-vod-channels",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/peacock.vodChannelsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Peacock's VOD channels and brand hubs",
         "tags": [
           "Peacock"
         ]
@@ -764029,6 +766845,135 @@
           }
         ],
         "summary": "List Zedge categories",
+        "tags": [
+          "Zedge"
+        ]
+      }
+    },
+    "/zedge/creator": {
+      "get": {
+        "description": "Returns the public profile of one Zedge uploader: name, avatar, profile type, description, total downloads and uploads, the zedge.me share link and the creator's upload tabs (`content_types`, the values zedge-creator-items accepts).",
+        "operationId": "zedge-creator",
+        "parameters": [
+          {
+            "description": "Creator profile UUID (zedge-creators, an item's creator.id or a zedge.net/profiles/<uuid> URL)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cc566581-d98b-41dc-8c56-27b0363872ce"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/zedge.CreatorResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Zedge creator profile",
+        "tags": [
+          "Zedge"
+        ]
+      }
+    },
+    "/zedge/creator/items": {
+      "get": {
+        "description": "Returns one page of a Zedge creator's public uploads in the profile page's order, optionally limited to one upload type. Metadata and image links only; asset bytes and download URLs are never returned. Follow `next` while `has_more` is true.",
+        "operationId": "zedge-creator-items",
+        "parameters": [
+          {
+            "description": "Creator profile UUID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "cc566581-d98b-41dc-8c56-27b0363872ce"
+          },
+          {
+            "description": "Upload type; omit for every upload",
+            "enum": [
+              "wallpaper",
+              "live_wallpaper",
+              "ringtone",
+              "notification_sound"
+            ],
+            "in": "query",
+            "name": "content_type",
+            "type": "string"
+          },
+          {
+            "default": 24,
+            "description": "Items per page (1-100)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque next cursor from the previous page",
+            "in": "query",
+            "name": "next",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/zedge.CreatorItemsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Zedge creator's uploads",
         "tags": [
           "Zedge"
         ]

@@ -4054,6 +4054,12 @@ type ModelAptoideHardware struct {
 	Screen    string   `json:"screen,omitempty"`
 }
 
+type ModelAptoideInstalledApp struct {
+	Package     string `json:"package"`
+	Signature   string `json:"signature"`
+	VersionCode int    `json:"version_code"`
+}
+
 type ModelAptoideListResponse struct {
 	Apps       []ModelAptoideApp `json:"apps,omitempty"`
 	Category   string            `json:"category,omitempty"`
@@ -4188,6 +4194,28 @@ type ModelAptoideStoreResponse struct {
 	Sort       string            `json:"sort,omitempty"`
 	Store      ModelAptoideStore `json:"store,omitempty"`
 	Total      int               `json:"total,omitempty"`
+}
+
+type ModelAptoideStoresResponse struct {
+	Featured   bool                `json:"featured,omitempty"`
+	Limit      int                 `json:"limit,omitempty"`
+	NextOffset int                 `json:"next_offset,omitempty"`
+	Offset     int                 `json:"offset,omitempty"`
+	Order      string              `json:"order,omitempty"`
+	Stores     []ModelAptoideStore `json:"stores,omitempty"`
+	Total      int                 `json:"total,omitempty"`
+}
+
+type ModelAptoideUpdatesOption struct {
+	Apps  []ModelAptoideInstalledApp `json:"apps"`
+	Store string                     `json:"store,omitempty"`
+}
+
+type ModelAptoideUpdatesResponse struct {
+	Count     int               `json:"count,omitempty"`
+	Requested int               `json:"requested,omitempty"`
+	Store     string            `json:"store,omitempty"`
+	Updates   []ModelAptoideApp `json:"updates,omitempty"`
 }
 
 type ModelAptoideVersionsResponse struct {
@@ -46492,6 +46520,47 @@ type ModelHemmingsCatalogPage struct {
 	SourceUrl string                     `json:"source_url,omitempty"`
 }
 
+type ModelHemmingsClub struct {
+	Address string                      `json:"address,omitempty"`
+	City    string                      `json:"city,omitempty"`
+	ClubId  int                         `json:"club_id,omitempty"`
+	Contact string                      `json:"contact,omitempty"`
+	Country string                      `json:"country,omitempty"`
+	Email   string                      `json:"email,omitempty"`
+	Fax     string                      `json:"fax,omitempty"`
+	Fields  []ModelHemmingsLabeledField `json:"fields,omitempty"`
+	Make    string                      `json:"make,omitempty"`
+	Members int                         `json:"members,omitempty"`
+	Model   string                      `json:"model,omitempty"`
+	Name    string                      `json:"name,omitempty"`
+	Phone   string                      `json:"phone,omitempty"`
+	State   string                      `json:"state,omitempty"`
+	Type    string                      `json:"type,omitempty"`
+	Url     string                      `json:"url,omitempty"`
+	Website string                      `json:"website,omitempty"`
+	Zip     string                      `json:"zip,omitempty"`
+}
+
+type ModelHemmingsClubSummary struct {
+	City     string `json:"city,omitempty"`
+	ClubId   int    `json:"club_id,omitempty"`
+	Location string `json:"location,omitempty"`
+	Name     string `json:"name,omitempty"`
+	National bool   `json:"national,omitempty"`
+	State    string `json:"state,omitempty"`
+	Url      string `json:"url,omitempty"`
+}
+
+type ModelHemmingsClubsPage struct {
+	Clubs      []ModelHemmingsClubSummary `json:"clubs,omitempty"`
+	HasMore    bool                       `json:"has_more,omitempty"`
+	OrderBy    string                     `json:"order_by,omitempty"`
+	Page       int                        `json:"page,omitempty"`
+	Sorts      []ModelHemmingsSortOption  `json:"sorts,omitempty"`
+	Total      int                        `json:"total,omitempty"`
+	TotalPages int                        `json:"total_pages,omitempty"`
+}
+
 type ModelHemmingsDealerDirectory struct {
 	Dealers      []map[string]any                   `json:"dealers,omitempty"`
 	NextPage     int                                `json:"next_page,omitempty"`
@@ -46516,6 +46585,67 @@ type ModelHemmingsDealerSpotlight struct {
 	Listings []map[string]any        `json:"listings,omitempty"`
 }
 
+type ModelHemmingsEvent struct {
+	AuctionId     int                            `json:"auction_id,omitempty"`
+	AuctionUrl    string                         `json:"auction_url,omitempty"`
+	Cost          string                         `json:"cost,omitempty"`
+	Day           string                         `json:"day,omitempty"`
+	Description   string                         `json:"description,omitempty"`
+	Fields        []ModelHemmingsLabeledField    `json:"fields,omitempty"`
+	ListingId     int                            `json:"listing_id,omitempty"`
+	Location      string                         `json:"location,omitempty"`
+	LocationLines []string                       `json:"location_lines,omitempty"`
+	Month         string                         `json:"month,omitempty"`
+	Registration  ModelHemmingsEventRegistration `json:"registration,omitempty"`
+	Schedule      string                         `json:"schedule,omitempty"`
+	Title         string                         `json:"title,omitempty"`
+	Url           string                         `json:"url,omitempty"`
+	Weekday       string                         `json:"weekday,omitempty"`
+	When          string                         `json:"when,omitempty"`
+}
+
+type ModelHemmingsEventFilters struct {
+	Categories     []ModelHemmingsFacet      `json:"categories,omitempty"`
+	CategoryValues []ModelHemmingsSortOption `json:"category_values,omitempty"`
+	DefaultSort    string                    `json:"default_sort,omitempty"`
+	RegionValues   []string                  `json:"region_values,omitempty"`
+	Regions        []ModelHemmingsFacet      `json:"regions,omitempty"`
+	Sorts          []ModelHemmingsSortOption `json:"sorts,omitempty"`
+	States         []ModelHemmingsFacet      `json:"states,omitempty"`
+}
+
+type ModelHemmingsEventRegistration struct {
+	Links []ModelHemmingsLink `json:"links,omitempty"`
+	Text  string              `json:"text,omitempty"`
+}
+
+type ModelHemmingsEventSummary struct {
+	Category    string `json:"category,omitempty"`
+	Dates       string `json:"dates,omitempty"`
+	Description string `json:"description,omitempty"`
+	Group       string `json:"group,omitempty"`
+	ListingId   int    `json:"listing_id,omitempty"`
+	Location    string `json:"location,omitempty"`
+	StartDate   string `json:"start_date,omitempty"`
+	Title       string `json:"title,omitempty"`
+	Url         string `json:"url,omitempty"`
+	Weekday     string `json:"weekday,omitempty"`
+}
+
+type ModelHemmingsEventsPage struct {
+	Events     []ModelHemmingsEventSummary `json:"events,omitempty"`
+	HasMore    bool                        `json:"has_more,omitempty"`
+	Page       int                         `json:"page,omitempty"`
+	Sort       string                      `json:"sort,omitempty"`
+	TotalPages int                         `json:"total_pages,omitempty"`
+}
+
+type ModelHemmingsFacet struct {
+	Count int    `json:"count,omitempty"`
+	Name  string `json:"name,omitempty"`
+	Value string `json:"value,omitempty"`
+}
+
 type ModelHemmingsFilters struct {
 	BrowseScopes  []ModelHemmingsBrowseLink `json:"browse_scopes,omitempty"`
 	Categories    []string                  `json:"categories,omitempty"`
@@ -46532,8 +46662,60 @@ type ModelHemmingsFilters struct {
 	Years         []int                     `json:"years,omitempty"`
 }
 
+type ModelHemmingsLabeledField struct {
+	Label string `json:"label,omitempty"`
+	Url   string `json:"url,omitempty"`
+	Value string `json:"value,omitempty"`
+}
+
+type ModelHemmingsLink struct {
+	Text string `json:"text,omitempty"`
+	Url  string `json:"url,omitempty"`
+}
+
 type ModelHemmingsMetroDirectory struct {
 	Regions []map[string]any `json:"regions,omitempty"`
+}
+
+type ModelHemmingsMuseum struct {
+	Address     string                      `json:"address,omitempty"`
+	Admission   string                      `json:"admission,omitempty"`
+	City        string                      `json:"city,omitempty"`
+	Country     string                      `json:"country,omitempty"`
+	Description string                      `json:"description,omitempty"`
+	Email       string                      `json:"email,omitempty"`
+	Fax         string                      `json:"fax,omitempty"`
+	Fields      []ModelHemmingsLabeledField `json:"fields,omitempty"`
+	MuseumId    int                         `json:"museum_id,omitempty"`
+	Name        string                      `json:"name,omitempty"`
+	OpenHours   string                      `json:"open_hours,omitempty"`
+	Phone       string                      `json:"phone,omitempty"`
+	State       string                      `json:"state,omitempty"`
+	Url         string                      `json:"url,omitempty"`
+	Website     string                      `json:"website,omitempty"`
+	Zip         string                      `json:"zip,omitempty"`
+}
+
+type ModelHemmingsMuseumFilters struct {
+	Countries []ModelHemmingsFacet `json:"countries,omitempty"`
+	Makes     []ModelHemmingsFacet `json:"makes,omitempty"`
+	Regions   []ModelHemmingsFacet `json:"regions,omitempty"`
+	States    []ModelHemmingsFacet `json:"states,omitempty"`
+}
+
+type ModelHemmingsMuseumSummary struct {
+	Description string `json:"description,omitempty"`
+	Location    string `json:"location,omitempty"`
+	MuseumId    int    `json:"museum_id,omitempty"`
+	Name        string `json:"name,omitempty"`
+	Url         string `json:"url,omitempty"`
+}
+
+type ModelHemmingsMuseumsPage struct {
+	HasMore    bool                         `json:"has_more,omitempty"`
+	Museums    []ModelHemmingsMuseumSummary `json:"museums,omitempty"`
+	Page       int                          `json:"page,omitempty"`
+	TotalPages int                          `json:"total_pages,omitempty"`
 }
 
 type ModelHemmingsPartLink struct {
@@ -46602,6 +46784,11 @@ type ModelHemmingsPriceGuideSummary struct {
 	HighestAskingPrice string `json:"highest_asking_price,omitempty"`
 	LowestAskingPrice  string `json:"lowest_asking_price,omitempty"`
 	WindowYears        int    `json:"window_years,omitempty"`
+}
+
+type ModelHemmingsSortOption struct {
+	Label string `json:"label,omitempty"`
+	Value string `json:"value,omitempty"`
 }
 
 type ModelHemmingsSourceObject = map[string]any
@@ -63335,6 +63522,29 @@ type ModelNetshortHomeResponse struct {
 	Shelves  []ModelNetshortShelf `json:"shelves,omitempty"`
 }
 
+type ModelNetshortHotResponse struct {
+	Language string                  `json:"language,omitempty"`
+	Page     int                     `json:"page,omitempty"`
+	PageSize int                     `json:"page_size,omitempty"`
+	Titles   []ModelNetshortHotTitle `json:"titles,omitempty"`
+	Total    int                     `json:"total,omitempty"`
+}
+
+type ModelNetshortHotTitle struct {
+	ContentLanguage string               `json:"content_language,omitempty"`
+	Cover           string               `json:"cover,omitempty"`
+	EntryId         string               `json:"entry_id,omitempty"`
+	EpisodeCount    int                  `json:"episode_count,omitempty"`
+	HotUrl          string               `json:"hot_url,omitempty"`
+	Id              string               `json:"id,omitempty"`
+	IsFinished      bool                 `json:"is_finished,omitempty"`
+	Labels          []ModelNetshortLabel `json:"labels,omitempty"`
+	LibraryId       string               `json:"library_id,omitempty"`
+	Name            string               `json:"name,omitempty"`
+	Synopsis        string               `json:"synopsis,omitempty"`
+	Url             string               `json:"url,omitempty"`
+}
+
 type ModelNetshortLabel struct {
 	Id   string `json:"id,omitempty"`
 	Name string `json:"name,omitempty"`
@@ -63347,6 +63557,18 @@ type ModelNetshortListingResponse struct {
 	PageSize int                 `json:"page_size,omitempty"`
 	Titles   []ModelNetshortCard `json:"titles,omitempty"`
 	Total    int                 `json:"total,omitempty"`
+}
+
+type ModelNetshortPopularLabel struct {
+	Id        string `json:"id,omitempty"`
+	Name      string `json:"name,omitempty"`
+	Path      string `json:"path,omitempty"`
+	PlayCount int    `json:"play_count,omitempty"`
+}
+
+type ModelNetshortPopularLabelsResponse struct {
+	Labels   []ModelNetshortPopularLabel `json:"labels,omitempty"`
+	Language string                      `json:"language,omitempty"`
 }
 
 type ModelNetshortSearchResponse struct {
@@ -63406,6 +63628,12 @@ type ModelNetshortHomeResponseDoc struct {
 	Msg  string                    `json:"msg,omitempty"`
 }
 
+type ModelNetshortHotResponseDoc struct {
+	Code int                      `json:"code,omitempty"`
+	Data ModelNetshortHotResponse `json:"data,omitempty"`
+	Msg  string                   `json:"msg,omitempty"`
+}
+
 type ModelNetshortLabelResponseDoc struct {
 	Code int                          `json:"code,omitempty"`
 	Data ModelNetshortListingResponse `json:"data,omitempty"`
@@ -63416,6 +63644,12 @@ type ModelNetshortPlotsResponseDoc struct {
 	Code int                          `json:"code,omitempty"`
 	Data ModelNetshortListingResponse `json:"data,omitempty"`
 	Msg  string                       `json:"msg,omitempty"`
+}
+
+type ModelNetshortPopularLabelsResponseDoc struct {
+	Code int                                `json:"code,omitempty"`
+	Data ModelNetshortPopularLabelsResponse `json:"data,omitempty"`
+	Msg  string                             `json:"msg,omitempty"`
 }
 
 type ModelNetshortSearchResponseDoc struct {
@@ -69111,6 +69345,125 @@ type ModelPeacockSeasonResponse struct {
 	Title       string                `json:"title,omitempty"`
 }
 
+type ModelPeacockSitemapAlternate struct {
+	Href     string `json:"href,omitempty"`
+	Hreflang string `json:"hreflang,omitempty"`
+}
+
+type ModelPeacockSitemapRef struct {
+	Name      string `json:"name,omitempty"`
+	Scope     string `json:"scope,omitempty"`
+	Shard     int    `json:"shard,omitempty"`
+	Territory string `json:"territory,omitempty"`
+	Type      string `json:"type,omitempty"`
+	Url       string `json:"url,omitempty"`
+}
+
+type ModelPeacockSitemapUrl struct {
+	Alternates []ModelPeacockSitemapAlternate `json:"alternates,omitempty"`
+	Changefreq string                         `json:"changefreq,omitempty"`
+	Kind       string                         `json:"kind,omitempty"`
+	Lastmod    string                         `json:"lastmod,omitempty"`
+	Loc        string                         `json:"loc,omitempty"`
+	Path       string                         `json:"path,omitempty"`
+	Priority   string                         `json:"priority,omitempty"`
+	Season     int                            `json:"season,omitempty"`
+	SeriesSlug string                         `json:"series_slug,omitempty"`
+	Slug       string                         `json:"slug,omitempty"`
+}
+
+type ModelPeacockSitemapUrlsResponse struct {
+	HasNextPage bool                     `json:"has_next_page,omitempty"`
+	Kinds       map[string]int           `json:"kinds,omitempty"`
+	Page        int                      `json:"page,omitempty"`
+	PerPage     int                      `json:"per_page,omitempty"`
+	Sitemap     string                   `json:"sitemap,omitempty"`
+	Total       int                      `json:"total,omitempty"`
+	Url         string                   `json:"url,omitempty"`
+	Urls        []ModelPeacockSitemapUrl `json:"urls,omitempty"`
+}
+
+type ModelPeacockSitemapsResponse struct {
+	Sitemaps []ModelPeacockSitemapRef `json:"sitemaps,omitempty"`
+	Total    int                      `json:"total,omitempty"`
+	Types    map[string]int           `json:"types,omitempty"`
+}
+
+type ModelPeacockSportsEvent struct {
+	Available          bool                           `json:"available,omitempty"`
+	Channel            ModelPeacockSportsEventChannel `json:"channel,omitempty"`
+	Classification     string                         `json:"classification,omitempty"`
+	ContentId          string                         `json:"content_id,omitempty"`
+	DisplayEndMs       int                            `json:"display_end_ms,omitempty"`
+	DisplayStartMs     int                            `json:"display_start_ms,omitempty"`
+	DurationMinutes    int                            `json:"duration_minutes,omitempty"`
+	DurationSeconds    int                            `json:"duration_seconds,omitempty"`
+	ExtendedOfferEndMs int                            `json:"extended_offer_end_ms,omitempty"`
+	Formats            map[string]any                 `json:"formats,omitempty"`
+	Genre              string                         `json:"genre,omitempty"`
+	GenreList          []ModelPeacockSportsEventGenre `json:"genre_list,omitempty"`
+	Genres             []string                       `json:"genres,omitempty"`
+	HideChannelLogo    bool                           `json:"hide_channel_logo,omitempty"`
+	Images             map[string]string              `json:"images,omitempty"`
+	MediaType          string                         `json:"media_type,omitempty"`
+	OfferEndMs         int                            `json:"offer_end_ms,omitempty"`
+	OfferStartMs       int                            `json:"offer_start_ms,omitempty"`
+	PlayableEndMs      int                            `json:"playable_end_ms,omitempty"`
+	PlayableStartMs    int                            `json:"playable_start_ms,omitempty"`
+	Segments           []string                       `json:"segments,omitempty"`
+	Slug               string                         `json:"slug,omitempty"`
+	Stage              string                         `json:"stage,omitempty"`
+	Synopsis           string                         `json:"synopsis,omitempty"`
+	SynopsisBrief      string                         `json:"synopsis_brief,omitempty"`
+	SynopsisShort      string                         `json:"synopsis_short,omitempty"`
+	Title              string                         `json:"title,omitempty"`
+	TitleMedium        string                         `json:"title_medium,omitempty"`
+	Type               string                         `json:"type,omitempty"`
+	Upcoming           bool                           `json:"upcoming,omitempty"`
+	Url                string                         `json:"url,omitempty"`
+	VisibilityStartMs  int                            `json:"visibility_start_ms,omitempty"`
+}
+
+type ModelPeacockSportsEventChannel struct {
+	Id   string `json:"id,omitempty"`
+	Name string `json:"name,omitempty"`
+}
+
+type ModelPeacockSportsEventGenre struct {
+	Genre    []string `json:"genre,omitempty"`
+	Subgenre []string `json:"subgenre,omitempty"`
+}
+
+type ModelPeacockSportsLeague struct {
+	Key      string `json:"key,omitempty"`
+	Language string `json:"language,omitempty"`
+	League   string `json:"league,omitempty"`
+	Url      string `json:"url,omitempty"`
+}
+
+type ModelPeacockSportsLeaguesResponse struct {
+	Leagues []ModelPeacockSportsLeague `json:"leagues,omitempty"`
+	Total   int                        `json:"total,omitempty"`
+}
+
+type ModelPeacockSportsRail struct {
+	Collection string `json:"collection,omitempty"`
+	Header     string `json:"header,omitempty"`
+	Label      string `json:"label,omitempty"`
+	Name       string `json:"name,omitempty"`
+}
+
+type ModelPeacockSportsResponse struct {
+	Events      []ModelPeacockSportsEvent `json:"events,omitempty"`
+	HasNextPage bool                      `json:"has_next_page,omitempty"`
+	League      string                    `json:"league,omitempty"`
+	Page        int                       `json:"page,omitempty"`
+	PerPage     int                       `json:"per_page,omitempty"`
+	Rail        string                    `json:"rail,omitempty"`
+	Rails       []ModelPeacockSportsRail  `json:"rails,omitempty"`
+	Title       string                    `json:"title,omitempty"`
+}
+
 type ModelPeacockTitleRef struct {
 	Available       bool              `json:"available,omitempty"`
 	Certificate     string            `json:"certificate,omitempty"`
@@ -69155,6 +69508,43 @@ type ModelPeacockTitleResponse struct {
 	Url             string                 `json:"url,omitempty"`
 }
 
+type ModelPeacockVodchannel struct {
+	AccessChannel        string                           `json:"access_channel,omitempty"`
+	AnalyticsKey         string                           `json:"analytics_key,omitempty"`
+	Classification       []string                         `json:"classification,omitempty"`
+	Color                string                           `json:"color,omitempty"`
+	Id                   string                           `json:"id,omitempty"`
+	LogoHeightPercentage int                              `json:"logo_height_percentage,omitempty"`
+	LogoHidden           string                           `json:"logo_hidden,omitempty"`
+	LogoStyle            string                           `json:"logo_style,omitempty"`
+	Logos                []ModelPeacockVodchannelLogo     `json:"logos,omitempty"`
+	Name                 string                           `json:"name,omitempty"`
+	Neighbors            []ModelPeacockVodchannelNeighbor `json:"neighbors,omitempty"`
+	Order                int                              `json:"order,omitempty"`
+	ProviderId           string                           `json:"provider_id,omitempty"`
+	SectionNavigation    string                           `json:"section_navigation,omitempty"`
+	Sections             []string                         `json:"sections,omitempty"`
+	Type                 string                           `json:"type,omitempty"`
+	UrlName              string                           `json:"url_name,omitempty"`
+}
+
+type ModelPeacockVodchannelLogo struct {
+	Key      string `json:"key,omitempty"`
+	Template string `json:"template,omitempty"`
+	Type     string `json:"type,omitempty"`
+}
+
+type ModelPeacockVodchannelNeighbor struct {
+	Code string `json:"code,omitempty"`
+	Name string `json:"name,omitempty"`
+}
+
+type ModelPeacockVodchannelsResponse struct {
+	Channels []ModelPeacockVodchannel `json:"channels,omitempty"`
+	Sections map[string]int           `json:"sections,omitempty"`
+	Total    int                      `json:"total,omitempty"`
+}
+
 type ModelPeacockChannelsResponseDoc struct {
 	Code int                          `json:"code,omitempty"`
 	Data ModelPeacockChannelsResponse `json:"data,omitempty"`
@@ -69185,10 +69575,40 @@ type ModelPeacockSeasonResponseDoc struct {
 	Msg  string                     `json:"msg,omitempty"`
 }
 
+type ModelPeacockSitemapUrlsResponseDoc struct {
+	Code int                             `json:"code,omitempty"`
+	Data ModelPeacockSitemapUrlsResponse `json:"data,omitempty"`
+	Msg  string                          `json:"msg,omitempty"`
+}
+
+type ModelPeacockSitemapsResponseDoc struct {
+	Code int                          `json:"code,omitempty"`
+	Data ModelPeacockSitemapsResponse `json:"data,omitempty"`
+	Msg  string                       `json:"msg,omitempty"`
+}
+
+type ModelPeacockSportsLeaguesResponseDoc struct {
+	Code int                               `json:"code,omitempty"`
+	Data ModelPeacockSportsLeaguesResponse `json:"data,omitempty"`
+	Msg  string                            `json:"msg,omitempty"`
+}
+
+type ModelPeacockSportsResponseDoc struct {
+	Code int                        `json:"code,omitempty"`
+	Data ModelPeacockSportsResponse `json:"data,omitempty"`
+	Msg  string                     `json:"msg,omitempty"`
+}
+
 type ModelPeacockTitleResponseDoc struct {
 	Code int                       `json:"code,omitempty"`
 	Data ModelPeacockTitleResponse `json:"data,omitempty"`
 	Msg  string                    `json:"msg,omitempty"`
+}
+
+type ModelPeacockVodChannelsResponseDoc struct {
+	Code int                             `json:"code,omitempty"`
+	Data ModelPeacockVodchannelsResponse `json:"data,omitempty"`
+	Msg  string                          `json:"msg,omitempty"`
 }
 
 type ModelPeopleAuthorInfoItem struct {
@@ -111710,6 +112130,35 @@ type ModelZedgeCreator struct {
 	Verified   bool   `json:"verified,omitempty"`
 }
 
+type ModelZedgeCreatorItemsResponse struct {
+	ContentType string           `json:"content_type,omitempty"`
+	CreatorId   string           `json:"creator_id,omitempty"`
+	HasMore     bool             `json:"has_more,omitempty"`
+	Items       []ModelZedgeItem `json:"items,omitempty"`
+	Next        string           `json:"next,omitempty"`
+}
+
+type ModelZedgeCreatorProfile struct {
+	AvatarUrl    string                 `json:"avatar_url,omitempty"`
+	ContentTypes []string               `json:"content_types,omitempty"`
+	Description  string                 `json:"description,omitempty"`
+	Id           string                 `json:"id,omitempty"`
+	Name         string                 `json:"name,omitempty"`
+	PageUrl      string                 `json:"page_url,omitempty"`
+	ProfileType  string                 `json:"profile_type,omitempty"`
+	ProfileUrl   string                 `json:"profile_url,omitempty"`
+	Stats        ModelZedgeCreatorStats `json:"stats,omitempty"`
+}
+
+type ModelZedgeCreatorResponse struct {
+	Creator ModelZedgeCreatorProfile `json:"creator,omitempty"`
+}
+
+type ModelZedgeCreatorStats struct {
+	TotalDownloads int `json:"total_downloads,omitempty"`
+	TotalUploads   int `json:"total_uploads,omitempty"`
+}
+
 type ModelZedgeCreatorsResponse struct {
 	Creators []ModelZedgeCreator `json:"creators,omitempty"`
 	HasMore  bool                `json:"has_more,omitempty"`
@@ -112235,7 +112684,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5492
+const operationCount = 5511
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -112427,6 +112876,8 @@ const (
 	OperationAptoideSearch                                                        = "aptoide-search"
 	OperationAptoideSimilar                                                       = "aptoide-similar"
 	OperationAptoideStore                                                         = "aptoide-store"
+	OperationAptoideStores                                                        = "aptoide-stores"
+	OperationAptoideUpdates                                                       = "aptoide-updates"
 	OperationAptoideVersions                                                      = "aptoide-versions"
 	OperationArbysCategories                                                      = "arbys-categories"
 	OperationArbysDirectory                                                       = "arbys-directory"
@@ -114301,12 +114752,20 @@ const (
 	OperationHearthstoneNews                                                      = "hearthstone-news"
 	OperationHemmingsAuction                                                      = "hemmings-auction"
 	OperationHemmingsCatalog                                                      = "hemmings-catalog"
+	OperationHemmingsClub                                                         = "hemmings-club"
+	OperationHemmingsClubs                                                        = "hemmings-clubs"
 	OperationHemmingsDealerShowroom                                               = "hemmings-dealer-showroom"
 	OperationHemmingsDealers                                                      = "hemmings-dealers"
 	OperationHemmingsDealersByLocation                                            = "hemmings-dealers-by-location"
+	OperationHemmingsEvent                                                        = "hemmings-event"
+	OperationHemmingsEvents                                                       = "hemmings-events"
+	OperationHemmingsEventsFilters                                                = "hemmings-events-filters"
 	OperationHemmingsFilters                                                      = "hemmings-filters"
 	OperationHemmingsListing                                                      = "hemmings-listing"
 	OperationHemmingsMetros                                                       = "hemmings-metros"
+	OperationHemmingsMuseum                                                       = "hemmings-museum"
+	OperationHemmingsMuseums                                                      = "hemmings-museums"
+	OperationHemmingsMuseumsFilters                                               = "hemmings-museums-filters"
 	OperationHemmingsPart                                                         = "hemmings-part"
 	OperationHemmingsPartnerAuctions                                              = "hemmings-partner-auctions"
 	OperationHemmingsParts                                                        = "hemmings-parts"
@@ -115288,8 +115747,10 @@ const (
 	OperationNetShortNetshortBrowse                                               = "netshort-browse"
 	OperationNetShortNetshortGenres                                               = "netshort-genres"
 	OperationNetShortNetshortHome                                                 = "netshort-home"
+	OperationNetShortNetshortHot                                                  = "netshort-hot"
 	OperationNetShortNetshortLabel                                                = "netshort-label"
 	OperationNetShortNetshortPlots                                                = "netshort-plots"
+	OperationNetShortNetshortPopularLabels                                        = "netshort-popular-labels"
 	OperationNetShortNetshortSearch                                               = "netshort-search"
 	OperationNetShortNetshortTitle                                                = "netshort-title"
 	OperationNetShortNetshortToplist                                              = "netshort-toplist"
@@ -115624,7 +116085,12 @@ const (
 	OperationPeacockGenres                                                        = "peacock-genres"
 	OperationPeacockPage                                                          = "peacock-page"
 	OperationPeacockSeason                                                        = "peacock-season"
+	OperationPeacockSitemapUrls                                                   = "peacock-sitemap-urls"
+	OperationPeacockSitemaps                                                      = "peacock-sitemaps"
+	OperationPeacockSports                                                        = "peacock-sports"
+	OperationPeacockSportsLeagues                                                 = "peacock-sports-leagues"
 	OperationPeacockTitle                                                         = "peacock-title"
+	OperationPeacockVodChannels                                                   = "peacock-vod-channels"
 	OperationPeopleArticle                                                        = "people-article"
 	OperationPeopleAuthor                                                         = "people-author"
 	OperationPeopleHeadlines                                                      = "people-headlines"
@@ -117717,6 +118183,8 @@ const (
 	OperationZdnetSections                                                        = "zdnet-sections"
 	OperationZedgeBrowse                                                          = "zedge-browse"
 	OperationZedgeCategories                                                      = "zedge-categories"
+	OperationZedgeCreator                                                         = "zedge-creator"
+	OperationZedgeCreatorItems                                                    = "zedge-creator-items"
 	OperationZedgeCreators                                                        = "zedge-creators"
 	OperationZedgeItem                                                            = "zedge-item"
 	OperationZedgeTags                                                            = "zedge-tags"
@@ -117944,6 +118412,8 @@ var operations = map[string]operationDefinition{
 	"aptoide-search":                                  operationDefinition{Method: "GET", Path: "/aptoide/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"apps", "stores"}}, parameterDefinition{Name: "trusted", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"aptoide-similar":                                 operationDefinition{Method: "GET", Path: "/aptoide/similar", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"aptoide-store":                                   operationDefinition{Method: "GET", Path: "/aptoide/store", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "added", "downloads", "rating", "trending7d", "trending30d", "trending90d"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"aptoide-stores":                                  operationDefinition{Method: "GET", Path: "/aptoide/stores", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"desc", "asc"}}, parameterDefinition{Name: "featured", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"aptoide-updates":                                 operationDefinition{Method: "POST", Path: "/aptoide/updates", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "body", BodyRequired: true, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"aptoide-versions":                                operationDefinition{Method: "GET", Path: "/aptoide/versions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"arbys-categories":                                operationDefinition{Method: "GET", Path: "/arbys/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "store_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"arbys-directory":                                 operationDefinition{Method: "GET", Path: "/arbys/directory", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "city", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -119825,14 +120295,22 @@ var operations = map[string]operationDefinition{
 	"hemmings-partner-auctions":                       operationDefinition{Method: "GET", Path: "/hemmings/auctions/partners", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-sold-auctions":                          operationDefinition{Method: "GET", Path: "/hemmings/auctions/sold", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-catalog":                                operationDefinition{Method: "GET", Path: "/hemmings/catalog", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"hemmings-clubs":                                  operationDefinition{Method: "GET", Path: "/hemmings/clubs", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "club_name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "order_by", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"clubname", "city"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"hemmings-club":                                   operationDefinition{Method: "GET", Path: "/hemmings/clubs/lookup", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "club_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-dealers":                                operationDefinition{Method: "GET", Path: "/hemmings/dealers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "order_by", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"title__asc", "title__desc", "inventory_count__desc", "inventory_count__asc"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"hemmings-dealers-by-location":                    operationDefinition{Method: "GET", Path: "/hemmings/dealers/by-location", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "location", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-dealer-showroom":                        operationDefinition{Method: "GET", Path: "/hemmings/dealers/showroom", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"hemmings-events":                                 operationDefinition{Method: "GET", Path: "/hemmings/events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "start_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "end_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"auction", "car show", "convention", "flea market", "other", "swap meet", "toy show", "truck show"}}, parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Mid-Atlantic", "Midwest", "New England", "South", "Southwest", "West"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"date", "state"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"hemmings-events-filters":                         operationDefinition{Method: "GET", Path: "/hemmings/events/filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "start_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "end_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"auction", "car show", "convention", "flea market", "other", "swap meet", "toy show", "truck show"}}, parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Mid-Atlantic", "Midwest", "New England", "South", "Southwest", "West"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"hemmings-event":                                  operationDefinition{Method: "GET", Path: "/hemmings/events/lookup", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "listing_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-filters":                                operationDefinition{Method: "GET", Path: "/hemmings/listings/filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "metro", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "browse_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "dealer", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-listing":                                operationDefinition{Method: "GET", Path: "/hemmings/listings/lookup", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "listing", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-search":                                 operationDefinition{Method: "GET", Path: "/hemmings/listings/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "metro", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "browse_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "dealer", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "auction_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "min_year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "min_price", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_price", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"exotics", "classics", "muscle-cars", "trucks-suv", "motorcycles", "performance-cars", "restomods-customs"}}, parameterDefinition{Name: "transmission_type", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"auto", "manual"}}, parameterDefinition{Name: "seller_type", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"private_seller", "dealer"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"excellent", "fair", "good", "mint", "project"}}, parameterDefinition{Name: "listing_type", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"auction", "hemmings_auctions_only", "hemmings_auctions_no_reserve", "hemmings_auctions_reserve_met", "classified", "make_offer"}}, parameterDefinition{Name: "listing_status", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"available", "sold"}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "zip", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "distance", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"10", "50", "100", "250", "500", "1500"}}, parameterDefinition{Name: "images_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "prices_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"recommended", "most_popular", "newest", "oldest", "price_asc", "price_desc", "year_asc", "year_desc"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"30", "60", "90"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"hemmings-sold-classifieds":                       operationDefinition{Method: "GET", Path: "/hemmings/listings/sold", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-metros":                                 operationDefinition{Method: "GET", Path: "/hemmings/metros", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"hemmings-museums":                                operationDefinition{Method: "GET", Path: "/hemmings/museums", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"hemmings-museums-filters":                        operationDefinition{Method: "GET", Path: "/hemmings/museums/filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"hemmings-museum":                                 operationDefinition{Method: "GET", Path: "/hemmings/museums/lookup", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "museum_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-parts-filters":                          operationDefinition{Method: "GET", Path: "/hemmings/parts/filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sub_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "listing_seller_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "seller_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"dealer", "private_seller"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"New", "New Old Stock", "Refurbished", "Used"}}, parameterDefinition{Name: "is_buynow", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-part":                                   operationDefinition{Method: "GET", Path: "/hemmings/parts/lookup", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hemmings-parts":                                  operationDefinition{Method: "GET", Path: "/hemmings/parts/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sub_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "listing_seller_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "seller_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"dealer", "private_seller"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"New", "New Old Stock", "Refurbished", "Used"}}, parameterDefinition{Name: "is_buynow", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"recommended", "date_new_to_old", "date_old_to_new", "price_low_to_high", "price_high_to_low", "price_shipping_low_to_high", "price_shipping_high_to_low"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -120839,8 +121317,10 @@ var operations = map[string]operationDefinition{
 	"netshort-browse":                                 operationDefinition{Method: "GET", Path: "/netshort/browse", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-genres":                                 operationDefinition{Method: "GET", Path: "/netshort/genres", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"netshort-home":                                   operationDefinition{Method: "GET", Path: "/netshort/home", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"netshort-hot":                                    operationDefinition{Method: "GET", Path: "/netshort/hot", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-label":                                  operationDefinition{Method: "GET", Path: "/netshort/label", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "label_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-plots":                                  operationDefinition{Method: "GET", Path: "/netshort/plots", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"netshort-popular-labels":                         operationDefinition{Method: "GET", Path: "/netshort/popular-labels", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "ja_JP"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"netshort-search":                                 operationDefinition{Method: "GET", Path: "/netshort/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "ja_JP"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-title":                                  operationDefinition{Method: "GET", Path: "/netshort/title", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "title_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"netshort-toplist":                                operationDefinition{Method: "GET", Path: "/netshort/toplist", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "board", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"trending-short-dramas", "new-short-drama-releases", "recommended-short-dramas", "exclusive-original-short-dramas"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121180,7 +121660,12 @@ var operations = map[string]operationDefinition{
 	"peacock-genres":                                  operationDefinition{Method: "GET", Path: "/peacock/genres", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"tv", "movies", "kids", "latino", "news"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"peacock-page":                                    operationDefinition{Method: "GET", Path: "/peacock/page", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"peacock-season":                                  operationDefinition{Method: "GET", Path: "/peacock/season", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"peacock-sitemap-urls":                            operationDefinition{Method: "GET", Path: "/peacock/sitemap-urls", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sitemap", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"peacock-sitemaps":                                operationDefinition{Method: "GET", Path: "/peacock/sitemaps", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"peacock-sports":                                  operationDefinition{Method: "GET", Path: "/peacock/sports", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"24", "30", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"peacock-sports-leagues":                          operationDefinition{Method: "GET", Path: "/peacock/sports/leagues", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"peacock-title":                                   operationDefinition{Method: "GET", Path: "/peacock/title", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"peacock-vod-channels":                            operationDefinition{Method: "GET", Path: "/peacock/vod-channels", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"people-article":                                  operationDefinition{Method: "GET", Path: "/people/article", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"people-author":                                   operationDefinition{Method: "GET", Path: "/people/author", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"people-headlines":                                operationDefinition{Method: "GET", Path: "/people/headlines", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -123212,6 +123697,8 @@ var operations = map[string]operationDefinition{
 	"zdnet-sections":                                  operationDefinition{Method: "GET", Path: "/zdnet/sections", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"zedge-browse":                                    operationDefinition{Method: "GET", Path: "/zedge/browse", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "item_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"wallpaper", "ringtone", "notification_sound"}}, parameterDefinition{Name: "categories", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "colors", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevant", "newest", "popular", "price_asc", "price_desc"}}, parameterDefinition{Name: "price", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"free", "paid"}}, parameterDefinition{Name: "min_price", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_price", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "min_duration", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_duration", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "profile_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"any", "premium", "ugc"}}, parameterDefinition{Name: "size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "next", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"next"}},
 	"zedge-categories":                                operationDefinition{Method: "GET", Path: "/zedge/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "item_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"wallpaper", "ringtone", "notification_sound"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"zedge-creator":                                   operationDefinition{Method: "GET", Path: "/zedge/creator", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"zedge-creator-items":                             operationDefinition{Method: "GET", Path: "/zedge/creator/items", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "content_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"wallpaper", "live_wallpaper", "ringtone", "notification_sound"}}, parameterDefinition{Name: "size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "next", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"next"}},
 	"zedge-creators":                                  operationDefinition{Method: "GET", Path: "/zedge/creators", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "next", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"next"}},
 	"zedge-item":                                      operationDefinition{Method: "GET", Path: "/zedge/item", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"zedge-tags":                                      operationDefinition{Method: "GET", Path: "/zedge/tags", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -127797,6 +128284,37 @@ type AptoideStoreResponse = ModelAptoideStoreResponse
 
 func (s *AptoideService) StoreTyped(ctx context.Context, params AptoideStoreParams, opts ...RequestOption) (AptoideStoreResponse, error) {
 	return requestTyped[AptoideStoreResponse](s.client, ctx, "aptoide-store", paramsFromStruct(params), opts...)
+}
+
+func (s *AptoideService) Stores(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "aptoide-stores", params, opts...)
+}
+
+type AptoideStoresParams struct {
+	Order    *string `crawlora:"order,omitempty"`
+	Featured *bool   `crawlora:"featured,omitempty"`
+	Offset   *int    `crawlora:"offset,omitempty"`
+	Limit    *int    `crawlora:"limit,omitempty"`
+}
+
+type AptoideStoresResponse = ModelAptoideStoresResponse
+
+func (s *AptoideService) StoresTyped(ctx context.Context, params AptoideStoresParams, opts ...RequestOption) (AptoideStoresResponse, error) {
+	return requestTyped[AptoideStoresResponse](s.client, ctx, "aptoide-stores", paramsFromStruct(params), opts...)
+}
+
+func (s *AptoideService) Updates(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "aptoide-updates", params, opts...)
+}
+
+type AptoideUpdatesParams struct {
+	Body ModelAptoideUpdatesOption `crawlora:"body"`
+}
+
+type AptoideUpdatesResponse = ModelAptoideUpdatesResponse
+
+func (s *AptoideService) UpdatesTyped(ctx context.Context, params AptoideUpdatesParams, opts ...RequestOption) (AptoideUpdatesResponse, error) {
+	return requestTyped[AptoideUpdatesResponse](s.client, ctx, "aptoide-updates", paramsFromStruct(params), opts...)
 }
 
 func (s *AptoideService) Versions(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -158408,6 +158926,39 @@ func (s *HemmingsService) CatalogTyped(ctx context.Context, params HemmingsCatal
 	return requestTyped[HemmingsCatalogResponse](s.client, ctx, "hemmings-catalog", paramsFromStruct(params), opts...)
 }
 
+func (s *HemmingsService) Clubs(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-clubs", params, opts...)
+}
+
+type HemmingsClubsParams struct {
+	Make     *string `crawlora:"make,omitempty"`
+	Model    *string `crawlora:"model,omitempty"`
+	State    *string `crawlora:"state,omitempty"`
+	ClubName *string `crawlora:"club_name,omitempty"`
+	OrderBy  *string `crawlora:"order_by,omitempty"`
+	Page     *int    `crawlora:"page,omitempty"`
+}
+
+type HemmingsClubsResponse = any
+
+func (s *HemmingsService) ClubsTyped(ctx context.Context, params HemmingsClubsParams, opts ...RequestOption) (HemmingsClubsResponse, error) {
+	return requestTyped[HemmingsClubsResponse](s.client, ctx, "hemmings-clubs", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) Club(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-club", params, opts...)
+}
+
+type HemmingsClubParams struct {
+	ClubId string `crawlora:"club_id"`
+}
+
+type HemmingsClubResponse = any
+
+func (s *HemmingsService) ClubTyped(ctx context.Context, params HemmingsClubParams, opts ...RequestOption) (HemmingsClubResponse, error) {
+	return requestTyped[HemmingsClubResponse](s.client, ctx, "hemmings-club", paramsFromStruct(params), opts...)
+}
+
 func (s *HemmingsService) Dealers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "hemmings-dealers", params, opts...)
 }
@@ -158448,6 +158999,58 @@ type HemmingsDealerShowroomResponse = any
 
 func (s *HemmingsService) DealerShowroomTyped(ctx context.Context, params HemmingsDealerShowroomParams, opts ...RequestOption) (HemmingsDealerShowroomResponse, error) {
 	return requestTyped[HemmingsDealerShowroomResponse](s.client, ctx, "hemmings-dealer-showroom", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) Events(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-events", params, opts...)
+}
+
+type HemmingsEventsParams struct {
+	StartDate *string `crawlora:"start_date,omitempty"`
+	EndDate   *string `crawlora:"end_date,omitempty"`
+	Category  *string `crawlora:"category,omitempty"`
+	State     *string `crawlora:"state,omitempty"`
+	Region    *string `crawlora:"region,omitempty"`
+	Sort      *string `crawlora:"sort,omitempty"`
+	Page      *int    `crawlora:"page,omitempty"`
+}
+
+type HemmingsEventsResponse = any
+
+func (s *HemmingsService) EventsTyped(ctx context.Context, params HemmingsEventsParams, opts ...RequestOption) (HemmingsEventsResponse, error) {
+	return requestTyped[HemmingsEventsResponse](s.client, ctx, "hemmings-events", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) EventsFilters(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-events-filters", params, opts...)
+}
+
+type HemmingsEventsFiltersParams struct {
+	StartDate *string `crawlora:"start_date,omitempty"`
+	EndDate   *string `crawlora:"end_date,omitempty"`
+	Category  *string `crawlora:"category,omitempty"`
+	State     *string `crawlora:"state,omitempty"`
+	Region    *string `crawlora:"region,omitempty"`
+}
+
+type HemmingsEventsFiltersResponse = any
+
+func (s *HemmingsService) EventsFiltersTyped(ctx context.Context, params HemmingsEventsFiltersParams, opts ...RequestOption) (HemmingsEventsFiltersResponse, error) {
+	return requestTyped[HemmingsEventsFiltersResponse](s.client, ctx, "hemmings-events-filters", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) Event(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-event", params, opts...)
+}
+
+type HemmingsEventParams struct {
+	ListingId string `crawlora:"listing_id"`
+}
+
+type HemmingsEventResponse = any
+
+func (s *HemmingsService) EventTyped(ctx context.Context, params HemmingsEventParams, opts ...RequestOption) (HemmingsEventResponse, error) {
+	return requestTyped[HemmingsEventResponse](s.client, ctx, "hemmings-event", paramsFromStruct(params), opts...)
 }
 
 func (s *HemmingsService) Filters(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -158545,6 +159148,59 @@ type HemmingsMetrosResponse = any
 
 func (s *HemmingsService) MetrosTyped(ctx context.Context, params HemmingsMetrosParams, opts ...RequestOption) (HemmingsMetrosResponse, error) {
 	return requestTyped[HemmingsMetrosResponse](s.client, ctx, "hemmings-metros", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) Museums(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-museums", params, opts...)
+}
+
+type HemmingsMuseumsParams struct {
+	Keyword *string `crawlora:"keyword,omitempty"`
+	Name    *string `crawlora:"name,omitempty"`
+	Make    *string `crawlora:"make,omitempty"`
+	State   *string `crawlora:"state,omitempty"`
+	Country *string `crawlora:"country,omitempty"`
+	Region  *string `crawlora:"region,omitempty"`
+	Page    *int    `crawlora:"page,omitempty"`
+}
+
+type HemmingsMuseumsResponse = any
+
+func (s *HemmingsService) MuseumsTyped(ctx context.Context, params HemmingsMuseumsParams, opts ...RequestOption) (HemmingsMuseumsResponse, error) {
+	return requestTyped[HemmingsMuseumsResponse](s.client, ctx, "hemmings-museums", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) MuseumsFilters(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-museums-filters", params, opts...)
+}
+
+type HemmingsMuseumsFiltersParams struct {
+	Keyword *string `crawlora:"keyword,omitempty"`
+	Name    *string `crawlora:"name,omitempty"`
+	Make    *string `crawlora:"make,omitempty"`
+	State   *string `crawlora:"state,omitempty"`
+	Country *string `crawlora:"country,omitempty"`
+	Region  *string `crawlora:"region,omitempty"`
+}
+
+type HemmingsMuseumsFiltersResponse = any
+
+func (s *HemmingsService) MuseumsFiltersTyped(ctx context.Context, params HemmingsMuseumsFiltersParams, opts ...RequestOption) (HemmingsMuseumsFiltersResponse, error) {
+	return requestTyped[HemmingsMuseumsFiltersResponse](s.client, ctx, "hemmings-museums-filters", paramsFromStruct(params), opts...)
+}
+
+func (s *HemmingsService) Museum(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hemmings-museum", params, opts...)
+}
+
+type HemmingsMuseumParams struct {
+	MuseumId string `crawlora:"museum_id"`
+}
+
+type HemmingsMuseumResponse = any
+
+func (s *HemmingsService) MuseumTyped(ctx context.Context, params HemmingsMuseumParams, opts ...RequestOption) (HemmingsMuseumResponse, error) {
+	return requestTyped[HemmingsMuseumResponse](s.client, ctx, "hemmings-museum", paramsFromStruct(params), opts...)
 }
 
 func (s *HemmingsService) PartsFilters(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -174739,6 +175395,21 @@ func (s *NetShortService) NetshortHomeTyped(ctx context.Context, params NetShort
 	return requestTyped[NetShortNetshortHomeResponse](s.client, ctx, "netshort-home", paramsFromStruct(params), opts...)
 }
 
+func (s *NetShortService) NetshortHot(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "netshort-hot", params, opts...)
+}
+
+type NetShortNetshortHotParams struct {
+	Language *string `crawlora:"language,omitempty"`
+	Page     *int    `crawlora:"page,omitempty"`
+}
+
+type NetShortNetshortHotResponse = ModelNetshortHotResponseDoc
+
+func (s *NetShortService) NetshortHotTyped(ctx context.Context, params NetShortNetshortHotParams, opts ...RequestOption) (NetShortNetshortHotResponse, error) {
+	return requestTyped[NetShortNetshortHotResponse](s.client, ctx, "netshort-hot", paramsFromStruct(params), opts...)
+}
+
 func (s *NetShortService) NetshortLabel(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "netshort-label", params, opts...)
 }
@@ -174768,6 +175439,20 @@ type NetShortNetshortPlotsResponse = ModelNetshortPlotsResponseDoc
 
 func (s *NetShortService) NetshortPlotsTyped(ctx context.Context, params NetShortNetshortPlotsParams, opts ...RequestOption) (NetShortNetshortPlotsResponse, error) {
 	return requestTyped[NetShortNetshortPlotsResponse](s.client, ctx, "netshort-plots", paramsFromStruct(params), opts...)
+}
+
+func (s *NetShortService) NetshortPopularLabels(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "netshort-popular-labels", params, opts...)
+}
+
+type NetShortNetshortPopularLabelsParams struct {
+	Language *string `crawlora:"language,omitempty"`
+}
+
+type NetShortNetshortPopularLabelsResponse = ModelNetshortPopularLabelsResponseDoc
+
+func (s *NetShortService) NetshortPopularLabelsTyped(ctx context.Context, params NetShortNetshortPopularLabelsParams, opts ...RequestOption) (NetShortNetshortPopularLabelsResponse, error) {
+	return requestTyped[NetShortNetshortPopularLabelsResponse](s.client, ctx, "netshort-popular-labels", paramsFromStruct(params), opts...)
 }
 
 func (s *NetShortService) NetshortSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -180009,6 +180694,64 @@ func (s *PeacockService) SeasonTyped(ctx context.Context, params PeacockSeasonPa
 	return requestTyped[PeacockSeasonResponse](s.client, ctx, "peacock-season", paramsFromStruct(params), opts...)
 }
 
+func (s *PeacockService) SitemapUrls(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "peacock-sitemap-urls", params, opts...)
+}
+
+type PeacockSitemapUrlsParams struct {
+	Sitemap string `crawlora:"sitemap"`
+	Page    *int   `crawlora:"page,omitempty"`
+	PerPage *int   `crawlora:"per_page,omitempty"`
+}
+
+type PeacockSitemapUrlsResponse = ModelPeacockSitemapUrlsResponseDoc
+
+func (s *PeacockService) SitemapUrlsTyped(ctx context.Context, params PeacockSitemapUrlsParams, opts ...RequestOption) (PeacockSitemapUrlsResponse, error) {
+	return requestTyped[PeacockSitemapUrlsResponse](s.client, ctx, "peacock-sitemap-urls", paramsFromStruct(params), opts...)
+}
+
+func (s *PeacockService) Sitemaps(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "peacock-sitemaps", params, opts...)
+}
+
+type PeacockSitemapsParams struct {
+}
+
+type PeacockSitemapsResponse = ModelPeacockSitemapsResponseDoc
+
+func (s *PeacockService) SitemapsTyped(ctx context.Context, params PeacockSitemapsParams, opts ...RequestOption) (PeacockSitemapsResponse, error) {
+	return requestTyped[PeacockSitemapsResponse](s.client, ctx, "peacock-sitemaps", paramsFromStruct(params), opts...)
+}
+
+func (s *PeacockService) Sports(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "peacock-sports", params, opts...)
+}
+
+type PeacockSportsParams struct {
+	League  *string `crawlora:"league,omitempty"`
+	Page    *int    `crawlora:"page,omitempty"`
+	PerPage *int    `crawlora:"per_page,omitempty"`
+}
+
+type PeacockSportsResponse = ModelPeacockSportsResponseDoc
+
+func (s *PeacockService) SportsTyped(ctx context.Context, params PeacockSportsParams, opts ...RequestOption) (PeacockSportsResponse, error) {
+	return requestTyped[PeacockSportsResponse](s.client, ctx, "peacock-sports", paramsFromStruct(params), opts...)
+}
+
+func (s *PeacockService) SportsLeagues(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "peacock-sports-leagues", params, opts...)
+}
+
+type PeacockSportsLeaguesParams struct {
+}
+
+type PeacockSportsLeaguesResponse = ModelPeacockSportsLeaguesResponseDoc
+
+func (s *PeacockService) SportsLeaguesTyped(ctx context.Context, params PeacockSportsLeaguesParams, opts ...RequestOption) (PeacockSportsLeaguesResponse, error) {
+	return requestTyped[PeacockSportsLeaguesResponse](s.client, ctx, "peacock-sports-leagues", paramsFromStruct(params), opts...)
+}
+
 func (s *PeacockService) Title(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "peacock-title", params, opts...)
 }
@@ -180021,6 +180764,19 @@ type PeacockTitleResponse = ModelPeacockTitleResponseDoc
 
 func (s *PeacockService) TitleTyped(ctx context.Context, params PeacockTitleParams, opts ...RequestOption) (PeacockTitleResponse, error) {
 	return requestTyped[PeacockTitleResponse](s.client, ctx, "peacock-title", paramsFromStruct(params), opts...)
+}
+
+func (s *PeacockService) VodChannels(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "peacock-vod-channels", params, opts...)
+}
+
+type PeacockVodChannelsParams struct {
+}
+
+type PeacockVodChannelsResponse = ModelPeacockVodChannelsResponseDoc
+
+func (s *PeacockService) VodChannelsTyped(ctx context.Context, params PeacockVodChannelsParams, opts ...RequestOption) (PeacockVodChannelsResponse, error) {
+	return requestTyped[PeacockVodChannelsResponse](s.client, ctx, "peacock-vod-channels", paramsFromStruct(params), opts...)
 }
 
 type PeopleService struct{ client *Client }
@@ -211235,6 +211991,37 @@ type ZedgeCategoriesResponse = ModelZedgeCategoriesResponse
 
 func (s *ZedgeService) CategoriesTyped(ctx context.Context, params ZedgeCategoriesParams, opts ...RequestOption) (ZedgeCategoriesResponse, error) {
 	return requestTyped[ZedgeCategoriesResponse](s.client, ctx, "zedge-categories", paramsFromStruct(params), opts...)
+}
+
+func (s *ZedgeService) Creator(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "zedge-creator", params, opts...)
+}
+
+type ZedgeCreatorParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ZedgeCreatorResponse = ModelZedgeCreatorResponse
+
+func (s *ZedgeService) CreatorTyped(ctx context.Context, params ZedgeCreatorParams, opts ...RequestOption) (ZedgeCreatorResponse, error) {
+	return requestTyped[ZedgeCreatorResponse](s.client, ctx, "zedge-creator", paramsFromStruct(params), opts...)
+}
+
+func (s *ZedgeService) CreatorItems(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "zedge-creator-items", params, opts...)
+}
+
+type ZedgeCreatorItemsParams struct {
+	Id          string  `crawlora:"id"`
+	ContentType *string `crawlora:"content_type,omitempty"`
+	Size        *int    `crawlora:"size,omitempty"`
+	Next        *string `crawlora:"next,omitempty"`
+}
+
+type ZedgeCreatorItemsResponse = ModelZedgeCreatorItemsResponse
+
+func (s *ZedgeService) CreatorItemsTyped(ctx context.Context, params ZedgeCreatorItemsParams, opts ...RequestOption) (ZedgeCreatorItemsResponse, error) {
+	return requestTyped[ZedgeCreatorItemsResponse](s.client, ctx, "zedge-creator-items", paramsFromStruct(params), opts...)
 }
 
 func (s *ZedgeService) Creators(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
