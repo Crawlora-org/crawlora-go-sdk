@@ -2,7 +2,7 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `5590`
+Total operations: `5591`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -438,6 +438,7 @@ Total operations: `5590`
 | Booksy | `Booksy.Businesses` | `booksy-businesses` | `GET /booksy/businesses` | `country` (query string)<br>`page` (query int)<br>`page_size` (query int)<br>`category` (query int)<br>`treatment` (query int)<br>`query` (query string)<br>`location_id` (query int)<br>`location_name` (query string)<br>`sort_order` (query string)<br>`gender` (query string)<br>`open_now` (query bool)<br>`has_special_offers` (query bool)<br>`has_online_services` (query bool)<br>`accept_booksy_pay` (query bool)<br>`accept_booksy_gift_cards` (query bool)<br>`has_traveling_services` (query bool)<br>`business_ids` (query string) | `ApiKeyAuth` | `BooksyBusinessesResponse` |  |
 | Booksy | `Booksy.Categories` | `booksy-categories` | `GET /booksy/categories` | `country` (query string) | `ApiKeyAuth` | `BooksyCategoriesResponse` |  |
 | Booksy | `Booksy.TreatmentHints` | `booksy-treatment-hints` | `GET /booksy/treatment-hints` | `query` (query string required)<br>`country` (query string) | `ApiKeyAuth` | `BooksyTreatmentHintsResponse` |  |
+| Booksy | `Booksy.Treatments` | `booksy-treatments` | `GET /booksy/treatments` | `category` (query int)<br>`limit` (query int)<br>`country` (query string) | `ApiKeyAuth` | `BooksyTreatmentsResponse` |  |
 | Boots | `Boots.Search` | `boots-search` | `GET /boots/search` | `q` (query string)<br>`category` (query []string)<br>`filter` (query []string)<br>`price_min` (query float64)<br>`price_max` (query float64)<br>`in_stock` (query bool)<br>`page` (query int)<br>`page_size` (query int)<br>`sort` (query string) | `ApiKeyAuth` | `BootsSearchResponse` |  |
 | Boots | `Boots.Suggest` | `boots-suggest` | `GET /boots/suggest` | `q` (query string required) | `ApiKeyAuth` | `BootsSuggestResponse` |  |
 | BostonGlobe | `BostonGlobe.BostonglobeNews` | `bostonglobe-news` | `GET /bostonglobe/news` | none | `ApiKeyAuth` | `BostonGlobeBostonglobeNewsResponse` |  |

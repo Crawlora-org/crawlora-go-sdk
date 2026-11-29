@@ -10895,6 +10895,21 @@ type ModelBooksyTreatmentHintsResponse struct {
 	TreatmentCount          int                     `json:"treatment_count,omitempty"`
 }
 
+type ModelBooksyTreatmentRecord struct {
+	Id   int    `json:"id,omitempty"`
+	Name string `json:"name,omitempty"`
+	Slug string `json:"slug,omitempty"`
+}
+
+type ModelBooksyTreatmentsResponse struct {
+	Category   int                          `json:"category,omitempty"`
+	Count      int                          `json:"count,omitempty"`
+	Country    string                       `json:"country,omitempty"`
+	Limit      int                          `json:"limit,omitempty"`
+	Treatments []ModelBooksyTreatmentRecord `json:"treatments,omitempty"`
+	Truncated  bool                         `json:"truncated,omitempty"`
+}
+
 type ModelBooksyBusinessResponseDoc struct {
 	Code int                         `json:"code,omitempty"`
 	Data ModelBooksyBusinessResponse `json:"data,omitempty"`
@@ -10929,6 +10944,12 @@ type ModelBooksyTreatmentHintsResponseDoc struct {
 	Code int                               `json:"code,omitempty"`
 	Data ModelBooksyTreatmentHintsResponse `json:"data,omitempty"`
 	Msg  string                            `json:"msg,omitempty"`
+}
+
+type ModelBooksyTreatmentsResponseDoc struct {
+	Code int                           `json:"code,omitempty"`
+	Data ModelBooksyTreatmentsResponse `json:"data,omitempty"`
+	Msg  string                        `json:"msg,omitempty"`
 }
 
 type ModelBootsFacet struct {
@@ -114022,7 +114043,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5590
+const operationCount = 5591
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -114435,6 +114456,7 @@ const (
 	OperationBooksyBusinesses                                                     = "booksy-businesses"
 	OperationBooksyCategories                                                     = "booksy-categories"
 	OperationBooksyTreatmentHints                                                 = "booksy-treatment-hints"
+	OperationBooksyTreatments                                                     = "booksy-treatments"
 	OperationBootsSearch                                                          = "boots-search"
 	OperationBootsSuggest                                                         = "boots-suggest"
 	OperationBostonGlobeBostonglobeNews                                           = "bostonglobe-news"
@@ -120050,6 +120072,7 @@ var operations = map[string]operationDefinition{
 	"booksy-businesses":                               operationDefinition{Method: "GET", Path: "/booksy/businesses", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "location_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "location_name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort_order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"distance", "score", "top_rated", "by_ids"}}, parameterDefinition{Name: "gender", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"M", "F", "R"}}, parameterDefinition{Name: "open_now", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_special_offers", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_online_services", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accept_booksy_pay", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accept_booksy_gift_cards", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_traveling_services", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "business_ids", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"booksy-categories":                               operationDefinition{Method: "GET", Path: "/booksy/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"booksy-treatment-hints":                          operationDefinition{Method: "GET", Path: "/booksy/treatment-hints", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"booksy-treatments":                               operationDefinition{Method: "GET", Path: "/booksy/treatments", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boots-search":                                    operationDefinition{Method: "GET", Path: "/boots/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "filter", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "price_min", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "price_max", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "in_stock", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevance", "price_low_to_high", "price_high_to_low", "top_rated", "best_seller", "newest"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"boots-suggest":                                   operationDefinition{Method: "GET", Path: "/boots/suggest", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"bostonglobe-news":                                operationDefinition{Method: "GET", Path: "/bostonglobe/news", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -133353,6 +133376,22 @@ type BooksyTreatmentHintsResponse = ModelBooksyTreatmentHintsResponseDoc
 
 func (s *BooksyService) TreatmentHintsTyped(ctx context.Context, params BooksyTreatmentHintsParams, opts ...RequestOption) (BooksyTreatmentHintsResponse, error) {
 	return requestTyped[BooksyTreatmentHintsResponse](s.client, ctx, "booksy-treatment-hints", paramsFromStruct(params), opts...)
+}
+
+func (s *BooksyService) Treatments(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "booksy-treatments", params, opts...)
+}
+
+type BooksyTreatmentsParams struct {
+	Category *int    `crawlora:"category,omitempty"`
+	Limit    *int    `crawlora:"limit,omitempty"`
+	Country  *string `crawlora:"country,omitempty"`
+}
+
+type BooksyTreatmentsResponse = ModelBooksyTreatmentsResponseDoc
+
+func (s *BooksyService) TreatmentsTyped(ctx context.Context, params BooksyTreatmentsParams, opts ...RequestOption) (BooksyTreatmentsResponse, error) {
+	return requestTyped[BooksyTreatmentsResponse](s.client, ctx, "booksy-treatments", paramsFromStruct(params), opts...)
 }
 
 type BootsService struct{ client *Client }
