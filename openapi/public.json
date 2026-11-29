@@ -34726,6 +34726,58 @@
       },
       "type": "object"
     },
+    "booksy.TreatmentRecord": {
+      "properties": {
+        "id": {
+          "example": 363,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Male Haircut",
+          "type": "string"
+        },
+        "slug": {
+          "example": "male-haircut",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.TreatmentsResponse": {
+      "properties": {
+        "category": {
+          "description": "Category is the requested category id, absent on the unscoped list.",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Count is how many treatments this response carries.",
+          "example": 18,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Limit is the effective limit sent upstream.",
+          "example": 40,
+          "type": "integer"
+        },
+        "treatments": {
+          "description": "Treatments in the upstream's own ranking order.",
+          "items": {
+            "$ref": "#/definitions/booksy.TreatmentRecord"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "description": "Truncated is true when the upstream returned exactly the requested limit,\nwhich is the only \"there may be more\" signal this route offers: it has no\npage, offset or cursor parameter. A category with a smaller set than the\nlimit cannot be truncated.",
+          "example": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "booksy.businessResponseDoc": {
       "properties": {
         "code": {
@@ -34814,6 +34866,22 @@
         },
         "data": {
           "$ref": "#/definitions/booksy.TreatmentHintsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.treatmentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.TreatmentsResponse"
         },
         "msg": {
           "example": "OK",
@@ -394562,6 +394630,96 @@
           }
         ],
         "summary": "Discover Booksy treatment ids for a query",
+        "tags": [
+          "Booksy"
+        ]
+      }
+    },
+    "/booksy/treatments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the treatment ids Booksy's (booksy.com) Android app lists for one top-level category, in the upstream's own ranking order, with each treatment's integer id, name and slug. This is the category-scoped discovery step for the treatment parameter of booksy-businesses: combine the category with one of these treatments to filter a listing, and category 6 with treatment 363 returns the Male Haircut subset of the Barber marketplace. Pass a category id from booksy-categories; omit it for the upstream's unscoped popular list, which mixes categories. limit is 1 to 40, the upstream's own cap. The route has no page, offset or cursor parameter, so a category that publishes more treatments than the limit cannot be read past it: truncated=true means the upstream returned exactly the limit, which is the only signal that more may exist (Hair and Health and fitness both sit at 40). A category with no treatments or an unknown category id answers an honest empty list, not an error. For query-driven discovery by free text use booksy-treatment-hints instead.",
+        "operationId": "booksy-treatments",
+        "parameters": [
+          {
+            "description": "Top-level category id from booksy-categories (integer, not a slug)",
+            "in": "query",
+            "name": "category",
+            "type": "integer",
+            "x-example": 6
+          },
+          {
+            "description": "Treatments to return, 1 to 40; defaults to 40, the upstream cap",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 40
+          },
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.treatmentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Booksy treatment ids for one category",
         "tags": [
           "Booksy"
         ]
