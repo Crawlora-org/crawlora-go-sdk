@@ -5095,32 +5095,39 @@ type ModelAutoscout24LabeledValue struct {
 }
 
 type ModelAutoscout24Listing struct {
-	AdTier           string                           `json:"ad_tier,omitempty"`
-	AvailableFrom    string                           `json:"available_from,omitempty"`
-	AvailableNow     bool                             `json:"available_now,omitempty"`
-	Breadcrumbs      []ModelAutoscout24LabeledValue   `json:"breadcrumbs,omitempty"`
-	CreatedAt        string                           `json:"created_at,omitempty"`
-	CrossReferenceId string                           `json:"cross_reference_id,omitempty"`
-	Description      string                           `json:"description,omitempty"`
-	DescriptionHtml  string                           `json:"description_html,omitempty"`
-	Equipment        []ModelAutoscout24EquipmentGroup `json:"equipment,omitempty"`
-	HasLeasing       bool                             `json:"has_leasing,omitempty"`
-	Id               string                           `json:"id,omitempty"`
-	Images           []string                         `json:"images,omitempty"`
-	IsNew            bool                             `json:"is_new,omitempty"`
-	LeadsRange       string                           `json:"leads_range,omitempty"`
-	Location         ModelAutoscout24Location         `json:"location,omitempty"`
-	OfferReference   string                           `json:"offer_reference,omitempty"`
-	Price            ModelAutoscout24ListingPrice     `json:"price,omitempty"`
-	Seller           ModelAutoscout24ListingSeller    `json:"seller,omitempty"`
-	Status           string                           `json:"status,omitempty"`
-	Title            string                           `json:"title,omitempty"`
-	Url              string                           `json:"url,omitempty"`
-	Vehicle          ModelAutoscout24Vehicle          `json:"vehicle,omitempty"`
-	VehicleReportUrl string                           `json:"vehicle_report_url,omitempty"`
-	VehicleType      string                           `json:"vehicle_type,omitempty"`
-	VideoUrl         string                           `json:"video_url,omitempty"`
-	WarrantyMonths   int                              `json:"warranty_months,omitempty"`
+	AdTier               string                               `json:"ad_tier,omitempty"`
+	AvailableFrom        string                               `json:"available_from,omitempty"`
+	AvailableNow         bool                                 `json:"available_now,omitempty"`
+	Breadcrumbs          []ModelAutoscout24LabeledValue       `json:"breadcrumbs,omitempty"`
+	CreatedAt            string                               `json:"created_at,omitempty"`
+	CrossReferenceId     string                               `json:"cross_reference_id,omitempty"`
+	Description          string                               `json:"description,omitempty"`
+	DescriptionHtml      string                               `json:"description_html,omitempty"`
+	Equipment            []ModelAutoscout24EquipmentGroup     `json:"equipment,omitempty"`
+	HasLeasing           bool                                 `json:"has_leasing,omitempty"`
+	HasThreeSixtyContent bool                                 `json:"has_three_sixty_content,omitempty"`
+	HeaderImage          string                               `json:"header_image,omitempty"`
+	Id                   string                               `json:"id,omitempty"`
+	Images               []string                             `json:"images,omitempty"`
+	IsDeliverable        bool                                 `json:"is_deliverable,omitempty"`
+	IsNew                bool                                 `json:"is_new,omitempty"`
+	LeadsRange           string                               `json:"leads_range,omitempty"`
+	Location             ModelAutoscout24Location             `json:"location,omitempty"`
+	OfferReference       string                               `json:"offer_reference,omitempty"`
+	PartnerIntegrations  []ModelAutoscout24PartnerIntegration `json:"partner_integrations,omitempty"`
+	Price                ModelAutoscout24ListingPrice         `json:"price,omitempty"`
+	SearchResultType     string                               `json:"search_result_type,omitempty"`
+	Seller               ModelAutoscout24ListingSeller        `json:"seller,omitempty"`
+	Status               string                               `json:"status,omitempty"`
+	Title                string                               `json:"title,omitempty"`
+	TwinnerUrl           string                               `json:"twinner_url,omitempty"`
+	Url                  string                               `json:"url,omitempty"`
+	Vehicle              ModelAutoscout24Vehicle              `json:"vehicle,omitempty"`
+	VehicleReportUrl     string                               `json:"vehicle_report_url,omitempty"`
+	VehicleReportUrlFr   string                               `json:"vehicle_report_url_fr,omitempty"`
+	VehicleType          string                               `json:"vehicle_type,omitempty"`
+	VideoUrl             string                               `json:"video_url,omitempty"`
+	WarrantyMonths       int                                  `json:"warranty_months,omitempty"`
 }
 
 type ModelAutoscout24ListingPrice struct {
@@ -5262,6 +5269,12 @@ type ModelAutoscout24OpeningHours struct {
 type ModelAutoscout24Option struct {
 	Label string `json:"label,omitempty"`
 	Value string `json:"value,omitempty"`
+}
+
+type ModelAutoscout24PartnerIntegration struct {
+	Name string `json:"name,omitempty"`
+	Type string `json:"type,omitempty"`
+	Url  string `json:"url,omitempty"`
 }
 
 type ModelAutoscout24Phone struct {
@@ -9428,6 +9441,91 @@ type ModelBoardgamegeekArticleAdminStatus struct {
 	Visibility string `json:"visibility,omitempty"`
 }
 
+type ModelBoardgamegeekBlog struct {
+	Bannerimageid     int            `json:"bannerimageid,omitempty"`
+	CanonicalLink     string         `json:"canonical_link,omitempty"`
+	Description       string         `json:"description,omitempty"`
+	Href              string         `json:"href,omitempty"`
+	Id                string         `json:"id,omitempty"`
+	Images            map[string]any `json:"images,omitempty"`
+	Logoimageid       int            `json:"logoimageid,omitempty"`
+	Name              string         `json:"name,omitempty"`
+	PostCount         int            `json:"postCount,omitempty"`
+	SubscriptionCount int            `json:"subscriptionCount,omitempty"`
+	Type              string         `json:"type,omitempty"`
+}
+
+type ModelBoardgamegeekBlogPost struct {
+	Author          int                         `json:"author,omitempty"`
+	Body            string                      `json:"body,omitempty"`
+	BodyXml         string                      `json:"bodyXml,omitempty"`
+	CanonicalLink   string                      `json:"canonical_link,omitempty"`
+	Categories      []map[string]any            `json:"categories,omitempty"`
+	CommentsAllowed bool                        `json:"commentsAllowed,omitempty"`
+	Creator         map[string]any              `json:"creator,omitempty"`
+	Domains         []string                    `json:"domains,omitempty"`
+	Editdate        string                      `json:"editdate,omitempty"`
+	HasAngularLink  bool                        `json:"hasAngularLink,omitempty"`
+	Href            string                      `json:"href,omitempty"`
+	Id              string                      `json:"id,omitempty"`
+	LinkedItems     []map[string]any            `json:"linkedItems,omitempty"`
+	Links           []ModelBoardgamegeekApilink `json:"links,omitempty"`
+	Name            string                      `json:"name,omitempty"`
+	Parent          map[string]any              `json:"parent,omitempty"`
+	Postdate        string                      `json:"postdate,omitempty"`
+	Status          string                      `json:"status,omitempty"`
+	Type            string                      `json:"type,omitempty"`
+}
+
+type ModelBoardgamegeekBlogPostResponse struct {
+	Count     int                        `json:"count,omitempty"`
+	FetchedAt string                     `json:"fetched_at,omitempty"`
+	Post      ModelBoardgamegeekBlogPost `json:"post,omitempty"`
+	SourceUrl string                     `json:"source_url,omitempty"`
+}
+
+type ModelBoardgamegeekBlogPostSummary struct {
+	Creator        map[string]any `json:"creator,omitempty"`
+	HasAngularLink bool           `json:"hasAngularLink,omitempty"`
+	Href           string         `json:"href,omitempty"`
+	Id             string         `json:"id,omitempty"`
+	ImageSets      map[string]any `json:"imageSets,omitempty"`
+	Name           string         `json:"name,omitempty"`
+	Numreplies     int            `json:"numreplies,omitempty"`
+	Numthumbs      int            `json:"numthumbs,omitempty"`
+	Parent         map[string]any `json:"parent,omitempty"`
+	Reactions      map[string]any `json:"reactions,omitempty"`
+	Type           string         `json:"type,omitempty"`
+}
+
+type ModelBoardgamegeekBlogPostsResponse struct {
+	Bloggerid string                              `json:"bloggerid,omitempty"`
+	Count     int                                 `json:"count,omitempty"`
+	FetchedAt string                              `json:"fetched_at,omitempty"`
+	Posts     []ModelBoardgamegeekBlogPostSummary `json:"posts,omitempty"`
+	Sort      string                              `json:"sort,omitempty"`
+	SourceUrl string                              `json:"source_url,omitempty"`
+}
+
+type ModelBoardgamegeekBlogResponse struct {
+	Blog      ModelBoardgamegeekBlog `json:"blog,omitempty"`
+	Count     int                    `json:"count,omitempty"`
+	FetchedAt string                 `json:"fetched_at,omitempty"`
+	SourceUrl string                 `json:"source_url,omitempty"`
+}
+
+type ModelBoardgamegeekBlogsResponse struct {
+	Blogs      []ModelBoardgamegeekBlog `json:"blogs,omitempty"`
+	Count      int                      `json:"count,omitempty"`
+	FetchedAt  string                   `json:"fetched_at,omitempty"`
+	Operations []map[string]any         `json:"operations,omitempty"`
+	Pageid     int                      `json:"pageid,omitempty"`
+	PerPage    int                      `json:"per_page,omitempty"`
+	Sort       string                   `json:"sort,omitempty"`
+	SourceUrl  string                   `json:"source_url,omitempty"`
+	Total      int                      `json:"total,omitempty"`
+}
+
 type ModelBoardgamegeekCardSet struct {
 	Addon      bool                         `json:"addon,omitempty"`
 	CardTypes  []ModelBoardgamegeekCardType `json:"cardTypes,omitempty"`
@@ -10002,6 +10100,8 @@ type ModelBoardgamegeekTaxonomyObjectType struct {
 }
 
 type ModelBoardgamegeekTaxonomyResponse struct {
+	BlogSorts           []string                               `json:"blog_sorts,omitempty"`
+	BlogpostSorts       []string                               `json:"blogpost_sorts,omitempty"`
 	Count               int                                    `json:"count,omitempty"`
 	EntityTypes         []string                               `json:"entity_types,omitempty"`
 	FetchedAt           string                                 `json:"fetched_at,omitempty"`
@@ -30153,25 +30253,28 @@ type ModelFaceitChampionshipGroup struct {
 }
 
 type ModelFaceitChampionshipJoinChecks struct {
-	AllowedTeamTypes      []string `json:"allowed_team_types,omitempty"`
-	BlacklistGeoCountries []string `json:"blacklist_geo_countries,omitempty"`
-	JoinPolicy            string   `json:"join_policy,omitempty"`
-	MaxSkillLevel         int      `json:"max_skill_level,omitempty"`
-	MinSkillLevel         int      `json:"min_skill_level,omitempty"`
-	WhitelistGeoCountries []string `json:"whitelist_geo_countries,omitempty"`
+	AllowedTeamTypes                []string `json:"allowed_team_types,omitempty"`
+	BlacklistGeoCountries           []string `json:"blacklist_geo_countries,omitempty"`
+	JoinPolicy                      string   `json:"join_policy,omitempty"`
+	MaxSkillLevel                   int      `json:"max_skill_level,omitempty"`
+	MinSkillLevel                   int      `json:"min_skill_level,omitempty"`
+	WhitelistGeoCountries           []string `json:"whitelist_geo_countries,omitempty"`
+	WhitelistGeoCountriesMinPlayers int      `json:"whitelist_geo_countries_min_players,omitempty"`
 }
 
 type ModelFaceitChampionshipMatchConfiguration struct {
-	BestOf     int    `json:"best_of,omitempty"`
-	EloType    string `json:"elo_type,omitempty"`
-	Game       string `json:"game,omitempty"`
-	GameType   string `json:"game_type,omitempty"`
-	Id         string `json:"id,omitempty"`
-	LabelEn    string `json:"label_en,omitempty"`
-	MaxPlayers int    `json:"max_players,omitempty"`
-	Name       string `json:"name,omitempty"`
-	Region     string `json:"region,omitempty"`
-	TeamSize   int    `json:"team_size,omitempty"`
+	BestOf     int            `json:"best_of,omitempty"`
+	EloType    string         `json:"elo_type,omitempty"`
+	Game       string         `json:"game,omitempty"`
+	GameType   string         `json:"game_type,omitempty"`
+	Id         string         `json:"id,omitempty"`
+	LabelEn    string         `json:"label_en,omitempty"`
+	MaxPlayers int            `json:"max_players,omitempty"`
+	Name       string         `json:"name,omitempty"`
+	Overview   map[string]any `json:"overview,omitempty"`
+	Region     string         `json:"region,omitempty"`
+	TeamSize   int            `json:"team_size,omitempty"`
+	Tree       map[string]any `json:"tree,omitempty"`
 }
 
 type ModelFaceitChampionshipMember struct {
@@ -30226,8 +30329,14 @@ type ModelFaceitChampionshipResponse struct {
 }
 
 type ModelFaceitChampionshipRole struct {
-	Id   string `json:"id,omitempty"`
-	Name string `json:"name,omitempty"`
+	ChatVisibilityEditable bool             `json:"chat_visibility_editable,omitempty"`
+	Color                  string           `json:"color,omitempty"`
+	Id                     string           `json:"id,omitempty"`
+	Name                   string           `json:"name,omitempty"`
+	PermissionGroups       []map[string]any `json:"permission_groups,omitempty"`
+	Permissions            []string         `json:"permissions,omitempty"`
+	Ranking                int              `json:"ranking,omitempty"`
+	VisibleOnChat          bool             `json:"visible_on_chat,omitempty"`
 }
 
 type ModelFaceitChampionshipSchedule struct {
@@ -30437,15 +30546,17 @@ type ModelFaceitHubChatSettings struct {
 }
 
 type ModelFaceitHubChild struct {
-	Category             string `json:"category,omitempty"`
-	CurrentPlayersJoined int    `json:"current_players_joined,omitempty"`
-	Game                 string `json:"game,omitempty"`
-	Guid                 string `json:"guid,omitempty"`
-	Name                 string `json:"name,omitempty"`
-	ParentId             string `json:"parent_id,omitempty"`
-	Published            bool   `json:"published,omitempty"`
-	Region               string `json:"region,omitempty"`
-	RelationshipType     string `json:"relationship_type,omitempty"`
+	Category             string   `json:"category,omitempty"`
+	Club                 bool     `json:"club,omitempty"`
+	CurrentPlayersJoined int      `json:"current_players_joined,omitempty"`
+	Game                 string   `json:"game,omitempty"`
+	Guid                 string   `json:"guid,omitempty"`
+	Name                 string   `json:"name,omitempty"`
+	ParentId             string   `json:"parent_id,omitempty"`
+	Published            bool     `json:"published,omitempty"`
+	Region               string   `json:"region,omitempty"`
+	RelationshipType     string   `json:"relationship_type,omitempty"`
+	WhitelistRoles       []string `json:"whitelist_roles,omitempty"`
 }
 
 type ModelFaceitHubCompetition struct {
@@ -30546,11 +30657,15 @@ type ModelFaceitHubResponse struct {
 }
 
 type ModelFaceitHubRole struct {
-	Color   string `json:"color,omitempty"`
-	Guid    string `json:"guid,omitempty"`
-	Name    string `json:"name,omitempty"`
-	Ranking int    `json:"ranking,omitempty"`
-	Type    string `json:"type,omitempty"`
+	ChatVisibilityEditable bool             `json:"chat_visibility_editable,omitempty"`
+	Color                  string           `json:"color,omitempty"`
+	Guid                   string           `json:"guid,omitempty"`
+	Name                   string           `json:"name,omitempty"`
+	PermissionGroups       []map[string]any `json:"permission_groups,omitempty"`
+	Permissions            []string         `json:"permissions,omitempty"`
+	Ranking                int              `json:"ranking,omitempty"`
+	Type                   string           `json:"type,omitempty"`
+	VisibleOnChat          bool             `json:"visible_on_chat,omitempty"`
 }
 
 type ModelFaceitHubSelectionSettings struct {
@@ -30626,58 +30741,78 @@ type ModelFaceitLeaderboard struct {
 }
 
 type ModelFaceitLeaderboardDetail struct {
-	BalancedScoring       any                               `json:"balanced_scoring,omitempty"`
-	BracketPlacement      int                               `json:"bracket_placement,omitempty"`
-	ByeTeamResultAction   string                            `json:"bye_team_result_action,omitempty"`
-	ConclusionCriteria    string                            `json:"conclusion_criteria,omitempty"`
-	CountryRestriction    string                            `json:"country_restriction,omitempty"`
-	CreatedAt             string                            `json:"created_at,omitempty"`
-	Delimiter             int                               `json:"delimiter,omitempty"`
-	DropsInformation      any                               `json:"drops_information,omitempty"`
-	EndDate               string                            `json:"end_date,omitempty"`
-	Entities              []ModelFaceitLeaderboardEntityRef `json:"entities,omitempty"`
-	EntityId              string                            `json:"entity_id,omitempty"`
-	EntityType            string                            `json:"entity_type,omitempty"`
-	FfaPoints             map[string]int                    `json:"ffa_points,omitempty"`
-	Game                  string                            `json:"game,omitempty"`
-	Group                 int                               `json:"group,omitempty"`
-	Hidden                bool                              `json:"hidden,omitempty"`
-	Id                    string                            `json:"id,omitempty"`
-	LastModified          string                            `json:"last_modified,omitempty"`
-	LeaderboardMode       string                            `json:"leaderboard_mode,omitempty"`
-	LeaderboardName       string                            `json:"leaderboard_name,omitempty"`
-	LeaderboardType       string                            `json:"leaderboard_type,omitempty"`
-	MembershipRequirement any                               `json:"membership_requirement,omitempty"`
-	Metadata              any                               `json:"metadata,omitempty"`
-	MinMatches            int                               `json:"min_matches,omitempty"`
-	NotifyPointsUpdates   bool                              `json:"notify_points_updates,omitempty"`
-	OrganizerId           string                            `json:"organizer_id,omitempty"`
-	Penalty               any                               `json:"penalty,omitempty"`
-	PointsPer             any                               `json:"points_per,omitempty"`
-	PointsPerDraw         int                               `json:"points_per_draw,omitempty"`
-	PointsPerLoss         int                               `json:"points_per_loss,omitempty"`
-	PointsPerWin          int                               `json:"points_per_win,omitempty"`
-	PointsType            string                            `json:"points_type,omitempty"`
-	PrizePool             any                               `json:"prize_pool,omitempty"`
-	Prizes                any                               `json:"prizes,omitempty"`
-	PromotionTarget       any                               `json:"promotion_target,omitempty"`
-	RankingBoost          int                               `json:"ranking_boost,omitempty"`
-	RankingFields         any                               `json:"ranking_fields,omitempty"`
-	RankingType           string                            `json:"ranking_type,omitempty"`
-	Region                string                            `json:"region,omitempty"`
-	RelegationTarget      any                               `json:"relegation_target,omitempty"`
-	Requirement           any                               `json:"requirement,omitempty"`
-	Round                 int                               `json:"round,omitempty"`
-	Rules                 any                               `json:"rules,omitempty"`
-	Schedule              string                            `json:"schedule,omitempty"`
-	Season                int                               `json:"season,omitempty"`
-	StartDate             string                            `json:"start_date,omitempty"`
-	StartingPoints        int                               `json:"starting_points,omitempty"`
-	Status                string                            `json:"status,omitempty"`
-	Subtype               any                               `json:"subtype,omitempty"`
-	TagRequirement        any                               `json:"tag_requirement,omitempty"`
-	TechnicalName         string                            `json:"technical_name,omitempty"`
-	Version               int                               `json:"version,omitempty"`
+	AccountLinkageRequired         any                               `json:"account_linkage_required,omitempty"`
+	AllowUnfollow                  any                               `json:"allow_unfollow,omitempty"`
+	BalancedScoring                any                               `json:"balanced_scoring,omitempty"`
+	BlockNonAdminEditions          any                               `json:"block_non_admin_editions,omitempty"`
+	BracketPlacement               int                               `json:"bracket_placement,omitempty"`
+	ByeTeamResultAction            string                            `json:"bye_team_result_action,omitempty"`
+	ConclusionCriteria             string                            `json:"conclusion_criteria,omitempty"`
+	CountryRestriction             string                            `json:"country_restriction,omitempty"`
+	CreatedAt                      string                            `json:"created_at,omitempty"`
+	Delimiter                      int                               `json:"delimiter,omitempty"`
+	DropsInformation               any                               `json:"drops_information,omitempty"`
+	EndDate                        string                            `json:"end_date,omitempty"`
+	Entities                       []ModelFaceitLeaderboardEntityRef `json:"entities,omitempty"`
+	EntityForShopPrizesReservation any                               `json:"entity_for_shop_prizes_reservation,omitempty"`
+	EntityId                       string                            `json:"entity_id,omitempty"`
+	EntityType                     string                            `json:"entity_type,omitempty"`
+	FfaPoints                      map[string]int                    `json:"ffa_points,omitempty"`
+	Game                           string                            `json:"game,omitempty"`
+	Group                          int                               `json:"group,omitempty"`
+	Hidden                         bool                              `json:"hidden,omitempty"`
+	Id                             string                            `json:"id,omitempty"`
+	IsUserUnfollowed               any                               `json:"is_user_unfollowed,omitempty"`
+	LastModified                   string                            `json:"last_modified,omitempty"`
+	LeaderboardMode                string                            `json:"leaderboard_mode,omitempty"`
+	LeaderboardName                string                            `json:"leaderboard_name,omitempty"`
+	LeaderboardType                string                            `json:"leaderboard_type,omitempty"`
+	MembershipRequirement          any                               `json:"membership_requirement,omitempty"`
+	Metadata                       any                               `json:"metadata,omitempty"`
+	MinMatches                     int                               `json:"min_matches,omitempty"`
+	MultiCompetitionId             any                               `json:"multi_competition_id,omitempty"`
+	NotifyPointsUpdates            bool                              `json:"notify_points_updates,omitempty"`
+	OrganizerId                    string                            `json:"organizer_id,omitempty"`
+	PartOfMultiCompetition         any                               `json:"part_of_multi_competition,omitempty"`
+	PartyPenaltyEnabled            any                               `json:"party_penalty_enabled,omitempty"`
+	PaymentExpirationTime          any                               `json:"payment_expiration_time,omitempty"`
+	PaymentScheduleTime            any                               `json:"payment_schedule_time,omitempty"`
+	Penalty                        any                               `json:"penalty,omitempty"`
+	Pinned                         any                               `json:"pinned,omitempty"`
+	Platform                       any                               `json:"platform,omitempty"`
+	PointsPer                      any                               `json:"points_per,omitempty"`
+	PointsPerDraw                  int                               `json:"points_per_draw,omitempty"`
+	PointsPerLoss                  int                               `json:"points_per_loss,omitempty"`
+	PointsPerWin                   int                               `json:"points_per_win,omitempty"`
+	PointsType                     string                            `json:"points_type,omitempty"`
+	PrizePool                      any                               `json:"prize_pool,omitempty"`
+	Prizes                         any                               `json:"prizes,omitempty"`
+	PromotionTarget                any                               `json:"promotion_target,omitempty"`
+	RankingBoost                   int                               `json:"ranking_boost,omitempty"`
+	RankingFields                  any                               `json:"ranking_fields,omitempty"`
+	RankingType                    string                            `json:"ranking_type,omitempty"`
+	Region                         string                            `json:"region,omitempty"`
+	RelegationTarget               any                               `json:"relegation_target,omitempty"`
+	Requirement                    any                               `json:"requirement,omitempty"`
+	RolesWhiteList                 any                               `json:"roles_white_list,omitempty"`
+	Round                          int                               `json:"round,omitempty"`
+	Rules                          any                               `json:"rules,omitempty"`
+	Schedule                       string                            `json:"schedule,omitempty"`
+	ScoringForPointsMultiplier     any                               `json:"scoring_for_points_multiplier,omitempty"`
+	ScoringForTag                  any                               `json:"scoring_for_tag,omitempty"`
+	Season                         int                               `json:"season,omitempty"`
+	SourceEntities                 any                               `json:"source_entities,omitempty"`
+	StartDate                      string                            `json:"start_date,omitempty"`
+	StartingPoints                 int                               `json:"starting_points,omitempty"`
+	Status                         string                            `json:"status,omitempty"`
+	Subtype                        any                               `json:"subtype,omitempty"`
+	TagRequirement                 any                               `json:"tag_requirement,omitempty"`
+	TechnicalName                  string                            `json:"technical_name,omitempty"`
+	UserUnfollowed                 any                               `json:"user_unfollowed,omitempty"`
+	Version                        int                               `json:"version,omitempty"`
+	WinStreakBonus                 any                               `json:"win_streak_bonus,omitempty"`
+	WinStreakEnabled               any                               `json:"win_streak_enabled,omitempty"`
+	WinStreakWinsRequired          any                               `json:"win_streak_wins_required,omitempty"`
 }
 
 type ModelFaceitLeaderboardDetailResponse struct {
@@ -30745,6 +30880,7 @@ type ModelFaceitOrganizer struct {
 	Featured             bool                          `json:"featured,omitempty"`
 	Features             []string                      `json:"features,omitempty"`
 	FeaturingCountries   []string                      `json:"featuring_countries,omitempty"`
+	FeaturingOrder       int                           `json:"featuring_order,omitempty"`
 	FreemiumHubEnabled   bool                          `json:"freemium_hub_enabled,omitempty"`
 	Games                []string                      `json:"games,omitempty"`
 	GeoRegions           []string                      `json:"geo_regions,omitempty"`
@@ -30762,6 +30898,7 @@ type ModelFaceitOrganizer struct {
 
 type ModelFaceitOrganizerAdmin struct {
 	AvatarUrl string `json:"avatar_url,omitempty"`
+	Guid      string `json:"guid,omitempty"`
 	Nickname  string `json:"nickname,omitempty"`
 	Role      string `json:"role,omitempty"`
 }
@@ -30774,23 +30911,42 @@ type ModelFaceitOrganizerResponse struct {
 }
 
 type ModelFaceitOrganizerSponsor struct {
-	Guid     string `json:"guid,omitempty"`
-	Image    string `json:"image,omitempty"`
-	Name     string `json:"name,omitempty"`
-	Priority int    `json:"priority,omitempty"`
-	Url      string `json:"url,omitempty"`
+	Guid     string         `json:"guid,omitempty"`
+	Image    string         `json:"image,omitempty"`
+	IsAbout  map[string]any `json:"is_about,omitempty"`
+	Name     string         `json:"name,omitempty"`
+	Priority int            `json:"priority,omitempty"`
+	Url      string         `json:"url,omitempty"`
 }
 
 type ModelFaceitOrganizerTier struct {
-	AllowedConcurrentCompetitions int  `json:"allowed_concurrent_competitions,omitempty"`
-	AllowedConcurrentHubs         int  `json:"allowed_concurrent_hubs,omitempty"`
-	CustomPrizesEnabled           bool `json:"custom_prizes_enabled,omitempty"`
-	FaceitPointsPrizesEnabled     bool `json:"faceit_points_prizes_enabled,omitempty"`
-	Level                         int  `json:"level,omitempty"`
-	MaxCompetitionSlots           int  `json:"max_competition_slots,omitempty"`
-	MaxRules                      int  `json:"max_rules,omitempty"`
-	MinCompetitionSlots           int  `json:"min_competition_slots,omitempty"`
-	PrizeMoneySettingsEnabled     bool `json:"prize_money_settings_enabled,omitempty"`
+	AdminToolSettingsEnabled           bool           `json:"admin_tool_settings_enabled,omitempty"`
+	AfkLossSettingsEnabled             bool           `json:"afk_loss_settings_enabled,omitempty"`
+	AllowedChampionshipTypes           []string       `json:"allowed_championship_types,omitempty"`
+	AllowedConcurrentCompetitions      int            `json:"allowed_concurrent_competitions,omitempty"`
+	AllowedConcurrentHubs              int            `json:"allowed_concurrent_hubs,omitempty"`
+	AllowedToSetOnHold                 bool           `json:"allowed_to_set_on_hold,omitempty"`
+	BanSettingsEnabled                 bool           `json:"ban_settings_enabled,omitempty"`
+	CompetitionAdminSettingsEnabled    bool           `json:"competition_admin_settings_enabled,omitempty"`
+	CompetitionAutoStartEditingEnabled bool           `json:"competition_auto_start_editing_enabled,omitempty"`
+	CompetitionsConfiguration          map[string]any `json:"competitions_configuration,omitempty"`
+	CreatePosts                        bool           `json:"create_posts,omitempty"`
+	CustomPrizesEnabled                bool           `json:"custom_prizes_enabled,omitempty"`
+	DonationsEnabled                   bool           `json:"donations_enabled,omitempty"`
+	FaceitPointsPrizesEnabled          bool           `json:"faceit_points_prizes_enabled,omitempty"`
+	FaceitPointsPurchasingEnabled      bool           `json:"faceit_points_purchasing_enabled,omitempty"`
+	Level                              int            `json:"level,omitempty"`
+	LiveStreamingEnabled               bool           `json:"live_streaming_enabled,omitempty"`
+	MaxCompetitionSlots                int            `json:"max_competition_slots,omitempty"`
+	MaxRules                           int            `json:"max_rules,omitempty"`
+	MinCompetitionSlots                int            `json:"min_competition_slots,omitempty"`
+	PartnerIconEnabled                 bool           `json:"partner_icon_enabled,omitempty"`
+	Permissions                        []string       `json:"permissions,omitempty"`
+	PrizeMoneySettingsEnabled          bool           `json:"prize_money_settings_enabled,omitempty"`
+	RulesSettingsEnabled               bool           `json:"rules_settings_enabled,omitempty"`
+	SponsorsEnabled                    bool           `json:"sponsors_enabled,omitempty"`
+	TransfersEnabled                   bool           `json:"transfers_enabled,omitempty"`
+	UpgradeCtaEnabled                  bool           `json:"upgrade_cta_enabled,omitempty"`
 }
 
 type ModelFaceitPlayer struct {
@@ -30801,17 +30957,22 @@ type ModelFaceitPlayer struct {
 	CoverImageUrl        string                           `json:"cover_image_url,omitempty"`
 	CreatedAt            string                           `json:"created_at,omitempty"`
 	Flag                 string                           `json:"flag,omitempty"`
+	Friends              []string                         `json:"friends,omitempty"`
 	Games                map[string]ModelFaceitPlayerGame `json:"games,omitempty"`
 	Id                   string                           `json:"id,omitempty"`
 	MatchingSound        string                           `json:"matching_sound,omitempty"`
 	Memberships          []string                         `json:"memberships,omitempty"`
 	Nickname             string                           `json:"nickname,omitempty"`
+	Platforms            map[string]any                   `json:"platforms,omitempty"`
 	RegistrationStatus   string                           `json:"registration_status,omitempty"`
 	RegistrationStatusV2 string                           `json:"registration_status_v2,omitempty"`
+	Streaming            ModelFaceitPlayerStreaming       `json:"streaming,omitempty"`
 	Tags                 []string                         `json:"tags,omitempty"`
 	Timezone             string                           `json:"timezone,omitempty"`
+	UpdatedBy            string                           `json:"updated_by,omitempty"`
 	UserType             string                           `json:"user_type,omitempty"`
 	Verified             bool                             `json:"verified,omitempty"`
+	Version              int                              `json:"version,omitempty"`
 }
 
 type ModelFaceitPlayerGame struct {
@@ -30844,6 +31005,10 @@ type ModelFaceitPlayerResponse struct {
 	FetchedAt string            `json:"fetched_at,omitempty"`
 	Player    ModelFaceitPlayer `json:"player,omitempty"`
 	SourceUrl string            `json:"source_url,omitempty"`
+}
+
+type ModelFaceitPlayerStreaming struct {
+	TwitchId string `json:"twitch_id,omitempty"`
 }
 
 type ModelFaceitRankingEntry struct {
@@ -30879,11 +31044,13 @@ type ModelFaceitRegionsResponse struct {
 type ModelFaceitRule struct {
 	Body      string `json:"body,omitempty"`
 	CreatedAt string `json:"created_at,omitempty"`
+	CreatedBy string `json:"created_by,omitempty"`
 	Game      string `json:"game,omitempty"`
 	Guid      string `json:"guid,omitempty"`
 	Name      string `json:"name,omitempty"`
 	Organizer string `json:"organizer,omitempty"`
 	UpdatedAt string `json:"updated_at,omitempty"`
+	UpdatedBy string `json:"updated_by,omitempty"`
 }
 
 type ModelFaceitRuleResponse struct {
@@ -30966,6 +31133,7 @@ type ModelFaceitTeam struct {
 	Country           string                  `json:"country,omitempty"`
 	Cover             string                  `json:"cover,omitempty"`
 	CreatedAt         string                  `json:"created_at,omitempty"`
+	CreatedBy         string                  `json:"created_by,omitempty"`
 	Description       string                  `json:"description,omitempty"`
 	EntityType        string                  `json:"entity_type,omitempty"`
 	Facebook          string                  `json:"facebook,omitempty"`
@@ -30976,11 +31144,14 @@ type ModelFaceitTeam struct {
 	MembersIds        []string                `json:"members_ids,omitempty"`
 	Name              string                  `json:"name,omitempty"`
 	Nickname          string                  `json:"nickname,omitempty"`
+	Officers          []map[string]any        `json:"officers,omitempty"`
+	PendingMembers    []map[string]any        `json:"pending_members,omitempty"`
 	PendingMembersIds []string                `json:"pending_members_ids,omitempty"`
 	Status            string                  `json:"status,omitempty"`
 	TeamType          string                  `json:"team_type,omitempty"`
 	Twitter           string                  `json:"twitter,omitempty"`
 	UpdatedAt         string                  `json:"updated_at,omitempty"`
+	UpdatedBy         string                  `json:"updated_by,omitempty"`
 	Website           string                  `json:"website,omitempty"`
 	Youtube           string                  `json:"youtube,omitempty"`
 }
@@ -30991,6 +31162,7 @@ type ModelFaceitTeamMember struct {
 	Games    []string `json:"games,omitempty"`
 	Guid     string   `json:"guid,omitempty"`
 	Nickname string   `json:"nickname,omitempty"`
+	Tags     []string `json:"tags,omitempty"`
 }
 
 type ModelFaceitTeamResponse struct {
@@ -47637,10 +47809,33 @@ type ModelHltbCommunity struct {
 	TotalCount     int `json:"total_count,omitempty"`
 }
 
+type ModelHltbCompletionLevels struct {
+	CoOp         int `json:"co_op,omitempty"`
+	Combined     int `json:"combined,omitempty"`
+	Multiplayer  int `json:"multiplayer,omitempty"`
+	Platform     int `json:"platform,omitempty"`
+	SinglePlayer int `json:"single_player,omitempty"`
+	Speedrun     int `json:"speedrun,omitempty"`
+}
+
 type ModelHltbContentRatings struct {
 	Cero string `json:"cero,omitempty"`
 	Esrb string `json:"esrb,omitempty"`
 	Pegi string `json:"pegi,omitempty"`
+}
+
+type ModelHltbExternalIds struct {
+	Ign      string `json:"ign,omitempty"`
+	Itch     int    `json:"itch,omitempty"`
+	Steam    int    `json:"steam,omitempty"`
+	SteamAlt int    `json:"steam_alt,omitempty"`
+}
+
+type ModelHltbExtraTimeEstimates struct {
+	CoOp        ModelHltbTimeEstimate `json:"co_op,omitempty"`
+	Multiplayer ModelHltbTimeEstimate `json:"multiplayer,omitempty"`
+	Speedrun    ModelHltbTimeEstimate `json:"speedrun,omitempty"`
+	Speedrun100 ModelHltbTimeEstimate `json:"speedrun_100,omitempty"`
 }
 
 type ModelHltbFilterCatalog struct {
@@ -47662,19 +47857,31 @@ type ModelHltbFilterOption struct {
 }
 
 type ModelHltbGame struct {
-	Aliases        []string                `json:"aliases,omitempty"`
-	Community      ModelHltbCommunity      `json:"community,omitempty"`
-	ContentRatings ModelHltbContentRatings `json:"content_ratings,omitempty"`
-	Developers     []string                `json:"developers,omitempty"`
-	Genres         []string                `json:"genres,omitempty"`
-	Id             int                     `json:"id,omitempty"`
-	Name           string                  `json:"name,omitempty"`
-	ParentId       int                     `json:"parent_id,omitempty"`
-	Platforms      []string                `json:"platforms,omitempty"`
-	Publishers     []string                `json:"publishers,omitempty"`
-	ReleaseDates   ModelHltbReleaseDates   `json:"release_dates,omitempty"`
-	TimeEstimates  ModelHltbTimeEstimates  `json:"time_estimates,omitempty"`
-	Type           string                  `json:"type,omitempty"`
+	AddedStatsAt       string                      `json:"added_stats_at,omitempty"`
+	Aliases            []string                    `json:"aliases,omitempty"`
+	Community          ModelHltbCommunity          `json:"community,omitempty"`
+	CompletionLevels   ModelHltbCompletionLevels   `json:"completion_levels,omitempty"`
+	ContentRatings     ModelHltbContentRatings     `json:"content_ratings,omitempty"`
+	CustomCount        int                         `json:"custom_count,omitempty"`
+	Developers         []string                    `json:"developers,omitempty"`
+	DiscussionCount    int                         `json:"discussion_count,omitempty"`
+	ExternalIds        ModelHltbExternalIds        `json:"external_ids,omitempty"`
+	ExtraTimeEstimates ModelHltbExtraTimeEstimates `json:"extra_time_estimates,omitempty"`
+	Genres             []string                    `json:"genres,omitempty"`
+	Id                 int                         `json:"id,omitempty"`
+	IgnWikiSlug        string                      `json:"ign_wiki_slug,omitempty"`
+	Image              string                      `json:"image,omitempty"`
+	Name               string                      `json:"name,omitempty"`
+	ParentId           int                         `json:"parent_id,omitempty"`
+	PlatformEstimates  []map[string]any            `json:"platform_estimates,omitempty"`
+	PlatformGroups     []map[string]any            `json:"platform_groups,omitempty"`
+	Platforms          []string                    `json:"platforms,omitempty"`
+	Publishers         []string                    `json:"publishers,omitempty"`
+	Relationships      []map[string]any            `json:"relationships,omitempty"`
+	ReleaseDates       ModelHltbReleaseDates       `json:"release_dates,omitempty"`
+	Summary            string                      `json:"summary,omitempty"`
+	TimeEstimates      ModelHltbTimeEstimates      `json:"time_estimates,omitempty"`
+	Type               string                      `json:"type,omitempty"`
 }
 
 type ModelHltbPlayTime struct {
@@ -54290,35 +54497,63 @@ type ModelKickstarterUpdatesResponseDoc struct {
 }
 
 type ModelKlookActivityResponse struct {
-	ActivityId   int             `json:"activity_id,omitempty"`
-	ActivityType string          `json:"activity_type,omitempty"`
-	CityId       int             `json:"city_id,omitempty"`
-	CityName     string          `json:"city_name,omitempty"`
-	CountryId    int             `json:"country_id,omitempty"`
-	CountryName  string          `json:"country_name,omitempty"`
-	ImageUrl     string          `json:"image_url,omitempty"`
-	Latitude     float64         `json:"latitude,omitempty"`
-	Longitude    float64         `json:"longitude,omitempty"`
-	Price        ModelKlookPrice `json:"price,omitempty"`
-	Rating       float64         `json:"rating,omitempty"`
-	ReviewCount  int             `json:"review_count,omitempty"`
-	SoldOut      bool            `json:"sold_out,omitempty"`
-	Tags         []string        `json:"tags,omitempty"`
-	Title        string          `json:"title,omitempty"`
-	Url          string          `json:"url,omitempty"`
+	ActivityId         int             `json:"activity_id,omitempty"`
+	ActivityType       string          `json:"activity_type,omitempty"`
+	Booked             string          `json:"booked,omitempty"`
+	CityId             int             `json:"city_id,omitempty"`
+	CityName           string          `json:"city_name,omitempty"`
+	CountryCode        string          `json:"country_code,omitempty"`
+	CountryId          int             `json:"country_id,omitempty"`
+	CountryName        string          `json:"country_name,omitempty"`
+	DateDescription    string          `json:"date_description,omitempty"`
+	DiscountPercent    int             `json:"discount_percent,omitempty"`
+	FirstPublishTime   string          `json:"first_publish_time,omitempty"`
+	HotState           string          `json:"hot_state,omitempty"`
+	ImageFile          string          `json:"image_file,omitempty"`
+	ImageUrl           string          `json:"image_url,omitempty"`
+	Language           string          `json:"language,omitempty"`
+	Latitude           float64         `json:"latitude,omitempty"`
+	LeafCategoryId     int             `json:"leaf_category_id,omitempty"`
+	Longitude          float64         `json:"longitude,omitempty"`
+	MinTrip            int             `json:"min_trip,omitempty"`
+	PackageCount       int             `json:"package_count,omitempty"`
+	PackageId          int             `json:"package_id,omitempty"`
+	Price              ModelKlookPrice `json:"price,omitempty"`
+	Published          bool            `json:"published,omitempty"`
+	PublishedLanguages []string        `json:"published_languages,omitempty"`
+	Rating             float64         `json:"rating,omitempty"`
+	ReviewCount        int             `json:"review_count,omitempty"`
+	SoldOut            bool            `json:"sold_out,omitempty"`
+	StartTime          string          `json:"start_time,omitempty"`
+	SubCategoryId      int             `json:"sub_category_id,omitempty"`
+	Tags               []string        `json:"tags,omitempty"`
+	Title              string          `json:"title,omitempty"`
+	Url                string          `json:"url,omitempty"`
+	VideoUrl           string          `json:"video_url,omitempty"`
 }
 
 type ModelKlookActivitySummary struct {
-	ActivityId  int             `json:"activity_id,omitempty"`
-	Booked      string          `json:"booked,omitempty"`
-	CategoryId  int             `json:"category_id,omitempty"`
-	Price       ModelKlookPrice `json:"price,omitempty"`
-	Rating      float64         `json:"rating,omitempty"`
-	ReviewCount int             `json:"review_count,omitempty"`
-	SoldOut     bool            `json:"sold_out,omitempty"`
-	Tags        []string        `json:"tags,omitempty"`
-	Title       string          `json:"title,omitempty"`
-	Url         string          `json:"url,omitempty"`
+	ActivityId         int                  `json:"activity_id,omitempty"`
+	Booked             string               `json:"booked,omitempty"`
+	CategoryId         int                  `json:"category_id,omitempty"`
+	DisplayPriceValue  float64              `json:"display_price_value,omitempty"`
+	ImageAlt           string               `json:"image_alt,omitempty"`
+	ImageUrl           string               `json:"image_url,omitempty"`
+	Images             []string             `json:"images,omitempty"`
+	OriginalPriceValue float64              `json:"original_price_value,omitempty"`
+	ParticipantCount   int                  `json:"participant_count,omitempty"`
+	Price              ModelKlookPrice      `json:"price,omitempty"`
+	PromoTags          []ModelKlookPromoTag `json:"promo_tags,omitempty"`
+	PublishStatus      int                  `json:"publish_status,omitempty"`
+	Rating             float64              `json:"rating,omitempty"`
+	ReviewCount        int                  `json:"review_count,omitempty"`
+	SeoDescription     string               `json:"seo_description,omitempty"`
+	SoldOut            bool                 `json:"sold_out,omitempty"`
+	Summaries          []string             `json:"summaries,omitempty"`
+	Tags               []string             `json:"tags,omitempty"`
+	Title              string               `json:"title,omitempty"`
+	Url                string               `json:"url,omitempty"`
+	VideoUrl           string               `json:"video_url,omitempty"`
 }
 
 type ModelKlookAttractionCountry struct {
@@ -54389,18 +54624,34 @@ type ModelKlookDestinationArea struct {
 	CityId    int    `json:"city_id,omitempty"`
 	CountryId int    `json:"country_id,omitempty"`
 	Name      string `json:"name,omitempty"`
+	Slug      string `json:"slug,omitempty"`
 	Url       string `json:"url,omitempty"`
 }
 
+type ModelKlookDestinationGroup struct {
+	AreaType  int                         `json:"area_type,omitempty"`
+	Cities    []ModelKlookDestinationArea `json:"cities,omitempty"`
+	CityId    int                         `json:"city_id,omitempty"`
+	CountryId int                         `json:"country_id,omitempty"`
+	KlookId   int                         `json:"klook_id,omitempty"`
+	Name      string                      `json:"name,omitempty"`
+	Slug      string                      `json:"slug,omitempty"`
+	Url       string                      `json:"url,omitempty"`
+}
+
 type ModelKlookDestinationRegion struct {
-	Areas      []ModelKlookDestinationArea `json:"areas,omitempty"`
-	RegionName string                      `json:"region_name,omitempty"`
+	Areas        []ModelKlookDestinationArea  `json:"areas,omitempty"`
+	Groups       []ModelKlookDestinationGroup `json:"groups,omitempty"`
+	PopularNames []string                     `json:"popular_names,omitempty"`
+	RegionName   string                       `json:"region_name,omitempty"`
 }
 
 type ModelKlookDestinationsResponse struct {
 	AreaCount    int                           `json:"area_count,omitempty"`
+	CityCount    int                           `json:"city_count,omitempty"`
 	Countries    []ModelKlookCountry           `json:"countries,omitempty"`
 	CountryCount int                           `json:"country_count,omitempty"`
+	GroupCount   int                           `json:"group_count,omitempty"`
 	Regions      []ModelKlookDestinationRegion `json:"regions,omitempty"`
 }
 
@@ -54491,17 +54742,34 @@ type ModelKlookHotKeywordsResponse struct {
 
 type ModelKlookHotResponse struct {
 	Categories ModelKlookHotGroup   `json:"categories,omitempty"`
+	CityCount  int                  `json:"city_count,omitempty"`
 	Groups     []ModelKlookHotGroup `json:"groups,omitempty"`
 	Verticals  []ModelKlookVertical `json:"verticals,omitempty"`
 }
 
 type ModelKlookHotValue struct {
-	CountryName string  `json:"country_name,omitempty"`
-	Id          int     `json:"id,omitempty"`
-	Name        string  `json:"name,omitempty"`
-	Score       float64 `json:"score,omitempty"`
-	Type        string  `json:"type,omitempty"`
-	Url         string  `json:"url,omitempty"`
+	BusinessName       string  `json:"business_name,omitempty"`
+	CountryName        string  `json:"country_name,omitempty"`
+	Favorite           bool    `json:"favorite,omitempty"`
+	HotState           string  `json:"hot_state,omitempty"`
+	Id                 int     `json:"id,omitempty"`
+	ImageUrl           string  `json:"image_url,omitempty"`
+	Instant            bool    `json:"instant,omitempty"`
+	IsCurrentLocation  bool    `json:"is_current_location,omitempty"`
+	MarketPrice        int     `json:"market_price,omitempty"`
+	MarketPriceText    string  `json:"market_price_text,omitempty"`
+	Name               string  `json:"name,omitempty"`
+	Participants       int     `json:"participants,omitempty"`
+	ParticipantsFormat string  `json:"participants_format,omitempty"`
+	Score              float64 `json:"score,omitempty"`
+	SellingPrice       int     `json:"selling_price,omitempty"`
+	SellingPriceText   string  `json:"selling_price_text,omitempty"`
+	SeoUrl             string  `json:"seo_url,omitempty"`
+	SoldOut            bool    `json:"sold_out,omitempty"`
+	StartTime          string  `json:"start_time,omitempty"`
+	Type               string  `json:"type,omitempty"`
+	Url                string  `json:"url,omitempty"`
+	Video              bool    `json:"video,omitempty"`
 }
 
 type ModelKlookInterestEntry struct {
@@ -54526,6 +54794,25 @@ type ModelKlookNearbyCity struct {
 	Url        string `json:"url,omitempty"`
 }
 
+type ModelKlookPlaceEntry struct {
+	CityId       int    `json:"city_id,omitempty"`
+	CountryId    int    `json:"country_id,omitempty"`
+	LastModified string `json:"last_modified,omitempty"`
+	Slug         string `json:"slug,omitempty"`
+	Url          string `json:"url,omitempty"`
+}
+
+type ModelKlookPlacesResponse struct {
+	Count        int                    `json:"count,omitempty"`
+	Entries      []ModelKlookPlaceEntry `json:"entries,omitempty"`
+	Page         int                    `json:"page,omitempty"`
+	PerPage      int                    `json:"per_page,omitempty"`
+	Query        string                 `json:"query,omitempty"`
+	Scope        string                 `json:"scope,omitempty"`
+	SitemapTotal int                    `json:"sitemap_total,omitempty"`
+	Total        int                    `json:"total,omitempty"`
+}
+
 type ModelKlookPrice struct {
 	Currency       string `json:"currency,omitempty"`
 	CurrencySymbol string `json:"currency_symbol,omitempty"`
@@ -54533,6 +54820,14 @@ type ModelKlookPrice struct {
 	FromPrice      string `json:"from_price,omitempty"`
 	OriginalPrice  string `json:"original_price,omitempty"`
 	SalePrice      string `json:"sale_price,omitempty"`
+	ToPrice        string `json:"to_price,omitempty"`
+}
+
+type ModelKlookPromoTag struct {
+	TagKey  string `json:"tag_key,omitempty"`
+	TagText string `json:"tag_text,omitempty"`
+	Text    string `json:"text,omitempty"`
+	Type    string `json:"type,omitempty"`
 }
 
 type ModelKlookRecommendationCategory struct {
@@ -54559,6 +54854,7 @@ type ModelKlookReview struct {
 	ReviewId      int    `json:"review_id,omitempty"`
 	Score         int    `json:"score,omitempty"`
 	Time          string `json:"time,omitempty"`
+	UserName      string `json:"user_name,omitempty"`
 }
 
 type ModelKlookReviewsResponse struct {
@@ -54594,22 +54890,52 @@ type ModelKlookSearchResponse struct {
 }
 
 type ModelKlookSuggestActivity struct {
-	ActivityId   int    `json:"activity_id,omitempty"`
-	CategoryId   int    `json:"category_id,omitempty"`
-	CategoryName string `json:"category_name,omitempty"`
-	CityId       int    `json:"city_id,omitempty"`
-	CityName     string `json:"city_name,omitempty"`
-	ImageUrl     string `json:"image_url,omitempty"`
-	Title        string `json:"title,omitempty"`
-	Url          string `json:"url,omitempty"`
+	ActivityId       int      `json:"activity_id,omitempty"`
+	Booked           string   `json:"booked,omitempty"`
+	CategoryId       int      `json:"category_id,omitempty"`
+	CategoryName     string   `json:"category_name,omitempty"`
+	CityId           int      `json:"city_id,omitempty"`
+	CityName         string   `json:"city_name,omitempty"`
+	CountryId        int      `json:"country_id,omitempty"`
+	CountryName      string   `json:"country_name,omitempty"`
+	Currency         string   `json:"currency,omitempty"`
+	DiscountPercent  int      `json:"discount_percent,omitempty"`
+	FromPrice        string   `json:"from_price,omitempty"`
+	HotState         string   `json:"hot_state,omitempty"`
+	ImageAlt         string   `json:"image_alt,omitempty"`
+	ImageUrl         string   `json:"image_url,omitempty"`
+	Latitude         float64  `json:"latitude,omitempty"`
+	LeafCategoryId   int      `json:"leaf_category_id,omitempty"`
+	LeafCategoryName string   `json:"leaf_category_name,omitempty"`
+	Longitude        float64  `json:"longitude,omitempty"`
+	MarketPrice      string   `json:"market_price,omitempty"`
+	MinTrip          int      `json:"min_trip,omitempty"`
+	ParticipantCount int      `json:"participant_count,omitempty"`
+	Published        bool     `json:"published,omitempty"`
+	Rating           float64  `json:"rating,omitempty"`
+	ReviewCount      int      `json:"review_count,omitempty"`
+	SellPrice        string   `json:"sell_price,omitempty"`
+	SeoDescription   string   `json:"seo_description,omitempty"`
+	SoldOut          bool     `json:"sold_out,omitempty"`
+	StartTime        string   `json:"start_time,omitempty"`
+	Subtitle         string   `json:"subtitle,omitempty"`
+	Tags             []string `json:"tags,omitempty"`
+	Title            string   `json:"title,omitempty"`
+	Url              string   `json:"url,omitempty"`
+	VideoUrl         string   `json:"video_url,omitempty"`
 }
 
 type ModelKlookSuggestCity struct {
-	CityId      int    `json:"city_id,omitempty"`
-	CountryId   int    `json:"country_id,omitempty"`
-	CountryName string `json:"country_name,omitempty"`
-	Name        string `json:"name,omitempty"`
-	Url         string `json:"url,omitempty"`
+	BannerPath   string `json:"banner_path,omitempty"`
+	CityId       int    `json:"city_id,omitempty"`
+	CountryId    int    `json:"country_id,omitempty"`
+	CountryName  string `json:"country_name,omitempty"`
+	Disabled     bool   `json:"disabled,omitempty"`
+	ImagePath    string `json:"image_path,omitempty"`
+	KeywordLevel int    `json:"keyword_level,omitempty"`
+	Name         string `json:"name,omitempty"`
+	Slug         string `json:"slug,omitempty"`
+	Url          string `json:"url,omitempty"`
 }
 
 type ModelKlookSuggestCountry struct {
@@ -59248,6 +59574,7 @@ type ModelMaxprepsRankingsGroupingsResponse struct {
 	CacheResult string                             `json:"cacheResult,omitempty"`
 	Count       int                                `json:"count,omitempty"`
 	Data        ModelMaxprepsRankingsGroupingsData `json:"data,omitempty"`
+	Extras      map[string]any                     `json:"extras,omitempty"`
 	FetchedAt   string                             `json:"fetched_at,omitempty"`
 	Message     string                             `json:"message,omitempty"`
 	SourceUrl   string                             `json:"source_url,omitempty"`
@@ -59270,6 +59597,7 @@ type ModelMaxprepsRequestEnumsResponse struct {
 	CacheResult string                        `json:"cacheResult,omitempty"`
 	Count       int                           `json:"count,omitempty"`
 	Data        ModelMaxprepsRequestEnumsData `json:"data,omitempty"`
+	Extras      map[string]any                `json:"extras,omitempty"`
 	FetchedAt   string                        `json:"fetched_at,omitempty"`
 	Message     string                        `json:"message,omitempty"`
 	SourceUrl   string                        `json:"source_url,omitempty"`
@@ -59366,6 +59694,7 @@ type ModelMaxprepsSchoolContestsResponse struct {
 	CacheResult string                       `json:"cacheResult,omitempty"`
 	Count       int                          `json:"count,omitempty"`
 	Data        []ModelMaxprepsSchoolContest `json:"data,omitempty"`
+	Extras      map[string]any               `json:"extras,omitempty"`
 	FetchedAt   string                       `json:"fetched_at,omitempty"`
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
@@ -59429,6 +59758,7 @@ type ModelMaxprepsSchoolProximalResponse struct {
 	CacheResult string                `json:"cacheResult,omitempty"`
 	Count       int                   `json:"count,omitempty"`
 	Data        []ModelMaxprepsSchool `json:"data,omitempty"`
+	Extras      map[string]any        `json:"extras,omitempty"`
 	FetchedAt   string                `json:"fetched_at,omitempty"`
 	Message     string                `json:"message,omitempty"`
 	SourceUrl   string                `json:"source_url,omitempty"`
@@ -59439,6 +59769,7 @@ type ModelMaxprepsSchoolResponse struct {
 	CacheResult string                    `json:"cacheResult,omitempty"`
 	Count       int                       `json:"count,omitempty"`
 	Data        ModelMaxprepsSchoolDetail `json:"data,omitempty"`
+	Extras      map[string]any            `json:"extras,omitempty"`
 	FetchedAt   string                    `json:"fetched_at,omitempty"`
 	Message     string                    `json:"message,omitempty"`
 	SourceUrl   string                    `json:"source_url,omitempty"`
@@ -59449,6 +59780,7 @@ type ModelMaxprepsSchoolSearchResponse struct {
 	CacheResult string                `json:"cacheResult,omitempty"`
 	Count       int                   `json:"count,omitempty"`
 	Data        []ModelMaxprepsSchool `json:"data,omitempty"`
+	Extras      map[string]any        `json:"extras,omitempty"`
 	FetchedAt   string                `json:"fetched_at,omitempty"`
 	Message     string                `json:"message,omitempty"`
 	SourceUrl   string                `json:"source_url,omitempty"`
@@ -59484,6 +59816,7 @@ type ModelMaxprepsSchoolSeasonsResponse struct {
 	CacheResult string                      `json:"cacheResult,omitempty"`
 	Count       int                         `json:"count,omitempty"`
 	Data        []ModelMaxprepsSchoolSeason `json:"data,omitempty"`
+	Extras      map[string]any              `json:"extras,omitempty"`
 	FetchedAt   string                      `json:"fetched_at,omitempty"`
 	Message     string                      `json:"message,omitempty"`
 	SourceUrl   string                      `json:"source_url,omitempty"`
@@ -59504,6 +59837,7 @@ type ModelMaxprepsSchoolZipSearchResponse struct {
 	CacheResult string                `json:"cacheResult,omitempty"`
 	Count       int                   `json:"count,omitempty"`
 	Data        []ModelMaxprepsSchool `json:"data,omitempty"`
+	Extras      map[string]any        `json:"extras,omitempty"`
 	FetchedAt   string                `json:"fetched_at,omitempty"`
 	Message     string                `json:"message,omitempty"`
 	SourceUrl   string                `json:"source_url,omitempty"`
@@ -59521,6 +59855,7 @@ type ModelMaxprepsScoreboardResponse struct {
 	CacheResult string                      `json:"cacheResult,omitempty"`
 	Count       int                         `json:"count,omitempty"`
 	Data        ModelMaxprepsScoreboardData `json:"data,omitempty"`
+	Extras      map[string]any              `json:"extras,omitempty"`
 	FetchedAt   string                      `json:"fetched_at,omitempty"`
 	Message     string                      `json:"message,omitempty"`
 	SourceUrl   string                      `json:"source_url,omitempty"`
@@ -59537,6 +59872,7 @@ type ModelMaxprepsSeasonNavigationResponse struct {
 	CacheResult string                            `json:"cacheResult,omitempty"`
 	Count       int                               `json:"count,omitempty"`
 	Data        ModelMaxprepsSeasonNavigationData `json:"data,omitempty"`
+	Extras      map[string]any                    `json:"extras,omitempty"`
 	FetchedAt   string                            `json:"fetched_at,omitempty"`
 	Message     string                            `json:"message,omitempty"`
 	SourceUrl   string                            `json:"source_url,omitempty"`
@@ -59581,6 +59917,7 @@ type ModelMaxprepsSportsResponse struct {
 	CacheResult string                          `json:"cacheResult,omitempty"`
 	Count       int                             `json:"count,omitempty"`
 	Data        []ModelMaxprepsGenderSportGroup `json:"data,omitempty"`
+	Extras      map[string]any                  `json:"extras,omitempty"`
 	FetchedAt   string                          `json:"fetched_at,omitempty"`
 	Message     string                          `json:"message,omitempty"`
 	SourceUrl   string                          `json:"source_url,omitempty"`
@@ -59632,6 +59969,7 @@ type ModelMaxprepsStatesResponse struct {
 	CacheResult string               `json:"cacheResult,omitempty"`
 	Count       int                  `json:"count,omitempty"`
 	Data        []ModelMaxprepsState `json:"data,omitempty"`
+	Extras      map[string]any       `json:"extras,omitempty"`
 	FetchedAt   string               `json:"fetched_at,omitempty"`
 	Message     string               `json:"message,omitempty"`
 	SourceUrl   string               `json:"source_url,omitempty"`
@@ -59729,6 +60067,7 @@ type ModelMaxprepsTeamContextResponse struct {
 	CacheResult string                       `json:"cacheResult,omitempty"`
 	Count       int                          `json:"count,omitempty"`
 	Data        ModelMaxprepsTeamContextData `json:"data,omitempty"`
+	Extras      map[string]any               `json:"extras,omitempty"`
 	FetchedAt   string                       `json:"fetched_at,omitempty"`
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
@@ -59773,6 +60112,7 @@ type ModelMaxprepsTeamNextContestResponse struct {
 	CacheResult string                           `json:"cacheResult,omitempty"`
 	Count       int                              `json:"count,omitempty"`
 	Data        ModelMaxprepsTeamNextContestData `json:"data,omitempty"`
+	Extras      map[string]any                   `json:"extras,omitempty"`
 	FetchedAt   string                           `json:"fetched_at,omitempty"`
 	Message     string                           `json:"message,omitempty"`
 	SourceUrl   string                           `json:"source_url,omitempty"`
@@ -59797,6 +60137,7 @@ type ModelMaxprepsTeamRankingsResponse struct {
 	CacheResult string                       `json:"cacheResult,omitempty"`
 	Count       int                          `json:"count,omitempty"`
 	Data        []ModelMaxprepsRankingsBlock `json:"data,omitempty"`
+	Extras      map[string]any               `json:"extras,omitempty"`
 	FetchedAt   string                       `json:"fetched_at,omitempty"`
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
@@ -59807,6 +60148,7 @@ type ModelMaxprepsTeamResponse struct {
 	CacheResult string            `json:"cacheResult,omitempty"`
 	Count       int               `json:"count,omitempty"`
 	Data        ModelMaxprepsTeam `json:"data,omitempty"`
+	Extras      map[string]any    `json:"extras,omitempty"`
 	FetchedAt   string            `json:"fetched_at,omitempty"`
 	Message     string            `json:"message,omitempty"`
 	SourceUrl   string            `json:"source_url,omitempty"`
@@ -59825,6 +60167,7 @@ type ModelMaxprepsTeamRosterSummaryResponse struct {
 	CacheResult string                             `json:"cacheResult,omitempty"`
 	Count       int                                `json:"count,omitempty"`
 	Data        ModelMaxprepsTeamRosterSummaryData `json:"data,omitempty"`
+	Extras      map[string]any                     `json:"extras,omitempty"`
 	FetchedAt   string                             `json:"fetched_at,omitempty"`
 	Message     string                             `json:"message,omitempty"`
 	SourceUrl   string                             `json:"source_url,omitempty"`
@@ -59835,6 +60178,7 @@ type ModelMaxprepsTeamScheduleResponse struct {
 	CacheResult string                       `json:"cacheResult,omitempty"`
 	Count       int                          `json:"count,omitempty"`
 	Data        []ModelMaxprepsScheduleEntry `json:"data,omitempty"`
+	Extras      map[string]any               `json:"extras,omitempty"`
 	FetchedAt   string                       `json:"fetched_at,omitempty"`
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
@@ -59853,6 +60197,7 @@ type ModelMaxprepsTeamStatLeadersResponse struct {
 	CacheResult string                           `json:"cacheResult,omitempty"`
 	Count       int                              `json:"count,omitempty"`
 	Data        ModelMaxprepsTeamStatLeadersData `json:"data,omitempty"`
+	Extras      map[string]any                   `json:"extras,omitempty"`
 	FetchedAt   string                           `json:"fetched_at,omitempty"`
 	Message     string                           `json:"message,omitempty"`
 	SourceUrl   string                           `json:"source_url,omitempty"`
@@ -59872,6 +60217,7 @@ type ModelMaxprepsTournamentSportsResponse struct {
 	CacheResult string                            `json:"cacheResult,omitempty"`
 	Count       int                               `json:"count,omitempty"`
 	Data        ModelMaxprepsTournamentSportsData `json:"data,omitempty"`
+	Extras      map[string]any                    `json:"extras,omitempty"`
 	FetchedAt   string                            `json:"fetched_at,omitempty"`
 	Message     string                            `json:"message,omitempty"`
 	SourceUrl   string                            `json:"source_url,omitempty"`
@@ -72102,29 +72448,40 @@ type ModelPokedataFacetCount struct {
 }
 
 type ModelPokedataListing struct {
-	AskPrice          float64                   `json:"ask_price,omitempty"`
-	Asset             ModelPokedataListingAsset `json:"asset,omitempty"`
-	Certification     string                    `json:"certification,omitempty"`
-	Condition         string                    `json:"condition,omitempty"`
-	ConditionLabel    string                    `json:"condition_label,omitempty"`
-	CreatedAt         string                    `json:"created_at,omitempty"`
-	Currency          string                    `json:"currency,omitempty"`
-	CustomTitle       string                    `json:"custom_title,omitempty"`
-	Grade             float64                   `json:"grade,omitempty"`
-	GradeLabel        string                    `json:"grade_label,omitempty"`
-	Id                string                    `json:"id,omitempty"`
-	ImageUrls         []string                  `json:"image_urls,omitempty"`
-	Notes             string                    `json:"notes,omitempty"`
-	Reserved          bool                      `json:"reserved,omitempty"`
-	SellerHandle      string                    `json:"seller_handle,omitempty"`
-	SellerRating      float64                   `json:"seller_rating,omitempty"`
-	SellerReviewCount int                       `json:"seller_review_count,omitempty"`
-	ShippingPrice     float64                   `json:"shipping_price,omitempty"`
-	SoldAt            string                    `json:"sold_at,omitempty"`
-	Status            string                    `json:"status,omitempty"`
-	Title             string                    `json:"title,omitempty"`
-	UpdatedAt         string                    `json:"updated_at,omitempty"`
-	Url               string                    `json:"url,omitempty"`
+	AskPrice                    float64                   `json:"ask_price,omitempty"`
+	Asset                       ModelPokedataListingAsset `json:"asset,omitempty"`
+	BuyerId                     string                    `json:"buyer_id,omitempty"`
+	Certification               string                    `json:"certification,omitempty"`
+	Condition                   string                    `json:"condition,omitempty"`
+	ConditionLabel              string                    `json:"condition_label,omitempty"`
+	CreatedAt                   string                    `json:"created_at,omitempty"`
+	Currency                    string                    `json:"currency,omitempty"`
+	CustomTitle                 string                    `json:"custom_title,omitempty"`
+	Grade                       float64                   `json:"grade,omitempty"`
+	GradeLabel                  string                    `json:"grade_label,omitempty"`
+	HasActiveAcceptedOffer      bool                      `json:"has_active_accepted_offer,omitempty"`
+	Id                          string                    `json:"id,omitempty"`
+	ImageUrls                   []string                  `json:"image_urls,omitempty"`
+	MarketplaceId               string                    `json:"marketplace_id,omitempty"`
+	Notes                       string                    `json:"notes,omitempty"`
+	ReservationExpiresAt        string                    `json:"reservation_expires_at,omitempty"`
+	ReservationSecondsRemaining int                       `json:"reservation_seconds_remaining,omitempty"`
+	Reserved                    bool                      `json:"reserved,omitempty"`
+	ReservedAt                  string                    `json:"reserved_at,omitempty"`
+	ReservedByUserId            string                    `json:"reserved_by_user_id,omitempty"`
+	ReservedPaymentIntentId     string                    `json:"reserved_payment_intent_id,omitempty"`
+	SellerHandle                string                    `json:"seller_handle,omitempty"`
+	SellerId                    string                    `json:"seller_id,omitempty"`
+	SellerMarketplaceRestricted bool                      `json:"seller_marketplace_restricted,omitempty"`
+	SellerRating                float64                   `json:"seller_rating,omitempty"`
+	SellerReviewCount           int                       `json:"seller_review_count,omitempty"`
+	ShippingPrice               float64                   `json:"shipping_price,omitempty"`
+	ShowMarketPrice             bool                      `json:"show_market_price,omitempty"`
+	SoldAt                      string                    `json:"sold_at,omitempty"`
+	Status                      string                    `json:"status,omitempty"`
+	Title                       string                    `json:"title,omitempty"`
+	UpdatedAt                   string                    `json:"updated_at,omitempty"`
+	Url                         string                    `json:"url,omitempty"`
 }
 
 type ModelPokedataListingAsset struct {
@@ -72151,41 +72508,49 @@ type ModelPokedataMarketplaceSearchResponse struct {
 }
 
 type ModelPokedataPortfolioCard struct {
-	CardId      int     `json:"card_id,omitempty"`
-	CostBasis   float64 `json:"cost_basis,omitempty"`
-	Grade       float64 `json:"grade,omitempty"`
-	ImageUrl    string  `json:"image_url,omitempty"`
-	Language    string  `json:"language,omitempty"`
-	MarketValue float64 `json:"market_value,omitempty"`
-	Name        string  `json:"name,omitempty"`
-	Number      string  `json:"number,omitempty"`
-	Quantity    int     `json:"quantity,omitempty"`
-	Secret      bool    `json:"secret,omitempty"`
-	SetId       int     `json:"set_id,omitempty"`
-	SetName     string  `json:"set_name,omitempty"`
+	CardId       int     `json:"card_id,omitempty"`
+	CostBasis    float64 `json:"cost_basis,omitempty"`
+	DateModified string  `json:"date_modified,omitempty"`
+	Grade        float64 `json:"grade,omitempty"`
+	HoldingId    int     `json:"holding_id,omitempty"`
+	ImageUrl     string  `json:"image_url,omitempty"`
+	Language     string  `json:"language,omitempty"`
+	MarketValue  float64 `json:"market_value,omitempty"`
+	Name         string  `json:"name,omitempty"`
+	Number       string  `json:"number,omitempty"`
+	Quantity     int     `json:"quantity,omitempty"`
+	Secret       bool    `json:"secret,omitempty"`
+	SetId        int     `json:"set_id,omitempty"`
+	SetName      string  `json:"set_name,omitempty"`
+	Tcg          string  `json:"tcg,omitempty"`
 }
 
 type ModelPokedataPortfolioDetail struct {
-	CostBasis   float64 `json:"cost_basis,omitempty"`
-	Description string  `json:"description,omitempty"`
-	HidePrices  bool    `json:"hide_prices,omitempty"`
-	MarketValue float64 `json:"market_value,omitempty"`
-	Name        string  `json:"name,omitempty"`
-	PortfolioId string  `json:"portfolio_id,omitempty"`
+	Contest          map[string]any `json:"contest,omitempty"`
+	CostBasis        float64        `json:"cost_basis,omitempty"`
+	Description      string         `json:"description,omitempty"`
+	HidePrices       bool           `json:"hide_prices,omitempty"`
+	MarketValue      float64        `json:"market_value,omitempty"`
+	Name             string         `json:"name,omitempty"`
+	PortfolioId      string         `json:"portfolio_id,omitempty"`
+	ShowRealizedGain bool           `json:"show_realized_gain,omitempty"`
 }
 
 type ModelPokedataPortfolioProduct struct {
-	CostBasis   float64 `json:"cost_basis,omitempty"`
-	ImageUrl    string  `json:"image_url,omitempty"`
-	Language    string  `json:"language,omitempty"`
-	MarketValue float64 `json:"market_value,omitempty"`
-	Name        string  `json:"name,omitempty"`
-	ProductId   int     `json:"product_id,omitempty"`
-	Quantity    int     `json:"quantity,omitempty"`
-	ReleaseDate string  `json:"release_date,omitempty"`
-	SetId       int     `json:"set_id,omitempty"`
-	SetName     string  `json:"set_name,omitempty"`
-	Type        string  `json:"type,omitempty"`
+	CostBasis    float64 `json:"cost_basis,omitempty"`
+	DateModified string  `json:"date_modified,omitempty"`
+	HoldingId    int     `json:"holding_id,omitempty"`
+	ImageUrl     string  `json:"image_url,omitempty"`
+	Language     string  `json:"language,omitempty"`
+	MarketValue  float64 `json:"market_value,omitempty"`
+	Name         string  `json:"name,omitempty"`
+	ProductId    int     `json:"product_id,omitempty"`
+	Quantity     int     `json:"quantity,omitempty"`
+	ReleaseDate  string  `json:"release_date,omitempty"`
+	SetId        int     `json:"set_id,omitempty"`
+	SetName      string  `json:"set_name,omitempty"`
+	Tcg          string  `json:"tcg,omitempty"`
+	Type         string  `json:"type,omitempty"`
 }
 
 type ModelPokedataPortfolioResponse struct {
@@ -72207,13 +72572,16 @@ type ModelPokedataPortfolioSummary struct {
 	Handle            string   `json:"handle,omitempty"`
 	HidePrices        bool     `json:"hide_prices,omitempty"`
 	ImageUrls         []string `json:"image_urls,omitempty"`
+	IndexedAt         string   `json:"indexed_at,omitempty"`
 	LikeCount         int      `json:"like_count,omitempty"`
 	MarketValue       float64  `json:"market_value,omitempty"`
 	Name              string   `json:"name,omitempty"`
 	PortfolioId       string   `json:"portfolio_id,omitempty"`
+	PortfolioUuid     string   `json:"portfolio_uuid,omitempty"`
 	ProductCount      int      `json:"product_count,omitempty"`
 	ProfitLoss        float64  `json:"profit_loss,omitempty"`
 	ProfitLossPercent float64  `json:"profit_loss_percent,omitempty"`
+	SourceUpdatedAt   string   `json:"source_updated_at,omitempty"`
 	UpdatedAt         string   `json:"updated_at,omitempty"`
 	Url               string   `json:"url,omitempty"`
 	ViewCount         int      `json:"view_count,omitempty"`
@@ -72378,14 +72746,18 @@ type ModelPokedataSetsResponse struct {
 }
 
 type ModelPokedataSoldListing struct {
-	DateSold    string                  `json:"date_sold,omitempty"`
-	Grade       ModelPokedataStatSource `json:"grade,omitempty"`
-	Id          int                     `json:"id,omitempty"`
-	ItemId      string                  `json:"item_id,omitempty"`
-	Marketplace string                  `json:"marketplace,omitempty"`
-	NumBids     int                     `json:"num_bids,omitempty"`
-	SoldPrice   float64                 `json:"sold_price,omitempty"`
-	Title       string                  `json:"title,omitempty"`
+	CardId       int                     `json:"card_id,omitempty"`
+	DateSold     string                  `json:"date_sold,omitempty"`
+	Grade        ModelPokedataStatSource `json:"grade,omitempty"`
+	Id           int                     `json:"id,omitempty"`
+	ItemId       string                  `json:"item_id,omitempty"`
+	Marketplace  string                  `json:"marketplace,omitempty"`
+	NumBids      int                     `json:"num_bids,omitempty"`
+	ProductId    int                     `json:"product_id,omitempty"`
+	SellerHandle string                  `json:"seller_handle,omitempty"`
+	SetId        int                     `json:"set_id,omitempty"`
+	SoldPrice    float64                 `json:"sold_price,omitempty"`
+	Title        string                  `json:"title,omitempty"`
 }
 
 type ModelPokedataSourcesResponse struct {
@@ -72432,7 +72804,10 @@ type ModelPokedataTcg struct {
 }
 
 type ModelPokedataTcgplayerSale struct {
+	CreatedAt string  `json:"created_at,omitempty"`
 	Date      string  `json:"date,omitempty"`
+	Id        int     `json:"id,omitempty"`
+	ProductId int     `json:"product_id,omitempty"`
 	SoldPrice float64 `json:"sold_price,omitempty"`
 }
 
@@ -72556,6 +72931,7 @@ type ModelPoketraceCard struct {
 	LastUpdated       string                                  `json:"last_updated,omitempty"`
 	Market            string                                  `json:"market,omitempty"`
 	Name              string                                  `json:"name,omitempty"`
+	Population        ModelPoketracePopulation                `json:"population,omitempty"`
 	PriceHistory      map[string][]ModelPoketraceHistoryPoint `json:"price_history,omitempty"`
 	Prices            map[string]ModelPoketraceSourcePrice    `json:"prices,omitempty"`
 	ProductFamily     string                                  `json:"product_family,omitempty"`
@@ -72654,15 +73030,38 @@ type ModelPoketraceGradedTop struct {
 	Trend           string  `json:"trend,omitempty"`
 }
 
+type ModelPoketraceHistoryLanguagePoint struct {
+	ApproxSaleCount bool    `json:"approx_sale_count,omitempty"`
+	Price           float64 `json:"price,omitempty"`
+	SaleCount       int     `json:"sale_count,omitempty"`
+}
+
 type ModelPoketraceHistoryPoint struct {
-	Date  string  `json:"date,omitempty"`
-	Price float64 `json:"price,omitempty"`
+	Date      string                                        `json:"date,omitempty"`
+	Languages map[string]ModelPoketraceHistoryLanguagePoint `json:"languages,omitempty"`
+	Median30D float64                                       `json:"median_30d,omitempty"`
+	Median3D  float64                                       `json:"median_3d,omitempty"`
+	Median7D  float64                                       `json:"median_7d,omitempty"`
+	Price     float64                                       `json:"price,omitempty"`
 }
 
 type ModelPoketracePagination struct {
 	Count      int    `json:"count,omitempty"`
 	HasMore    bool   `json:"has_more,omitempty"`
 	NextCursor string `json:"next_cursor,omitempty"`
+}
+
+type ModelPoketracePopulation struct {
+	GemRate   float64                         `json:"gem_rate,omitempty"`
+	Grades    []ModelPoketracePopulationGrade `json:"grades,omitempty"`
+	Total     int                             `json:"total,omitempty"`
+	UpdatedAt string                          `json:"updated_at,omitempty"`
+}
+
+type ModelPoketracePopulationGrade struct {
+	Count     int    `json:"count,omitempty"`
+	Grade     string `json:"grade,omitempty"`
+	Qualified int    `json:"qualified,omitempty"`
 }
 
 type ModelPoketraceSetFacet struct {
@@ -72685,16 +73084,24 @@ type ModelPoketraceSourcePrice struct {
 	Volatility  string  `json:"volatility,omitempty"`
 }
 
+type ModelPoketraceTierLanguagePrice struct {
+	Average   float64 `json:"average,omitempty"`
+	High      float64 `json:"high,omitempty"`
+	Low       float64 `json:"low,omitempty"`
+	SaleCount int     `json:"sale_count,omitempty"`
+}
+
 type ModelPoketraceTierPrice struct {
-	Average     float64 `json:"average,omitempty"`
-	Average7D   float64 `json:"average_7d,omitempty"`
-	Confidence  string  `json:"confidence,omitempty"`
-	High        float64 `json:"high,omitempty"`
-	LastUpdated string  `json:"last_updated,omitempty"`
-	Low         float64 `json:"low,omitempty"`
-	SaleCount   int     `json:"sale_count,omitempty"`
-	Trend       string  `json:"trend,omitempty"`
-	Volatility  string  `json:"volatility,omitempty"`
+	Average     float64                                    `json:"average,omitempty"`
+	Average7D   float64                                    `json:"average_7d,omitempty"`
+	Confidence  string                                     `json:"confidence,omitempty"`
+	High        float64                                    `json:"high,omitempty"`
+	Languages   map[string]ModelPoketraceTierLanguagePrice `json:"languages,omitempty"`
+	LastUpdated string                                     `json:"last_updated,omitempty"`
+	Low         float64                                    `json:"low,omitempty"`
+	SaleCount   int                                        `json:"sale_count,omitempty"`
+	Trend       string                                     `json:"trend,omitempty"`
+	Volatility  string                                     `json:"volatility,omitempty"`
 }
 
 type ModelPoketraceTopPrice struct {
@@ -91718,16 +92125,22 @@ type ModelSongkickArtistCalendarPage struct {
 }
 
 type ModelSongkickArtistProfile struct {
-	Biography      ModelSongkickArtistBiography        `json:"biography,omitempty"`
-	Events         []map[string]any                    `json:"events,omitempty"`
-	LiveReviews    []ModelSongkickArtistReview         `json:"live_reviews,omitempty"`
-	MoreEventsUrl  string                              `json:"more_events_url,omitempty"`
-	NextPage       int                                 `json:"next_page,omitempty"`
-	Photos         ModelSongkickMediaPreview           `json:"photos,omitempty"`
-	RelatedArtists []ModelSongkickArtistRecommendation `json:"related_artists,omitempty"`
-	RelatedEvents  []ModelSongkickEventRecommendation  `json:"related_events,omitempty"`
-	Resource       map[string]any                      `json:"resource,omitempty"`
-	Videos         ModelSongkickMediaPreview           `json:"videos,omitempty"`
+	Biography          ModelSongkickArtistBiography        `json:"biography,omitempty"`
+	Events             []map[string]any                    `json:"events,omitempty"`
+	FansTracking       int                                 `json:"fans_tracking,omitempty"`
+	LiveReviews        []ModelSongkickArtistReview         `json:"live_reviews,omitempty"`
+	MoreEventsUrl      string                              `json:"more_events_url,omitempty"`
+	NextPage           int                                 `json:"next_page,omitempty"`
+	PastEventCount     int                                 `json:"past_event_count,omitempty"`
+	Photos             ModelSongkickMediaPreview           `json:"photos,omitempty"`
+	RelatedArtists     []ModelSongkickArtistRecommendation `json:"related_artists,omitempty"`
+	RelatedEvents      []ModelSongkickEventRecommendation  `json:"related_events,omitempty"`
+	Resource           map[string]any                      `json:"resource,omitempty"`
+	Stats              ModelSongkickArtistStats            `json:"stats,omitempty"`
+	Status             string                              `json:"status,omitempty"`
+	UpcomingEventCount int                                 `json:"upcoming_event_count,omitempty"`
+	Verified           bool                                `json:"verified,omitempty"`
+	Videos             ModelSongkickMediaPreview           `json:"videos,omitempty"`
 }
 
 type ModelSongkickArtistRecommendation struct {
@@ -91741,6 +92154,26 @@ type ModelSongkickArtistReview struct {
 	Avatar     ModelSongkickMediaImage `json:"avatar,omitempty"`
 	Id         string                  `json:"id,omitempty"`
 	Paragraphs []string                `json:"paragraphs,omitempty"`
+}
+
+type ModelSongkickArtistStatCard struct {
+	Kind  string                       `json:"kind,omitempty"`
+	Rows  []ModelSongkickArtistStatRow `json:"rows,omitempty"`
+	Title string                       `json:"title,omitempty"`
+}
+
+type ModelSongkickArtistStatRow struct {
+	Count   int                     `json:"count,omitempty"`
+	Current bool                    `json:"current,omitempty"`
+	Image   ModelSongkickMediaImage `json:"image,omitempty"`
+	Label   string                  `json:"label,omitempty"`
+	Rank    int                     `json:"rank,omitempty"`
+	Url     string                  `json:"url,omitempty"`
+	Value   string                  `json:"value,omitempty"`
+}
+
+type ModelSongkickArtistStats struct {
+	Cards []ModelSongkickArtistStatCard `json:"cards,omitempty"`
 }
 
 type ModelSongkickCalendar struct {
@@ -91910,12 +92343,13 @@ type ModelSongkickMediaPreview struct {
 }
 
 type ModelSongkickMetroCalendarPage struct {
-	Events        []map[string]any `json:"events,omitempty"`
-	Genres        []string         `json:"genres,omitempty"`
-	NextPage      int              `json:"next_page,omitempty"`
-	Periods       []string         `json:"periods,omitempty"`
-	Resource      map[string]any   `json:"resource,omitempty"`
-	UpcomingCount int              `json:"upcoming_count,omitempty"`
+	Events         []map[string]any               `json:"events,omitempty"`
+	Genres         []string                       `json:"genres,omitempty"`
+	NextPage       int                            `json:"next_page,omitempty"`
+	Periods        []string                       `json:"periods,omitempty"`
+	PopularTickets []ModelSongkickMetroTicketCard `json:"popular_tickets,omitempty"`
+	Resource       map[string]any                 `json:"resource,omitempty"`
+	UpcomingCount  int                            `json:"upcoming_count,omitempty"`
 }
 
 type ModelSongkickMetroEntry struct {
@@ -91924,6 +92358,18 @@ type ModelSongkickMetroEntry struct {
 	Periods []string `json:"periods,omitempty"`
 	Slug    string   `json:"slug,omitempty"`
 	Url     string   `json:"url,omitempty"`
+}
+
+type ModelSongkickMetroTicketCard struct {
+	Artist    string                  `json:"artist,omitempty"`
+	ArtistId  string                  `json:"artist_id,omitempty"`
+	ArtistUrl string                  `json:"artist_url,omitempty"`
+	Date      string                  `json:"date,omitempty"`
+	EventId   string                  `json:"event_id,omitempty"`
+	EventUrl  string                  `json:"event_url,omitempty"`
+	Image     ModelSongkickMediaImage `json:"image,omitempty"`
+	Location  string                  `json:"location,omitempty"`
+	Venue     string                  `json:"venue,omitempty"`
 }
 
 type ModelSongkickSearchHit struct {
@@ -91966,6 +92412,25 @@ type ModelSongkickSimilarConcertsPage struct {
 type ModelSongkickSitemapEntry struct {
 	LastModified string `json:"last_modified,omitempty"`
 	Url          string `json:"url,omitempty"`
+}
+
+type ModelSongkickVenueFact struct {
+	Label string `json:"label,omitempty"`
+	Url   string `json:"url,omitempty"`
+	Value string `json:"value,omitempty"`
+}
+
+type ModelSongkickVenueProfile struct {
+	Description          string                    `json:"description,omitempty"`
+	Events               []map[string]any          `json:"events,omitempty"`
+	Facts                []ModelSongkickVenueFact  `json:"facts,omitempty"`
+	Location             string                    `json:"location,omitempty"`
+	MetroUrl             string                    `json:"metro_url,omitempty"`
+	NextPage             int                       `json:"next_page,omitempty"`
+	PastConcertCount     int                       `json:"past_concert_count,omitempty"`
+	Photos               ModelSongkickMediaPreview `json:"photos,omitempty"`
+	Resource             map[string]any            `json:"resource,omitempty"`
+	UpcomingConcertCount int                       `json:"upcoming_concert_count,omitempty"`
 }
 
 type ModelSongkickSourceObject = map[string]any
@@ -114043,7 +114508,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5591
+const operationCount = 5608
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -114423,6 +114888,10 @@ const (
 	OperationBo3Tournaments                                                       = "bo3-tournaments"
 	OperationBo3Transfers                                                         = "bo3-transfers"
 	OperationBo3ValorantLeaderboard                                               = "bo3-valorant-leaderboard"
+	OperationBoardGameGeekBoardgamegeekBlog                                       = "boardgamegeek-blog"
+	OperationBoardGameGeekBoardgamegeekBlogpost                                   = "boardgamegeek-blogpost"
+	OperationBoardGameGeekBoardgamegeekBlogposts                                  = "boardgamegeek-blogposts"
+	OperationBoardGameGeekBoardgamegeekBlogs                                      = "boardgamegeek-blogs"
 	OperationBoardGameGeekBoardgamegeekCardsets                                   = "boardgamegeek-cardsets"
 	OperationBoardGameGeekBoardgamegeekEntity                                     = "boardgamegeek-entity"
 	OperationBoardGameGeekBoardgamegeekGame                                       = "boardgamegeek-game"
@@ -115763,6 +116232,8 @@ const (
 	OperationFussballDeFussballdeTopScorers                                       = "fussballde-top-scorers"
 	OperationFutGgFutggFc27CampaignSquads                                         = "futgg-fc27-campaign-squads"
 	OperationFutGgFutggFc27Catalog                                                = "futgg-fc27-catalog"
+	OperationFutGgFutggFc27CheapestByRating                                       = "futgg-fc27-cheapest-by-rating"
+	OperationFutGgFutggFc27CheapestPricePerRating                                 = "futgg-fc27-cheapest-price-per-rating"
 	OperationFutGgFutggFc27ChemistryStyleRoles                                    = "futgg-fc27-chemistry-style-roles"
 	OperationFutGgFutggFc27Definitions                                            = "futgg-fc27-definitions"
 	OperationFutGgFutggFc27Evolution                                              = "futgg-fc27-evolution"
@@ -115784,6 +116255,8 @@ const (
 	OperationFutGgFutggFc27PriceIndex                                             = "futgg-fc27-price-index"
 	OperationFutGgFutggFc27PriceRangeChanges                                      = "futgg-fc27-price-range-changes"
 	OperationFutGgFutggFc27Prices                                                 = "futgg-fc27-prices"
+	OperationFutGgFutggFc27RecentChanges                                          = "futgg-fc27-recent-changes"
+	OperationFutGgFutggFc27Rush                                                   = "futgg-fc27-rush"
 	OperationFutGgFutggFc27SbcCategories                                          = "futgg-fc27-sbc-categories"
 	OperationFutGgFutggFc27SbcSet                                                 = "futgg-fc27-sbc-set"
 	OperationFutGgFutggFc27SbcSetByChallenge                                      = "futgg-fc27-sbc-set-by-challenge"
@@ -116477,6 +116950,7 @@ const (
 	OperationKlookAttractionsSearch                                               = "klook-attractions-search"
 	OperationKlookAttractionsSuggest                                              = "klook-attractions-suggest"
 	OperationKlookCategories                                                      = "klook-categories"
+	OperationKlookCities                                                          = "klook-cities"
 	OperationKlookDestinations                                                    = "klook-destinations"
 	OperationKlookHot                                                             = "klook-hot"
 	OperationKlookInterests                                                       = "klook-interests"
@@ -116958,6 +117432,8 @@ const (
 	OperationModrinthOrganizations                                                = "modrinth-organizations"
 	OperationModrinthProject                                                      = "modrinth-project"
 	OperationModrinthProjectDisclosures                                           = "modrinth-project-disclosures"
+	OperationModrinthProjectMembers                                               = "modrinth-project-members"
+	OperationModrinthProjectOrganization                                          = "modrinth-project-organization"
 	OperationModrinthProjectVersion                                               = "modrinth-project-version"
 	OperationModrinthProjectVersions                                              = "modrinth-project-versions"
 	OperationModrinthProjects                                                     = "modrinth-projects"
@@ -116968,6 +117444,12 @@ const (
 	OperationModrinthSearchV3Options                                              = "modrinth-search-v3-options"
 	OperationModrinthStatistics                                                   = "modrinth-statistics"
 	OperationModrinthTags                                                         = "modrinth-tags"
+	OperationModrinthTeamMembers                                                  = "modrinth-team-members"
+	OperationModrinthTeams                                                        = "modrinth-teams"
+	OperationModrinthUser                                                         = "modrinth-user"
+	OperationModrinthUserCollections                                              = "modrinth-user-collections"
+	OperationModrinthUserProjects                                                 = "modrinth-user-projects"
+	OperationModrinthUsers                                                        = "modrinth-users"
 	OperationModrinthVersion                                                      = "modrinth-version"
 	OperationModrinthVersions                                                     = "modrinth-versions"
 	OperationMonclerCategories                                                    = "moncler-categories"
@@ -120039,6 +120521,10 @@ var operations = map[string]operationDefinition{
 	"bo3-tournaments":                                 operationDefinition{Method: "GET", Path: "/bo3/tournaments", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"cs2", "valorant", "lol", "dota2", "r6siege", "mlbb"}}, parameterDefinition{Name: "status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"current", "upcoming", "finished", "canceled", "postponed"}}, parameterDefinition{Name: "tier", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"s", "a", "b", "c", "d"}}, parameterDefinition{Name: "event_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"lan", "online"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"newest", "oldest", "prize"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"bo3-transfers":                                   operationDefinition{Method: "GET", Path: "/bo3/transfers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "action", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"join", "change", "leave"}}, parameterDefinition{Name: "role", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"player", "coach"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"newest", "oldest"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"bo3-valorant-leaderboard":                        operationDefinition{Method: "GET", Path: "/bo3/valorant-leaderboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"acs", "kills", "deaths", "damage", "assists", "first_kills", "clutches", "first_duels", "games", "rounds"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"desc", "asc"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"boardgamegeek-blog":                              operationDefinition{Method: "GET", Path: "/boardgamegeek/blog/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"boardgamegeek-blogpost":                          operationDefinition{Method: "GET", Path: "/boardgamegeek/blogpost/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"boardgamegeek-blogposts":                         operationDefinition{Method: "GET", Path: "/boardgamegeek/blogposts", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"recent", "hot"}}, parameterDefinition{Name: "bloggerid", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"boardgamegeek-blogs":                             operationDefinition{Method: "GET", Path: "/boardgamegeek/blogs", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"active", "recent"}}, parameterDefinition{Name: "pageid", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boardgamegeek-cardsets":                          operationDefinition{Method: "GET", Path: "/boardgamegeek/cardsets/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boardgamegeek-entity":                            operationDefinition{Method: "GET", Path: "/boardgamegeek/entity/{type}/{id}", PathParams: []string{"type", "id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boardgamegeek-game":                              operationDefinition{Method: "GET", Path: "/boardgamegeek/game/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -120903,7 +121389,7 @@ var operations = map[string]operationDefinition{
 	"eonline-headlines":                               operationDefinition{Method: "GET", Path: "/eonline/headlines", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"top_stories", "tv", "movies", "music", "celebrities", "couples", "royals", "red_carpet", "influencer", "style", "fashion", "shop"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"eonline-news":                                    operationDefinition{Method: "GET", Path: "/eonline/news", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"eonline-sections":                                operationDefinition{Method: "GET", Path: "/eonline/sections", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"epicgames-free-promotions":                       operationDefinition{Method: "GET", Path: "/epicgames/free-promotions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "allowCountries", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"epicgames-free-promotions":                       operationDefinition{Method: "GET", Path: "/epicgames/free-promotions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"espn-athlete":                                    operationDefinition{Method: "GET", Path: "/espn/athlete", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sport", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"football", "basketball", "baseball", "hockey", "soccer"}}, parameterDefinition{Name: "league", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"nfl", "college-football", "nba", "wnba", "mens-college-basketball", "womens-college-basketball", "mlb", "nhl", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "usa.1", "uefa.champions"}}, parameterDefinition{Name: "athlete", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"espn-athlete-gamelog":                            operationDefinition{Method: "GET", Path: "/espn/athlete-gamelog", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sport", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"football", "basketball", "baseball", "hockey", "soccer"}}, parameterDefinition{Name: "league", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"nfl", "college-football", "nba", "wnba", "mens-college-basketball", "womens-college-basketball", "mlb", "nhl", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "usa.1", "uefa.champions"}}, parameterDefinition{Name: "athlete", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"batting", "pitching"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"espn-athlete-splits":                             operationDefinition{Method: "GET", Path: "/espn/athlete-splits", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sport", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"football", "basketball", "baseball", "hockey"}}, parameterDefinition{Name: "league", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"nfl", "college-football", "nba", "wnba", "mens-college-basketball", "womens-college-basketball", "mlb", "nhl"}}, parameterDefinition{Name: "athlete", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"batting", "pitching", "per_game", "total", "per_48"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121391,6 +121877,8 @@ var operations = map[string]operationDefinition{
 	"fussballde-top-scorers":                          operationDefinition{Method: "GET", Path: "/fussballde/top-scorers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "competition_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"futgg-fc27-campaign-squads":                      operationDefinition{Method: "GET", Path: "/futgg/fc27/campaign-squads", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-catalog":                              operationDefinition{Method: "GET", Path: "/futgg/fc27/catalog", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"futgg-fc27-cheapest-by-rating":                   operationDefinition{Method: "GET", Path: "/futgg/fc27/cheapest-by-rating", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "platform", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ps5", "pc"}}, parameterDefinition{Name: "nation_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "club_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "rarity_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "rarity_squad_id", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "excluded_rarity_squad_id", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "positions", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"0", "3", "5", "7", "10", "12", "14", "16", "18", "23", "25", "27"}}, parameterDefinition{Name: "foot", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2"}}, parameterDefinition{Name: "gender", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2"}}, parameterDefinition{Name: "body_types", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"}}, parameterDefinition{Name: "accelerate_types", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2", "3"}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "skill_moves", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2", "3", "4", "5"}}, parameterDefinition{Name: "weak_foot", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2", "3", "4", "5"}}, parameterDefinition{Name: "holographic_type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2"}}, parameterDefinition{Name: "show_holographics", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "only"}}, parameterDefinition{Name: "overall__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "overall__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "grading_score__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "grading_score__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "price__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "price__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "number_of_positions__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "number_of_positions__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "playstyles_count__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "playstyles_count__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "playstyles_plus_count__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "playstyles_plus_count__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "role_plus_count__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "role_plus_count__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "role_plus_plus_count__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "role_plus_plus_count__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "pc_price__gte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "pc_price__lte", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"futgg-fc27-cheapest-price-per-rating":            operationDefinition{Method: "GET", Path: "/futgg/fc27/cheapest-price-per-rating", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-chemistry-style-roles":                operationDefinition{Method: "GET", Path: "/futgg/fc27/chemistry-style-roles", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-definitions":                          operationDefinition{Method: "GET", Path: "/futgg/fc27/definitions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-evolutions":                           operationDefinition{Method: "GET", Path: "/futgg/fc27/evolutions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "only_expired", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "include_cosmetics", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "no_pagination", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -121412,6 +121900,8 @@ var operations = map[string]operationDefinition{
 	"futgg-fc27-price-index":                          operationDefinition{Method: "GET", Path: "/futgg/fc27/price-index", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-price-range-changes":                  operationDefinition{Method: "GET", Path: "/futgg/fc27/price-range-changes", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "platform", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ps5", "pc"}}, parameterDefinition{Name: "extinct", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"yes"}}, parameterDefinition{Name: "before", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-prices":                               operationDefinition{Method: "GET", Path: "/futgg/fc27/prices", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "dataset", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"player-prices-ps5", "player-prices-pc", "player-prices-ps5-dyn", "player-prices-pc-dyn"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"futgg-fc27-recent-changes":                       operationDefinition{Method: "GET", Path: "/futgg/fc27/recent-changes", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"futgg-fc27-rush":                                 operationDefinition{Method: "GET", Path: "/futgg/fc27/rush", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-sbc-categories":                       operationDefinition{Method: "GET", Path: "/futgg/fc27/sbc/categories", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"futgg-fc27-sbc-sets":                             operationDefinition{Method: "GET", Path: "/futgg/fc27/sbc/sets", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category_slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"players", "upgrades", "challenges", "foundations"}}, parameterDefinition{Name: "search", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "expired_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "expiring_soon", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "no_pagination", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"futgg-fc27-sbc-set-by-challenge":                 operationDefinition{Method: "GET", Path: "/futgg/fc27/sbc/sets/by-challenge/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122125,6 +122615,7 @@ var operations = map[string]operationDefinition{
 	"klook-attractions-search":                        operationDefinition{Method: "GET", Path: "/klook/attractions/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "city_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"recommended", "bestselling", "top_rated", "price_low_to_high", "newest"}}, parameterDefinition{Name: "price_min", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "price_max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "service_lang_tag", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "duration_tag", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "other_filters_tag", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"klook-attractions-suggest":                       operationDefinition{Method: "GET", Path: "/klook/attractions/suggest", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"klook-categories":                                operationDefinition{Method: "GET", Path: "/klook/categories", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"klook-cities":                                    operationDefinition{Method: "GET", Path: "/klook/cities", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"city", "country"}}, parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"klook-destinations":                              operationDefinition{Method: "GET", Path: "/klook/destinations", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"klook-hot":                                       operationDefinition{Method: "GET", Path: "/klook/hot", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"klook-interests":                                 operationDefinition{Method: "GET", Path: "/klook/interests", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122589,6 +123080,8 @@ var operations = map[string]operationDefinition{
 	"modrinth-check-project":                          operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/check", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-dependencies":                           operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/dependencies", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-project-disclosures":                    operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/disclosures", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-project-members":                        operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/members", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-project-organization":                   operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/organization", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-project-versions":                       operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/version", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "loaders", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_versions", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "featured", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "include_changelog", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-project-version":                        operationDefinition{Method: "GET", Path: "/modrinth/project/{id}/version/{number}", PathParams: []string{"id", "number"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-projects":                               operationDefinition{Method: "GET", Path: "/modrinth/projects", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122597,7 +123090,13 @@ var operations = map[string]operationDefinition{
 	"modrinth-statistics":                             operationDefinition{Method: "GET", Path: "/modrinth/statistics", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-license":                                operationDefinition{Method: "GET", Path: "/modrinth/tag/license/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-tags":                                   operationDefinition{Method: "GET", Path: "/modrinth/tag/{type}", PathParams: []string{"type"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-team-members":                           operationDefinition{Method: "GET", Path: "/modrinth/team/{id}/members", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-teams":                                  operationDefinition{Method: "GET", Path: "/modrinth/teams", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-forge-updates":                          operationDefinition{Method: "GET", Path: "/modrinth/updates/{id}/forge_updates.json", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "neoforge", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"include", "only"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-user":                                   operationDefinition{Method: "GET", Path: "/modrinth/user/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-user-collections":                       operationDefinition{Method: "GET", Path: "/modrinth/user/{id}/collections", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-user-projects":                          operationDefinition{Method: "GET", Path: "/modrinth/user/{id}/projects", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"modrinth-users":                                  operationDefinition{Method: "GET", Path: "/modrinth/users", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-search-v3":                              operationDefinition{Method: "GET", Path: "/modrinth/v3/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "index", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevance", "downloads", "follows", "newest", "updated", "date_created", "date_modified", "minecraft_java_server.verified_plays_2w", "minecraft_java_server.ping.data.players_online"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "new_filters", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "facets", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "filters", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "version", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"modrinth-search-v3-body":                         operationDefinition{Method: "POST", Path: "/modrinth/v3/search", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "body", BodyRequired: true, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"modrinth-search-v3-options":                      operationDefinition{Method: "GET", Path: "/modrinth/v3/search/options", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -132802,6 +133301,64 @@ func (s *Bo3Service) ValorantLeaderboardTyped(ctx context.Context, params Bo3Val
 }
 
 type BoardGameGeekService struct{ client *Client }
+
+func (s *BoardGameGeekService) BoardgamegeekBlog(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "boardgamegeek-blog", params, opts...)
+}
+
+type BoardGameGeekBoardgamegeekBlogParams struct {
+	Id string `crawlora:"id"`
+}
+
+type BoardGameGeekBoardgamegeekBlogResponse = any
+
+func (s *BoardGameGeekService) BoardgamegeekBlogTyped(ctx context.Context, params BoardGameGeekBoardgamegeekBlogParams, opts ...RequestOption) (BoardGameGeekBoardgamegeekBlogResponse, error) {
+	return requestTyped[BoardGameGeekBoardgamegeekBlogResponse](s.client, ctx, "boardgamegeek-blog", paramsFromStruct(params), opts...)
+}
+
+func (s *BoardGameGeekService) BoardgamegeekBlogpost(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "boardgamegeek-blogpost", params, opts...)
+}
+
+type BoardGameGeekBoardgamegeekBlogpostParams struct {
+	Id string `crawlora:"id"`
+}
+
+type BoardGameGeekBoardgamegeekBlogpostResponse = any
+
+func (s *BoardGameGeekService) BoardgamegeekBlogpostTyped(ctx context.Context, params BoardGameGeekBoardgamegeekBlogpostParams, opts ...RequestOption) (BoardGameGeekBoardgamegeekBlogpostResponse, error) {
+	return requestTyped[BoardGameGeekBoardgamegeekBlogpostResponse](s.client, ctx, "boardgamegeek-blogpost", paramsFromStruct(params), opts...)
+}
+
+func (s *BoardGameGeekService) BoardgamegeekBlogposts(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "boardgamegeek-blogposts", params, opts...)
+}
+
+type BoardGameGeekBoardgamegeekBlogpostsParams struct {
+	Sort      *string `crawlora:"sort,omitempty"`
+	Bloggerid *int    `crawlora:"bloggerid,omitempty"`
+}
+
+type BoardGameGeekBoardgamegeekBlogpostsResponse = any
+
+func (s *BoardGameGeekService) BoardgamegeekBlogpostsTyped(ctx context.Context, params BoardGameGeekBoardgamegeekBlogpostsParams, opts ...RequestOption) (BoardGameGeekBoardgamegeekBlogpostsResponse, error) {
+	return requestTyped[BoardGameGeekBoardgamegeekBlogpostsResponse](s.client, ctx, "boardgamegeek-blogposts", paramsFromStruct(params), opts...)
+}
+
+func (s *BoardGameGeekService) BoardgamegeekBlogs(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "boardgamegeek-blogs", params, opts...)
+}
+
+type BoardGameGeekBoardgamegeekBlogsParams struct {
+	Sort   *string `crawlora:"sort,omitempty"`
+	Pageid *int    `crawlora:"pageid,omitempty"`
+}
+
+type BoardGameGeekBoardgamegeekBlogsResponse = any
+
+func (s *BoardGameGeekService) BoardgamegeekBlogsTyped(ctx context.Context, params BoardGameGeekBoardgamegeekBlogsParams, opts ...RequestOption) (BoardGameGeekBoardgamegeekBlogsResponse, error) {
+	return requestTyped[BoardGameGeekBoardgamegeekBlogsResponse](s.client, ctx, "boardgamegeek-blogs", paramsFromStruct(params), opts...)
+}
 
 func (s *BoardGameGeekService) BoardgamegeekCardsets(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "boardgamegeek-cardsets", params, opts...)
@@ -147483,9 +148040,8 @@ func (s *EpicGamesStoreService) EpicgamesFreePromotions(ctx context.Context, par
 }
 
 type EpicGamesStoreEpicgamesFreePromotionsParams struct {
-	Locale         *string `crawlora:"locale,omitempty"`
-	Country        *string `crawlora:"country,omitempty"`
-	AllowCountries *string `crawlora:"allowCountries,omitempty"`
+	Locale  *string `crawlora:"locale,omitempty"`
+	Country *string `crawlora:"country,omitempty"`
 }
 
 type EpicGamesStoreEpicgamesFreePromotionsResponse = ModelEpicgamesFreePromotionsResponseDoc
@@ -154993,6 +155549,67 @@ func (s *FutGgService) FutggFc27CatalogTyped(ctx context.Context, params FutGgFu
 	return requestTyped[FutGgFutggFc27CatalogResponse](s.client, ctx, "futgg-fc27-catalog", paramsFromStruct(params), opts...)
 }
 
+func (s *FutGgService) FutggFc27CheapestByRating(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "futgg-fc27-cheapest-by-rating", params, opts...)
+}
+
+type FutGgFutggFc27CheapestByRatingParams struct {
+	Platform               *string `crawlora:"platform,omitempty"`
+	NationId               *int    `crawlora:"nation_id,omitempty"`
+	LeagueId               *int    `crawlora:"league_id,omitempty"`
+	ClubId                 *int    `crawlora:"club_id,omitempty"`
+	RarityId               *int    `crawlora:"rarity_id,omitempty"`
+	RaritySquadId          []int   `crawlora:"rarity_squad_id"`
+	ExcludedRaritySquadId  []int   `crawlora:"excluded_rarity_squad_id"`
+	Positions              []int   `crawlora:"positions"`
+	Foot                   []int   `crawlora:"foot"`
+	Gender                 []int   `crawlora:"gender"`
+	BodyTypes              []int   `crawlora:"body_types"`
+	AccelerateTypes        []int   `crawlora:"accelerate_types"`
+	Name                   *string `crawlora:"name,omitempty"`
+	SkillMoves             []int   `crawlora:"skill_moves"`
+	WeakFoot               []int   `crawlora:"weak_foot"`
+	HolographicType        []int   `crawlora:"holographic_type"`
+	ShowHolographics       *string `crawlora:"show_holographics,omitempty"`
+	OverallGte             *int    `crawlora:"overall__gte,omitempty"`
+	OverallLte             *int    `crawlora:"overall__lte,omitempty"`
+	GradingScoreGte        *int    `crawlora:"grading_score__gte,omitempty"`
+	GradingScoreLte        *int    `crawlora:"grading_score__lte,omitempty"`
+	PriceGte               *int    `crawlora:"price__gte,omitempty"`
+	PriceLte               *int    `crawlora:"price__lte,omitempty"`
+	NumberOfPositionsGte   *int    `crawlora:"number_of_positions__gte,omitempty"`
+	NumberOfPositionsLte   *int    `crawlora:"number_of_positions__lte,omitempty"`
+	PlaystylesCountGte     *int    `crawlora:"playstyles_count__gte,omitempty"`
+	PlaystylesCountLte     *int    `crawlora:"playstyles_count__lte,omitempty"`
+	PlaystylesPlusCountGte *int    `crawlora:"playstyles_plus_count__gte,omitempty"`
+	PlaystylesPlusCountLte *int    `crawlora:"playstyles_plus_count__lte,omitempty"`
+	RolePlusCountGte       *int    `crawlora:"role_plus_count__gte,omitempty"`
+	RolePlusCountLte       *int    `crawlora:"role_plus_count__lte,omitempty"`
+	RolePlusPlusCountGte   *int    `crawlora:"role_plus_plus_count__gte,omitempty"`
+	RolePlusPlusCountLte   *int    `crawlora:"role_plus_plus_count__lte,omitempty"`
+	PcPriceGte             *int    `crawlora:"pc_price__gte,omitempty"`
+	PcPriceLte             *int    `crawlora:"pc_price__lte,omitempty"`
+}
+
+type FutGgFutggFc27CheapestByRatingResponse = ModelFutggResponseDoc
+
+func (s *FutGgService) FutggFc27CheapestByRatingTyped(ctx context.Context, params FutGgFutggFc27CheapestByRatingParams, opts ...RequestOption) (FutGgFutggFc27CheapestByRatingResponse, error) {
+	return requestTyped[FutGgFutggFc27CheapestByRatingResponse](s.client, ctx, "futgg-fc27-cheapest-by-rating", paramsFromStruct(params), opts...)
+}
+
+func (s *FutGgService) FutggFc27CheapestPricePerRating(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "futgg-fc27-cheapest-price-per-rating", params, opts...)
+}
+
+type FutGgFutggFc27CheapestPricePerRatingParams struct {
+}
+
+type FutGgFutggFc27CheapestPricePerRatingResponse = ModelFutggResponseDoc
+
+func (s *FutGgService) FutggFc27CheapestPricePerRatingTyped(ctx context.Context, params FutGgFutggFc27CheapestPricePerRatingParams, opts ...RequestOption) (FutGgFutggFc27CheapestPricePerRatingResponse, error) {
+	return requestTyped[FutGgFutggFc27CheapestPricePerRatingResponse](s.client, ctx, "futgg-fc27-cheapest-price-per-rating", paramsFromStruct(params), opts...)
+}
+
 func (s *FutGgService) FutggFc27ChemistryStyleRoles(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "futgg-fc27-chemistry-style-roles", params, opts...)
 }
@@ -155335,6 +155952,33 @@ type FutGgFutggFc27PricesResponse = ModelFutggResponseDoc
 
 func (s *FutGgService) FutggFc27PricesTyped(ctx context.Context, params FutGgFutggFc27PricesParams, opts ...RequestOption) (FutGgFutggFc27PricesResponse, error) {
 	return requestTyped[FutGgFutggFc27PricesResponse](s.client, ctx, "futgg-fc27-prices", paramsFromStruct(params), opts...)
+}
+
+func (s *FutGgService) FutggFc27RecentChanges(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "futgg-fc27-recent-changes", params, opts...)
+}
+
+type FutGgFutggFc27RecentChangesParams struct {
+	Page *int `crawlora:"page,omitempty"`
+}
+
+type FutGgFutggFc27RecentChangesResponse = ModelFutggResponseDoc
+
+func (s *FutGgService) FutggFc27RecentChangesTyped(ctx context.Context, params FutGgFutggFc27RecentChangesParams, opts ...RequestOption) (FutGgFutggFc27RecentChangesResponse, error) {
+	return requestTyped[FutGgFutggFc27RecentChangesResponse](s.client, ctx, "futgg-fc27-recent-changes", paramsFromStruct(params), opts...)
+}
+
+func (s *FutGgService) FutggFc27Rush(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "futgg-fc27-rush", params, opts...)
+}
+
+type FutGgFutggFc27RushParams struct {
+}
+
+type FutGgFutggFc27RushResponse = ModelFutggResponseDoc
+
+func (s *FutGgService) FutggFc27RushTyped(ctx context.Context, params FutGgFutggFc27RushParams, opts ...RequestOption) (FutGgFutggFc27RushResponse, error) {
+	return requestTyped[FutGgFutggFc27RushResponse](s.client, ctx, "futgg-fc27-rush", paramsFromStruct(params), opts...)
 }
 
 func (s *FutGgService) FutggFc27SbcCategories(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166534,6 +167178,23 @@ func (s *KlookService) CategoriesTyped(ctx context.Context, params KlookCategori
 	return requestTyped[KlookCategoriesResponse](s.client, ctx, "klook-categories", paramsFromStruct(params), opts...)
 }
 
+func (s *KlookService) Cities(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "klook-cities", params, opts...)
+}
+
+type KlookCitiesParams struct {
+	Scope   *string `crawlora:"scope,omitempty"`
+	Query   *string `crawlora:"query,omitempty"`
+	Page    *int    `crawlora:"page,omitempty"`
+	PerPage *int    `crawlora:"per_page,omitempty"`
+}
+
+type KlookCitiesResponse = ModelKlookPlacesResponse
+
+func (s *KlookService) CitiesTyped(ctx context.Context, params KlookCitiesParams, opts ...RequestOption) (KlookCitiesResponse, error) {
+	return requestTyped[KlookCitiesResponse](s.client, ctx, "klook-cities", paramsFromStruct(params), opts...)
+}
+
 func (s *KlookService) Destinations(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "klook-destinations", params, opts...)
 }
@@ -174334,6 +174995,34 @@ func (s *ModrinthService) ProjectDisclosuresTyped(ctx context.Context, params Mo
 	return requestTyped[ModrinthProjectDisclosuresResponse](s.client, ctx, "modrinth-project-disclosures", paramsFromStruct(params), opts...)
 }
 
+func (s *ModrinthService) ProjectMembers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-project-members", params, opts...)
+}
+
+type ModrinthProjectMembersParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ModrinthProjectMembersResponse = ModelModrinthArrayResponseDoc
+
+func (s *ModrinthService) ProjectMembersTyped(ctx context.Context, params ModrinthProjectMembersParams, opts ...RequestOption) (ModrinthProjectMembersResponse, error) {
+	return requestTyped[ModrinthProjectMembersResponse](s.client, ctx, "modrinth-project-members", paramsFromStruct(params), opts...)
+}
+
+func (s *ModrinthService) ProjectOrganization(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-project-organization", params, opts...)
+}
+
+type ModrinthProjectOrganizationParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ModrinthProjectOrganizationResponse = ModelModrinthObjectResponseDoc
+
+func (s *ModrinthService) ProjectOrganizationTyped(ctx context.Context, params ModrinthProjectOrganizationParams, opts ...RequestOption) (ModrinthProjectOrganizationResponse, error) {
+	return requestTyped[ModrinthProjectOrganizationResponse](s.client, ctx, "modrinth-project-organization", paramsFromStruct(params), opts...)
+}
+
 func (s *ModrinthService) ProjectVersions(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "modrinth-project-versions", params, opts...)
 }
@@ -174454,6 +175143,34 @@ func (s *ModrinthService) TagsTyped(ctx context.Context, params ModrinthTagsPara
 	return requestTyped[ModrinthTagsResponse](s.client, ctx, "modrinth-tags", paramsFromStruct(params), opts...)
 }
 
+func (s *ModrinthService) TeamMembers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-team-members", params, opts...)
+}
+
+type ModrinthTeamMembersParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ModrinthTeamMembersResponse = ModelModrinthArrayResponseDoc
+
+func (s *ModrinthService) TeamMembersTyped(ctx context.Context, params ModrinthTeamMembersParams, opts ...RequestOption) (ModrinthTeamMembersResponse, error) {
+	return requestTyped[ModrinthTeamMembersResponse](s.client, ctx, "modrinth-team-members", paramsFromStruct(params), opts...)
+}
+
+func (s *ModrinthService) Teams(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-teams", params, opts...)
+}
+
+type ModrinthTeamsParams struct {
+	Ids string `crawlora:"ids"`
+}
+
+type ModrinthTeamsResponse = ModelModrinthArrayResponseDoc
+
+func (s *ModrinthService) TeamsTyped(ctx context.Context, params ModrinthTeamsParams, opts ...RequestOption) (ModrinthTeamsResponse, error) {
+	return requestTyped[ModrinthTeamsResponse](s.client, ctx, "modrinth-teams", paramsFromStruct(params), opts...)
+}
+
 func (s *ModrinthService) ForgeUpdates(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "modrinth-forge-updates", params, opts...)
 }
@@ -174467,6 +175184,62 @@ type ModrinthForgeUpdatesResponse = ModelModrinthObjectResponseDoc
 
 func (s *ModrinthService) ForgeUpdatesTyped(ctx context.Context, params ModrinthForgeUpdatesParams, opts ...RequestOption) (ModrinthForgeUpdatesResponse, error) {
 	return requestTyped[ModrinthForgeUpdatesResponse](s.client, ctx, "modrinth-forge-updates", paramsFromStruct(params), opts...)
+}
+
+func (s *ModrinthService) User(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-user", params, opts...)
+}
+
+type ModrinthUserParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ModrinthUserResponse = ModelModrinthObjectResponseDoc
+
+func (s *ModrinthService) UserTyped(ctx context.Context, params ModrinthUserParams, opts ...RequestOption) (ModrinthUserResponse, error) {
+	return requestTyped[ModrinthUserResponse](s.client, ctx, "modrinth-user", paramsFromStruct(params), opts...)
+}
+
+func (s *ModrinthService) UserCollections(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-user-collections", params, opts...)
+}
+
+type ModrinthUserCollectionsParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ModrinthUserCollectionsResponse = ModelModrinthArrayResponseDoc
+
+func (s *ModrinthService) UserCollectionsTyped(ctx context.Context, params ModrinthUserCollectionsParams, opts ...RequestOption) (ModrinthUserCollectionsResponse, error) {
+	return requestTyped[ModrinthUserCollectionsResponse](s.client, ctx, "modrinth-user-collections", paramsFromStruct(params), opts...)
+}
+
+func (s *ModrinthService) UserProjects(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-user-projects", params, opts...)
+}
+
+type ModrinthUserProjectsParams struct {
+	Id string `crawlora:"id"`
+}
+
+type ModrinthUserProjectsResponse = ModelModrinthArrayResponseDoc
+
+func (s *ModrinthService) UserProjectsTyped(ctx context.Context, params ModrinthUserProjectsParams, opts ...RequestOption) (ModrinthUserProjectsResponse, error) {
+	return requestTyped[ModrinthUserProjectsResponse](s.client, ctx, "modrinth-user-projects", paramsFromStruct(params), opts...)
+}
+
+func (s *ModrinthService) Users(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "modrinth-users", params, opts...)
+}
+
+type ModrinthUsersParams struct {
+	Ids string `crawlora:"ids"`
+}
+
+type ModrinthUsersResponse = ModelModrinthArrayResponseDoc
+
+func (s *ModrinthService) UsersTyped(ctx context.Context, params ModrinthUsersParams, opts ...RequestOption) (ModrinthUsersResponse, error) {
+	return requestTyped[ModrinthUsersResponse](s.client, ctx, "modrinth-users", paramsFromStruct(params), opts...)
 }
 
 func (s *ModrinthService) SearchV3(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
