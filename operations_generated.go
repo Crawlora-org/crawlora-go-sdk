@@ -10389,6 +10389,7 @@ type ModelBooksyBusinessDetail struct {
 	BookingMode           string                        `json:"booking_mode,omitempty"`
 	BookingPolicy         string                        `json:"booking_policy,omitempty"`
 	Categories            []ModelBooksyBusinessCategory `json:"categories,omitempty"`
+	ContactName           string                        `json:"contact_name,omitempty"`
 	CreditCards           string                        `json:"credit_cards,omitempty"`
 	Description           string                        `json:"description,omitempty"`
 	FacebookLink          string                        `json:"facebook_link,omitempty"`
@@ -10418,6 +10419,8 @@ type ModelBooksyBusinessDetail struct {
 	Score                 float64                       `json:"score,omitempty"`
 	ServiceCategories     []ModelBooksyServiceCategory  `json:"service_categories,omitempty"`
 	Slug                  string                        `json:"slug,omitempty"`
+	Staff                 map[string]any                `json:"staff,omitempty"`
+	Staffers              map[string]any                `json:"staffers,omitempty"`
 	Subdomain             string                        `json:"subdomain,omitempty"`
 	ThumbnailPhoto        string                        `json:"thumbnail_photo,omitempty"`
 	TopServices           []ModelBooksyBusinessService  `json:"top_services,omitempty"`
@@ -10504,6 +10507,7 @@ type ModelBooksyBusinessSummary struct {
 	AcceptBooksyGiftCards bool                        `json:"accept_booksy_gift_cards,omitempty"`
 	AcceptBooksyPay       bool                        `json:"accept_booksy_pay,omitempty"`
 	BestOfBooksyBadge     string                      `json:"best_of_booksy_badge,omitempty"`
+	ContactName           string                      `json:"contact_name,omitempty"`
 	CoverImage            string                      `json:"cover_image,omitempty"`
 	Distance              float64                     `json:"distance,omitempty"`
 	HasOnlineServices     bool                        `json:"has_online_services,omitempty"`
@@ -10521,6 +10525,8 @@ type ModelBooksyBusinessSummary struct {
 	ReviewsRank           float64                     `json:"reviews_rank,omitempty"`
 	ReviewsStars          int                         `json:"reviews_stars,omitempty"`
 	Score                 float64                     `json:"score,omitempty"`
+	Staff                 map[string]any              `json:"staff,omitempty"`
+	Staffers              map[string]any              `json:"staffers,omitempty"`
 }
 
 type ModelBooksyBusinessesResponse struct {
@@ -34520,20 +34526,21 @@ type ModelFeverCitiesResponse struct {
 }
 
 type ModelFeverCity struct {
-	CityCode           string  `json:"city_code,omitempty"`
-	CityId             int     `json:"city_id,omitempty"`
-	CityName           string  `json:"city_name,omitempty"`
-	CountryCode        string  `json:"country_code,omitempty"`
-	CountryName        string  `json:"country_name,omitempty"`
-	Hidden             bool    `json:"hidden,omitempty"`
-	IsTopCity          bool    `json:"is_top_city,omitempty"`
-	Language           string  `json:"language,omitempty"`
-	Latitude           float64 `json:"latitude,omitempty"`
-	Longitude          float64 `json:"longitude,omitempty"`
-	RegionAbbreviation string  `json:"region_abbreviation,omitempty"`
-	Slug               string  `json:"slug,omitempty"`
-	SlugLanguage       string  `json:"slug_language,omitempty"`
-	ThumbnailUrl       string  `json:"thumbnail_url,omitempty"`
+	CityCode           string         `json:"city_code,omitempty"`
+	CityId             int            `json:"city_id,omitempty"`
+	CityName           string         `json:"city_name,omitempty"`
+	CountryCode        string         `json:"country_code,omitempty"`
+	CountryName        string         `json:"country_name,omitempty"`
+	Hidden             bool           `json:"hidden,omitempty"`
+	IsTopCity          bool           `json:"is_top_city,omitempty"`
+	Language           string         `json:"language,omitempty"`
+	Latitude           float64        `json:"latitude,omitempty"`
+	LocationId         map[string]any `json:"location_id,omitempty"`
+	Longitude          float64        `json:"longitude,omitempty"`
+	RegionAbbreviation string         `json:"region_abbreviation,omitempty"`
+	Slug               string         `json:"slug,omitempty"`
+	SlugLanguage       string         `json:"slug_language,omitempty"`
+	ThumbnailUrl       string         `json:"thumbnail_url,omitempty"`
 }
 
 type ModelFeverCityGroup struct {
@@ -34566,11 +34573,13 @@ type ModelFeverFeedRow struct {
 }
 
 type ModelFeverFilterValue struct {
-	CategoryUrl      string `json:"category_url,omitempty"`
-	DisallowIndexing bool   `json:"disallow_indexing,omitempty"`
-	Id               string `json:"id,omitempty"`
-	Slug             string `json:"slug,omitempty"`
-	Title            string `json:"title,omitempty"`
+	CategoryUrl      string         `json:"category_url,omitempty"`
+	DisallowIndexing bool           `json:"disallow_indexing,omitempty"`
+	Id               string         `json:"id,omitempty"`
+	Photo            string         `json:"photo,omitempty"`
+	RelatedFilter    map[string]any `json:"related_filter,omitempty"`
+	Slug             string         `json:"slug,omitempty"`
+	Title            string         `json:"title,omitempty"`
 }
 
 type ModelFeverFiltersResponse struct {
@@ -34628,26 +34637,51 @@ type ModelFeverPlanPlacesResponse struct {
 }
 
 type ModelFeverPlanResponse struct {
-	Categories             []string            `json:"categories,omitempty"`
-	CityCode               string              `json:"city_code,omitempty"`
-	CitySlug               string              `json:"city_slug,omitempty"`
-	Description            string              `json:"description,omitempty"`
-	FirstActiveSessionDate string              `json:"first_active_session_date,omitempty"`
-	FirstSessionDate       string              `json:"first_session_date,omitempty"`
-	Gallery                []string            `json:"gallery,omitempty"`
-	HasMultipleSessions    bool                `json:"has_multiple_sessions,omitempty"`
-	Id                     int                 `json:"id,omitempty"`
-	IsTimeless             bool                `json:"is_timeless,omitempty"`
-	LastActiveSessionDate  string              `json:"last_active_session_date,omitempty"`
-	LastSessionDate        string              `json:"last_session_date,omitempty"`
-	Name                   string              `json:"name,omitempty"`
-	Places                 []ModelFeverVenue   `json:"places,omitempty"`
-	Price                  ModelFeverPriceInfo `json:"price,omitempty"`
-	Rating                 float64             `json:"rating,omitempty"`
-	RatingCount            int                 `json:"rating_count,omitempty"`
-	TranslationLanguages   []string            `json:"translation_languages,omitempty"`
-	Type                   string              `json:"type,omitempty"`
-	Url                    string              `json:"url,omitempty"`
+	AvailableLocales        []string            `json:"available_locales,omitempty"`
+	BaseLocale              string              `json:"base_locale,omitempty"`
+	CancellationPolicy      map[string]any      `json:"cancellation_policy,omitempty"`
+	Categories              []string            `json:"categories,omitempty"`
+	Category                string              `json:"category,omitempty"`
+	CityAvailableLocales    []string            `json:"city_available_locales,omitempty"`
+	CityCode                string              `json:"city_code,omitempty"`
+	CityCountryIsoCode      string              `json:"city_country_iso_code,omitempty"`
+	CitySlug                string              `json:"city_slug,omitempty"`
+	CitySlugLang            string              `json:"city_slug_lang,omitempty"`
+	CityStandardId          int                 `json:"city_standard_id,omitempty"`
+	CustomLabels            map[string]any      `json:"custom_labels,omitempty"`
+	Description             string              `json:"description,omitempty"`
+	ExchangePolicy          map[string]any      `json:"exchange_policy,omitempty"`
+	FirstActiveSessionDate  string              `json:"first_active_session_date,omitempty"`
+	FirstSessionDate        string              `json:"first_session_date,omitempty"`
+	Gallery                 []string            `json:"gallery,omitempty"`
+	GalleryLayout           string              `json:"gallery_layout,omitempty"`
+	HasMultipleSessions     bool                `json:"has_multiple_sessions,omitempty"`
+	HasSeasons              bool                `json:"has_seasons,omitempty"`
+	Id                      int                 `json:"id,omitempty"`
+	Immersive               map[string]any      `json:"immersive,omitempty"`
+	ImmersiveUrl            string              `json:"immersive_url,omitempty"`
+	IsTimeless              bool                `json:"is_timeless,omitempty"`
+	IsUrgent                bool                `json:"is_urgent,omitempty"`
+	LastActiveSessionDate   string              `json:"last_active_session_date,omitempty"`
+	LastSessionDate         string              `json:"last_session_date,omitempty"`
+	LinkOutInfo             map[string]any      `json:"link_out_info,omitempty"`
+	LogoUrl                 string              `json:"logo_url,omitempty"`
+	MediaGallery            map[string]any      `json:"media_gallery,omitempty"`
+	Meta                    map[string]any      `json:"meta,omitempty"`
+	Name                    string              `json:"name,omitempty"`
+	Places                  []ModelFeverVenue   `json:"places,omitempty"`
+	PlanMetadata            map[string]any      `json:"plan_metadata,omitempty"`
+	PresentationSettings    map[string]any      `json:"presentation_settings,omitempty"`
+	Price                   ModelFeverPriceInfo `json:"price,omitempty"`
+	Rating                  float64             `json:"rating,omitempty"`
+	RatingCount             int                 `json:"rating_count,omitempty"`
+	SeasonPassPlanId        int                 `json:"season_pass_plan_id,omitempty"`
+	TaxonomyTermIds         []int               `json:"taxonomy_term_ids,omitempty"`
+	TimelessValidityMessage string              `json:"timeless_validity_message,omitempty"`
+	TranslationLanguages    []string            `json:"translation_languages,omitempty"`
+	Type                    string              `json:"type,omitempty"`
+	Url                     string              `json:"url,omitempty"`
+	YoutubeId               string              `json:"youtube_id,omitempty"`
 }
 
 type ModelFeverPlanSimilarResponse struct {
@@ -34675,10 +34709,13 @@ type ModelFeverPlansResponse struct {
 }
 
 type ModelFeverPriceInfo struct {
-	Amount    float64 `json:"amount,omitempty"`
-	Currency  string  `json:"currency,omitempty"`
-	MaxAmount float64 `json:"max_amount,omitempty"`
-	Type      string  `json:"type,omitempty"`
+	Amount                float64 `json:"amount,omitempty"`
+	Currency              string  `json:"currency,omitempty"`
+	Hidden                bool    `json:"hidden,omitempty"`
+	MaxAmount             float64 `json:"max_amount,omitempty"`
+	StrikethroughAmount   float64 `json:"strikethrough_amount,omitempty"`
+	StrikethroughDiscount float64 `json:"strikethrough_discount,omitempty"`
+	Type                  string  `json:"type,omitempty"`
 }
 
 type ModelFeverSimilarPlan struct {
@@ -34722,11 +34759,18 @@ type ModelFeverTopCitiesResponse struct {
 }
 
 type ModelFeverVenue struct {
-	Address   string  `json:"address,omitempty"`
-	Latitude  float64 `json:"latitude,omitempty"`
-	Longitude float64 `json:"longitude,omitempty"`
-	Name      string  `json:"name,omitempty"`
-	Slug      string  `json:"slug,omitempty"`
+	Address          string         `json:"address,omitempty"`
+	DisplayedVenueId int            `json:"displayed_venue_id,omitempty"`
+	HasPlacePage     bool           `json:"has_place_page,omitempty"`
+	Id               int            `json:"id,omitempty"`
+	IsHidden         bool           `json:"is_hidden,omitempty"`
+	Latitude         float64        `json:"latitude,omitempty"`
+	Locale           string         `json:"locale,omitempty"`
+	Longitude        float64        `json:"longitude,omitempty"`
+	MetroStations    map[string]any `json:"metro_stations,omitempty"`
+	Name             string         `json:"name,omitempty"`
+	SignedMapUrl     string         `json:"signed_map_url,omitempty"`
+	Slug             string         `json:"slug,omitempty"`
 }
 
 type ModelFeverCitiesResponseDoc struct {
@@ -39122,31 +39166,89 @@ type ModelFreemalaysiatodaySectionsResponseDoc struct {
 	Msg  string                                 `json:"msg,omitempty"`
 }
 
+type ModelFreshaLandingBreadcrumb struct {
+	Name string `json:"name,omitempty"`
+	Url  string `json:"url,omitempty"`
+}
+
+type ModelFreshaLandingLink struct {
+	BusinessType  string `json:"business_type,omitempty"`
+	City          string `json:"city,omitempty"`
+	Country       string `json:"country,omitempty"`
+	District      string `json:"district,omitempty"`
+	TreatmentType string `json:"treatment_type,omitempty"`
+	Url           string `json:"url,omitempty"`
+}
+
+type ModelFreshaLandingPage struct {
+	BusinessType  string `json:"business_type,omitempty"`
+	City          string `json:"city,omitempty"`
+	Country       string `json:"country,omitempty"`
+	LastModified  string `json:"last_modified,omitempty"`
+	TreatmentType string `json:"treatment_type,omitempty"`
+	Url           string `json:"url,omitempty"`
+}
+
+type ModelFreshaLandingPagesResponse struct {
+	Count    int                      `json:"count,omitempty"`
+	Country  string                   `json:"country,omitempty"`
+	Kind     string                   `json:"kind,omitempty"`
+	Limit    int                      `json:"limit,omitempty"`
+	Offset   int                      `json:"offset,omitempty"`
+	Pages    []ModelFreshaLandingPage `json:"pages,omitempty"`
+	Sitemaps []string                 `json:"sitemaps,omitempty"`
+	Total    int                      `json:"total,omitempty"`
+}
+
+type ModelFreshaLandingProfessional struct {
+	ImageUrl string `json:"image_url,omitempty"`
+	JobTitle string `json:"job_title,omitempty"`
+	Name     string `json:"name,omitempty"`
+	Url      string `json:"url,omitempty"`
+}
+
+type ModelFreshaLandingReview struct {
+	AuthorName    string  `json:"author_name,omitempty"`
+	Body          string  `json:"body,omitempty"`
+	DatePublished string  `json:"date_published,omitempty"`
+	Rating        float64 `json:"rating,omitempty"`
+}
+
 type ModelFreshaLandingVenue struct {
-	BusinessTypes []string `json:"business_types,omitempty"`
-	City          string   `json:"city,omitempty"`
-	CountryCode   string   `json:"country_code,omitempty"`
-	ImageUrl      string   `json:"image_url,omitempty"`
-	Latitude      float64  `json:"latitude,omitempty"`
-	Longitude     float64  `json:"longitude,omitempty"`
-	Name          string   `json:"name,omitempty"`
-	PostalCode    string   `json:"postal_code,omitempty"`
-	PriceRange    string   `json:"price_range,omitempty"`
-	Rating        float64  `json:"rating,omitempty"`
-	Region        string   `json:"region,omitempty"`
-	ReviewsCount  int      `json:"reviews_count,omitempty"`
-	Street        string   `json:"street,omitempty"`
-	Url           string   `json:"url,omitempty"`
+	BusinessTypes []string                   `json:"business_types,omitempty"`
+	City          string                     `json:"city,omitempty"`
+	CountryCode   string                     `json:"country_code,omitempty"`
+	ImageUrl      string                     `json:"image_url,omitempty"`
+	Latitude      float64                    `json:"latitude,omitempty"`
+	Longitude     float64                    `json:"longitude,omitempty"`
+	Name          string                     `json:"name,omitempty"`
+	PostalCode    string                     `json:"postal_code,omitempty"`
+	PriceRange    string                     `json:"price_range,omitempty"`
+	Rating        float64                    `json:"rating,omitempty"`
+	Region        string                     `json:"region,omitempty"`
+	Reviews       []ModelFreshaLandingReview `json:"reviews,omitempty"`
+	ReviewsCount  int                        `json:"reviews_count,omitempty"`
+	SameAs        []string                   `json:"same_as,omitempty"`
+	Street        string                     `json:"street,omitempty"`
+	Url           string                     `json:"url,omitempty"`
 }
 
 type ModelFreshaLandingVenuesResponse struct {
-	BusinessType  string                    `json:"business_type,omitempty"`
-	City          string                    `json:"city,omitempty"`
-	Count         int                       `json:"count,omitempty"`
-	DeclaredCount int                       `json:"declared_count,omitempty"`
-	TreatmentType string                    `json:"treatment_type,omitempty"`
-	Url           string                    `json:"url,omitempty"`
-	Venues        []ModelFreshaLandingVenue `json:"venues,omitempty"`
+	Breadcrumbs           []ModelFreshaLandingBreadcrumb   `json:"breadcrumbs,omitempty"`
+	BusinessType          string                           `json:"business_type,omitempty"`
+	City                  string                           `json:"city,omitempty"`
+	Count                 int                              `json:"count,omitempty"`
+	Country               string                           `json:"country,omitempty"`
+	DateModified          string                           `json:"date_modified,omitempty"`
+	DeclaredCount         int                              `json:"declared_count,omitempty"`
+	DeclaredProfessionals int                              `json:"declared_professionals,omitempty"`
+	District              string                           `json:"district,omitempty"`
+	Headline              string                           `json:"headline,omitempty"`
+	Professionals         []ModelFreshaLandingProfessional `json:"professionals,omitempty"`
+	RelatedPages          []ModelFreshaLandingLink         `json:"related_pages,omitempty"`
+	TreatmentType         string                           `json:"treatment_type,omitempty"`
+	Url                   string                           `json:"url,omitempty"`
+	Venues                []ModelFreshaLandingVenue        `json:"venues,omitempty"`
 }
 
 type ModelFreshaReviewAuthor struct {
@@ -39438,6 +39540,12 @@ type ModelFreshaWorkingHoursStatus struct {
 	Details string `json:"details,omitempty"`
 	Name    string `json:"name,omitempty"`
 	State   string `json:"state,omitempty"`
+}
+
+type ModelFreshaLandingPagesResponseDoc struct {
+	Code int                             `json:"code,omitempty"`
+	Data ModelFreshaLandingPagesResponse `json:"data,omitempty"`
+	Msg  string                          `json:"msg,omitempty"`
 }
 
 type ModelFreshaLandingVenuesResponseDoc struct {
@@ -47430,10 +47538,14 @@ type ModelHltvEvent struct {
 	EndDate   string             `json:"end_date,omitempty"`
 	Id        int                `json:"id,omitempty"`
 	Location  string             `json:"location,omitempty"`
+	LogoUrl   string             `json:"logo_url,omitempty"`
+	Month     string             `json:"month,omitempty"`
 	Name      string             `json:"name,omitempty"`
+	Place     string             `json:"place,omitempty"`
 	PrizePool string             `json:"prize_pool,omitempty"`
 	StartDate string             `json:"start_date,omitempty"`
 	Status    string             `json:"status,omitempty"`
+	TeamCount int                `json:"team_count,omitempty"`
 	Teams     []ModelHltvTeamRef `json:"teams,omitempty"`
 	Type      string             `json:"type,omitempty"`
 	Url       string             `json:"url,omitempty"`
@@ -47471,6 +47583,15 @@ type ModelHltvEventTeam struct {
 	Name      string `json:"name,omitempty"`
 	VrsRank   string `json:"vrs_rank,omitempty"`
 	WorldRank string `json:"world_rank,omitempty"`
+}
+
+type ModelHltvEventsArchiveResponse struct {
+	Count      int              `json:"count,omitempty"`
+	Events     []ModelHltvEvent `json:"events,omitempty"`
+	NextOffset int              `json:"next_offset,omitempty"`
+	Offset     int              `json:"offset,omitempty"`
+	PerPage    int              `json:"per_page,omitempty"`
+	Total      int              `json:"total,omitempty"`
 }
 
 type ModelHltvEventsResponse struct {
@@ -47779,15 +47900,20 @@ type ModelHltvResult struct {
 }
 
 type ModelHltvResultsResponse struct {
-	Map        string            `json:"map,omitempty"`
-	Maps       []string          `json:"maps,omitempty"`
-	NextOffset int               `json:"next_offset,omitempty"`
-	Offset     int               `json:"offset,omitempty"`
-	PerPage    int               `json:"per_page,omitempty"`
-	Results    []ModelHltvResult `json:"results,omitempty"`
-	Stars      int               `json:"stars,omitempty"`
-	Team       int               `json:"team,omitempty"`
-	Total      int               `json:"total,omitempty"`
+	BestOf           int               `json:"best_of,omitempty"`
+	Map              string            `json:"map,omitempty"`
+	Maps             []string          `json:"maps,omitempty"`
+	NextOffset       int               `json:"next_offset,omitempty"`
+	Offset           int               `json:"offset,omitempty"`
+	Opponent         int               `json:"opponent,omitempty"`
+	PerPage          int               `json:"per_page,omitempty"`
+	Player           int               `json:"player,omitempty"`
+	PlayoffMatchType string            `json:"playoff_match_type,omitempty"`
+	Results          []ModelHltvResult `json:"results,omitempty"`
+	Stars            int               `json:"stars,omitempty"`
+	Team             int               `json:"team,omitempty"`
+	Total            int               `json:"total,omitempty"`
+	ValveRanked      string            `json:"valve_ranked,omitempty"`
 }
 
 type ModelHltvRosterMember struct {
@@ -47949,6 +48075,12 @@ type ModelHltvEventResponseDoc struct {
 	Code int                    `json:"code,omitempty"`
 	Data ModelHltvEventResponse `json:"data,omitempty"`
 	Msg  string                 `json:"msg,omitempty"`
+}
+
+type ModelHltvEventsArchiveResponseDoc struct {
+	Code int                            `json:"code,omitempty"`
+	Data ModelHltvEventsArchiveResponse `json:"data,omitempty"`
+	Msg  string                         `json:"msg,omitempty"`
 }
 
 type ModelHltvEventsResponseDoc struct {
@@ -55285,31 +55417,48 @@ type ModelLevelsfyiCommunityComment struct {
 	ByMentor        bool                             `json:"by_mentor,omitempty"`
 	CanEdit         bool                             `json:"can_edit,omitempty"`
 	Comments        []ModelLevelsfyiCommunityComment `json:"comments,omitempty"`
+	Complaint       bool                             `json:"complaint,omitempty"`
+	Complaints      map[string]any                   `json:"complaints,omitempty"`
 	CreatedAt       string                           `json:"created_at,omitempty"`
 	EditedAt        string                           `json:"edited_at,omitempty"`
 	Id              int                              `json:"id,omitempty"`
 	Identity        ModelLevelsfyiCommunityIdentity  `json:"identity,omitempty"`
 	IsAuthor        bool                             `json:"is_author,omitempty"`
 	IsDeleted       bool                             `json:"is_deleted,omitempty"`
+	IsMy            bool                             `json:"is_my,omitempty"`
 	ParentCommentId int                              `json:"parent_comment_id,omitempty"`
+	Reaction        map[string]any                   `json:"reaction,omitempty"`
 	Reactions       int                              `json:"reactions,omitempty"`
+	ReactionsItems  map[string]any                   `json:"reactions_items,omitempty"`
 	RepliesCount    int                              `json:"replies_count,omitempty"`
+	UserId          int                              `json:"user_id,omitempty"`
+}
+
+type ModelLevelsfyiCommunityCommentsResponse struct {
+	Comments      []ModelLevelsfyiCommunityComment `json:"comments,omitempty"`
+	CommentsCount int                              `json:"comments_count,omitempty"`
+	Count         int                              `json:"count,omitempty"`
+	Limit         int                              `json:"limit,omitempty"`
+	Order         string                           `json:"order,omitempty"`
+	ThreadId      int                              `json:"thread_id,omitempty"`
 }
 
 type ModelLevelsfyiCommunityFeedResponse struct {
-	CommunityId int                             `json:"community_id,omitempty"`
-	Count       int                             `json:"count,omitempty"`
-	Page        int                             `json:"page,omitempty"`
-	PageCount   int                             `json:"page_count,omitempty"`
-	Search      string                          `json:"search,omitempty"`
-	Threads     []ModelLevelsfyiCommunityThread `json:"threads,omitempty"`
-	Total       int                             `json:"total,omitempty"`
-	Type        string                          `json:"type,omitempty"`
+	CommunityId   int                             `json:"community_id,omitempty"`
+	Count         int                             `json:"count,omitempty"`
+	Page          int                             `json:"page,omitempty"`
+	PageCount     int                             `json:"page_count,omitempty"`
+	Search        string                          `json:"search,omitempty"`
+	SkipThreadIds []int                           `json:"skip_thread_ids,omitempty"`
+	Threads       []ModelLevelsfyiCommunityThread `json:"threads,omitempty"`
+	Total         int                             `json:"total,omitempty"`
+	Type          string                          `json:"type,omitempty"`
 }
 
 type ModelLevelsfyiCommunityIdentity struct {
 	Company        string `json:"company,omitempty"`
 	CompanyIconUrl string `json:"company_icon_url,omitempty"`
+	IsVerified     bool   `json:"is_verified,omitempty"`
 	JobFamily      string `json:"job_family,omitempty"`
 	Major          string `json:"major,omitempty"`
 	Name           string `json:"name,omitempty"`
@@ -55544,6 +55693,34 @@ type ModelLevelsfyiLocationsResponse struct {
 	Locations []ModelLevelsfyiLocation `json:"locations,omitempty"`
 }
 
+type ModelLevelsfyiNewsStoriesResponse struct {
+	Count     int                       `json:"count,omitempty"`
+	Limit     int                       `json:"limit,omitempty"`
+	Offset    int                       `json:"offset,omitempty"`
+	Page      int                       `json:"page,omitempty"`
+	PageCount int                       `json:"page_count,omitempty"`
+	Stories   []ModelLevelsfyiNewsStory `json:"stories,omitempty"`
+	Total     int                       `json:"total,omitempty"`
+}
+
+type ModelLevelsfyiNewsStory struct {
+	Alias                   string         `json:"alias,omitempty"`
+	CommentsAndRepliesCount int            `json:"comments_and_replies_count,omitempty"`
+	CreatedAt               string         `json:"created_at,omitempty"`
+	Description             string         `json:"description,omitempty"`
+	Hash                    string         `json:"hash,omitempty"`
+	Id                      int            `json:"id,omitempty"`
+	ImageUrl                string         `json:"image_url,omitempty"`
+	LinkPreview             map[string]any `json:"link_preview,omitempty"`
+	PostUrl                 string         `json:"post_url,omitempty"`
+	PostedAt                string         `json:"posted_at,omitempty"`
+	Reactions               map[string]any `json:"reactions,omitempty"`
+	ReactionsTotal          int            `json:"reactions_total,omitempty"`
+	Thread                  map[string]any `json:"thread,omitempty"`
+	ThreadId                int            `json:"thread_id,omitempty"`
+	Title                   string         `json:"title,omitempty"`
+}
+
 type ModelLevelsfyiRelatedCompany struct {
 	Icon string `json:"icon,omitempty"`
 	Name string `json:"name,omitempty"`
@@ -55639,6 +55816,12 @@ type ModelLevelsfyiCommunitiesResponseDoc struct {
 	Msg  any                               `json:"msg,omitempty"`
 }
 
+type ModelLevelsfyiCommunityCommentsResponseDoc struct {
+	Code int                                     `json:"code,omitempty"`
+	Data ModelLevelsfyiCommunityCommentsResponse `json:"data,omitempty"`
+	Msg  any                                     `json:"msg,omitempty"`
+}
+
 type ModelLevelsfyiCommunityFeedResponseDoc struct {
 	Code int                                 `json:"code,omitempty"`
 	Data ModelLevelsfyiCommunityFeedResponse `json:"data,omitempty"`
@@ -55709,6 +55892,12 @@ type ModelLevelsfyiLocationsResponseDoc struct {
 	Code int                             `json:"code,omitempty"`
 	Data ModelLevelsfyiLocationsResponse `json:"data,omitempty"`
 	Msg  any                             `json:"msg,omitempty"`
+}
+
+type ModelLevelsfyiNewsStoriesResponseDoc struct {
+	Code int                               `json:"code,omitempty"`
+	Data ModelLevelsfyiNewsStoriesResponse `json:"data,omitempty"`
+	Msg  any                               `json:"msg,omitempty"`
 }
 
 type ModelLevelsfyiSalarySearchResponseDoc struct {
@@ -57621,12 +57810,17 @@ type ModelLululemonStoresResponseDoc struct {
 }
 
 type ModelLumaCalendarDetailResponse struct {
-	Calendar          ModelLumaCalendarSummary     `json:"calendar,omitempty"`
-	EventStartAts     []string                     `json:"event_start_ats,omitempty"`
-	FeaturedItems     []ModelLumaEventEntry        `json:"featured_items,omitempty"`
-	HasUpcomingEvents bool                         `json:"has_upcoming_events,omitempty"`
-	Tags              []ModelLumaCalendarTag       `json:"tags,omitempty"`
-	Upcoming          ModelLumaPlaceEventsResponse `json:"upcoming,omitempty"`
+	AvatarPalette      map[string]any               `json:"avatar_palette,omitempty"`
+	Calendar           ModelLumaPublicCalendar      `json:"calendar,omitempty"`
+	Categories         map[string]any               `json:"categories,omitempty"`
+	CoverImage         map[string]any               `json:"cover_image,omitempty"`
+	EventStartAts      []string                     `json:"event_start_ats,omitempty"`
+	FeaturedItems      []ModelLumaEventEntry        `json:"featured_items,omitempty"`
+	FollowerCount      int                          `json:"follower_count,omitempty"`
+	HasUpcomingEvents  bool                         `json:"has_upcoming_events,omitempty"`
+	Tags               []ModelLumaCalendarTag       `json:"tags,omitempty"`
+	Upcoming           ModelLumaPlaceEventsResponse `json:"upcoming,omitempty"`
+	UpcomingEventCount int                          `json:"upcoming_event_count,omitempty"`
 }
 
 type ModelLumaCalendarLocation struct {
@@ -57636,18 +57830,6 @@ type ModelLumaCalendarLocation struct {
 	PlaceId     string `json:"place_id,omitempty"`
 	Region      string `json:"region,omitempty"`
 	Timezone    string `json:"timezone,omitempty"`
-}
-
-type ModelLumaCalendarSummary struct {
-	ApiId            string `json:"api_id,omitempty"`
-	AvatarUrl        string `json:"avatar_url,omitempty"`
-	CoverImageUrl    string `json:"cover_image_url,omitempty"`
-	DescriptionShort string `json:"description_short,omitempty"`
-	IsVerified       bool   `json:"is_verified,omitempty"`
-	Name             string `json:"name,omitempty"`
-	Slug             string `json:"slug,omitempty"`
-	SocialImageUrl   string `json:"social_image_url,omitempty"`
-	Timezone         string `json:"timezone,omitempty"`
 }
 
 type ModelLumaCalendarTag struct {
@@ -57665,6 +57847,7 @@ type ModelLumaCategoriesResponse struct {
 
 type ModelLumaCategory struct {
 	ApiId               string `json:"api_id,omitempty"`
+	CreatedAt           string `json:"created_at,omitempty"`
 	Description         string `json:"description,omitempty"`
 	EventCount          int    `json:"event_count,omitempty"`
 	HeroImageDesktopUrl string `json:"hero_image_desktop_url,omitempty"`
@@ -57675,28 +57858,40 @@ type ModelLumaCategory struct {
 	SimpleIconUrl       string `json:"simple_icon_url,omitempty"`
 	Slug                string `json:"slug,omitempty"`
 	SocialImageUrl      string `json:"social_image_url,omitempty"`
+	SubscriberCount     int    `json:"subscriber_count,omitempty"`
 	TintColor           string `json:"tint_color,omitempty"`
 }
 
 type ModelLumaCategoryDetailResponse struct {
-	Category          ModelLumaCategory          `json:"category,omitempty"`
-	FeaturedCalendars []ModelLumaCalendarSummary `json:"featured_calendars,omitempty"`
-	NumUpcomingEvents int                        `json:"num_upcoming_events,omitempty"`
-	TimelineCalendars []ModelLumaCalendarSummary `json:"timeline_calendars,omitempty"`
+	Category          ModelLumaCategory           `json:"category,omitempty"`
+	FeaturedCalendars []ModelLumaDiscoverCalendar `json:"featured_calendars,omitempty"`
+	NumUpcomingEvents int                         `json:"num_upcoming_events,omitempty"`
+	SubscriberCount   int                         `json:"subscriber_count,omitempty"`
+	TimelineCalendars []ModelLumaDiscoverCalendar `json:"timeline_calendars,omitempty"`
 }
 
 type ModelLumaCategoryEntry struct {
 	ApiId             string            `json:"api_id,omitempty"`
 	Category          ModelLumaCategory `json:"category,omitempty"`
+	CreatedAt         string            `json:"created_at,omitempty"`
 	EventCount        int               `json:"event_count,omitempty"`
 	NumUpcomingEvents int               `json:"num_upcoming_events,omitempty"`
+	SubscriberCount   int               `json:"subscriber_count,omitempty"`
+}
+
+type ModelLumaCoordinate struct {
+	Latitude  float64 `json:"latitude,omitempty"`
+	Longitude float64 `json:"longitude,omitempty"`
 }
 
 type ModelLumaDiscoverCalendar struct {
+	ApiId              string                  `json:"api_id,omitempty"`
 	Calendar           ModelLumaPublicCalendar `json:"calendar,omitempty"`
 	EndDate            string                  `json:"end_date,omitempty"`
+	EventCount         int                     `json:"event_count,omitempty"`
 	FollowerCount      int                     `json:"follower_count,omitempty"`
 	StartDate          string                  `json:"start_date,omitempty"`
+	SubscriberCount    int                     `json:"subscriber_count,omitempty"`
 	UpcomingEventCount int                     `json:"upcoming_event_count,omitempty"`
 }
 
@@ -57726,33 +57921,69 @@ type ModelLumaDiscoverResponse struct {
 }
 
 type ModelLumaEventDetailResponse struct {
-	ApiId                    string                   `json:"api_id,omitempty"`
-	Calendar                 ModelLumaCalendarSummary `json:"calendar,omitempty"`
-	Categories               []ModelLumaCategory      `json:"categories,omitempty"`
-	Description              string                   `json:"description,omitempty"`
-	Event                    ModelLumaPublicEvent     `json:"event,omitempty"`
-	GuestCount               int                      `json:"guest_count,omitempty"`
-	Hosts                    []ModelLumaPublicHost    `json:"hosts,omitempty"`
-	Name                     string                   `json:"name,omitempty"`
-	RegistrationAvailability string                   `json:"registration_availability,omitempty"`
-	TicketInfo               ModelLumaTicketInfo      `json:"ticket_info,omitempty"`
-	TicketTypes              []ModelLumaTicketType    `json:"ticket_types,omitempty"`
-	WaitlistActive           bool                     `json:"waitlist_active,omitempty"`
+	AcceptsUsdcForUsd             bool                      `json:"accepts_usdc_for_usd,omitempty"`
+	ApiId                         string                    `json:"api_id,omitempty"`
+	Calendar                      ModelLumaPublicCalendar   `json:"calendar,omitempty"`
+	CanRegisterForMultipleTickets bool                      `json:"can_register_for_multiple_tickets,omitempty"`
+	Categories                    []ModelLumaCategory       `json:"categories,omitempty"`
+	CollaboratingCalendars        []ModelLumaPublicCalendar `json:"collaborating_calendars,omitempty"`
+	ContactHostViaChat            bool                      `json:"contact_host_via_chat,omitempty"`
+	CoverImage                    map[string]any            `json:"cover_image,omitempty"`
+	CoverVideo                    map[string]any            `json:"cover_video,omitempty"`
+	Description                   string                    `json:"description,omitempty"`
+	EthAddressRequirement         string                    `json:"eth_address_requirement,omitempty"`
+	Event                         ModelLumaPublicEvent      `json:"event,omitempty"`
+	Faqs                          map[string]any            `json:"faqs,omitempty"`
+	FeaturedCity                  ModelLumaFeaturedCity     `json:"featured_city,omitempty"`
+	FeaturedGuests                []ModelLumaPublicHost     `json:"featured_guests,omitempty"`
+	FeaturedInfos                 map[string]any            `json:"featured_infos,omitempty"`
+	FontTitle                     string                    `json:"font_title,omitempty"`
+	GuestCount                    int                       `json:"guest_count,omitempty"`
+	HasAvailableTicketTypes       bool                      `json:"has_available_ticket_types,omitempty"`
+	HasMultipleTicketTypes        bool                      `json:"has_multiple_ticket_types,omitempty"`
+	Hosts                         []ModelLumaPublicHost     `json:"hosts,omitempty"`
+	Locale                        string                    `json:"locale,omitempty"`
+	Name                          string                    `json:"name,omitempty"`
+	NameRequirement               string                    `json:"name_requirement,omitempty"`
+	PaymentMethods                map[string]any            `json:"payment_methods,omitempty"`
+	PhoneNumberRequirement        string                    `json:"phone_number_requirement,omitempty"`
+	RefundPolicy                  string                    `json:"refund_policy,omitempty"`
+	RegistrationAvailability      string                    `json:"registration_availability,omitempty"`
+	RegistrationQuestions         map[string]any            `json:"registration_questions,omitempty"`
+	Sessions                      map[string]any            `json:"sessions,omitempty"`
+	ShowUnlockCodeOption          bool                      `json:"show_unlock_code_option,omitempty"`
+	SocialImage                   map[string]any            `json:"social_image,omitempty"`
+	SocialVideo                   map[string]any            `json:"social_video,omitempty"`
+	SolanaAddressRequirement      string                    `json:"solana_address_requirement,omitempty"`
+	SoldOut                       bool                      `json:"sold_out,omitempty"`
+	ThemeMeta                     map[string]any            `json:"theme_meta,omitempty"`
+	TicketCount                   int                       `json:"ticket_count,omitempty"`
+	TicketInfo                    ModelLumaTicketInfo       `json:"ticket_info,omitempty"`
+	TicketTimes                   map[string]any            `json:"ticket_times,omitempty"`
+	TicketTransferEnabled         bool                      `json:"ticket_transfer_enabled,omitempty"`
+	TicketTypes                   []ModelLumaTicketType     `json:"ticket_types,omitempty"`
+	TintColor                     string                    `json:"tint_color,omitempty"`
+	WaitlistActive                bool                      `json:"waitlist_active,omitempty"`
 }
 
 type ModelLumaEventEntry struct {
-	ApiId                    string                   `json:"api_id,omitempty"`
-	Calendar                 ModelLumaCalendarSummary `json:"calendar,omitempty"`
-	Event                    ModelLumaPublicEvent     `json:"event,omitempty"`
-	FeaturedCity             ModelLumaFeaturedCity    `json:"featured_city,omitempty"`
-	GuestCount               int                      `json:"guest_count,omitempty"`
-	Hosts                    []ModelLumaPublicHost    `json:"hosts,omitempty"`
-	RegistrationAvailability string                   `json:"registration_availability,omitempty"`
-	StartAt                  string                   `json:"start_at,omitempty"`
-	Tags                     []ModelLumaCalendarTag   `json:"tags,omitempty"`
-	TicketCount              int                      `json:"ticket_count,omitempty"`
-	TicketInfo               ModelLumaTicketInfo      `json:"ticket_info,omitempty"`
-	WaitlistActive           bool                     `json:"waitlist_active,omitempty"`
+	ApiId                    string                  `json:"api_id,omitempty"`
+	Calendar                 ModelLumaPublicCalendar `json:"calendar,omitempty"`
+	CoverImage               map[string]any          `json:"cover_image,omitempty"`
+	Event                    ModelLumaPublicEvent    `json:"event,omitempty"`
+	FeaturedCity             ModelLumaFeaturedCity   `json:"featured_city,omitempty"`
+	FeaturedGuests           []ModelLumaPublicHost   `json:"featured_guests,omitempty"`
+	GuestCount               int                     `json:"guest_count,omitempty"`
+	Hosts                    []ModelLumaPublicHost   `json:"hosts,omitempty"`
+	Platform                 string                  `json:"platform,omitempty"`
+	RegistrationAvailability string                  `json:"registration_availability,omitempty"`
+	StartAt                  string                  `json:"start_at,omitempty"`
+	Status                   string                  `json:"status,omitempty"`
+	SubmittedByUserApiId     string                  `json:"submitted_by_user_api_id,omitempty"`
+	Tags                     []ModelLumaCalendarTag  `json:"tags,omitempty"`
+	TicketCount              int                     `json:"ticket_count,omitempty"`
+	TicketInfo               ModelLumaTicketInfo     `json:"ticket_info,omitempty"`
+	WaitlistActive           bool                    `json:"waitlist_active,omitempty"`
 }
 
 type ModelLumaFeaturedCity struct {
@@ -57785,7 +58016,7 @@ type ModelLumaPlace struct {
 }
 
 type ModelLumaPlaceCalendarsResponse struct {
-	Calendars []ModelLumaCalendarSummary `json:"calendars,omitempty"`
+	Calendars []ModelLumaPublicCalendar `json:"calendars,omitempty"`
 }
 
 type ModelLumaPlaceEntry struct {
@@ -57840,36 +58071,65 @@ type ModelLumaPublicCalendar struct {
 
 type ModelLumaPublicEvent struct {
 	ApiId                string                  `json:"api_id,omitempty"`
+	CalendarApiId        string                  `json:"calendar_api_id,omitempty"`
+	Coordinate           ModelLumaCoordinate     `json:"coordinate,omitempty"`
 	CoverUrl             string                  `json:"cover_url,omitempty"`
 	EndAt                string                  `json:"end_at,omitempty"`
 	EventType            string                  `json:"event_type,omitempty"`
 	GeoAddressInfo       ModelLumaPublicLocation `json:"geo_address_info,omitempty"`
 	GeoAddressVisibility string                  `json:"geo_address_visibility,omitempty"`
+	HideRsvp             bool                    `json:"hide_rsvp,omitempty"`
 	LocationType         string                  `json:"location_type,omitempty"`
 	Name                 string                  `json:"name,omitempty"`
+	OneToOne             bool                    `json:"one_to_one,omitempty"`
+	RecurrenceId         string                  `json:"recurrence_id,omitempty"`
+	ShowGuestList        bool                    `json:"show_guest_list,omitempty"`
 	SocialImageUrl       string                  `json:"social_image_url,omitempty"`
 	StartAt              string                  `json:"start_at,omitempty"`
 	Timezone             string                  `json:"timezone,omitempty"`
 	Url                  string                  `json:"url,omitempty"`
+	UserApiId            string                  `json:"user_api_id,omitempty"`
 	Visibility           string                  `json:"visibility,omitempty"`
 	WaitlistEnabled      bool                    `json:"waitlist_enabled,omitempty"`
 	WaitlistStatus       string                  `json:"waitlist_status,omitempty"`
 }
 
 type ModelLumaPublicHost struct {
-	AvatarUrl  string `json:"avatar_url,omitempty"`
-	IsVerified bool   `json:"is_verified,omitempty"`
-	Name       string `json:"name,omitempty"`
+	ApiId           string `json:"api_id,omitempty"`
+	AvatarUrl       string `json:"avatar_url,omitempty"`
+	BioShort        string `json:"bio_short,omitempty"`
+	FirstName       string `json:"first_name,omitempty"`
+	InstagramHandle string `json:"instagram_handle,omitempty"`
+	IsVerified      bool   `json:"is_verified,omitempty"`
+	LastName        string `json:"last_name,omitempty"`
+	LinkedinHandle  string `json:"linkedin_handle,omitempty"`
+	Name            string `json:"name,omitempty"`
+	TiktokHandle    string `json:"tiktok_handle,omitempty"`
+	Timezone        string `json:"timezone,omitempty"`
+	TwitterHandle   string `json:"twitter_handle,omitempty"`
+	Username        string `json:"username,omitempty"`
+	Website         string `json:"website,omitempty"`
+	YoutubeHandle   string `json:"youtube_handle,omitempty"`
 }
 
 type ModelLumaPublicLocation struct {
-	City        string `json:"city,omitempty"`
-	CityState   string `json:"city_state,omitempty"`
-	Country     string `json:"country,omitempty"`
-	CountryCode string `json:"country_code,omitempty"`
-	Region      string `json:"region,omitempty"`
-	RegionShort string `json:"region_short,omitempty"`
-	Sublocality string `json:"sublocality,omitempty"`
+	Address          string              `json:"address,omitempty"`
+	AppleMapsPlaceId string              `json:"apple_maps_place_id,omitempty"`
+	City             string              `json:"city,omitempty"`
+	CityState        string              `json:"city_state,omitempty"`
+	Country          string              `json:"country,omitempty"`
+	CountryCode      string              `json:"country_code,omitempty"`
+	Description      string              `json:"description,omitempty"`
+	FullAddress      string              `json:"full_address,omitempty"`
+	Localized        map[string]any      `json:"localized,omitempty"`
+	Mode             string              `json:"mode,omitempty"`
+	PlaceCoordinate  ModelLumaCoordinate `json:"place_coordinate,omitempty"`
+	PlaceId          string              `json:"place_id,omitempty"`
+	Region           string              `json:"region,omitempty"`
+	RegionShort      string              `json:"region_short,omitempty"`
+	ShortAddress     string              `json:"short_address,omitempty"`
+	Sublocality      string              `json:"sublocality,omitempty"`
+	Type             string              `json:"type,omitempty"`
 }
 
 type ModelLumaTicketInfo struct {
@@ -57886,21 +58146,54 @@ type ModelLumaTicketPrice struct {
 	Cents      int    `json:"cents,omitempty"`
 	Currency   string `json:"currency,omitempty"`
 	IsFlexible bool   `json:"is_flexible,omitempty"`
+	MinCents   int    `json:"min_cents,omitempty"`
 }
 
 type ModelLumaTicketType struct {
-	Cents           int    `json:"cents,omitempty"`
-	Currency        string `json:"currency,omitempty"`
-	Description     string `json:"description,omitempty"`
-	IsDisabled      bool   `json:"is_disabled,omitempty"`
-	IsHidden        bool   `json:"is_hidden,omitempty"`
-	MaxCapacity     int    `json:"max_capacity,omitempty"`
-	Name            string `json:"name,omitempty"`
-	RequireApproval bool   `json:"require_approval,omitempty"`
-	SpotsRemaining  int    `json:"spots_remaining,omitempty"`
-	Type            string `json:"type,omitempty"`
-	ValidEndAt      string `json:"valid_end_at,omitempty"`
-	ValidStartAt    string `json:"valid_start_at,omitempty"`
+	ApiId                     string         `json:"api_id,omitempty"`
+	Cents                     int            `json:"cents,omitempty"`
+	Currency                  string         `json:"currency,omitempty"`
+	Description               string         `json:"description,omitempty"`
+	EndAt                     string         `json:"end_at,omitempty"`
+	EthereumTokenRequirements map[string]any `json:"ethereum_token_requirements,omitempty"`
+	EventApiId                string         `json:"event_api_id,omitempty"`
+	IsDisabled                bool           `json:"is_disabled,omitempty"`
+	IsFlexible                bool           `json:"is_flexible,omitempty"`
+	IsHidden                  bool           `json:"is_hidden,omitempty"`
+	MaxCapacity               int            `json:"max_capacity,omitempty"`
+	MaxPerGuest               int            `json:"max_per_guest,omitempty"`
+	MembershipRestriction     map[string]any `json:"membership_restriction,omitempty"`
+	MinCents                  int            `json:"min_cents,omitempty"`
+	Name                      string         `json:"name,omitempty"`
+	NumGuests                 int            `json:"num_guests,omitempty"`
+	NumTicketsRegistered      int            `json:"num_tickets_registered,omitempty"`
+	Position                  string         `json:"position,omitempty"`
+	RequireApproval           bool           `json:"require_approval,omitempty"`
+	SpotsRemaining            int            `json:"spots_remaining,omitempty"`
+	StartAt                   string         `json:"start_at,omitempty"`
+	TimeWindowNameFormat      string         `json:"time_window_name_format,omitempty"`
+	Timezone                  string         `json:"timezone,omitempty"`
+	TintColor                 string         `json:"tint_color,omitempty"`
+	Type                      string         `json:"type,omitempty"`
+	ValidEndAt                string         `json:"valid_end_at,omitempty"`
+	ValidStartAt              string         `json:"valid_start_at,omitempty"`
+}
+
+type ModelLumaUserEventsResponse struct {
+	Entries    []ModelLumaEventEntry `json:"entries,omitempty"`
+	HasMore    bool                  `json:"has_more,omitempty"`
+	NextCursor string                `json:"next_cursor,omitempty"`
+	Period     string                `json:"period,omitempty"`
+	UserApiId  string                `json:"user_api_id,omitempty"`
+}
+
+type ModelLumaUserResponse struct {
+	BlockRobots        bool                `json:"block_robots,omitempty"`
+	EventAttendedCount int                 `json:"event_attended_count,omitempty"`
+	EventHostedCount   int                 `json:"event_hosted_count,omitempty"`
+	JoinedAt           string              `json:"joined_at,omitempty"`
+	ProfileUrl         string              `json:"profile_url,omitempty"`
+	User               ModelLumaPublicHost `json:"user,omitempty"`
 }
 
 type ModelMacrumorsAuthorArticle struct {
@@ -63234,33 +63527,53 @@ type ModelNbaDetailTeam struct {
 }
 
 type ModelNbaEnumsData struct {
-	AheadBehinds                []string `json:"ahead_behinds,omitempty"`
-	AllTimeLeadersPerModes      []string `json:"all_time_leaders_per_modes,omitempty"`
-	Blocked                     []string `json:"blocked,omitempty"`
-	ClutchTimes                 []string `json:"clutch_times,omitempty"`
-	DefenseCategories           []string `json:"defense_categories,omitempty"`
-	GameDateFormat              string   `json:"game_date_format,omitempty"`
-	GameFinderConferences       []string `json:"game_finder_conferences,omitempty"`
-	GameFinderDivisions         []string `json:"game_finder_divisions,omitempty"`
-	GameFinderOutcomes          []string `json:"game_finder_outcomes,omitempty"`
-	GameFinderPlayerOrTeam      []string `json:"game_finder_player_or_team,omitempty"`
-	GameFinderSeasonTypes       []string `json:"game_finder_season_types,omitempty"`
-	GameFinderThresholdStats    []string `json:"game_finder_threshold_stats,omitempty"`
-	LeagueIds                   []string `json:"league_ids,omitempty"`
-	LeagueLeadersActiveFlags    []string `json:"league_leaders_active_flags,omitempty"`
-	LeagueLeadersPerModes       []string `json:"league_leaders_per_modes,omitempty"`
-	LeagueLeadersScopes         []string `json:"league_leaders_scopes,omitempty"`
-	LeagueLeadersSeasonTypes    []string `json:"league_leaders_season_types,omitempty"`
-	LeagueLeadersStatCategories []string `json:"league_leaders_stat_categories,omitempty"`
-	MeasureTypes                []string `json:"measure_types,omitempty"`
-	Notes                       []string `json:"notes,omitempty"`
-	PerModes                    []string `json:"per_modes,omitempty"`
-	Scopes                      []string `json:"scopes,omitempty"`
-	SeasonFormat                string   `json:"season_format,omitempty"`
-	SeasonTypes                 []string `json:"season_types,omitempty"`
-	StatCategories              []string `json:"stat_categories,omitempty"`
-	StatTypes                   []string `json:"stat_types,omitempty"`
-	VerifiedOn                  string   `json:"verified_on,omitempty"`
+	AheadBehinds                []string            `json:"ahead_behinds,omitempty"`
+	AllTimeLeadersPerModes      []string            `json:"all_time_leaders_per_modes,omitempty"`
+	Blocked                     []string            `json:"blocked,omitempty"`
+	ClutchTimes                 []string            `json:"clutch_times,omitempty"`
+	DashboardFilters            map[string][]string `json:"dashboard_filters,omitempty"`
+	DashboardLeagueIds          []string            `json:"dashboard_league_ids,omitempty"`
+	DashboardPerModes           []string            `json:"dashboard_per_modes,omitempty"`
+	DashboardSeasonTypes        []string            `json:"dashboard_season_types,omitempty"`
+	DefenseCategories           []string            `json:"defense_categories,omitempty"`
+	DistanceRanges              []string            `json:"distance_ranges,omitempty"`
+	GameDateFormat              string              `json:"game_date_format,omitempty"`
+	GameFinderConferences       []string            `json:"game_finder_conferences,omitempty"`
+	GameFinderDivisions         []string            `json:"game_finder_divisions,omitempty"`
+	GameFinderOutcomes          []string            `json:"game_finder_outcomes,omitempty"`
+	GameFinderPlayerOrTeam      []string            `json:"game_finder_player_or_team,omitempty"`
+	GameFinderSeasonTypes       []string            `json:"game_finder_season_types,omitempty"`
+	GameFinderThresholdStats    []string            `json:"game_finder_threshold_stats,omitempty"`
+	GroupQuantities             []string            `json:"group_quantities,omitempty"`
+	HomepageGameScopes          []string            `json:"homepage_game_scopes,omitempty"`
+	HomepagePlayerOrTeams       []string            `json:"homepage_player_or_teams,omitempty"`
+	HomepagePlayerScopes        []string            `json:"homepage_player_scopes,omitempty"`
+	HomepageStatCategories      []string            `json:"homepage_stat_categories,omitempty"`
+	HomepageV2PlayerOrTeams     []string            `json:"homepage_v2_player_or_teams,omitempty"`
+	LeagueIds                   []string            `json:"league_ids,omitempty"`
+	LeagueLeadersActiveFlags    []string            `json:"league_leaders_active_flags,omitempty"`
+	LeagueLeadersPerModes       []string            `json:"league_leaders_per_modes,omitempty"`
+	LeagueLeadersScopes         []string            `json:"league_leaders_scopes,omitempty"`
+	LeagueLeadersSeasonTypes    []string            `json:"league_leaders_season_types,omitempty"`
+	LeagueLeadersStatCategories []string            `json:"league_leaders_stat_categories,omitempty"`
+	MeasureTypes                []string            `json:"measure_types,omitempty"`
+	Notes                       []string            `json:"notes,omitempty"`
+	PerModes                    []string            `json:"per_modes,omitempty"`
+	PlayerStatsMeasureTypes     []string            `json:"player_stats_measure_types,omitempty"`
+	PointDiffMax                int                 `json:"point_diff_max,omitempty"`
+	PtMeasureTypes              []string            `json:"pt_measure_types,omitempty"`
+	PtPlayerOrTeams             []string            `json:"pt_player_or_teams,omitempty"`
+	Scopes                      []string            `json:"scopes,omitempty"`
+	SeasonFormat                string              `json:"season_format,omitempty"`
+	SeasonTypes                 []string            `json:"season_types,omitempty"`
+	ShotChartContextMeasures    []string            `json:"shot_chart_context_measures,omitempty"`
+	StatCategories              []string            `json:"stat_categories,omitempty"`
+	StatTypes                   []string            `json:"stat_types,omitempty"`
+	SynergyPlayTypes            []string            `json:"synergy_play_types,omitempty"`
+	SynergyPlayerOrTeams        []string            `json:"synergy_player_or_teams,omitempty"`
+	SynergyTypeGroupings        []string            `json:"synergy_type_groupings,omitempty"`
+	TeamStatsMeasureTypes       []string            `json:"team_stats_measure_types,omitempty"`
+	VerifiedOn                  string              `json:"verified_on,omitempty"`
 }
 
 type ModelNbaEnumsResponse struct {
@@ -64668,6 +64981,12 @@ type ModelNhlObjectResponse = map[string]any
 type ModelNhlScheduleResponse = map[string]any
 
 type ModelNhlStandingsResponse = map[string]any
+
+type ModelNhlArrayResponseDoc struct {
+	Code int              `json:"code,omitempty"`
+	Data []map[string]any `json:"data,omitempty"`
+	Msg  string           `json:"msg,omitempty"`
+}
 
 type ModelNhlGamecenterResponseDoc struct {
 	Code int                        `json:"code,omitempty"`
@@ -113052,7 +113371,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5548
+const operationCount = 5572
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -114724,6 +115043,7 @@ const (
 	OperationFrance24France24Sections                                             = "france24-sections"
 	OperationFreeMalaysiaTodayFreemalaysiatodayNews                               = "freemalaysiatoday-news"
 	OperationFreeMalaysiaTodayFreemalaysiatodaySections                           = "freemalaysiatoday-sections"
+	OperationFreshaLandingPages                                                   = "fresha-landing-pages"
 	OperationFreshaLandingVenues                                                  = "fresha-landing-venues"
 	OperationFreshaSearchCount                                                    = "fresha-search-count"
 	OperationFreshaSearchVenues                                                   = "fresha-search-venues"
@@ -115164,6 +115484,7 @@ const (
 	OperationHltvCoach                                                            = "hltv-coach"
 	OperationHltvEvent                                                            = "hltv-event"
 	OperationHltvEvents                                                           = "hltv-events"
+	OperationHltvEventsArchive                                                    = "hltv-events-archive"
 	OperationHltvMatch                                                            = "hltv-match"
 	OperationHltvMatches                                                          = "hltv-matches"
 	OperationHltvNews                                                             = "hltv-news"
@@ -115539,6 +115860,7 @@ const (
 	OperationLetterboxdSearch                                                     = "letterboxd-search"
 	OperationLevelsFyiLevelsfyiCities                                             = "levelsfyi-cities"
 	OperationLevelsFyiLevelsfyiCommunities                                        = "levelsfyi-communities"
+	OperationLevelsFyiLevelsfyiCommunityComments                                  = "levelsfyi-community-comments"
 	OperationLevelsFyiLevelsfyiCommunityFeed                                      = "levelsfyi-community-feed"
 	OperationLevelsFyiLevelsfyiCommunityThread                                    = "levelsfyi-community-thread"
 	OperationLevelsFyiLevelsfyiCompaniesByLevel                                   = "levelsfyi-companies-by-level"
@@ -115551,6 +115873,7 @@ const (
 	OperationLevelsFyiLevelsfyiJobFamilies                                        = "levelsfyi-job-families"
 	OperationLevelsFyiLevelsfyiJobTitles                                          = "levelsfyi-job-titles"
 	OperationLevelsFyiLevelsfyiLocations                                          = "levelsfyi-locations"
+	OperationLevelsFyiLevelsfyiNewsStories                                        = "levelsfyi-news-stories"
 	OperationLevelsFyiLevelsfyiSalaries                                           = "levelsfyi-salaries"
 	OperationLevelsFyiLevelsfyiSitemap                                            = "levelsfyi-sitemap"
 	OperationLevelsFyiLevelsfyiTopCompanies                                       = "levelsfyi-top-companies"
@@ -115717,6 +116040,8 @@ const (
 	OperationLumaPlaceCalendars                                                   = "luma-place-calendars"
 	OperationLumaPlaceEvents                                                      = "luma-place-events"
 	OperationLumaPlaces                                                           = "luma-places"
+	OperationLumaUser                                                             = "luma-user"
+	OperationLumaUserEvents                                                       = "luma-user-events"
 	OperationMacRumorsMacrumorsArticle                                            = "macrumors-article"
 	OperationMacRumorsMacrumorsAuthor                                             = "macrumors-author"
 	OperationMacRumorsMacrumorsHeadlines                                          = "macrumors-headlines"
@@ -116003,6 +116328,7 @@ const (
 	OperationMotoGpMotogpStandings                                                = "motogp-standings"
 	OperationMotoGpMotogpStandingsFiles                                           = "motogp-standings-files"
 	OperationMotoGpMotogpStartingGrid                                             = "motogp-starting-grid"
+	OperationMotoGpMotogpTeam                                                     = "motogp-team"
 	OperationMotoGpMotogpTeams                                                    = "motogp-teams"
 	OperationMotoGpMotogpWorldStandings                                           = "motogp-world-standings"
 	OperationMtggoldfishArchetype                                                 = "mtggoldfish-archetype"
@@ -116024,6 +116350,7 @@ const (
 	OperationMtggoldfishTournament                                                = "mtggoldfish-tournament"
 	OperationMtggoldfishTournaments                                               = "mtggoldfish-tournaments"
 	OperationNascarDriverStandings                                                = "nascar-driver-standings"
+	OperationNascarFinalDriverStandings                                           = "nascar-final-driver-standings"
 	OperationNascarLapAverages                                                    = "nascar-lap-averages"
 	OperationNascarLapNotes                                                       = "nascar-lap-notes"
 	OperationNascarLapTimes                                                       = "nascar-lap-times"
@@ -116217,6 +116544,9 @@ const (
 	OperationNfhsSports                                                           = "nfhs-sports"
 	OperationNfhsStates                                                           = "nfhs-states"
 	OperationNfhsSuggest                                                          = "nfhs-suggest"
+	OperationNhlClubSchedule                                                      = "nhl-club-schedule"
+	OperationNhlClubStats                                                         = "nhl-club-stats"
+	OperationNhlClubStatsSeasons                                                  = "nhl-club-stats-seasons"
 	OperationNhlCountries                                                         = "nhl-countries"
 	OperationNhlDraftPicks                                                        = "nhl-draft-picks"
 	OperationNhlDraftRankings                                                     = "nhl-draft-rankings"
@@ -116228,17 +116558,21 @@ const (
 	OperationNhlGamecenterPlayByPlay                                              = "nhl-gamecenter-play-by-play"
 	OperationNhlGamecenterRightRail                                               = "nhl-gamecenter-right-rail"
 	OperationNhlGamecenterShifts                                                  = "nhl-gamecenter-shifts"
+	OperationNhlGamecenterStory                                                   = "nhl-gamecenter-story"
 	OperationNhlLeadersGoalies                                                    = "nhl-leaders-goalies"
 	OperationNhlLeadersSkaters                                                    = "nhl-leaders-skaters"
 	OperationNhlPlayer                                                            = "nhl-player"
 	OperationNhlPlayerGameLog                                                     = "nhl-player-game-log"
+	OperationNhlPlayersSearch                                                     = "nhl-players-search"
 	OperationNhlPlayoffBracket                                                    = "nhl-playoff-bracket"
+	OperationNhlProspects                                                         = "nhl-prospects"
 	OperationNhlRoster                                                            = "nhl-roster"
 	OperationNhlRosterSeasons                                                     = "nhl-roster-seasons"
 	OperationNhlSchedule                                                          = "nhl-schedule"
 	OperationNhlScores                                                            = "nhl-scores"
 	OperationNhlSeasons                                                           = "nhl-seasons"
 	OperationNhlStandings                                                         = "nhl-standings"
+	OperationNhlStandingsSeasons                                                  = "nhl-standings-seasons"
 	OperationNhlStats                                                             = "nhl-stats"
 	OperationNhlStatsConfig                                                       = "nhl-stats-config"
 	OperationNhlTeams                                                             = "nhl-teams"
@@ -116507,23 +116841,29 @@ const (
 	OperationPgaTourPgatourCupOptions                                             = "pgatour-cup-options"
 	OperationPgaTourPgatourCupStandings                                           = "pgatour-cup-standings"
 	OperationPgaTourPgatourCups                                                   = "pgatour-cups"
+	OperationPgaTourPgatourHoleByHole                                             = "pgatour-hole-by-hole"
 	OperationPgaTourPgatourLeaderboard                                            = "pgatour-leaderboard"
 	OperationPgaTourPgatourPlayer                                                 = "pgatour-player"
 	OperationPgaTourPgatourPlayerCareer                                           = "pgatour-player-career"
 	OperationPgaTourPgatourPlayerResults                                          = "pgatour-player-results"
 	OperationPgaTourPgatourPlayerStats                                            = "pgatour-player-stats"
 	OperationPgaTourPgatourPlayers                                                = "pgatour-players"
+	OperationPgaTourPgatourPriorityRankings                                       = "pgatour-priority-rankings"
+	OperationPgaTourPgatourRecordStat                                             = "pgatour-record-stat"
+	OperationPgaTourPgatourRecords                                                = "pgatour-records"
 	OperationPgaTourPgatourSchedule                                               = "pgatour-schedule"
 	OperationPgaTourPgatourScheduleSeasons                                        = "pgatour-schedule-seasons"
 	OperationPgaTourPgatourScorecard                                              = "pgatour-scorecard"
 	OperationPgaTourPgatourScorecardStats                                         = "pgatour-scorecard-stats"
 	OperationPgaTourPgatourShotDetails                                            = "pgatour-shot-details"
+	OperationPgaTourPgatourSignatureStandings                                     = "pgatour-signature-standings"
 	OperationPgaTourPgatourStatDetail                                             = "pgatour-stat-detail"
 	OperationPgaTourPgatourStatOptions                                            = "pgatour-stat-options"
 	OperationPgaTourPgatourStats                                                  = "pgatour-stats"
 	OperationPgaTourPgatourTournamentBroadcast                                    = "pgatour-tournament-broadcast"
 	OperationPgaTourPgatourTournamentCourseStats                                  = "pgatour-tournament-course-stats"
 	OperationPgaTourPgatourTournamentField                                        = "pgatour-tournament-field"
+	OperationPgaTourPgatourTournamentLeaderboard                                  = "pgatour-tournament-leaderboard"
 	OperationPgaTourPgatourTournamentLinks                                        = "pgatour-tournament-links"
 	OperationPgaTourPgatourTournamentOverview                                     = "pgatour-tournament-overview"
 	OperationPgaTourPgatourTournamentPastResults                                  = "pgatour-tournament-past-results"
@@ -117474,6 +117814,7 @@ const (
 	OperationSpeedrunComSpeedrunCategoryDetail                                    = "speedrun-category-detail"
 	OperationSpeedrunComSpeedrunCategoryRecords                                   = "speedrun-category-records"
 	OperationSpeedrunComSpeedrunCategoryVariables                                 = "speedrun-category-variables"
+	OperationSpeedrunComSpeedrunDerivedGames                                      = "speedrun-derived-games"
 	OperationSpeedrunComSpeedrunGameDetail                                        = "speedrun-game-detail"
 	OperationSpeedrunComSpeedrunGameLeaderboard                                   = "speedrun-game-leaderboard"
 	OperationSpeedrunComSpeedrunGameSummary                                       = "speedrun-game-summary"
@@ -118350,7 +118691,9 @@ const (
 	OperationWtaCoach                                                             = "wta-coach"
 	OperationWtaCoaches                                                           = "wta-coaches"
 	OperationWtaCountries                                                         = "wta-countries"
+	OperationWtaMatchPointByPoint                                                 = "wta-match-point-by-point"
 	OperationWtaMatchStates                                                       = "wta-match-states"
+	OperationWtaMatchStats                                                        = "wta-match-stats"
 	OperationWtaPlayer                                                            = "wta-player"
 	OperationWtaPlayerDetailed                                                    = "wta-player-detailed"
 	OperationWtaPlayerHeadToHead                                                  = "wta-player-head-to-head"
@@ -119033,7 +119376,7 @@ var operations = map[string]operationDefinition{
 	"booksy-business":                                 operationDefinition{Method: "GET", Path: "/booksy/business", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"booksy-business-review-photos":                   operationDefinition{Method: "GET", Path: "/booksy/business-review-photos", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"booksy-business-reviews":                         operationDefinition{Method: "GET", Path: "/booksy/business-reviews", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"newest", "oldest", "highest_rated", "lowest_rated"}}, parameterDefinition{Name: "rating", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "staffer_ids", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"booksy-businesses":                               operationDefinition{Method: "GET", Path: "/booksy/businesses", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "location_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "location_name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort_order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"distance", "score", "top_rated", "by_ids"}}, parameterDefinition{Name: "gender", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"M", "F", "R"}}, parameterDefinition{Name: "open_now", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_special_offers", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "business_ids", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"booksy-businesses":                               operationDefinition{Method: "GET", Path: "/booksy/businesses", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "location_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "location_name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort_order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"distance", "score", "top_rated", "by_ids"}}, parameterDefinition{Name: "gender", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"M", "F", "R"}}, parameterDefinition{Name: "open_now", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_special_offers", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_online_services", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accept_booksy_pay", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accept_booksy_gift_cards", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_traveling_services", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "business_ids", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"booksy-categories":                               operationDefinition{Method: "GET", Path: "/booksy/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"booksy-treatment-hints":                          operationDefinition{Method: "GET", Path: "/booksy/treatment-hints", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ar", "au", "br", "ca", "cl", "co", "de", "es", "fr", "gb", "ie", "it", "mx", "nl", "pl", "pt", "us", "za"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boots-search":                                    operationDefinition{Method: "GET", Path: "/boots/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "filter", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "price_min", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "price_max", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "in_stock", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevance", "price_low_to_high", "price_high_to_low", "top_rated", "best_seller", "newest"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -120309,7 +120652,8 @@ var operations = map[string]operationDefinition{
 	"france24-sections":                               operationDefinition{Method: "GET", Path: "/france24/sections", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"freemalaysiatoday-news":                          operationDefinition{Method: "GET", Path: "/freemalaysiatoday/news", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"freemalaysiatoday-sections":                      operationDefinition{Method: "GET", Path: "/freemalaysiatoday/sections", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"fresha-landing-venues":                           operationDefinition{Method: "GET", Path: "/fresha/landing-venues", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "city", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "business_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fresha-landing-pages":                            operationDefinition{Method: "GET", Path: "/fresha/landing-pages", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "kind", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"city", "business_type_city", "treatment_type_city", "business_type_country", "global_business_type", "global_treatment_type"}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "city", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "business_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"fresha-landing-venues":                           operationDefinition{Method: "GET", Path: "/fresha/landing-venues", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "city", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "business_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "district", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fresha-search-count":                             operationDefinition{Method: "GET", Path: "/fresha/search-count", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "latitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "longitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "min_price", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_price", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "distance_max_km", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "service_gender", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "awards", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_category_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_tag_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_type_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "verified_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_deals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_group_appointments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_start_time_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_start_time_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_time_zone", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fresha-search-venues":                            operationDefinition{Method: "GET", Path: "/fresha/search-venues", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "latitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "longitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"DISTANCE", "RATING", "RECOMMENDED"}}, parameterDefinition{Name: "min_price", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_price", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "distance_max_km", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "service_gender", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "awards", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_category_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_tag_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "treatment_type_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "verified_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_deals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_group_appointments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_start_time_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_start_time_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "availability_time_zone", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "first", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "after", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fresha-taxonomy":                                 operationDefinition{Method: "GET", Path: "/fresha/taxonomy", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "first", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "start", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"start"}},
@@ -120747,13 +121091,14 @@ var operations = map[string]operationDefinition{
 	"hltv-coach":                                      operationDefinition{Method: "GET", Path: "/hltv/coach", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-event":                                      operationDefinition{Method: "GET", Path: "/hltv/event", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-events":                                     operationDefinition{Method: "GET", Path: "/hltv/events", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"hltv-events-archive":                             operationDefinition{Method: "GET", Path: "/hltv/events-archive", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "start_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "end_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "event_type", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"MAJOR", "INTLLAN", "REGIONALLAN", "LOCALLAN", "ONLINE", "OTHER"}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"CS16"}}, parameterDefinition{Name: "valve_ranked", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"RANKED", "UNRANKED"}}, parameterDefinition{Name: "prize_min", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "prize_max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "team", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "require_all_teams", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "require_all_players", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"hltv-match":                                      operationDefinition{Method: "GET", Path: "/hltv/match", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-matches":                                    operationDefinition{Method: "GET", Path: "/hltv/matches", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-news":                                       operationDefinition{Method: "GET", Path: "/hltv/news", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-news-article":                               operationDefinition{Method: "GET", Path: "/hltv/news-article", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-player":                                     operationDefinition{Method: "GET", Path: "/hltv/player", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-rankings":                                   operationDefinition{Method: "GET", Path: "/hltv/rankings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"hltv-results":                                    operationDefinition{Method: "GET", Path: "/hltv/results", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "event", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "map", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "stars", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"1", "2", "3", "4", "5"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"hltv-results":                                    operationDefinition{Method: "GET", Path: "/hltv/results", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "event", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "opponent", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "best_of", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"1", "3", "5"}}, parameterDefinition{Name: "playoff_match_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"GRAND_FINAL", "PLAYOFFS", "PRE_PLAYOFF"}}, parameterDefinition{Name: "valve_ranked", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"RANKED", "UNRANKED"}}, parameterDefinition{Name: "map", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "stars", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"1", "2", "3", "4", "5"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"hltv-search":                                     operationDefinition{Method: "GET", Path: "/hltv/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-team":                                       operationDefinition{Method: "GET", Path: "/hltv/team", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hltv-transfers":                                  operationDefinition{Method: "GET", Path: "/hltv/transfers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -121148,7 +121493,8 @@ var operations = map[string]operationDefinition{
 	"letterboxd-search":                               operationDefinition{Method: "GET", Path: "/letterboxd/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"film"}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-cities":                                operationDefinition{Method: "GET", Path: "/levelsfyi/cities", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-communities":                           operationDefinition{Method: "GET", Path: "/levelsfyi/communities", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"levelsfyi-community-feed":                        operationDefinition{Method: "GET", Path: "/levelsfyi/community-feed", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"trending", "new"}}, parameterDefinition{Name: "community_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "search", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"levelsfyi-community-comments":                    operationDefinition{Method: "GET", Path: "/levelsfyi/community-comments", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "thread_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"DESC", "ASC"}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"levelsfyi-community-feed":                        operationDefinition{Method: "GET", Path: "/levelsfyi/community-feed", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"trending", "new", "relevance", "topOfLastMonth"}}, parameterDefinition{Name: "community_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "search", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "skip_thread_ids", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-community-thread":                      operationDefinition{Method: "GET", Path: "/levelsfyi/community-thread", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-companies-by-level":                    operationDefinition{Method: "GET", Path: "/levelsfyi/companies-by-level", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "job_family_slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-company":                               operationDefinition{Method: "GET", Path: "/levelsfyi/company", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121160,6 +121506,7 @@ var operations = map[string]operationDefinition{
 	"levelsfyi-job-families":                          operationDefinition{Method: "GET", Path: "/levelsfyi/job-families", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-job-titles":                            operationDefinition{Method: "GET", Path: "/levelsfyi/job-titles", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-locations":                             operationDefinition{Method: "GET", Path: "/levelsfyi/locations", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slugs", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"levelsfyi-news-stories":                          operationDefinition{Method: "GET", Path: "/levelsfyi/news-stories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"levelsfyi-salaries":                              operationDefinition{Method: "GET", Path: "/levelsfyi/salaries", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "job_family_slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country_ids", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "currency", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "company_slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "focus_tag_slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-sitemap":                               operationDefinition{Method: "GET", Path: "/levelsfyi/sitemap", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-top-companies":                         operationDefinition{Method: "GET", Path: "/levelsfyi/top-companies", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "job_family_slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121327,6 +121674,8 @@ var operations = map[string]operationDefinition{
 	"luma-place-calendars":                            operationDefinition{Method: "GET", Path: "/luma/place-calendars", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"luma-place-events":                               operationDefinition{Method: "GET", Path: "/luma/place-events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "place_slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "pagination_limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "pagination_cursor", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"luma-places":                                     operationDefinition{Method: "GET", Path: "/luma/places", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "latitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "longitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"luma-user":                                       operationDefinition{Method: "GET", Path: "/luma/user", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "user", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"luma-user-events":                                operationDefinition{Method: "GET", Path: "/luma/user-events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "user", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "period", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"future", "past"}}, parameterDefinition{Name: "pagination_limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "pagination_cursor", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"macrumors-article":                               operationDefinition{Method: "GET", Path: "/macrumors/article", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"macrumors-author":                                operationDefinition{Method: "GET", Path: "/macrumors/author", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"macrumors-headlines":                             operationDefinition{Method: "GET", Path: "/macrumors/headlines", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"front-page", "guides", "how-to", "reviews"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121606,7 +121955,8 @@ var operations = map[string]operationDefinition{
 	"motogp-standings-files":                          operationDefinition{Method: "GET", Path: "/motogp/standings-files", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "season_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "category_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"motogp-starting-grid":                            operationDefinition{Method: "GET", Path: "/motogp/starting-grid", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "season_year", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "shortname", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "category_name", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"motogp-teams":                                    operationDefinition{Method: "GET", Path: "/motogp/teams", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "season_year", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "category_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"motogp-world-standings":                          operationDefinition{Method: "GET", Path: "/motogp/world-standings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"team", "constructor"}}, parameterDefinition{Name: "season_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "category_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"motogp-team":                                     operationDefinition{Method: "GET", Path: "/motogp/teams/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"motogp-world-standings":                          operationDefinition{Method: "GET", Path: "/motogp/world-standings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"team", "constructor", "rider"}}, parameterDefinition{Name: "season_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "category_uuid", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-archetype":                           operationDefinition{Method: "GET", Path: "/mtggoldfish/archetype", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "archetype", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-autocomplete":                        operationDefinition{Method: "GET", Path: "/mtggoldfish/autocomplete", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-card":                                operationDefinition{Method: "GET", Path: "/mtggoldfish/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "path", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121638,6 +121988,7 @@ var operations = map[string]operationDefinition{
 	"nascar-schedule":                                 operationDefinition{Method: "GET", Path: "/nascar/schedule/{season}/{series}", PathParams: []string{"season", "series"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nascar-series":                                   operationDefinition{Method: "GET", Path: "/nascar/series", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nascar-driver-standings":                         operationDefinition{Method: "GET", Path: "/nascar/standings/drivers/{series}", PathParams: []string{"series"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nascar-final-driver-standings":                   operationDefinition{Method: "GET", Path: "/nascar/standings/final-drivers/{season}/{series}", PathParams: []string{"season", "series"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nascar-manufacturer-standings":                   operationDefinition{Method: "GET", Path: "/nascar/standings/manufacturers/{season}/{series}", PathParams: []string{"season", "series"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nascar-owner-standings":                          operationDefinition{Method: "GET", Path: "/nascar/standings/owners/{season}/{series}", PathParams: []string{"season", "series"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nascar-tracks":                                   operationDefinition{Method: "GET", Path: "/nascar/tracks", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121680,22 +122031,22 @@ var operations = map[string]operationDefinition{
 	"nba-game-finder":                                 operationDefinition{Method: "GET", Path: "/nba/game-finder", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"T", "P"}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star", "PlayIn"}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "vs_team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "outcome", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"W", "L"}}, parameterDefinition{Name: "conference", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"East", "West"}}, parameterDefinition{Name: "vs_conference", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"East", "West"}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"}}, parameterDefinition{Name: "vs_division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"}}, parameterDefinition{Name: "draft_year", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "draft_round", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "draft_number", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_pts", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_pts", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_pts", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_ast", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_ast", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_ast", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_reb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_reb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_reb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_oreb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_oreb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_oreb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_dreb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_dreb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_dreb", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_stl", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_stl", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_stl", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_blk", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_blk", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_blk", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_tov", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_tov", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_tov", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_pf", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_pf", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_pf", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_minutes", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_minutes", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_minutes", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fgm", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fgm", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fgm", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fga", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fga", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fga", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fg3m", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fg3m", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fg3m", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fg3a", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fg3a", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fg3a", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_ftm", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_ftm", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_ftm", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fta", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fta", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fta", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_dd", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_dd", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_dd", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_td", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_td", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_td", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fg_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fg_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fg_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_fg3_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_fg3_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_fg3_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "gt_ft_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lt_ft_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "eq_ft_pct", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-game-rotation":                               operationDefinition{Method: "GET", Path: "/nba/game-rotation", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-games":                                       operationDefinition{Method: "GET", Path: "/nba/games", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-homepage-leaders":                            operationDefinition{Method: "GET", Path: "/nba/homepage-leaders", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "stat_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Points", "Rebounds"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Team"}}, parameterDefinition{Name: "player_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Season"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-homepage-v2":                                 operationDefinition{Method: "GET", Path: "/nba/homepage-v2", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "game_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Season"}}, parameterDefinition{Name: "player_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Player"}}, parameterDefinition{Name: "stat_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Traditional"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-homepage-leaders":                            operationDefinition{Method: "GET", Path: "/nba/homepage-leaders", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "stat_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Points", "Rebounds", "Assists", "Defense", "Clutch", "Efficiency", "Fast Break", "Scoring Breakdown"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Team", "Player"}}, parameterDefinition{Name: "player_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"All Players", "Rookies"}}, parameterDefinition{Name: "game_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Season", "Last 10", "Yesterday"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-homepage-v2":                                 operationDefinition{Method: "GET", Path: "/nba/homepage-v2", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "game_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Season", "Last 10", "Yesterday"}}, parameterDefinition{Name: "player_scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"All Players", "Rookies"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Player", "Team"}}, parameterDefinition{Name: "stat_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Traditional", "Advanced", "Tracking"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-hustle-player":                               operationDefinition{Method: "GET", Path: "/nba/hustle-player", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-hustle-stats":                                operationDefinition{Method: "GET", Path: "/nba/hustle-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-hustle-team":                                 operationDefinition{Method: "GET", Path: "/nba/hustle-team", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-league-game-log":                             operationDefinition{Method: "GET", Path: "/nba/league-game-log", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"DESC"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"T"}}, parameterDefinition{Name: "sorter", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"DATE"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-league-leaders":                              operationDefinition{Method: "GET", Path: "/nba/league-leaders", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "stat_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PTS", "FGM", "FGA", "FG_PCT", "FG3M", "FG3A", "FG3_PCT", "FTM", "FTA", "FT_PCT", "OREB", "DREB", "REB", "AST", "STL", "BLK", "TOV", "PF", "EFF", "AST_TOV", "STL_TOV", "MIN"}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "PlayIn"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Totals", "PerGame", "Per48"}}, parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"S", "Rookies", "RS"}}, parameterDefinition{Name: "active_flag", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Yes", "No"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-lineup-shot-chart":                           operationDefinition{Method: "GET", Path: "/nba/lineup-shot-chart", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "context_measure", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"FGA", "FG_PCT"}}, parameterDefinition{Name: "group_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"5"}}, parameterDefinition{Name: "period", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-lineups":                                     operationDefinition{Method: "GET", Path: "/nba/lineups", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "group_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"5"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-lineups":                                     operationDefinition{Method: "GET", Path: "/nba/lineups", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "group_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"2", "3", "4", "5"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-news":                                        operationDefinition{Method: "GET", Path: "/nba/news", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-opp-pt-shot":                                 operationDefinition{Method: "GET", Path: "/nba/opp-pt-shot", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-play-by-play":                                operationDefinition{Method: "GET", Path: "/nba/play-by-play", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "start_period", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "end_period", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-awards":                               operationDefinition{Method: "GET", Path: "/nba/player-awards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-bio-stats":                            operationDefinition{Method: "GET", Path: "/nba/player-bio-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-career-stats":                         operationDefinition{Method: "GET", Path: "/nba/player-career-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-player-clutch":                               operationDefinition{Method: "GET", Path: "/nba/player-clutch", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}, parameterDefinition{Name: "clutch_time", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Last 5 Minutes"}}, parameterDefinition{Name: "ahead_behind", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Ahead or Behind"}}, parameterDefinition{Name: "point_diff", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"5"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-player-clutch":                               operationDefinition{Method: "GET", Path: "/nba/player-clutch", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}, parameterDefinition{Name: "clutch_time", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Last 5 Minutes", "Last 4 Minutes", "Last 3 Minutes", "Last 2 Minutes", "Last 1 Minute", "Last 30 Seconds", "Last 10 Seconds"}}, parameterDefinition{Name: "ahead_behind", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Ahead or Behind", "Behind or Tied", "Ahead or Tied"}}, parameterDefinition{Name: "point_diff", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-compare":                              operationDefinition{Method: "GET", Path: "/nba/player-compare", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_ids", In: "query", CollectionFormat: "multi", Type: "array", Required: true, Enum: []string{}}, parameterDefinition{Name: "vs_player_ids", In: "query", CollectionFormat: "multi", Type: "array", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-dash-by-clutch":                       operationDefinition{Method: "GET", Path: "/nba/player-dash-by-clutch", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-dash-by-game-splits":                  operationDefinition{Method: "GET", Path: "/nba/player-dash-by-game-splits", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121708,17 +122059,17 @@ var operations = map[string]operationDefinition{
 	"nba-player-info":                                 operationDefinition{Method: "GET", Path: "/nba/player-info", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-profile-v2":                           operationDefinition{Method: "GET", Path: "/nba/player-profile-v2", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-pt-shot":                              operationDefinition{Method: "GET", Path: "/nba/player-pt-shot", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-player-stats":                                operationDefinition{Method: "GET", Path: "/nba/player-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-player-stats":                                operationDefinition{Method: "GET", Path: "/nba/player-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00", "20", "10"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star", "PlayIn", "IST"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Usage"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per40", "PerMinute", "Per100Possessions", "Per100Plays", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "location", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Home", "Road"}}, parameterDefinition{Name: "outcome", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"W", "L"}}, parameterDefinition{Name: "season_segment", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Pre All-Star", "Post All-Star"}}, parameterDefinition{Name: "game_segment", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"First Half", "Second Half", "Overtime"}}, parameterDefinition{Name: "last_n_games", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "month", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "period", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "conference", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"East", "West"}}, parameterDefinition{Name: "vs_conference", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"East", "West"}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"}}, parameterDefinition{Name: "vs_division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "opponent_team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "player_position", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"G", "F", "C"}}, parameterDefinition{Name: "starter_bench", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Starters", "Bench"}}, parameterDefinition{Name: "player_experience", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Rookie", "Sophomore", "Veteran"}}, parameterDefinition{Name: "plus_minus", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Y", "N"}}, parameterDefinition{Name: "pace_adjust", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Y", "N"}}, parameterDefinition{Name: "shot_clock_range", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"24-22", "22-18 Very Early", "18-15 Early", "15-7 Average", "7-4 Late", "4-0 Very Late", "ShotClock Off"}}, parameterDefinition{Name: "college", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "draft_year", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "draft_pick", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"1st Round", "2nd Round", "1st Pick", "Lottery Pick", "Undrafted"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-player-streak-finder":                        operationDefinition{Method: "GET", Path: "/nba/player-streak-finder", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "min_games", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-players":                                     operationDefinition{Method: "GET", Path: "/nba/players", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "active", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-playoff-picture":                             operationDefinition{Method: "GET", Path: "/nba/playoff-picture", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-playoff-series":                              operationDefinition{Method: "GET", Path: "/nba/playoff-series", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-pt-defend":                                   operationDefinition{Method: "GET", Path: "/nba/pt-defend", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "defense_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Overall", "3 Pointers"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-pt-stats":                                    operationDefinition{Method: "GET", Path: "/nba/pt-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "pt_measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"SpeedDistance"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-pt-defend":                                   operationDefinition{Method: "GET", Path: "/nba/pt-defend", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "defense_category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Overall", "3 Pointers", "2 Pointers", "Less Than 6Ft", "Less Than 10Ft", "Greater Than 15Ft"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-pt-stats":                                    operationDefinition{Method: "GET", Path: "/nba/pt-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "pt_measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"SpeedDistance", "Drives", "Defense", "CatchShoot", "Passing", "Possessions", "PullUpShot", "Rebounding", "Efficiency", "ElbowTouch", "PostTouch", "PaintTouch"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Player", "Team"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-scoreboard":                                  operationDefinition{Method: "GET", Path: "/nba/scoreboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "game_date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "day_offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-shot-chart":                                  operationDefinition{Method: "GET", Path: "/nba/shot-chart", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "context_measure", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"FGA", "FG_PCT"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-shot-chart":                                  operationDefinition{Method: "GET", Path: "/nba/shot-chart", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "context_measure", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"FGA", "FGM", "FG3A", "FG3M", "FG_PCT", "FG3_PCT", "EFG_PCT", "TS_PCT", "PTS", "PTS_FB", "PTS_OFF_TOV", "PTS_2ND_CHANCE"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-standings":                                   operationDefinition{Method: "GET", Path: "/nba/standings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-synergy-play-types":                          operationDefinition{Method: "GET", Path: "/nba/synergy-play-types", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season_year", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "play_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Isolation"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"T"}}, parameterDefinition{Name: "type_grouping", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"offensive"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-synergy-play-types":                          operationDefinition{Method: "GET", Path: "/nba/synergy-play-types", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season_year", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "play_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Cut", "Handoff", "Isolation", "Misc", "OffScreen", "Postup", "PRBallHandler", "PRRollMan", "Spotup", "Transition"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "player_or_team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"T", "P"}}, parameterDefinition{Name: "type_grouping", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"offensive", "defensive"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-team-dash-by-clutch":                         operationDefinition{Method: "GET", Path: "/nba/team-dash-by-clutch", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-team-dash-by-game-splits":                    operationDefinition{Method: "GET", Path: "/nba/team-dash-by-game-splits", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-team-dash-by-last-n-games":                   operationDefinition{Method: "GET", Path: "/nba/team-dash-by-last-n-games", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121732,9 +122083,9 @@ var operations = map[string]operationDefinition{
 	"nba-team-on-off":                                 operationDefinition{Method: "GET", Path: "/nba/team-on-off", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-team-pt-shot":                                operationDefinition{Method: "GET", Path: "/nba/team-pt-shot", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-team-roster":                                 operationDefinition{Method: "GET", Path: "/nba/team-roster", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-team-shot-locations":                         operationDefinition{Method: "GET", Path: "/nba/team-shot-locations", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "distance_range", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-team-stats":                                  operationDefinition{Method: "GET", Path: "/nba/team-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nba-team-stats-leaders":                          operationDefinition{Method: "GET", Path: "/nba/team-stats-leaders", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "stat_category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"PTS", "REB", "AST", "BLK", "STL", "TOV"}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per100Possessions", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"S"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-team-shot-locations":                         operationDefinition{Method: "GET", Path: "/nba/team-shot-locations", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame"}}, parameterDefinition{Name: "distance_range", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"By Zone", "5ft Range", "8ft Range"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-team-stats":                                  operationDefinition{Method: "GET", Path: "/nba/team-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00", "20", "10"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "All Star", "PlayIn", "IST"}}, parameterDefinition{Name: "measure_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Base", "Advanced", "Misc", "Scoring", "Defense", "Opponent", "Four Factors"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per36", "Per48", "Per40", "PerMinute", "Per100Possessions", "Per100Plays", "MinutesPer", "PerPossession"}}, parameterDefinition{Name: "location", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Home", "Road"}}, parameterDefinition{Name: "outcome", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"W", "L"}}, parameterDefinition{Name: "season_segment", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Pre All-Star", "Post All-Star"}}, parameterDefinition{Name: "game_segment", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"First Half", "Second Half", "Overtime"}}, parameterDefinition{Name: "last_n_games", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "month", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "period", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "conference", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"East", "West"}}, parameterDefinition{Name: "vs_conference", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"East", "West"}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"}}, parameterDefinition{Name: "vs_division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "opponent_team_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "player_position", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"G", "F", "C"}}, parameterDefinition{Name: "starter_bench", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Starters", "Bench"}}, parameterDefinition{Name: "player_experience", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Rookie", "Sophomore", "Veteran"}}, parameterDefinition{Name: "plus_minus", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Y", "N"}}, parameterDefinition{Name: "pace_adjust", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Y", "N"}}, parameterDefinition{Name: "shot_clock_range", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"24-22", "22-18 Very Early", "18-15 Early", "15-7 Average", "7-4 Late", "4-0 Very Late", "ShotClock Off"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nba-team-stats-leaders":                          operationDefinition{Method: "GET", Path: "/nba/team-stats-leaders", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "stat_category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"PTS", "FGM", "FGA", "FG_PCT", "FG3M", "FG3A", "FG3_PCT", "FTM", "FTA", "FT_PCT", "OREB", "DREB", "REB", "AST", "STL", "BLK", "TOV", "PF", "EFF", "AST_TOV", "STL_TOV", "MIN"}}, parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"Regular Season", "Playoffs", "Pre Season", "PlayIn"}}, parameterDefinition{Name: "per_mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PerGame", "Totals", "Per48"}}, parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"S", "Rookies", "RS"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nba-team-years":                                  operationDefinition{Method: "GET", Path: "/nba/team-years", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "league_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"00"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nbc-article":                                     operationDefinition{Method: "GET", Path: "/nbc/article", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nbc-author":                                      operationDefinition{Method: "GET", Path: "/nbc/author", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121809,28 +122160,35 @@ var operations = map[string]operationDefinition{
 	"nfhs-sports":                                     operationDefinition{Method: "GET", Path: "/nfhs/sports", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nfhs-states":                                     operationDefinition{Method: "GET", Path: "/nfhs/states", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nfhs-suggest":                                    operationDefinition{Method: "GET", Path: "/nfhs/suggest", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "search_term", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-club-schedule":                               operationDefinition{Method: "GET", Path: "/nhl/club-schedule", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "month", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "week", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-club-stats":                                  operationDefinition{Method: "GET", Path: "/nhl/club-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-club-stats-seasons":                          operationDefinition{Method: "GET", Path: "/nhl/club-stats/seasons", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-countries":                                   operationDefinition{Method: "GET", Path: "/nhl/countries", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-draft-picks":                                 operationDefinition{Method: "GET", Path: "/nhl/draft/picks", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "round", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-draft-rankings":                              operationDefinition{Method: "GET", Path: "/nhl/draft/rankings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"1", "2", "3", "4"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nhl-edge-goalie":                                 operationDefinition{Method: "GET", Path: "/nhl/edge/goalie", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nhl-edge-skater":                                 operationDefinition{Method: "GET", Path: "/nhl/edge/skater", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"nhl-edge-team":                                   operationDefinition{Method: "GET", Path: "/nhl/edge/team", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-edge-goalie":                                 operationDefinition{Method: "GET", Path: "/nhl/edge/goalie", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"detail", "comparison", "5v5", "shot-location", "save-percentage"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-edge-skater":                                 operationDefinition{Method: "GET", Path: "/nhl/edge/skater", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"detail", "comparison", "shot-speed", "skating-speed", "skating-distance", "zone-time", "shot-location"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-edge-team":                                   operationDefinition{Method: "GET", Path: "/nhl/edge/team", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"detail", "comparison", "zone-time", "shot-speed", "skating-speed", "skating-distance", "shot-location"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-gamecenter-boxscore":                         operationDefinition{Method: "GET", Path: "/nhl/gamecenter/boxscore", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-gamecenter-landing":                          operationDefinition{Method: "GET", Path: "/nhl/gamecenter/landing", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-gamecenter-play-by-play":                     operationDefinition{Method: "GET", Path: "/nhl/gamecenter/play-by-play", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-gamecenter-right-rail":                       operationDefinition{Method: "GET", Path: "/nhl/gamecenter/right-rail", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-gamecenter-shifts":                           operationDefinition{Method: "GET", Path: "/nhl/gamecenter/shifts", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-gamecenter-story":                            operationDefinition{Method: "GET", Path: "/nhl/gamecenter/story", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-leaders-goalies":                             operationDefinition{Method: "GET", Path: "/nhl/leaders/goalies", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}, parameterDefinition{Name: "categories", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"goalsAgainstAverage", "savePctg", "shutouts", "wins"}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-leaders-skaters":                             operationDefinition{Method: "GET", Path: "/nhl/leaders/skaters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}, parameterDefinition{Name: "categories", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"assists", "faceoffLeaders", "goals", "goalsPp", "goalsSh", "penaltyMins", "plusMinus", "points", "toi"}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-player":                                      operationDefinition{Method: "GET", Path: "/nhl/player", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-player-game-log":                             operationDefinition{Method: "GET", Path: "/nhl/player/game-log", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-players-search":                              operationDefinition{Method: "GET", Path: "/nhl/players/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "active", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-playoff-bracket":                             operationDefinition{Method: "GET", Path: "/nhl/playoff-bracket", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-prospects":                                   operationDefinition{Method: "GET", Path: "/nhl/prospects", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-roster":                                      operationDefinition{Method: "GET", Path: "/nhl/roster", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-roster-seasons":                              operationDefinition{Method: "GET", Path: "/nhl/roster/seasons", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-schedule":                                    operationDefinition{Method: "GET", Path: "/nhl/schedule", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-scores":                                      operationDefinition{Method: "GET", Path: "/nhl/scores", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-seasons":                                     operationDefinition{Method: "GET", Path: "/nhl/seasons", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-standings":                                   operationDefinition{Method: "GET", Path: "/nhl/standings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"nhl-standings-seasons":                           operationDefinition{Method: "GET", Path: "/nhl/standings/seasons", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-stats":                                       operationDefinition{Method: "GET", Path: "/nhl/stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "entity", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"skater", "goalie", "team"}}, parameterDefinition{Name: "report", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "report_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"season", "game"}}, parameterDefinition{Name: "aggregate", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "season_from", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "game_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"2", "3"}}, parameterDefinition{Name: "position", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"C", "L", "R", "D", "F"}}, parameterDefinition{Name: "nationality", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "shoots_catches", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"L", "R"}}, parameterDefinition{Name: "franchise_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "team_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "rookie", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "active", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "home_road", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"H", "R"}}, parameterDefinition{Name: "opponent_franchise_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "decision", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"W", "L", "O"}}, parameterDefinition{Name: "filter", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "start", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"start"}},
 	"nhl-stats-config":                                operationDefinition{Method: "GET", Path: "/nhl/stats/config", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"nhl-teams":                                       operationDefinition{Method: "GET", Path: "/nhl/teams", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122119,20 +122477,26 @@ var operations = map[string]operationDefinition{
 	"pgatour-cups":                                    operationDefinition{Method: "GET", Path: "/pgatour/cups", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-cup-standings":                           operationDefinition{Method: "GET", Path: "/pgatour/cups/{cup_id}", PathParams: []string{"cup_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "query_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"THROUGH_EVENT", "EVENT_ONLY"}}, parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-cup-options":                             operationDefinition{Method: "GET", Path: "/pgatour/cups/{cup_id}/options", PathParams: []string{"cup_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"pgatour-hole-by-hole":                            operationDefinition{Method: "GET", Path: "/pgatour/hole-by-hole", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "round", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-leaderboard":                             operationDefinition{Method: "GET", Path: "/pgatour/leaderboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-players":                                 operationDefinition{Method: "GET", Path: "/pgatour/players", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-player":                                  operationDefinition{Method: "GET", Path: "/pgatour/players/{player_id}", PathParams: []string{"player_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-player-career":                           operationDefinition{Method: "GET", Path: "/pgatour/players/{player_id}/career", PathParams: []string{"player_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-player-results":                          operationDefinition{Method: "GET", Path: "/pgatour/players/{player_id}/results", PathParams: []string{"player_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"season", "tournament", "course", "majors", "career"}}, parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "course_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-player-stats":                            operationDefinition{Method: "GET", Path: "/pgatour/players/{player_id}/stats", PathParams: []string{"player_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"pgatour-priority-rankings":                       operationDefinition{Method: "GET", Path: "/pgatour/priority-rankings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}, parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"pgatour-records":                                 operationDefinition{Method: "GET", Path: "/pgatour/records", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"pgatour-record-stat":                             operationDefinition{Method: "GET", Path: "/pgatour/records/{record_id}", PathParams: []string{"record_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-schedule":                                operationDefinition{Method: "GET", Path: "/pgatour/schedule", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-schedule-seasons":                        operationDefinition{Method: "GET", Path: "/pgatour/schedule/seasons", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-scorecard":                               operationDefinition{Method: "GET", Path: "/pgatour/scorecard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-scorecard-stats":                         operationDefinition{Method: "GET", Path: "/pgatour/scorecard-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-shot-details":                            operationDefinition{Method: "GET", Path: "/pgatour/shot-details", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "player_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "round", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"pgatour-signature-standings":                     operationDefinition{Method: "GET", Path: "/pgatour/signature-standings", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-stats":                                   operationDefinition{Method: "GET", Path: "/pgatour/stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-stat-detail":                             operationDefinition{Method: "GET", Path: "/pgatour/stats/{stat_id}", PathParams: []string{"stat_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}, parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "query_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"THROUGH_EVENT", "EVENT_ONLY"}}, parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-stat-options":                            operationDefinition{Method: "GET", Path: "/pgatour/stats/{stat_id}/options", PathParams: []string{"stat_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"R", "S", "H", "Y"}}, parameterDefinition{Name: "year", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"pgatour-tournament-leaderboard":                  operationDefinition{Method: "GET", Path: "/pgatour/tournament-leaderboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tournament_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-tournament-links":                        operationDefinition{Method: "GET", Path: "/pgatour/tournament-links", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-tournament-broadcast":                    operationDefinition{Method: "GET", Path: "/pgatour/tournaments/{year}/{slug}/{id}/broadcast", PathParams: []string{"year", "slug", "id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"pgatour-tournament-course-stats":                 operationDefinition{Method: "GET", Path: "/pgatour/tournaments/{year}/{slug}/{id}/course-stats", PathParams: []string{"year", "slug", "id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -123065,6 +123429,7 @@ var operations = map[string]operationDefinition{
 	"speedrun-games":                                  operationDefinition{Method: "GET", Path: "/speedrun/games", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "platform", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "gametype", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "abbreviation", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "released", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "genre", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "engine", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "developer", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "publisher", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "orderby", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"name.int", "name.jap", "abbreviation", "released", "created", "similarity"}}, parameterDefinition{Name: "direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "_bulk", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "romhack", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "embed", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"categories", "levels", "variables", "platforms", "regions", "gametypes", "genres", "engines", "developers", "publishers"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"speedrun-game-detail":                            operationDefinition{Method: "GET", Path: "/speedrun/games/{id}", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "embed", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"categories", "levels", "variables", "platforms", "regions", "gametypes", "genres", "engines", "developers", "publishers"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"speedrun-categories":                             operationDefinition{Method: "GET", Path: "/speedrun/games/{id}/categories", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "miscellaneous", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "orderby", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"name", "miscellaneous", "pos"}}, parameterDefinition{Name: "direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "embed", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"game", "variables"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"speedrun-derived-games":                          operationDefinition{Method: "GET", Path: "/speedrun/games/{id}/derived-games", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "abbreviation", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "released", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "platform", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "gametype", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "genre", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "engine", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "developer", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "publisher", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "orderby", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"name.int", "name.jap", "abbreviation", "released", "created", "similarity"}}, parameterDefinition{Name: "direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "_bulk", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "romhack", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "embed", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"categories", "levels", "variables", "platforms", "regions", "gametypes", "genres", "engines", "developers", "publishers"}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"speedrun-levels":                                 operationDefinition{Method: "GET", Path: "/speedrun/games/{id}/levels", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "orderby", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"name", "pos"}}, parameterDefinition{Name: "direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "embed", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"categories", "variables"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"speedrun-records":                                operationDefinition{Method: "GET", Path: "/speedrun/games/{id}/records", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "top", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "skip_empty", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "embed", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"game", "category", "level", "platforms", "regions", "variables"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"speedrun-game-summary":                           operationDefinition{Method: "GET", Path: "/speedrun/games/{id}/summary", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -123921,6 +124286,8 @@ var operations = map[string]operationDefinition{
 	"wta-tournament":                                  operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}", PathParams: []string{"group_id", "year"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wta-tournament-draws":                            operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/draws", PathParams: []string{"group_id", "year"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wta-tournament-matches":                          operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/matches", PathParams: []string{"group_id", "year"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "states", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"wta-match-point-by-point":                        operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point", PathParams: []string{"group_id", "year", "match_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"wta-match-stats":                                 operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats", PathParams: []string{"group_id", "year", "match_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wta-tournament-order-of-play":                    operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/order-of-play", PathParams: []string{"group_id", "year"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wta-tournament-players":                          operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/players", PathParams: []string{"group_id", "year"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wta-tournament-standings":                        operationDefinition{Method: "GET", Path: "/wta/tournaments/{group_id}/{year}/standings", PathParams: []string{"group_id", "year"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -132212,19 +132579,23 @@ func (s *BooksyService) Businesses(ctx context.Context, params Params, opts ...R
 }
 
 type BooksyBusinessesParams struct {
-	Country          *string `crawlora:"country,omitempty"`
-	Page             *int    `crawlora:"page,omitempty"`
-	PageSize         *int    `crawlora:"page_size,omitempty"`
-	Category         *int    `crawlora:"category,omitempty"`
-	Treatment        *int    `crawlora:"treatment,omitempty"`
-	Query            *string `crawlora:"query,omitempty"`
-	LocationId       *int    `crawlora:"location_id,omitempty"`
-	LocationName     *string `crawlora:"location_name,omitempty"`
-	SortOrder        *string `crawlora:"sort_order,omitempty"`
-	Gender           *string `crawlora:"gender,omitempty"`
-	OpenNow          *bool   `crawlora:"open_now,omitempty"`
-	HasSpecialOffers *bool   `crawlora:"has_special_offers,omitempty"`
-	BusinessIds      *string `crawlora:"business_ids,omitempty"`
+	Country               *string `crawlora:"country,omitempty"`
+	Page                  *int    `crawlora:"page,omitempty"`
+	PageSize              *int    `crawlora:"page_size,omitempty"`
+	Category              *int    `crawlora:"category,omitempty"`
+	Treatment             *int    `crawlora:"treatment,omitempty"`
+	Query                 *string `crawlora:"query,omitempty"`
+	LocationId            *int    `crawlora:"location_id,omitempty"`
+	LocationName          *string `crawlora:"location_name,omitempty"`
+	SortOrder             *string `crawlora:"sort_order,omitempty"`
+	Gender                *string `crawlora:"gender,omitempty"`
+	OpenNow               *bool   `crawlora:"open_now,omitempty"`
+	HasSpecialOffers      *bool   `crawlora:"has_special_offers,omitempty"`
+	HasOnlineServices     *bool   `crawlora:"has_online_services,omitempty"`
+	AcceptBooksyPay       *bool   `crawlora:"accept_booksy_pay,omitempty"`
+	AcceptBooksyGiftCards *bool   `crawlora:"accept_booksy_gift_cards,omitempty"`
+	HasTravelingServices  *bool   `crawlora:"has_traveling_services,omitempty"`
+	BusinessIds           *string `crawlora:"business_ids,omitempty"`
 }
 
 type BooksyBusinessesResponse = ModelBooksyBusinessesResponseDoc
@@ -153105,14 +153476,36 @@ func (s *FreeMalaysiaTodayService) FreemalaysiatodaySectionsTyped(ctx context.Co
 
 type FreshaService struct{ client *Client }
 
+func (s *FreshaService) LandingPages(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "fresha-landing-pages", params, opts...)
+}
+
+type FreshaLandingPagesParams struct {
+	Kind          string  `crawlora:"kind"`
+	Country       *string `crawlora:"country,omitempty"`
+	City          *string `crawlora:"city,omitempty"`
+	BusinessType  *string `crawlora:"business_type,omitempty"`
+	TreatmentType *string `crawlora:"treatment_type,omitempty"`
+	Limit         *int    `crawlora:"limit,omitempty"`
+	Offset        *int    `crawlora:"offset,omitempty"`
+}
+
+type FreshaLandingPagesResponse = ModelFreshaLandingPagesResponseDoc
+
+func (s *FreshaService) LandingPagesTyped(ctx context.Context, params FreshaLandingPagesParams, opts ...RequestOption) (FreshaLandingPagesResponse, error) {
+	return requestTyped[FreshaLandingPagesResponse](s.client, ctx, "fresha-landing-pages", paramsFromStruct(params), opts...)
+}
+
 func (s *FreshaService) LandingVenues(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "fresha-landing-venues", params, opts...)
 }
 
 type FreshaLandingVenuesParams struct {
-	City          string  `crawlora:"city"`
+	City          *string `crawlora:"city,omitempty"`
 	BusinessType  *string `crawlora:"business_type,omitempty"`
 	TreatmentType *string `crawlora:"treatment_type,omitempty"`
+	District      *string `crawlora:"district,omitempty"`
+	Country       *string `crawlora:"country,omitempty"`
 }
 
 type FreshaLandingVenuesResponse = ModelFreshaLandingVenuesResponseDoc
@@ -160160,6 +160553,31 @@ func (s *HltvService) EventsTyped(ctx context.Context, params HltvEventsParams, 
 	return requestTyped[HltvEventsResponse](s.client, ctx, "hltv-events", paramsFromStruct(params), opts...)
 }
 
+func (s *HltvService) EventsArchive(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "hltv-events-archive", params, opts...)
+}
+
+type HltvEventsArchiveParams struct {
+	StartDate         *string  `crawlora:"start_date,omitempty"`
+	EndDate           *string  `crawlora:"end_date,omitempty"`
+	EventType         []string `crawlora:"event_type"`
+	GameType          *string  `crawlora:"game_type,omitempty"`
+	ValveRanked       *string  `crawlora:"valve_ranked,omitempty"`
+	PrizeMin          *int     `crawlora:"prize_min,omitempty"`
+	PrizeMax          *int     `crawlora:"prize_max,omitempty"`
+	Team              []int    `crawlora:"team"`
+	RequireAllTeams   *bool    `crawlora:"require_all_teams,omitempty"`
+	Player            []int    `crawlora:"player"`
+	RequireAllPlayers *bool    `crawlora:"require_all_players,omitempty"`
+	Offset            *int     `crawlora:"offset,omitempty"`
+}
+
+type HltvEventsArchiveResponse = ModelHltvEventsArchiveResponseDoc
+
+func (s *HltvService) EventsArchiveTyped(ctx context.Context, params HltvEventsArchiveParams, opts ...RequestOption) (HltvEventsArchiveResponse, error) {
+	return requestTyped[HltvEventsArchiveResponse](s.client, ctx, "hltv-events-archive", paramsFromStruct(params), opts...)
+}
+
 func (s *HltvService) Match(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "hltv-match", params, opts...)
 }
@@ -160251,11 +160669,16 @@ func (s *HltvService) Results(ctx context.Context, params Params, opts ...Reques
 }
 
 type HltvResultsParams struct {
-	Offset *int    `crawlora:"offset,omitempty"`
-	Event  *int    `crawlora:"event,omitempty"`
-	Team   *int    `crawlora:"team,omitempty"`
-	Map    *string `crawlora:"map,omitempty"`
-	Stars  *int    `crawlora:"stars,omitempty"`
+	Offset           *int    `crawlora:"offset,omitempty"`
+	Event            *int    `crawlora:"event,omitempty"`
+	Team             *int    `crawlora:"team,omitempty"`
+	Player           *int    `crawlora:"player,omitempty"`
+	Opponent         *int    `crawlora:"opponent,omitempty"`
+	BestOf           *int    `crawlora:"best_of,omitempty"`
+	PlayoffMatchType *string `crawlora:"playoff_match_type,omitempty"`
+	ValveRanked      *string `crawlora:"valve_ranked,omitempty"`
+	Map              *string `crawlora:"map,omitempty"`
+	Stars            *int    `crawlora:"stars,omitempty"`
 }
 
 type HltvResultsResponse = ModelHltvResultsResponseDoc
@@ -166314,15 +166737,32 @@ func (s *LevelsFyiService) LevelsfyiCommunitiesTyped(ctx context.Context, params
 	return requestTyped[LevelsFyiLevelsfyiCommunitiesResponse](s.client, ctx, "levelsfyi-communities", paramsFromStruct(params), opts...)
 }
 
+func (s *LevelsFyiService) LevelsfyiCommunityComments(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "levelsfyi-community-comments", params, opts...)
+}
+
+type LevelsFyiLevelsfyiCommunityCommentsParams struct {
+	ThreadId int     `crawlora:"thread_id"`
+	Order    *string `crawlora:"order,omitempty"`
+	Limit    *int    `crawlora:"limit,omitempty"`
+}
+
+type LevelsFyiLevelsfyiCommunityCommentsResponse = ModelLevelsfyiCommunityCommentsResponseDoc
+
+func (s *LevelsFyiService) LevelsfyiCommunityCommentsTyped(ctx context.Context, params LevelsFyiLevelsfyiCommunityCommentsParams, opts ...RequestOption) (LevelsFyiLevelsfyiCommunityCommentsResponse, error) {
+	return requestTyped[LevelsFyiLevelsfyiCommunityCommentsResponse](s.client, ctx, "levelsfyi-community-comments", paramsFromStruct(params), opts...)
+}
+
 func (s *LevelsFyiService) LevelsfyiCommunityFeed(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "levelsfyi-community-feed", params, opts...)
 }
 
 type LevelsFyiLevelsfyiCommunityFeedParams struct {
-	Type        string  `crawlora:"type"`
-	CommunityId *int    `crawlora:"community_id,omitempty"`
-	Search      *string `crawlora:"search,omitempty"`
-	Limit       *int    `crawlora:"limit,omitempty"`
+	Type          string  `crawlora:"type"`
+	CommunityId   *int    `crawlora:"community_id,omitempty"`
+	Search        *string `crawlora:"search,omitempty"`
+	Limit         *int    `crawlora:"limit,omitempty"`
+	SkipThreadIds []int   `crawlora:"skip_thread_ids"`
 }
 
 type LevelsFyiLevelsfyiCommunityFeedResponse = ModelLevelsfyiCommunityFeedResponseDoc
@@ -166480,6 +166920,21 @@ type LevelsFyiLevelsfyiLocationsResponse = ModelLevelsfyiLocationsResponseDoc
 
 func (s *LevelsFyiService) LevelsfyiLocationsTyped(ctx context.Context, params LevelsFyiLevelsfyiLocationsParams, opts ...RequestOption) (LevelsFyiLevelsfyiLocationsResponse, error) {
 	return requestTyped[LevelsFyiLevelsfyiLocationsResponse](s.client, ctx, "levelsfyi-locations", paramsFromStruct(params), opts...)
+}
+
+func (s *LevelsFyiService) LevelsfyiNewsStories(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "levelsfyi-news-stories", params, opts...)
+}
+
+type LevelsFyiLevelsfyiNewsStoriesParams struct {
+	Limit  *int `crawlora:"limit,omitempty"`
+	Offset *int `crawlora:"offset,omitempty"`
+}
+
+type LevelsFyiLevelsfyiNewsStoriesResponse = ModelLevelsfyiNewsStoriesResponseDoc
+
+func (s *LevelsFyiService) LevelsfyiNewsStoriesTyped(ctx context.Context, params LevelsFyiLevelsfyiNewsStoriesParams, opts ...RequestOption) (LevelsFyiLevelsfyiNewsStoriesResponse, error) {
+	return requestTyped[LevelsFyiLevelsfyiNewsStoriesResponse](s.client, ctx, "levelsfyi-news-stories", paramsFromStruct(params), opts...)
 }
 
 func (s *LevelsFyiService) LevelsfyiSalaries(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -169223,6 +169678,37 @@ type LumaPlacesResponse = ModelLumaPlacesResponse
 
 func (s *LumaService) PlacesTyped(ctx context.Context, params LumaPlacesParams, opts ...RequestOption) (LumaPlacesResponse, error) {
 	return requestTyped[LumaPlacesResponse](s.client, ctx, "luma-places", paramsFromStruct(params), opts...)
+}
+
+func (s *LumaService) User(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "luma-user", params, opts...)
+}
+
+type LumaUserParams struct {
+	User string `crawlora:"user"`
+}
+
+type LumaUserResponse = ModelLumaUserResponse
+
+func (s *LumaService) UserTyped(ctx context.Context, params LumaUserParams, opts ...RequestOption) (LumaUserResponse, error) {
+	return requestTyped[LumaUserResponse](s.client, ctx, "luma-user", paramsFromStruct(params), opts...)
+}
+
+func (s *LumaService) UserEvents(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "luma-user-events", params, opts...)
+}
+
+type LumaUserEventsParams struct {
+	User             string  `crawlora:"user"`
+	Period           *string `crawlora:"period,omitempty"`
+	PaginationLimit  *int    `crawlora:"pagination_limit,omitempty"`
+	PaginationCursor *string `crawlora:"pagination_cursor,omitempty"`
+}
+
+type LumaUserEventsResponse = ModelLumaUserEventsResponse
+
+func (s *LumaService) UserEventsTyped(ctx context.Context, params LumaUserEventsParams, opts ...RequestOption) (LumaUserEventsResponse, error) {
+	return requestTyped[LumaUserEventsResponse](s.client, ctx, "luma-user-events", paramsFromStruct(params), opts...)
 }
 
 type MacRumorsService struct{ client *Client }
@@ -173959,6 +174445,20 @@ func (s *MotoGpService) MotogpTeamsTyped(ctx context.Context, params MotoGpMotog
 	return requestTyped[MotoGpMotogpTeamsResponse](s.client, ctx, "motogp-teams", paramsFromStruct(params), opts...)
 }
 
+func (s *MotoGpService) MotogpTeam(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "motogp-team", params, opts...)
+}
+
+type MotoGpMotogpTeamParams struct {
+	Id string `crawlora:"id"`
+}
+
+type MotoGpMotogpTeamResponse = ModelMotogpObjectResponseDoc
+
+func (s *MotoGpService) MotogpTeamTyped(ctx context.Context, params MotoGpMotogpTeamParams, opts ...RequestOption) (MotoGpMotogpTeamResponse, error) {
+	return requestTyped[MotoGpMotogpTeamResponse](s.client, ctx, "motogp-team", paramsFromStruct(params), opts...)
+}
+
 func (s *MotoGpService) MotogpWorldStandings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "motogp-world-standings", params, opts...)
 }
@@ -174453,6 +174953,21 @@ type NascarDriverStandingsResponse = ModelNascarResponseDoc
 
 func (s *NascarService) DriverStandingsTyped(ctx context.Context, params NascarDriverStandingsParams, opts ...RequestOption) (NascarDriverStandingsResponse, error) {
 	return requestTyped[NascarDriverStandingsResponse](s.client, ctx, "nascar-driver-standings", paramsFromStruct(params), opts...)
+}
+
+func (s *NascarService) FinalDriverStandings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nascar-final-driver-standings", params, opts...)
+}
+
+type NascarFinalDriverStandingsParams struct {
+	Season int `crawlora:"season"`
+	Series int `crawlora:"series"`
+}
+
+type NascarFinalDriverStandingsResponse = ModelNascarResponseDoc
+
+func (s *NascarService) FinalDriverStandingsTyped(ctx context.Context, params NascarFinalDriverStandingsParams, opts ...RequestOption) (NascarFinalDriverStandingsResponse, error) {
+	return requestTyped[NascarFinalDriverStandingsResponse](s.client, ctx, "nascar-final-driver-standings", paramsFromStruct(params), opts...)
 }
 
 func (s *NascarService) ManufacturerStandings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -175661,11 +176176,36 @@ func (s *NbaService) PlayerStats(ctx context.Context, params Params, opts ...Req
 }
 
 type NbaPlayerStatsParams struct {
-	LeagueId    *string `crawlora:"league_id,omitempty"`
-	Season      *string `crawlora:"season,omitempty"`
-	SeasonType  *string `crawlora:"season_type,omitempty"`
-	MeasureType *string `crawlora:"measure_type,omitempty"`
-	PerMode     *string `crawlora:"per_mode,omitempty"`
+	LeagueId         *string `crawlora:"league_id,omitempty"`
+	Season           *string `crawlora:"season,omitempty"`
+	SeasonType       *string `crawlora:"season_type,omitempty"`
+	MeasureType      *string `crawlora:"measure_type,omitempty"`
+	PerMode          *string `crawlora:"per_mode,omitempty"`
+	Location         *string `crawlora:"location,omitempty"`
+	Outcome          *string `crawlora:"outcome,omitempty"`
+	SeasonSegment    *string `crawlora:"season_segment,omitempty"`
+	GameSegment      *string `crawlora:"game_segment,omitempty"`
+	LastNGames       *int    `crawlora:"last_n_games,omitempty"`
+	Month            *int    `crawlora:"month,omitempty"`
+	Period           *int    `crawlora:"period,omitempty"`
+	DateFrom         *string `crawlora:"date_from,omitempty"`
+	DateTo           *string `crawlora:"date_to,omitempty"`
+	Conference       *string `crawlora:"conference,omitempty"`
+	VsConference     *string `crawlora:"vs_conference,omitempty"`
+	Division         *string `crawlora:"division,omitempty"`
+	VsDivision       *string `crawlora:"vs_division,omitempty"`
+	TeamId           *int    `crawlora:"team_id,omitempty"`
+	OpponentTeamId   *int    `crawlora:"opponent_team_id,omitempty"`
+	PlayerPosition   *string `crawlora:"player_position,omitempty"`
+	StarterBench     *string `crawlora:"starter_bench,omitempty"`
+	PlayerExperience *string `crawlora:"player_experience,omitempty"`
+	PlusMinus        *string `crawlora:"plus_minus,omitempty"`
+	PaceAdjust       *string `crawlora:"pace_adjust,omitempty"`
+	ShotClockRange   *string `crawlora:"shot_clock_range,omitempty"`
+	College          *string `crawlora:"college,omitempty"`
+	Country          *string `crawlora:"country,omitempty"`
+	DraftYear        *string `crawlora:"draft_year,omitempty"`
+	DraftPick        *string `crawlora:"draft_pick,omitempty"`
 }
 
 type NbaPlayerStatsResponse = any
@@ -175767,6 +176307,7 @@ type NbaPtStatsParams struct {
 	SeasonType    *string `crawlora:"season_type,omitempty"`
 	PerMode       *string `crawlora:"per_mode,omitempty"`
 	PtMeasureType *string `crawlora:"pt_measure_type,omitempty"`
+	PlayerOrTeam  *string `crawlora:"player_or_team,omitempty"`
 }
 
 type NbaPtStatsResponse = any
@@ -176101,11 +176642,32 @@ func (s *NbaService) TeamStats(ctx context.Context, params Params, opts ...Reque
 }
 
 type NbaTeamStatsParams struct {
-	LeagueId    *string `crawlora:"league_id,omitempty"`
-	Season      *string `crawlora:"season,omitempty"`
-	SeasonType  *string `crawlora:"season_type,omitempty"`
-	MeasureType *string `crawlora:"measure_type,omitempty"`
-	PerMode     *string `crawlora:"per_mode,omitempty"`
+	LeagueId         *string `crawlora:"league_id,omitempty"`
+	Season           *string `crawlora:"season,omitempty"`
+	SeasonType       *string `crawlora:"season_type,omitempty"`
+	MeasureType      *string `crawlora:"measure_type,omitempty"`
+	PerMode          *string `crawlora:"per_mode,omitempty"`
+	Location         *string `crawlora:"location,omitempty"`
+	Outcome          *string `crawlora:"outcome,omitempty"`
+	SeasonSegment    *string `crawlora:"season_segment,omitempty"`
+	GameSegment      *string `crawlora:"game_segment,omitempty"`
+	LastNGames       *int    `crawlora:"last_n_games,omitempty"`
+	Month            *int    `crawlora:"month,omitempty"`
+	Period           *int    `crawlora:"period,omitempty"`
+	DateFrom         *string `crawlora:"date_from,omitempty"`
+	DateTo           *string `crawlora:"date_to,omitempty"`
+	Conference       *string `crawlora:"conference,omitempty"`
+	VsConference     *string `crawlora:"vs_conference,omitempty"`
+	Division         *string `crawlora:"division,omitempty"`
+	VsDivision       *string `crawlora:"vs_division,omitempty"`
+	TeamId           *int    `crawlora:"team_id,omitempty"`
+	OpponentTeamId   *int    `crawlora:"opponent_team_id,omitempty"`
+	PlayerPosition   *string `crawlora:"player_position,omitempty"`
+	StarterBench     *string `crawlora:"starter_bench,omitempty"`
+	PlayerExperience *string `crawlora:"player_experience,omitempty"`
+	PlusMinus        *string `crawlora:"plus_minus,omitempty"`
+	PaceAdjust       *string `crawlora:"pace_adjust,omitempty"`
+	ShotClockRange   *string `crawlora:"shot_clock_range,omitempty"`
 }
 
 type NbaTeamStatsResponse = any
@@ -177232,6 +177794,53 @@ func (s *NfhsService) SuggestTyped(ctx context.Context, params NfhsSuggestParams
 
 type NhlService struct{ client *Client }
 
+func (s *NhlService) ClubSchedule(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-club-schedule", params, opts...)
+}
+
+type NhlClubScheduleParams struct {
+	Team   string  `crawlora:"team"`
+	Season *string `crawlora:"season,omitempty"`
+	Month  *string `crawlora:"month,omitempty"`
+	Week   *string `crawlora:"week,omitempty"`
+}
+
+type NhlClubScheduleResponse = ModelNhlObjectResponseDoc
+
+func (s *NhlService) ClubScheduleTyped(ctx context.Context, params NhlClubScheduleParams, opts ...RequestOption) (NhlClubScheduleResponse, error) {
+	return requestTyped[NhlClubScheduleResponse](s.client, ctx, "nhl-club-schedule", paramsFromStruct(params), opts...)
+}
+
+func (s *NhlService) ClubStats(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-club-stats", params, opts...)
+}
+
+type NhlClubStatsParams struct {
+	Team     string  `crawlora:"team"`
+	Season   *string `crawlora:"season,omitempty"`
+	GameType *string `crawlora:"game_type,omitempty"`
+}
+
+type NhlClubStatsResponse = ModelNhlObjectResponseDoc
+
+func (s *NhlService) ClubStatsTyped(ctx context.Context, params NhlClubStatsParams, opts ...RequestOption) (NhlClubStatsResponse, error) {
+	return requestTyped[NhlClubStatsResponse](s.client, ctx, "nhl-club-stats", paramsFromStruct(params), opts...)
+}
+
+func (s *NhlService) ClubStatsSeasons(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-club-stats-seasons", params, opts...)
+}
+
+type NhlClubStatsSeasonsParams struct {
+	Team string `crawlora:"team"`
+}
+
+type NhlClubStatsSeasonsResponse = ModelNhlArrayResponseDoc
+
+func (s *NhlService) ClubStatsSeasonsTyped(ctx context.Context, params NhlClubStatsSeasonsParams, opts ...RequestOption) (NhlClubStatsSeasonsResponse, error) {
+	return requestTyped[NhlClubStatsSeasonsResponse](s.client, ctx, "nhl-club-stats-seasons", paramsFromStruct(params), opts...)
+}
+
 func (s *NhlService) Countries(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "nhl-countries", params, opts...)
 }
@@ -177283,6 +177892,7 @@ type NhlEdgeGoalieParams struct {
 	PlayerId string  `crawlora:"player_id"`
 	Season   *string `crawlora:"season,omitempty"`
 	GameType *string `crawlora:"game_type,omitempty"`
+	Section  *string `crawlora:"section,omitempty"`
 }
 
 type NhlEdgeGoalieResponse = ModelNhlObjectResponseDoc
@@ -177299,6 +177909,7 @@ type NhlEdgeSkaterParams struct {
 	PlayerId string  `crawlora:"player_id"`
 	Season   *string `crawlora:"season,omitempty"`
 	GameType *string `crawlora:"game_type,omitempty"`
+	Section  *string `crawlora:"section,omitempty"`
 }
 
 type NhlEdgeSkaterResponse = ModelNhlObjectResponseDoc
@@ -177315,6 +177926,7 @@ type NhlEdgeTeamParams struct {
 	TeamId   string  `crawlora:"team_id"`
 	Season   *string `crawlora:"season,omitempty"`
 	GameType *string `crawlora:"game_type,omitempty"`
+	Section  *string `crawlora:"section,omitempty"`
 }
 
 type NhlEdgeTeamResponse = ModelNhlObjectResponseDoc
@@ -177393,6 +178005,20 @@ func (s *NhlService) GamecenterShiftsTyped(ctx context.Context, params NhlGamece
 	return requestTyped[NhlGamecenterShiftsResponse](s.client, ctx, "nhl-gamecenter-shifts", paramsFromStruct(params), opts...)
 }
 
+func (s *NhlService) GamecenterStory(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-gamecenter-story", params, opts...)
+}
+
+type NhlGamecenterStoryParams struct {
+	GameId string `crawlora:"game_id"`
+}
+
+type NhlGamecenterStoryResponse = ModelNhlObjectResponseDoc
+
+func (s *NhlService) GamecenterStoryTyped(ctx context.Context, params NhlGamecenterStoryParams, opts ...RequestOption) (NhlGamecenterStoryResponse, error) {
+	return requestTyped[NhlGamecenterStoryResponse](s.client, ctx, "nhl-gamecenter-story", paramsFromStruct(params), opts...)
+}
+
 func (s *NhlService) LeadersGoalies(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "nhl-leaders-goalies", params, opts...)
 }
@@ -177457,6 +178083,22 @@ func (s *NhlService) PlayerGameLogTyped(ctx context.Context, params NhlPlayerGam
 	return requestTyped[NhlPlayerGameLogResponse](s.client, ctx, "nhl-player-game-log", paramsFromStruct(params), opts...)
 }
 
+func (s *NhlService) PlayersSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-players-search", params, opts...)
+}
+
+type NhlPlayersSearchParams struct {
+	Q      string  `crawlora:"q"`
+	Limit  *int    `crawlora:"limit,omitempty"`
+	Active *string `crawlora:"active,omitempty"`
+}
+
+type NhlPlayersSearchResponse = ModelNhlArrayResponseDoc
+
+func (s *NhlService) PlayersSearchTyped(ctx context.Context, params NhlPlayersSearchParams, opts ...RequestOption) (NhlPlayersSearchResponse, error) {
+	return requestTyped[NhlPlayersSearchResponse](s.client, ctx, "nhl-players-search", paramsFromStruct(params), opts...)
+}
+
 func (s *NhlService) PlayoffBracket(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "nhl-playoff-bracket", params, opts...)
 }
@@ -177469,6 +178111,20 @@ type NhlPlayoffBracketResponse = ModelNhlObjectResponseDoc
 
 func (s *NhlService) PlayoffBracketTyped(ctx context.Context, params NhlPlayoffBracketParams, opts ...RequestOption) (NhlPlayoffBracketResponse, error) {
 	return requestTyped[NhlPlayoffBracketResponse](s.client, ctx, "nhl-playoff-bracket", paramsFromStruct(params), opts...)
+}
+
+func (s *NhlService) Prospects(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-prospects", params, opts...)
+}
+
+type NhlProspectsParams struct {
+	Team string `crawlora:"team"`
+}
+
+type NhlProspectsResponse = ModelNhlObjectResponseDoc
+
+func (s *NhlService) ProspectsTyped(ctx context.Context, params NhlProspectsParams, opts ...RequestOption) (NhlProspectsResponse, error) {
+	return requestTyped[NhlProspectsResponse](s.client, ctx, "nhl-prospects", paramsFromStruct(params), opts...)
 }
 
 func (s *NhlService) Roster(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -177553,6 +178209,19 @@ type NhlStandingsResponse = ModelNhlStandingsResponseDoc
 
 func (s *NhlService) StandingsTyped(ctx context.Context, params NhlStandingsParams, opts ...RequestOption) (NhlStandingsResponse, error) {
 	return requestTyped[NhlStandingsResponse](s.client, ctx, "nhl-standings", paramsFromStruct(params), opts...)
+}
+
+func (s *NhlService) StandingsSeasons(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "nhl-standings-seasons", params, opts...)
+}
+
+type NhlStandingsSeasonsParams struct {
+}
+
+type NhlStandingsSeasonsResponse = ModelNhlObjectResponseDoc
+
+func (s *NhlService) StandingsSeasonsTyped(ctx context.Context, params NhlStandingsSeasonsParams, opts ...RequestOption) (NhlStandingsSeasonsResponse, error) {
+	return requestTyped[NhlStandingsSeasonsResponse](s.client, ctx, "nhl-standings-seasons", paramsFromStruct(params), opts...)
 }
 
 func (s *NhlService) Stats(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -182050,6 +182719,21 @@ func (s *PgaTourService) PgatourCupOptionsTyped(ctx context.Context, params PgaT
 	return requestTyped[PgaTourPgatourCupOptionsResponse](s.client, ctx, "pgatour-cup-options", paramsFromStruct(params), opts...)
 }
 
+func (s *PgaTourService) PgatourHoleByHole(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "pgatour-hole-by-hole", params, opts...)
+}
+
+type PgaTourPgatourHoleByHoleParams struct {
+	TournamentId string `crawlora:"tournament_id"`
+	Round        *int   `crawlora:"round,omitempty"`
+}
+
+type PgaTourPgatourHoleByHoleResponse = ModelPgatourResponseDoc
+
+func (s *PgaTourService) PgatourHoleByHoleTyped(ctx context.Context, params PgaTourPgatourHoleByHoleParams, opts ...RequestOption) (PgaTourPgatourHoleByHoleResponse, error) {
+	return requestTyped[PgaTourPgatourHoleByHoleResponse](s.client, ctx, "pgatour-hole-by-hole", paramsFromStruct(params), opts...)
+}
+
 func (s *PgaTourService) PgatourLeaderboard(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "pgatour-leaderboard", params, opts...)
 }
@@ -182141,6 +182825,48 @@ func (s *PgaTourService) PgatourPlayerStatsTyped(ctx context.Context, params Pga
 	return requestTyped[PgaTourPgatourPlayerStatsResponse](s.client, ctx, "pgatour-player-stats", paramsFromStruct(params), opts...)
 }
 
+func (s *PgaTourService) PgatourPriorityRankings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "pgatour-priority-rankings", params, opts...)
+}
+
+type PgaTourPgatourPriorityRankingsParams struct {
+	Tour *string `crawlora:"tour,omitempty"`
+	Year *int    `crawlora:"year,omitempty"`
+}
+
+type PgaTourPgatourPriorityRankingsResponse = ModelPgatourResponseDoc
+
+func (s *PgaTourService) PgatourPriorityRankingsTyped(ctx context.Context, params PgaTourPgatourPriorityRankingsParams, opts ...RequestOption) (PgaTourPgatourPriorityRankingsResponse, error) {
+	return requestTyped[PgaTourPgatourPriorityRankingsResponse](s.client, ctx, "pgatour-priority-rankings", paramsFromStruct(params), opts...)
+}
+
+func (s *PgaTourService) PgatourRecords(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "pgatour-records", params, opts...)
+}
+
+type PgaTourPgatourRecordsParams struct {
+}
+
+type PgaTourPgatourRecordsResponse = ModelPgatourResponseDoc
+
+func (s *PgaTourService) PgatourRecordsTyped(ctx context.Context, params PgaTourPgatourRecordsParams, opts ...RequestOption) (PgaTourPgatourRecordsResponse, error) {
+	return requestTyped[PgaTourPgatourRecordsResponse](s.client, ctx, "pgatour-records", paramsFromStruct(params), opts...)
+}
+
+func (s *PgaTourService) PgatourRecordStat(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "pgatour-record-stat", params, opts...)
+}
+
+type PgaTourPgatourRecordStatParams struct {
+	RecordId string `crawlora:"record_id"`
+}
+
+type PgaTourPgatourRecordStatResponse = ModelPgatourResponseDoc
+
+func (s *PgaTourService) PgatourRecordStatTyped(ctx context.Context, params PgaTourPgatourRecordStatParams, opts ...RequestOption) (PgaTourPgatourRecordStatResponse, error) {
+	return requestTyped[PgaTourPgatourRecordStatResponse](s.client, ctx, "pgatour-record-stat", paramsFromStruct(params), opts...)
+}
+
 func (s *PgaTourService) PgatourSchedule(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "pgatour-schedule", params, opts...)
 }
@@ -182216,6 +182942,19 @@ func (s *PgaTourService) PgatourShotDetailsTyped(ctx context.Context, params Pga
 	return requestTyped[PgaTourPgatourShotDetailsResponse](s.client, ctx, "pgatour-shot-details", paramsFromStruct(params), opts...)
 }
 
+func (s *PgaTourService) PgatourSignatureStandings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "pgatour-signature-standings", params, opts...)
+}
+
+type PgaTourPgatourSignatureStandingsParams struct {
+}
+
+type PgaTourPgatourSignatureStandingsResponse = ModelPgatourResponseDoc
+
+func (s *PgaTourService) PgatourSignatureStandingsTyped(ctx context.Context, params PgaTourPgatourSignatureStandingsParams, opts ...RequestOption) (PgaTourPgatourSignatureStandingsResponse, error) {
+	return requestTyped[PgaTourPgatourSignatureStandingsResponse](s.client, ctx, "pgatour-signature-standings", paramsFromStruct(params), opts...)
+}
+
 func (s *PgaTourService) PgatourStats(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "pgatour-stats", params, opts...)
 }
@@ -182262,6 +183001,20 @@ type PgaTourPgatourStatOptionsResponse = ModelPgatourStatOptionsResponseDoc
 
 func (s *PgaTourService) PgatourStatOptionsTyped(ctx context.Context, params PgaTourPgatourStatOptionsParams, opts ...RequestOption) (PgaTourPgatourStatOptionsResponse, error) {
 	return requestTyped[PgaTourPgatourStatOptionsResponse](s.client, ctx, "pgatour-stat-options", paramsFromStruct(params), opts...)
+}
+
+func (s *PgaTourService) PgatourTournamentLeaderboard(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "pgatour-tournament-leaderboard", params, opts...)
+}
+
+type PgaTourPgatourTournamentLeaderboardParams struct {
+	TournamentId string `crawlora:"tournament_id"`
+}
+
+type PgaTourPgatourTournamentLeaderboardResponse = ModelPgatourResponseDoc
+
+func (s *PgaTourService) PgatourTournamentLeaderboardTyped(ctx context.Context, params PgaTourPgatourTournamentLeaderboardParams, opts ...RequestOption) (PgaTourPgatourTournamentLeaderboardResponse, error) {
+	return requestTyped[PgaTourPgatourTournamentLeaderboardResponse](s.client, ctx, "pgatour-tournament-leaderboard", paramsFromStruct(params), opts...)
 }
 
 func (s *PgaTourService) PgatourTournamentLinks(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -196633,6 +197386,37 @@ func (s *SpeedrunComService) SpeedrunCategoriesTyped(ctx context.Context, params
 	return requestTyped[SpeedrunComSpeedrunCategoriesResponse](s.client, ctx, "speedrun-categories", paramsFromStruct(params), opts...)
 }
 
+func (s *SpeedrunComService) SpeedrunDerivedGames(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "speedrun-derived-games", params, opts...)
+}
+
+type SpeedrunComSpeedrunDerivedGamesParams struct {
+	Id           string   `crawlora:"id"`
+	Name         *string  `crawlora:"name,omitempty"`
+	Abbreviation *string  `crawlora:"abbreviation,omitempty"`
+	Released     *int     `crawlora:"released,omitempty"`
+	Platform     *string  `crawlora:"platform,omitempty"`
+	Region       *string  `crawlora:"region,omitempty"`
+	Gametype     *string  `crawlora:"gametype,omitempty"`
+	Genre        *string  `crawlora:"genre,omitempty"`
+	Engine       *string  `crawlora:"engine,omitempty"`
+	Developer    *string  `crawlora:"developer,omitempty"`
+	Publisher    *string  `crawlora:"publisher,omitempty"`
+	Orderby      *string  `crawlora:"orderby,omitempty"`
+	Direction    *string  `crawlora:"direction,omitempty"`
+	Bulk         *bool    `crawlora:"_bulk,omitempty"`
+	Romhack      *bool    `crawlora:"romhack,omitempty"`
+	Embed        []string `crawlora:"embed"`
+	Max          *int     `crawlora:"max,omitempty"`
+	Offset       *int     `crawlora:"offset,omitempty"`
+}
+
+type SpeedrunComSpeedrunDerivedGamesResponse = ModelSpeedrunResponseDoc
+
+func (s *SpeedrunComService) SpeedrunDerivedGamesTyped(ctx context.Context, params SpeedrunComSpeedrunDerivedGamesParams, opts ...RequestOption) (SpeedrunComSpeedrunDerivedGamesResponse, error) {
+	return requestTyped[SpeedrunComSpeedrunDerivedGamesResponse](s.client, ctx, "speedrun-derived-games", paramsFromStruct(params), opts...)
+}
+
 func (s *SpeedrunComService) SpeedrunLevels(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "speedrun-levels", params, opts...)
 }
@@ -209781,6 +210565,38 @@ type WtaTournamentMatchesResponse = ModelWtaTournamentResourceResponseDoc
 
 func (s *WtaService) TournamentMatchesTyped(ctx context.Context, params WtaTournamentMatchesParams, opts ...RequestOption) (WtaTournamentMatchesResponse, error) {
 	return requestTyped[WtaTournamentMatchesResponse](s.client, ctx, "wta-tournament-matches", paramsFromStruct(params), opts...)
+}
+
+func (s *WtaService) MatchPointByPoint(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "wta-match-point-by-point", params, opts...)
+}
+
+type WtaMatchPointByPointParams struct {
+	GroupId int    `crawlora:"group_id"`
+	Year    int    `crawlora:"year"`
+	MatchId string `crawlora:"match_id"`
+}
+
+type WtaMatchPointByPointResponse = ModelWtaTournamentResourceResponseDoc
+
+func (s *WtaService) MatchPointByPointTyped(ctx context.Context, params WtaMatchPointByPointParams, opts ...RequestOption) (WtaMatchPointByPointResponse, error) {
+	return requestTyped[WtaMatchPointByPointResponse](s.client, ctx, "wta-match-point-by-point", paramsFromStruct(params), opts...)
+}
+
+func (s *WtaService) MatchStats(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "wta-match-stats", params, opts...)
+}
+
+type WtaMatchStatsParams struct {
+	GroupId int    `crawlora:"group_id"`
+	Year    int    `crawlora:"year"`
+	MatchId string `crawlora:"match_id"`
+}
+
+type WtaMatchStatsResponse = ModelWtaTournamentResourceResponseDoc
+
+func (s *WtaService) MatchStatsTyped(ctx context.Context, params WtaMatchStatsParams, opts ...RequestOption) (WtaMatchStatsResponse, error) {
+	return requestTyped[WtaMatchStatsResponse](s.client, ctx, "wta-match-stats", paramsFromStruct(params), opts...)
 }
 
 func (s *WtaService) TournamentOrderOfPlay(ctx context.Context, params Params, opts ...RequestOption) (any, error) {

@@ -32935,6 +32935,10 @@
           },
           "type": "array"
         },
+        "contact_name": {
+          "description": "ContactName is the record's contact person, present on some records only.",
+          "type": "string"
+        },
         "credit_cards": {
           "type": "string"
         },
@@ -33066,6 +33070,14 @@
         "slug": {
           "example": "flawless-fades-hair-systems-installations",
           "type": "string"
+        },
+        "staff": {
+          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.\nReturned under the 2026-11-29 maintainer decision.",
+          "type": "object"
+        },
+        "staffers": {
+          "description": "Staffers is the record's second staff array, present on some records only.",
+          "type": "object"
         },
         "subdomain": {
           "description": "The business's own subdomain on the website, when it has one.",
@@ -33395,6 +33407,10 @@
           "example": "Booksy Recommended",
           "type": "string"
         },
+        "contact_name": {
+          "description": "ContactName is the record's contact person, present on some records only.",
+          "type": "string"
+        },
         "cover_image": {
           "description": "Cover photo and logo, when the business has them. Image arrays are not\nreturned; these are the first usable URL of each kind.",
           "type": "string"
@@ -33472,6 +33488,14 @@
           "description": "The listing's own ranking score. Relative to the query, not a rating.",
           "example": 12065.132,
           "type": "number"
+        },
+        "staff": {
+          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.\nReturned under the 2026-11-29 maintainer decision.",
+          "type": "object"
+        },
+        "staffers": {
+          "description": "Staffers is the record's second staff array, present on some records only.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -108814,6 +108838,10 @@
           "example": 40.736009,
           "type": "number"
         },
+        "location_id": {
+          "description": "The site's own location id, in the source's own shape; omitted when null.",
+          "type": "object"
+        },
         "longitude": {
           "example": -73.984188,
           "type": "number"
@@ -108963,6 +108991,14 @@
           "description": "The id to pass upstream. For the what group this is the value\nplans.whatplanfilter_id accepts.",
           "example": "1040",
           "type": "string"
+        },
+        "photo": {
+          "description": "Category image URL, present on the what group only.",
+          "type": "string"
+        },
+        "related_filter": {
+          "description": "The filter the site pairs with this one, in the source's own shape.",
+          "type": "object"
         },
         "slug": {
           "description": "URL slug, present on the what group only.",
@@ -109189,8 +109225,34 @@
     },
     "fever.PlanResponse": {
       "properties": {
+        "available_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "base_locale": {
+          "description": "Locale the record is written in, and the locales it is available in.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "cancellation_policy": {
+          "description": "Cancellation and exchange policy, in the record's own shape (for example\nhours_before_session and allowed_times). Returned under the 2026-11-29\nmaintainer decision.",
+          "type": "object"
+        },
         "categories": {
           "description": "Category labels, not ids. The ids are whatplanfilter_id values, which the\ndetail record does not carry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "description": "The plan's primary category label, e.g. \"concert\".",
+          "example": "concert",
+          "type": "string"
+        },
+        "city_available_locales": {
           "items": {
             "type": "string"
           },
@@ -109200,13 +109262,31 @@
           "example": "NYC",
           "type": "string"
         },
+        "city_country_iso_code": {
+          "example": "US",
+          "type": "string"
+        },
         "city_slug": {
           "example": "new-york",
           "type": "string"
         },
+        "city_slug_lang": {
+          "example": "en",
+          "type": "string"
+        },
+        "city_standard_id": {
+          "type": "integer"
+        },
+        "custom_labels": {
+          "description": "Promotional labels (text and colours) the site shows on the plan.",
+          "type": "object"
+        },
         "description": {
           "description": "Full plan description. May be empty for a plan that keeps its copy in the\npage's own modules instead.",
           "type": "string"
+        },
+        "exchange_policy": {
+          "type": "object"
         },
         "first_active_session_date": {
           "description": "The active window, which can differ from the session window above.",
@@ -109223,16 +109303,32 @@
           },
           "type": "array"
         },
+        "gallery_layout": {
+          "type": "string"
+        },
         "has_multiple_sessions": {
           "description": "True when the plan runs several sessions rather than one fixed slot.",
+          "type": "boolean"
+        },
+        "has_seasons": {
           "type": "boolean"
         },
         "id": {
           "example": 431445,
           "type": "integer"
         },
+        "immersive": {
+          "description": "Immersive is the plan's own page: its module schema (hero facts, FAQs,\ngalleries) in the record's own shape.",
+          "type": "object"
+        },
+        "immersive_url": {
+          "type": "string"
+        },
         "is_timeless": {
           "description": "True when the plan has no fixed session dates.",
+          "type": "boolean"
+        },
+        "is_urgent": {
           "type": "boolean"
         },
         "last_active_session_date": {
@@ -109240,6 +109336,22 @@
         },
         "last_session_date": {
           "type": "string"
+        },
+        "link_out_info": {
+          "description": "LinkOutInfo is the record's link-out block for plans sold elsewhere; null\n(so omitted) on plans sold by Fever.",
+          "type": "object"
+        },
+        "logo_url": {
+          "description": "Brand logo, trailer video and immersive page addresses, when the plan has them.",
+          "type": "string"
+        },
+        "media_gallery": {
+          "description": "Photos and videos of the plan with their roles, in the record's own shape.",
+          "type": "object"
+        },
+        "meta": {
+          "description": "The page's search metadata: title, description and indexing flag.",
+          "type": "object"
         },
         "name": {
           "description": "Plan name as the site prints it.",
@@ -109252,6 +109364,14 @@
             "$ref": "#/definitions/fever.Venue"
           },
           "type": "array"
+        },
+        "plan_metadata": {
+          "description": "Descriptive metadata the plan publishes (for a concert: composer,\nensemble, instrumentation, setlist), in the record's own shape.",
+          "type": "object"
+        },
+        "presentation_settings": {
+          "description": "Page layout and display settings, in the record's own shape.",
+          "type": "object"
         },
         "price": {
           "allOf": [
@@ -109271,6 +109391,21 @@
           "example": 165,
           "type": "integer"
         },
+        "season_pass_plan_id": {
+          "description": "Season pass plan id for a season plan, and whether the plan has seasons.",
+          "type": "integer"
+        },
+        "taxonomy_term_ids": {
+          "description": "Taxonomy term ids the plan is filed under.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "timeless_validity_message": {
+          "description": "The plan's own validity text for a timeless plan.",
+          "type": "string"
+        },
         "translation_languages": {
           "description": "Languages the plan is translated into (language part, e.g. \"de\").",
           "items": {
@@ -109285,6 +109420,9 @@
         },
         "url": {
           "description": "Canonical public page on feverup.com.",
+          "type": "string"
+        },
+        "youtube_id": {
           "type": "string"
         }
       },
@@ -109395,9 +109533,23 @@
           "example": "USD",
           "type": "string"
         },
+        "hidden": {
+          "description": "True when Fever hides the price on the card.",
+          "type": "boolean"
+        },
         "max_amount": {
           "description": "Highest advertised price when the plan quotes a range.",
           "example": 76,
+          "type": "number"
+        },
+        "strikethrough_amount": {
+          "description": "The pre-discount price the quote strikes through, when a promotion runs.",
+          "example": 34.85,
+          "type": "number"
+        },
+        "strikethrough_discount": {
+          "description": "The promotion's percentage discount, when a promotion runs.",
+          "example": 30,
           "type": "number"
         },
         "type": {
@@ -109569,14 +109721,44 @@
         "address": {
           "type": "string"
         },
+        "displayed_venue_id": {
+          "description": "The venue id Fever displays for the place, when it differs.",
+          "type": "integer"
+        },
+        "has_place_page": {
+          "description": "True when the venue has its own page on feverup.com.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Venue id, the id fever_plan_places and the search venue_ids use.",
+          "example": 11029,
+          "type": "integer"
+        },
+        "is_hidden": {
+          "description": "True when Fever hides the venue.",
+          "type": "boolean"
+        },
         "latitude": {
           "type": "number"
+        },
+        "locale": {
+          "description": "Locale of the venue record.",
+          "example": "en",
+          "type": "string"
         },
         "longitude": {
           "type": "number"
         },
+        "metro_stations": {
+          "description": "Metro or subway stations near the venue, in the record's own shape.",
+          "type": "object"
+        },
         "name": {
           "example": "Kaye Playhouse",
+          "type": "string"
+        },
+        "signed_map_url": {
+          "description": "Static map image URL for the venue.",
           "type": "string"
         },
         "slug": {
@@ -123850,6 +124032,178 @@
       },
       "type": "object"
     },
+    "fresha.LandingBreadcrumb": {
+      "properties": {
+        "name": {
+          "example": "New York",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.fresha.com/lp/en/us-new-york",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fresha.LandingLink": {
+      "properties": {
+        "business_type": {
+          "description": "Business-type slug, for a business-type page.",
+          "example": "hair-salons",
+          "type": "string"
+        },
+        "city": {
+          "description": "City landing value, for a city or district page.",
+          "example": "us-new-york",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country landing value, for a country page.",
+          "example": "united-states",
+          "type": "string"
+        },
+        "district": {
+          "description": "District landing value, for a district page.",
+          "example": "greenwich-village",
+          "type": "string"
+        },
+        "treatment_type": {
+          "description": "Treatment-type slug, for a treatment-type page.",
+          "example": "hair-colouring",
+          "type": "string"
+        },
+        "url": {
+          "description": "Absolute address of the linked landing page.",
+          "example": "https://www.fresha.com/lp/en/bt/hair-salons/in/us-new-york/greenwich-village",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fresha.LandingPage": {
+      "properties": {
+        "business_type": {
+          "description": "The page's parts, in landing-venues parameter form.",
+          "example": "hair-salons",
+          "type": "string"
+        },
+        "city": {
+          "example": "us-new-york",
+          "type": "string"
+        },
+        "country": {
+          "example": "united-states",
+          "type": "string"
+        },
+        "last_modified": {
+          "description": "When the sitemap says the page last changed, if it does.",
+          "example": "2026-11-27T10:12:16.569Z",
+          "type": "string"
+        },
+        "treatment_type": {
+          "example": "hair-colouring",
+          "type": "string"
+        },
+        "url": {
+          "description": "Absolute address of the landing page.",
+          "example": "https://www.fresha.com/lp/en/bt/hair-salons/in/us-new-york",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fresha.LandingPagesResponse": {
+      "properties": {
+        "count": {
+          "description": "Pages returned in this window.",
+          "example": 100,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "kind": {
+          "example": "business_type_city",
+          "type": "string"
+        },
+        "limit": {
+          "example": 100,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/definitions/fresha.LandingPage"
+          },
+          "type": "array"
+        },
+        "sitemaps": {
+          "description": "Sitemap files the answer was read from.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Pages matching the filters across the whole listing.",
+          "example": 4116,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fresha.LandingProfessional": {
+      "properties": {
+        "image_url": {
+          "description": "Profile image URL.",
+          "type": "string"
+        },
+        "job_title": {
+          "description": "The professional's job title.",
+          "example": "Stylist",
+          "type": "string"
+        },
+        "name": {
+          "description": "Professional's name as the page prints it.",
+          "example": "Claire Keddie",
+          "type": "string"
+        },
+        "url": {
+          "description": "Profile page on fresha.com.",
+          "example": "https://www.fresha.com/p/claire-keddie-3342052",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fresha.LandingReview": {
+      "properties": {
+        "author_name": {
+          "description": "Reviewer display name as the page prints it, often \"Fresha customer\".",
+          "example": "Fresha customer",
+          "type": "string"
+        },
+        "body": {
+          "description": "Review text.",
+          "type": "string"
+        },
+        "date_published": {
+          "description": "Publication time as the page prints it.",
+          "example": "2026-11-26T00:00:00.000Z",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Star rating, 1 to 5.",
+          "example": 5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
     "fresha.LandingVenue": {
       "properties": {
         "business_types": {
@@ -123908,10 +124262,24 @@
           "example": "New York",
           "type": "string"
         },
+        "reviews": {
+          "description": "The recent reviews the page prints for this venue, with reviewer names as\nthe page publishes them. A sample, not the venue's review list: read that\nwith fresha-venue-reviews.",
+          "items": {
+            "$ref": "#/definitions/fresha.LandingReview"
+          },
+          "type": "array"
+        },
         "reviews_count": {
           "description": "Number of ratings behind Rating.",
           "example": 1886,
           "type": "integer"
+        },
+        "same_as": {
+          "description": "The venue's own links as the page publishes them (its Instagram,\nFacebook and website).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "street": {
           "description": "Street address line.",
@@ -123928,6 +124296,13 @@
     },
     "fresha.LandingVenuesResponse": {
       "properties": {
+        "breadcrumbs": {
+          "description": "The page's breadcrumb trail.",
+          "items": {
+            "$ref": "#/definitions/fresha.LandingBreadcrumb"
+          },
+          "type": "array"
+        },
         "business_type": {
           "description": "The business-type facet actually read.",
           "example": "hair-salons",
@@ -123943,10 +124318,49 @@
           "example": 130,
           "type": "integer"
         },
+        "country": {
+          "description": "The country landing value actually read.",
+          "example": "united-states",
+          "type": "string"
+        },
+        "date_modified": {
+          "description": "When the page was last modified, as the page publishes it.",
+          "example": "2026-11-27T10:12:16.569Z",
+          "type": "string"
+        },
         "declared_count": {
           "description": "The page's declared item count. It is reported separately from Count\nbecause a page can declare more items than it renders; a mismatch is the\npage's, not this API's, and Count is the number of venues actually\nreturned.",
           "example": 130,
           "type": "integer"
+        },
+        "declared_professionals": {
+          "description": "The page's own declared professional count.",
+          "example": 12,
+          "type": "integer"
+        },
+        "district": {
+          "description": "The district landing value actually read.",
+          "example": "greenwich-village",
+          "type": "string"
+        },
+        "headline": {
+          "description": "The page's own headline, e.g. \"Best Salons in New York\".",
+          "example": "Best Salons in New York",
+          "type": "string"
+        },
+        "professionals": {
+          "description": "The professional profiles the page lists, in the page's own order, with\nthe names as published (12 on a city page).",
+          "items": {
+            "$ref": "#/definitions/fresha.LandingProfessional"
+          },
+          "type": "array"
+        },
+        "related_pages": {
+          "description": "The landing pages this page links to (its facet pages, districts and\nneighbouring cities), split into landing-venues parameters. Districts are\npublished only here. At most 500 are returned, in page order.",
+          "items": {
+            "$ref": "#/definitions/fresha.LandingLink"
+          },
+          "type": "array"
         },
         "treatment_type": {
           "description": "The treatment-type facet actually read.",
@@ -125129,6 +125543,22 @@
         "state": {
           "description": "Machine state, e.g. \"OPEN\", \"CLOSED\".",
           "example": "CLOSED",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fresha.landingPagesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fresha.LandingPagesResponse"
+        },
+        "msg": {
+          "example": "OK",
           "type": "string"
         }
       },
@@ -150021,7 +150451,17 @@
         "location": {
           "type": "string"
         },
+        "logo_url": {
+          "type": "string"
+        },
+        "month": {
+          "description": "Month, LogoURL, TeamCount and Place are read from the month-grouped small\ncards (the calendar's upcoming list and every archive card): the month\nheading, the event logo, the attending-team count and the \"City, Country\"\ntext next to the flag.",
+          "type": "string"
+        },
         "name": {
+          "type": "string"
+        },
+        "place": {
           "type": "string"
         },
         "prize_pool": {
@@ -150032,6 +150472,9 @@
         },
         "status": {
           "type": "string"
+        },
+        "team_count": {
+          "type": "integer"
         },
         "teams": {
           "items": {
@@ -150136,6 +150579,32 @@
         },
         "world_rank": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventsArchiveResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/hltv.Event"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -151046,6 +151515,9 @@
     },
     "hltv.ResultsResponse": {
       "properties": {
+        "best_of": {
+          "type": "integer"
+        },
         "map": {
           "type": "string"
         },
@@ -151061,8 +151533,18 @@
         "offset": {
           "type": "integer"
         },
+        "opponent": {
+          "type": "integer"
+        },
         "per_page": {
           "type": "integer"
+        },
+        "player": {
+          "type": "integer"
+        },
+        "playoff_match_type": {
+          "description": "PlayoffMatchType and ValveRanked echo the applied filters.",
+          "type": "string"
         },
         "results": {
           "items": {
@@ -151078,6 +151560,9 @@
         },
         "total": {
           "type": "integer"
+        },
+        "valve_ranked": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -151534,6 +152019,22 @@
         },
         "data": {
           "$ref": "#/definitions/hltv.EventResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.eventsArchiveResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.EventsArchiveResponse"
         },
         "msg": {
           "example": "OK",
@@ -174747,6 +175248,12 @@
           },
           "type": "array"
         },
+        "complaint": {
+          "type": "boolean"
+        },
+        "complaints": {
+          "type": "object"
+        },
         "created_at": {
           "type": "string"
         },
@@ -174765,13 +175272,56 @@
         "is_deleted": {
           "type": "boolean"
         },
+        "is_my": {
+          "type": "boolean"
+        },
         "parent_comment_id": {
           "type": "integer"
+        },
+        "reaction": {
+          "type": "object"
         },
         "reactions": {
           "type": "integer"
         },
+        "reactions_items": {
+          "type": "object"
+        },
         "replies_count": {
+          "type": "integer"
+        },
+        "user_id": {
+          "description": "The fields below are published only by the source's load-more call\n(levelsfyi-community-comments), not by the first comment window a thread\nembeds, so they are omitted when absent.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityCommentsResponse": {
+      "properties": {
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CommunityComment"
+          },
+          "type": "array"
+        },
+        "comments_count": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "order": {
+          "enum": [
+            "DESC",
+            "ASC"
+          ],
+          "type": "string"
+        },
+        "thread_id": {
           "type": "integer"
         }
       },
@@ -174793,6 +175343,12 @@
         },
         "search": {
           "type": "string"
+        },
+        "skip_thread_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
         },
         "threads": {
           "items": {
@@ -174816,6 +175372,9 @@
         },
         "company_icon_url": {
           "type": "string"
+        },
+        "is_verified": {
+          "type": "boolean"
         },
         "job_family": {
           "type": "string"
@@ -175509,6 +176068,85 @@
       },
       "type": "object"
     },
+    "levelsfyi.NewsStoriesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_count": {
+          "type": "integer"
+        },
+        "stories": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.NewsStory"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.NewsStory": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "comments_and_replies_count": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "link_preview": {
+          "type": "object"
+        },
+        "post_url": {
+          "type": "string"
+        },
+        "posted_at": {
+          "type": "string"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "reactions_total": {
+          "type": "integer"
+        },
+        "thread": {
+          "type": "object"
+        },
+        "thread_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "levelsfyi.RelatedCompany": {
       "properties": {
         "icon": {
@@ -175798,6 +176436,21 @@
       },
       "type": "object"
     },
+    "levelsfyi.communityCommentsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CommunityCommentsResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
     "levelsfyi.communityFeedResponseDoc": {
       "properties": {
         "code": {
@@ -175971,6 +176624,21 @@
         },
         "data": {
           "$ref": "#/definitions/levelsfyi.LocationsResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.newsStoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.NewsStoriesResponse"
         },
         "msg": {
           "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
@@ -182080,8 +182748,17 @@
     },
     "luma.CalendarDetailResponse": {
       "properties": {
+        "avatar_palette": {
+          "type": "object"
+        },
         "calendar": {
-          "$ref": "#/definitions/luma.CalendarSummary"
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "categories": {
+          "type": "object"
+        },
+        "cover_image": {
+          "type": "object"
         },
         "event_start_ats": {
           "items": {
@@ -182095,6 +182772,9 @@
           },
           "type": "array"
         },
+        "follower_count": {
+          "type": "integer"
+        },
         "has_upcoming_events": {
           "type": "boolean"
         },
@@ -182106,6 +182786,9 @@
         },
         "upcoming": {
           "$ref": "#/definitions/luma.PlaceEventsResponse"
+        },
+        "upcoming_event_count": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -182125,38 +182808,6 @@
           "type": "string"
         },
         "region": {
-          "type": "string"
-        },
-        "timezone": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "luma.CalendarSummary": {
-      "properties": {
-        "api_id": {
-          "type": "string"
-        },
-        "avatar_url": {
-          "type": "string"
-        },
-        "cover_image_url": {
-          "type": "string"
-        },
-        "description_short": {
-          "type": "string"
-        },
-        "is_verified": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "slug": {
-          "type": "string"
-        },
-        "social_image_url": {
           "type": "string"
         },
         "timezone": {
@@ -182204,6 +182855,9 @@
         "api_id": {
           "type": "string"
         },
+        "created_at": {
+          "type": "string"
+        },
         "description": {
           "type": "string"
         },
@@ -182234,6 +182888,9 @@
         "social_image_url": {
           "type": "string"
         },
+        "subscriber_count": {
+          "type": "integer"
+        },
         "tint_color": {
           "type": "string"
         }
@@ -182247,16 +182904,19 @@
         },
         "featured_calendars": {
           "items": {
-            "$ref": "#/definitions/luma.CalendarSummary"
+            "$ref": "#/definitions/luma.DiscoverCalendar"
           },
           "type": "array"
         },
         "num_upcoming_events": {
           "type": "integer"
         },
+        "subscriber_count": {
+          "type": "integer"
+        },
         "timeline_calendars": {
           "items": {
-            "$ref": "#/definitions/luma.CalendarSummary"
+            "$ref": "#/definitions/luma.DiscoverCalendar"
           },
           "type": "array"
         }
@@ -182271,28 +182931,55 @@
         "category": {
           "$ref": "#/definitions/luma.Category"
         },
+        "created_at": {
+          "type": "string"
+        },
         "event_count": {
           "type": "integer"
         },
         "num_upcoming_events": {
           "type": "integer"
+        },
+        "subscriber_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.Coordinate": {
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
         }
       },
       "type": "object"
     },
     "luma.DiscoverCalendar": {
       "properties": {
+        "api_id": {
+          "description": "APIID is the wrapper's own id (a disccal- id); only category pages\npublish it. EventCount and SubscriberCount are published only there too.",
+          "type": "string"
+        },
         "calendar": {
           "$ref": "#/definitions/luma.PublicCalendar"
         },
         "end_date": {
           "type": "string"
         },
+        "event_count": {
+          "type": "integer"
+        },
         "follower_count": {
           "type": "integer"
         },
         "start_date": {
           "type": "string"
+        },
+        "subscriber_count": {
+          "type": "integer"
         },
         "upcoming_event_count": {
           "type": "integer"
@@ -182380,11 +183067,17 @@
     },
     "luma.EventDetailResponse": {
       "properties": {
+        "accepts_usdc_for_usd": {
+          "type": "boolean"
+        },
         "api_id": {
           "type": "string"
         },
         "calendar": {
-          "$ref": "#/definitions/luma.CalendarSummary"
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "can_register_for_multiple_tickets": {
+          "type": "boolean"
         },
         "categories": {
           "items": {
@@ -182392,14 +183085,56 @@
           },
           "type": "array"
         },
+        "collaborating_calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicCalendar"
+          },
+          "type": "array"
+        },
+        "contact_host_via_chat": {
+          "type": "boolean"
+        },
+        "cover_image": {
+          "type": "object"
+        },
+        "cover_video": {
+          "type": "object"
+        },
         "description": {
+          "type": "string"
+        },
+        "eth_address_requirement": {
           "type": "string"
         },
         "event": {
           "$ref": "#/definitions/luma.PublicEvent"
         },
+        "faqs": {
+          "type": "object"
+        },
+        "featured_city": {
+          "$ref": "#/definitions/luma.FeaturedCity"
+        },
+        "featured_guests": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicHost"
+          },
+          "type": "array"
+        },
+        "featured_infos": {
+          "type": "object"
+        },
+        "font_title": {
+          "type": "string"
+        },
         "guest_count": {
           "type": "integer"
+        },
+        "has_available_ticket_types": {
+          "type": "boolean"
+        },
+        "has_multiple_ticket_types": {
+          "type": "boolean"
         },
         "hosts": {
           "items": {
@@ -182407,20 +183142,71 @@
           },
           "type": "array"
         },
+        "locale": {
+          "type": "string"
+        },
         "name": {
+          "type": "string"
+        },
+        "name_requirement": {
+          "type": "string"
+        },
+        "payment_methods": {
+          "type": "object"
+        },
+        "phone_number_requirement": {
+          "type": "string"
+        },
+        "refund_policy": {
           "type": "string"
         },
         "registration_availability": {
           "type": "string"
         },
+        "registration_questions": {
+          "type": "object"
+        },
+        "sessions": {
+          "type": "object"
+        },
+        "show_unlock_code_option": {
+          "type": "boolean"
+        },
+        "social_image": {
+          "type": "object"
+        },
+        "social_video": {
+          "type": "object"
+        },
+        "solana_address_requirement": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "theme_meta": {
+          "type": "object"
+        },
+        "ticket_count": {
+          "type": "integer"
+        },
         "ticket_info": {
           "$ref": "#/definitions/luma.TicketInfo"
+        },
+        "ticket_times": {
+          "type": "object"
+        },
+        "ticket_transfer_enabled": {
+          "type": "boolean"
         },
         "ticket_types": {
           "items": {
             "$ref": "#/definitions/luma.TicketType"
           },
           "type": "array"
+        },
+        "tint_color": {
+          "type": "string"
         },
         "waitlist_active": {
           "type": "boolean"
@@ -182434,13 +183220,22 @@
           "type": "string"
         },
         "calendar": {
-          "$ref": "#/definitions/luma.CalendarSummary"
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "cover_image": {
+          "type": "object"
         },
         "event": {
           "$ref": "#/definitions/luma.PublicEvent"
         },
         "featured_city": {
           "$ref": "#/definitions/luma.FeaturedCity"
+        },
+        "featured_guests": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicHost"
+          },
+          "type": "array"
         },
         "guest_count": {
           "type": "integer"
@@ -182451,10 +183246,21 @@
           },
           "type": "array"
         },
+        "platform": {
+          "type": "string"
+        },
         "registration_availability": {
           "type": "string"
         },
         "start_at": {
+          "type": "string"
+        },
+        "status": {
+          "description": "Status and Platform are published on calendar feed entries only.",
+          "type": "string"
+        },
+        "submitted_by_user_api_id": {
+          "description": "SubmittedByUserAPIID is the user who submitted the event to the calendar.",
           "type": "string"
         },
         "tags": {
@@ -182564,7 +183370,7 @@
       "properties": {
         "calendars": {
           "items": {
-            "$ref": "#/definitions/luma.CalendarSummary"
+            "$ref": "#/definitions/luma.PublicCalendar"
           },
           "type": "array"
         }
@@ -182713,6 +183519,17 @@
         "api_id": {
           "type": "string"
         },
+        "calendar_api_id": {
+          "type": "string"
+        },
+        "coordinate": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/luma.Coordinate"
+            }
+          ],
+          "description": "Coordinate is the event's own point as Luma serves it, including for\nguests-only events (for which Luma serves a point but no address)."
+        },
         "cover_url": {
           "type": "string"
         },
@@ -182728,11 +183545,23 @@
         "geo_address_visibility": {
           "type": "string"
         },
+        "hide_rsvp": {
+          "type": "boolean"
+        },
         "location_type": {
           "type": "string"
         },
         "name": {
           "type": "string"
+        },
+        "one_to_one": {
+          "type": "boolean"
+        },
+        "recurrence_id": {
+          "type": "string"
+        },
+        "show_guest_list": {
+          "type": "boolean"
         },
         "social_image_url": {
           "type": "string"
@@ -182744,6 +183573,10 @@
           "type": "string"
         },
         "url": {
+          "type": "string"
+        },
+        "user_api_id": {
+          "description": "UserAPIID is the host user's api id (usr-...), whose public profile is\nhttps://luma.com/user/<id>.",
           "type": "string"
         },
         "visibility": {
@@ -182760,13 +183593,49 @@
     },
     "luma.PublicHost": {
       "properties": {
+        "api_id": {
+          "type": "string"
+        },
         "avatar_url": {
+          "type": "string"
+        },
+        "bio_short": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "instagram_handle": {
           "type": "string"
         },
         "is_verified": {
           "type": "boolean"
         },
+        "last_name": {
+          "type": "string"
+        },
+        "linkedin_handle": {
+          "type": "string"
+        },
         "name": {
+          "type": "string"
+        },
+        "tiktok_handle": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "twitter_handle": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "youtube_handle": {
           "type": "string"
         }
       },
@@ -182774,6 +183643,12 @@
     },
     "luma.PublicLocation": {
       "properties": {
+        "address": {
+          "type": "string"
+        },
+        "apple_maps_place_id": {
+          "type": "string"
+        },
         "city": {
           "type": "string"
         },
@@ -182786,13 +183661,37 @@
         "country_code": {
           "type": "string"
         },
+        "description": {
+          "type": "string"
+        },
+        "full_address": {
+          "type": "string"
+        },
+        "localized": {
+          "type": "object"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "place_coordinate": {
+          "$ref": "#/definitions/luma.Coordinate"
+        },
+        "place_id": {
+          "type": "string"
+        },
         "region": {
           "type": "string"
         },
         "region_short": {
           "type": "string"
         },
+        "short_address": {
+          "type": "string"
+        },
         "sublocality": {
+          "type": "string"
+        },
+        "type": {
           "type": "string"
         }
       },
@@ -182834,12 +183733,18 @@
         },
         "is_flexible": {
           "type": "boolean"
+        },
+        "min_cents": {
+          "type": "integer"
         }
       },
       "type": "object"
     },
     "luma.TicketType": {
       "properties": {
+        "api_id": {
+          "type": "string"
+        },
         "cents": {
           "type": "integer"
         },
@@ -182849,7 +183754,19 @@
         "description": {
           "type": "string"
         },
+        "end_at": {
+          "type": "string"
+        },
+        "ethereum_token_requirements": {
+          "type": "object"
+        },
+        "event_api_id": {
+          "type": "string"
+        },
         "is_disabled": {
+          "type": "boolean"
+        },
+        "is_flexible": {
           "type": "boolean"
         },
         "is_hidden": {
@@ -182858,7 +183775,25 @@
         "max_capacity": {
           "type": "integer"
         },
+        "max_per_guest": {
+          "type": "integer"
+        },
+        "membership_restriction": {
+          "type": "object"
+        },
+        "min_cents": {
+          "type": "integer"
+        },
         "name": {
+          "type": "string"
+        },
+        "num_guests": {
+          "type": "integer"
+        },
+        "num_tickets_registered": {
+          "type": "integer"
+        },
+        "position": {
           "type": "string"
         },
         "require_approval": {
@@ -182866,6 +183801,18 @@
         },
         "spots_remaining": {
           "type": "integer"
+        },
+        "start_at": {
+          "type": "string"
+        },
+        "time_window_name_format": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "tint_color": {
+          "type": "string"
         },
         "type": {
           "type": "string"
@@ -182875,6 +183822,60 @@
         },
         "valid_start_at": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.UserEventsResponse": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/luma.EventEntry"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "future",
+            "past"
+          ],
+          "type": "string"
+        },
+        "user_api_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.UserResponse": {
+      "properties": {
+        "block_robots": {
+          "description": "BlockRobots is Luma's flag asking search engines not to index the page.",
+          "type": "boolean"
+        },
+        "event_attended_count": {
+          "type": "integer"
+        },
+        "event_hosted_count": {
+          "description": "EventHostedCount counts the events the user has hosted, and\nEventAttendedCount the events the user attended, as Luma counts them.",
+          "type": "integer"
+        },
+        "joined_at": {
+          "description": "JoinedAt is when the user joined Luma.",
+          "type": "string"
+        },
+        "profile_url": {
+          "description": "ProfileURL is the public profile page the data backs.",
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/luma.PublicHost"
         }
       },
       "type": "object"
@@ -200103,7 +201104,40 @@
           },
           "type": "array"
         },
+        "dashboard_filters": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "dashboard_league_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dashboard_per_modes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dashboard_season_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "defense_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "distance_ranges": {
           "items": {
             "type": "string"
           },
@@ -200143,6 +201177,42 @@
           "type": "array"
         },
         "game_finder_threshold_stats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "group_quantities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "homepage_game_scopes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "homepage_player_or_teams": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "homepage_player_scopes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "homepage_stat_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "homepage_v2_player_or_teams": {
           "items": {
             "type": "string"
           },
@@ -200203,6 +201273,27 @@
           },
           "type": "array"
         },
+        "player_stats_measure_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "point_diff_max": {
+          "type": "integer"
+        },
+        "pt_measure_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pt_player_or_teams": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "scopes": {
           "items": {
             "type": "string"
@@ -200218,6 +201309,13 @@
           },
           "type": "array"
         },
+        "shot_chart_context_measures": {
+          "description": "The 2026-11-29 coverage round: the widened per-route sets and the\ndashboard filter value spaces.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "stat_categories": {
           "items": {
             "type": "string"
@@ -200225,6 +201323,30 @@
           "type": "array"
         },
         "stat_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "synergy_play_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "synergy_player_or_teams": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "synergy_type_groupings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "team_stats_measure_types": {
           "items": {
             "type": "string"
           },
@@ -204403,6 +205525,26 @@
     },
     "nhl.StandingsResponse": {
       "additionalProperties": {},
+      "type": "object"
+    },
+    "nhl.arrayResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "nhl.gamecenterResponseDoc": {
@@ -390517,7 +391659,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one Booksy (booksy.com) business: name, slug, description, the website's own listing path token (`<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>`, served by the app and usable to join the two surfaces), every category with its web slug, the geographic chain from country down to zip with numeric ids, address and coordinates, cover and logo images, the complete partner-defined service menu with prices and durations, opening hours, amenities, booking policy text, public contact links and aggregate review scores. This is the Android app's JSON detail route (`/core/v2/customer_api/businesses/{id}/`), so one business costs a few tens of kilobytes instead of a rendered page. An unknown id is a 404. Review text, reviewer identities, staff identities, client records and any availability, booking or payment data are never returned.",
+        "description": "Returns one Booksy (booksy.com) business: name, slug, description, the website's own listing path token (`<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>`, served by the app and usable to join the two surfaces), every category with its web slug, the geographic chain from country down to zip with numeric ids, address and coordinates, cover and logo images, the complete partner-defined service menu with prices and durations, opening hours, amenities, booking policy text, public contact links and aggregate review scores. This is the Android app's JSON detail route (`/core/v2/customer_api/businesses/{id}/`), so one business costs a few tens of kilobytes instead of a rendered page. An unknown id is a 404. The record's staff array and contact name are returned as the app publishes them (staff is an empty array when the business lists none). Review text and reviewer identities are served by booksy-business-reviews; client records and any availability, booking or payment data are never returned.",
         "operationId": "booksy-business",
         "parameters": [
           {
@@ -390842,7 +391984,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one page of Booksy's (booksy.com) salon and barber marketplace for a country, filtered by a top-level category, a treatment id or a free-text query, and optionally scoped to a location. This reads the Android customer app's own JSON API (`https://{country}.booksy.com/core/v2/customer_api/businesses/`), which is offset-paginated: page_size is honoured up to 100 (larger values are silently clamped, so they are rejected here) and total is the marketplace's own match count. total saturates at 10000, and total_capped reports when the number is a ceiling rather than an exact count. category and treatment are INTEGER ids — a slug is rejected upstream — taken from booksy-categories and booksy-treatment-hints respectively; they may be combined. The listing filters the app's own client sends are supported as well: sort_order (distance, score, top_rated, by_ids — by_ids requires business_ids and returns the businesses in the order supplied; score is the default ranking and returns the same order as no sort_order), gender (M, F, R — it reorders the page for a stated client gender but does not filter it, so total is unchanged, and an unrecognised value is rejected here because Booksy silently ignores it), open_now and has_special_offers (booleans that restrict the page to businesses open now or running an offer; open_now is sent upstream as 1/0 because Booksy rejects true/false on it), and business_ids (a comma-separated bulk lookup of at most 100 ids, which also satisfies the requirement for one of category, treatment or query). location_id and location_name are alternatives, and an unknown location_name is not an error: the server silently falls back to the whole country, so read the response's location node instead of assuming the name was applied. A page past the end is an honest empty businesses array with total intact; page 0 is rejected. Records carry catalogue metadata, geo, promotion flags and aggregate review scores only — never reviews, reviewer identities, staff or availability.",
+        "description": "Returns one page of Booksy's (booksy.com) salon and barber marketplace for a country, filtered by a top-level category, a treatment id or a free-text query, and optionally scoped to a location. This reads the Android customer app's own JSON API (`https://{country}.booksy.com/core/v2/customer_api/businesses/`), which is offset-paginated: page_size is honoured up to 100 (larger values are silently clamped, so they are rejected here) and total is the marketplace's own match count. total saturates at 10000, and total_capped reports when the number is a ceiling rather than an exact count. category and treatment are INTEGER ids — a slug is rejected upstream — taken from booksy-categories and booksy-treatment-hints respectively; they may be combined. The listing filters the app's own client sends are supported as well: sort_order (distance, score, top_rated, by_ids — by_ids requires business_ids and returns the businesses in the order supplied; score is the default ranking and returns the same order as no sort_order), gender (M, F, R — it reorders the page for a stated client gender but does not filter it, so total is unchanged, and an unrecognised value is rejected here because Booksy silently ignores it), open_now, has_special_offers, has_online_services, accept_booksy_pay, accept_booksy_gift_cards and has_traveling_services (booleans that restrict the page to businesses open now, running an offer, selling online, taking Booksy Pay, taking gift cards or travelling to the client; open_now is sent upstream as 1/0 because Booksy rejects true/false on it, and the other five take the true/false spelling), and business_ids (a comma-separated bulk lookup of at most 100 ids, which also satisfies the requirement for one of category, treatment or query). location_id and location_name are alternatives, and an unknown location_name is not an error: the server silently falls back to the whole country, so read the response's location node instead of assuming the name was applied. A page past the end is an honest empty businesses array with total intact; page 0 is rejected. Records carry catalogue metadata, geo, promotion flags and aggregate review scores only — never reviews, reviewer identities, staff or availability. Each record also carries the business staff array exactly as the app publishes it (an empty array when none is listed).",
         "operationId": "booksy-businesses",
         "parameters": [
           {
@@ -390957,6 +392099,34 @@
             "description": "Only businesses running a special offer",
             "in": "query",
             "name": "has_special_offers",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses with online services",
+            "in": "query",
+            "name": "has_online_services",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses that accept Booksy Pay",
+            "in": "query",
+            "name": "accept_booksy_pay",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses that accept Booksy gift cards",
+            "in": "query",
+            "name": "accept_booksy_gift_cards",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses with traveling (mobile) services",
+            "in": "query",
+            "name": "has_traveling_services",
             "type": "boolean",
             "x-example": true
           },
@@ -476419,7 +477589,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one Fever (feverup.com) plan: name, description, canonical page, city, category labels, advertised from-price, every place it happens at with coordinates, gallery images, the first and last session dates, translation languages and the plan's own session flags. This reads Fever's JSON plan route rather than the Angular page that carries the same record, so one plan costs a few kilobytes instead of a few hundred. An unknown plan id is a 404. The price is the advertised starting price and is volatile; it is never a final or purchasable price, and no ticket, session-availability or checkout data is returned.",
+        "description": "Returns one Fever (feverup.com) plan: name, description, canonical page, city, category labels, advertised from-price, every place it happens at with coordinates, gallery images, the first and last session dates, translation languages and the plan's own session flags, plus its descriptive metadata, locales, media gallery, cancellation and exchange policy and immersive page content. This reads Fever's JSON plan route rather than the Angular page that carries the same record, so one plan costs a few kilobytes instead of a few hundred. An unknown plan id is a 404. The price is the advertised starting price and is volatile; it is never a final or purchasable price, and no ticket, session-availability or checkout data is returned.",
         "operationId": "fever-plan",
         "parameters": [
           {
@@ -491639,19 +492809,131 @@
         ]
       }
     },
+    "/fresha/landing-pages": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the pre-rendered landing pages Fresha (fresha.com) publishes in its own sitemaps, split into the city, business_type, treatment_type and country values that fresha-landing-venues takes, in the sitemap's own order. kind selects the listing: city (city pages), business_type_city, treatment_type_city (both treatment-type namespaces), business_type_country, global_business_type or global_treatment_type. The per-country kinds need country, a two-letter code such as us or gb, or other for the small markets Fresha groups together; the global kinds take no country. city, business_type and treatment_type narrow the listing to pages with that value, and limit (1 to 1000, default 100) with offset windows the matches; total is the number of matches. A country with no sitemap for the kind is a 400 that names the countries that have one. District pages are not listed here (their sitemaps hold up to 50,000 URLs each); read a city facet page with fresha-landing-venues and take its district values from related_pages.",
+        "operationId": "fresha-landing-pages",
+        "parameters": [
+          {
+            "description": "Which landing pages to list",
+            "enum": [
+              "city",
+              "business_type_city",
+              "treatment_type_city",
+              "business_type_country",
+              "global_business_type",
+              "global_treatment_type"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "business_type_city"
+          },
+          {
+            "description": "Two-letter country code or other; required for the per-country kinds, not accepted for the global kinds",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "Only pages for this city landing value",
+            "in": "query",
+            "name": "city",
+            "type": "string",
+            "x-example": "us-new-york"
+          },
+          {
+            "description": "Only pages for this business-type slug",
+            "in": "query",
+            "name": "business_type",
+            "type": "string",
+            "x-example": "hair-salons"
+          },
+          {
+            "description": "Only pages for this treatment-type slug",
+            "in": "query",
+            "name": "treatment_type",
+            "type": "string",
+            "x-example": "hair-colouring"
+          },
+          {
+            "description": "Pages to return, 1 to 1000; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Matching pages to skip; defaults to 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fresha.landingPagesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the landing pages Fresha publishes",
+        "tags": [
+          "Fresha"
+        ]
+      }
+    },
     "/fresha/landing-venues": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the venue list Fresha (fresha.com) publishes on one of its own pre-rendered landing pages: each venue's name, canonical page, published business types, postal address with coordinates, average rating with its rating count, the venue's coarse price band and an image. Read a plain city page with city alone, a business-type page with business_type, or a treatment-type page with treatment_type; the two facets are mutually exclusive. city is the page's own value with its country prefix, e.g. us-new-york. There is no pagination on this route: Fresha pre-renders a fixed list (about 30 venues on a city page, 130 on a business-type or treatment-type page) and exposes no page parameter, so count is the number of venues on the page and never a total. A facet combination Fresha does not publish is a not-found. The price range is the venue's own coarse display string and is not this API's price surface: a venue's service menu, read through fresha-venue, is.",
+        "description": "Returns the venue list Fresha (fresha.com) publishes on one of its own pre-rendered landing pages: each venue's name, canonical page, published business types, postal address with coordinates, average rating with its rating count, the venue's coarse price band, an image, the venue's own links and the recent reviews the page prints for it (reviewer names as printed), the professional profiles the page lists (name, profile URL, image, job title), plus the page's headline, modification time, breadcrumbs and related_pages, the landing pages it links to split into these same parameters (this is where district values come from). Read a plain city page with city alone, a business-type page with business_type, or a treatment-type page with treatment_type; the two facets are mutually exclusive. Add district to read one district of a city facet page, use country with a facet for a whole-country page, or give a facet alone for its global page. city is the page's own value with its country prefix, e.g. us-new-york; find city, business_type and treatment_type values with fresha-landing-pages. Slugs may carry apostrophes, dots, brackets and non-ASCII letters. There is no pagination on this route: Fresha pre-renders a fixed list (about 30 venues on a city page, 130 on a business-type or treatment-type page) and exposes no page parameter, so count is the number of venues on the page and never a total. A facet combination Fresha does not publish is a not-found. The price range is the venue's own coarse display string and is not this API's price surface: a venue's service menu, read through fresha-venue, is.",
         "operationId": "fresha-landing-venues",
         "parameters": [
           {
-            "description": "City landing value with country prefix, e.g. us-new-york",
+            "description": "City landing value with country prefix, e.g. us-new-york; required unless a facet global page or a country page is read",
             "in": "query",
             "name": "city",
-            "required": true,
             "type": "string",
             "x-example": "us-new-york"
           },
@@ -491663,11 +492945,25 @@
             "x-example": "hair-salons"
           },
           {
-            "description": "Treatment-type slug, e.g. hair-colouring; mutually exclusive with business_type",
+            "description": "Treatment-type slug, e.g. hair-colouring or women's-haircuts; mutually exclusive with business_type",
             "in": "query",
             "name": "treatment_type",
             "type": "string",
             "x-example": "hair-colouring"
+          },
+          {
+            "description": "District landing value, e.g. greenwich-village; needs city and a facet",
+            "in": "query",
+            "name": "district",
+            "type": "string",
+            "x-example": "greenwich-village"
+          },
+          {
+            "description": "Country landing value, e.g. united-states; needs a facet, not combinable with city",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "united-states"
           }
         ],
         "produces": [
@@ -525299,6 +526595,158 @@
         ]
       }
     },
+    "/hltv/events-archive": {
+      "get": {
+        "description": "Returns one page of HLTV's played-event archive, 50 events per page, newest first. Each event has its numeric `id`, canonical `url`, `name`, `status` (`finished`), the month heading it sits under in `month`, `type` (for example `Major`, `Intl. LAN`, `Online`), start/end dates in UTC, `prize_pool`, `team_count`, the `location` country and the `place` text (\"City, Country\"). Filters, each verified against HLTV's own archive: `start_date` and `end_date` (YYYY-MM-DD, both required together); `event_type` (repeatable: MAJOR, INTLLAN, REGIONALLAN, LOCALLAN, ONLINE, OTHER); `valve_ranked` (RANKED or UNRANKED); `prize_min` and `prize_max` in USD (both required together); `team` and `player` (repeatable HLTV ids; an event must have the team or player attending, and `require_all_teams` / `require_all_players` make it need all of them); `game_type=CS16` for the Counter-Strike 1.6 archive (HLTV ignores the date window there). Pass `offset` to page: `next_offset` is the value for the following page and is absent on the last page, `total` is the full event count, and an offset past the end returns an empty `events` list. Use hltv-event with an id for one event's overview and hltv-events for the current calendar.",
+        "operationId": "hltv-events-archive",
+        "parameters": [
+          {
+            "description": "First day of the window (YYYY-MM-DD); send with end_date",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2024-01-01"
+          },
+          {
+            "description": "Last day of the window (YYYY-MM-DD); send with start_date",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2024-12-31"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Event type; repeat for several (matches any)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "MAJOR",
+                "INTLLAN",
+                "REGIONALLAN",
+                "LOCALLAN",
+                "ONLINE",
+                "OTHER"
+              ],
+              "type": "string"
+            },
+            "name": "event_type",
+            "type": "array"
+          },
+          {
+            "description": "Game: only CS16 (Counter-Strike 1.6 archive, ignores the date window) changes the list",
+            "enum": [
+              "CS16"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "Only events with or without Valve ranking",
+            "enum": [
+              "RANKED",
+              "UNRANKED"
+            ],
+            "in": "query",
+            "name": "valve_ranked",
+            "type": "string"
+          },
+          {
+            "description": "Minimum prize pool in USD; send with prize_max",
+            "in": "query",
+            "name": "prize_min",
+            "type": "integer",
+            "x-example": 500000
+          },
+          {
+            "description": "Maximum prize pool in USD; send with prize_min",
+            "in": "query",
+            "name": "prize_max",
+            "type": "integer",
+            "x-example": 2000000
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "HLTV team id the event must have attending; repeat for several (matches any)",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "team",
+            "type": "array",
+            "x-example": 4608
+          },
+          {
+            "description": "With two or more team ids, require every team to attend",
+            "in": "query",
+            "name": "require_all_teams",
+            "type": "boolean"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "HLTV player id the event must have attending; repeat for several (matches any)",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "player",
+            "type": "array",
+            "x-example": 11893
+          },
+          {
+            "description": "With two or more player ids, require every player to attend",
+            "in": "query",
+            "name": "require_all_players",
+            "type": "boolean"
+          },
+          {
+            "description": "Event offset; 0 is the newest page, 50 the next",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.eventsArchiveResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the archive of played Counter-Strike events",
+        "tags": [
+          "HLTV"
+        ]
+      }
+    },
     "/hltv/match": {
       "get": {
         "description": "Returns one HLTV match by numeric `id`: both teams with ids, logos and series score; `status` (`finished`, `live` or `upcoming`); scheduled `date` in UTC; `format` (`bo1`/`bo3`/`bo5`), LAN flag and stage from the veto summary; the event id/name/URL; the full map list with per-map `score`, `winner`, `picked_by`, regulation and overtime `halves`, and the per-map stats page id; the map `veto` in order (`picked`, `removed` or `left over`); both `lineups` with player ids, nicknames, real names and roles; the match-total scoreboard `stats`; and `map_stats` scoreboards for the captured maps. The trailing `slug` is cosmetic and optional; HLTV resolves the match by id.",
@@ -525644,7 +527092,7 @@
     },
     "/hltv/results": {
       "get": {
-        "description": "Returns one page of HLTV's finished-match archive, 100 results per page in reverse chronological order. Each result has the match `id`, canonical `url`, group `date` (YYYY-MM-DD), both teams with logos, `score` as [team1, team2], `winner` (1 or 2), event name, `format`, and star rating. Pass `offset` to page: `next_offset` in the response is the value for the following page and is absent on the last page; `total` is the archive's full result count. Offsets past the end return an empty `results` list rather than an error. `team` narrows the archive to one team's matches; `map` narrows to matches in which that map was played and must be one of the slugs the response lists in `maps`; `stars` keeps matches rated at least that many stars (1-5). Each applied filter is echoed back in the response. The archive's date-window filters are not exposed.",
+        "description": "Returns one page of HLTV's finished-match archive, 100 results per page in reverse chronological order. Each result has the match `id`, canonical `url`, group `date` (YYYY-MM-DD), both teams with logos, `score` as [team1, team2], `winner` (1 or 2), event name, `format`, and star rating. Pass `offset` to page: `next_offset` in the response is the value for the following page and is absent on the last page; `total` is the archive's full result count. Offsets past the end return an empty `results` list rather than an error. `team` narrows the archive to one team's matches (with `opponent`, only the matches between the two teams); `player` narrows it to the matches one player played; `best_of` keeps best-of-1, 3 or 5 series; `playoff_match_type` keeps GRAND_FINAL, PLAYOFFS or PRE_PLAYOFF matches; `valve_ranked` keeps matches of Valve-ranked (RANKED) or unranked (UNRANKED) events; `map` narrows to matches in which that map was played and must be one of the slugs the response lists in `maps`; `stars` keeps matches rated at least that many stars (1-5). Each applied filter is echoed back in the response. The archive's date-window filters are not exposed.",
         "operationId": "hltv-results",
         "parameters": [
           {
@@ -525667,6 +527115,52 @@
             "name": "team",
             "type": "integer",
             "x-example": 8297
+          },
+          {
+            "description": "HLTV player id to limit results to matches that player played",
+            "in": "query",
+            "name": "player",
+            "type": "integer",
+            "x-example": 11893
+          },
+          {
+            "description": "HLTV team id; with team, only matches between the two teams (head to head)",
+            "in": "query",
+            "name": "opponent",
+            "type": "integer",
+            "x-example": 6665
+          },
+          {
+            "description": "Series length: only best-of-1, best-of-3 or best-of-5 matches",
+            "enum": [
+              1,
+              3,
+              5
+            ],
+            "in": "query",
+            "name": "best_of",
+            "type": "integer"
+          },
+          {
+            "description": "Playoff stage filter",
+            "enum": [
+              "GRAND_FINAL",
+              "PLAYOFFS",
+              "PRE_PLAYOFF"
+            ],
+            "in": "query",
+            "name": "playoff_match_type",
+            "type": "string"
+          },
+          {
+            "description": "Only matches of Valve-ranked or unranked events",
+            "enum": [
+              "RANKED",
+              "UNRANKED"
+            ],
+            "in": "query",
+            "name": "valve_ranked",
+            "type": "string"
           },
           {
             "description": "Map slug to limit results to matches where it was played; see the response `maps` list",
@@ -552194,16 +553688,84 @@
         ]
       }
     },
+    "/levelsfyi/community-comments": {
+      "get": {
+        "description": "Returns a thread's top-level comments, each with its nested replies, past the first window that levelsfyi-community-thread embeds. Every comment carries its id, HTML body, reaction count, author display name, username, job family and employer, author user id, creation and edit times, parent comment, deletion, mentor, admin and authorship flags, reply count, reaction items and complaint flags as the source publishes them. order ranks the comments by reaction count, DESC (most reacted first, the default) or ASC (least reacted first), and limit returns 1 to 100 top-level comments (default 100); comments_count is the source's count of the thread's top-level comments, so a larger count than count means limit cut the list short. The source has no way to page past 100 top-level comments. An unknown thread id returns an empty list rather than an error, so an empty result does not prove the thread exists; take ids from levelsfyi-community-feed.",
+        "operationId": "levelsfyi-community-comments",
+        "parameters": [
+          {
+            "description": "Thread id from levelsfyi-community-feed",
+            "in": "query",
+            "name": "thread_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 12477
+          },
+          {
+            "description": "Comment ranking by reaction count",
+            "enum": [
+              "DESC",
+              "ASC"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string",
+            "x-example": "DESC"
+          },
+          {
+            "description": "Top-level comments to return, 1 to 100; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.communityCommentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the full comment list of one Levels.fyi community thread",
+        "tags": [
+          "Levels.fyi"
+        ]
+      }
+    },
     "/levelsfyi/community-feed": {
       "get": {
-        "description": "Returns the first page of the Levels.fyi community forum feed: each thread's id, hash and alias, title, HTML body, author identity (display name, username, job family, employer and employer icon, university and major when published), view, comment and reaction counts, reactions by kind, hashtags, link preview, status, post type, creation time, community, attached offers, poll, files and news story, and the source's ranking scores. type selects trending or new (newest first); community_id from levelsfyi-communities narrows to one community; search filters by text; limit returns 1 to 10 threads. The source has no working paging parameter, so only its first page is served: page is always 1, and total and page_count are the source's own counts of matching threads. A search or community with no threads is an honest empty page.",
+        "description": "Returns one page of the Levels.fyi community forum feed: each thread's id, hash and alias, title, HTML body, author identity (display name, username, job family, employer and employer icon, university, major and verified flag when published), view, comment and reaction counts, reactions by kind, hashtags, link preview, status, post type, creation time, community, attached offers, poll, files and news story, and the source's ranking scores. type selects trending (the scored trending set), new (newest first), relevance (search relevance; requires search) or topOfLastMonth; community_id from levelsfyi-communities narrows to one community; search filters by text; limit returns 1 to 10 threads. The source has no page-number parameter: it pages by exclusion, so pass the thread ids already read as skip_thread_ids (comma-separated, up to 300) and the following threads come back. page is always the source's own 1, and total and page_count are its counts of matching threads left after the exclusions. A search or community with no threads, or a skip list past the end of the set, is an honest empty page.",
         "operationId": "levelsfyi-community-feed",
         "parameters": [
           {
             "description": "Feed ordering",
             "enum": [
               "trending",
-              "new"
+              "new",
+              "relevance",
+              "topOfLastMonth"
             ],
             "in": "query",
             "name": "type",
@@ -552219,7 +553781,7 @@
             "x-example": 5419
           },
           {
-            "description": "Text search, 1 to 100 characters",
+            "description": "Text search, 1 to 100 characters; required when type is relevance",
             "in": "query",
             "name": "search",
             "type": "string",
@@ -552231,6 +553793,17 @@
             "name": "limit",
             "type": "integer",
             "x-example": 10
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Thread ids already read, comma-separated, at most 300; the source removes them from its result set and total",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "skip_thread_ids",
+            "type": "array",
+            "x-example": 12605
           }
         ],
         "produces": [
@@ -552269,7 +553842,7 @@
     },
     "/levelsfyi/community-thread": {
       "get": {
-        "description": "Returns one community thread with every field the feed carries plus its embedded comment tree: each comment's id, HTML body, reaction count, author identity (display name, username, job family and employer), creation and edit times, parent comment, deletion flag, reply count and nested replies. The source embeds a first window of top-level comments; comments_count (top-level) and comments_and_replies_count (all) are its own totals, so larger totals than the embedded tree mean more comments exist. Pass a thread id from levelsfyi-community-feed; an unknown id is a not-found. Reading a thread through this route does not register a view.",
+        "description": "Returns one community thread with every field the feed carries plus its embedded comment tree: each comment's id, HTML body, reaction count, author identity (display name, username, job family and employer), creation and edit times, parent comment, deletion flag, reply count and nested replies. The source embeds a first window of top-level comments; comments_count (top-level) and comments_and_replies_count (all) are its own totals, so larger totals than the embedded tree mean more comments exist; read the rest with levelsfyi-community-comments. Pass a thread id from levelsfyi-community-feed; an unknown id is a not-found. Reading a thread through this route does not register a view.",
         "operationId": "levelsfyi-community-thread",
         "parameters": [
           {
@@ -552787,6 +554360,60 @@
           }
         ],
         "summary": "Resolve Levels.fyi location slugs to ids and currency",
+        "tags": [
+          "Levels.fyi"
+        ]
+      }
+    },
+    "/levelsfyi/news-stories": {
+      "get": {
+        "description": "Returns a window of the Levels.fyi news story list, the editorial tech and career news the forum's News community is built from, in the source's own order (newest stories first). Each story carries its id, title, HTML description, posted and created times, original article URL and image URL, hash and alias, link preview, comment count, reaction total and reactions, and, for stories the forum threaded, the thread id and the embedded thread record in the source's own shape. limit returns 1 to 100 stories (default 20) and offset skips that many stories from the start of the list; total is the source's count of every story, and page and page_count are its own page numbers for the limit you sent. An offset past the end is an honest empty window.",
+        "operationId": "levelsfyi-news-stories",
+        "parameters": [
+          {
+            "description": "Stories to return, 1 to 100; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Stories to skip from the start of the list; defaults to 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.newsStoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Levels.fyi editorial news stories",
         "tags": [
           "Levels.fyi"
         ]
@@ -565998,7 +567625,7 @@
     },
     "/luma/calendar": {
       "get": {
-        "description": "Returns public calendar details, its current tags, featured items and initial upcoming events from the public calendar page. Personal, membership, subscription and payment fields are omitted. Use luma-calendar-events for past or date-specific feeds.",
+        "description": "Returns public calendar details with its full public profile, follower and upcoming-event counts, cover image, current tags, featured items and initial upcoming events from the public calendar page. Personal, membership, subscription and payment fields are omitted. Use luma-calendar-events for past or date-specific feeds.",
         "operationId": "luma-calendar",
         "parameters": [
           {
@@ -566146,7 +567773,7 @@
     },
     "/luma/categories": {
       "get": {
-        "description": "Returns Luma's complete current public event-category list. Use each category slug with the category detail or event-feed endpoint.",
+        "description": "Returns Luma's complete current public event-category list with each category's event counts, subscriber count and creation time. Use each category slug with the category detail or event-feed endpoint.",
         "operationId": "luma-categories",
         "produces": [
           "application/json"
@@ -566178,7 +567805,7 @@
     },
     "/luma/category": {
       "get": {
-        "description": "Returns public category details and its public featured/timeline calendars. The slug must be one of `family`, `books`, `games`, `tech`, `food`, `ai`, `running`, `arts`, `climate`, `fitness`, `wellness`, or `crypto`.",
+        "description": "Returns public category details and its public featured/timeline calendars, each with its full public profile and the follower, subscriber and event counts the page publishes. The slug must be one of `family`, `books`, `games`, `tech`, `food`, `ai`, `running`, `arts`, `climate`, `fitness`, `wellness`, or `crypto`.",
         "operationId": "luma-category",
         "parameters": [
           {
@@ -566398,7 +568025,7 @@
     },
     "/luma/event": {
       "get": {
-        "description": "Returns public event details, categories, host display names, and ticket availability fields. Guest identities, payment data, and private calendar fields are omitted.",
+        "description": "Returns public event details: the event page's description, FAQs, sessions, registration questions, featured cities and pages, images and theme, categories, host profiles with their user ids, featured guests, the calendar profile, ticket availability and every ticket type with its price range, capacity and counts, plus the event point and, when Luma serves it, the street address. The guest, host and manager blocks, viewer state, payment and tracking setup are omitted.",
         "operationId": "luma-event",
         "parameters": [
           {
@@ -566506,7 +568133,7 @@
     },
     "/luma/place-calendars": {
       "get": {
-        "description": "Returns calendars that Luma publicly lists for a place. Personal and blocked calendars are omitted.",
+        "description": "Returns calendars that Luma publicly lists for a place, each with its full public profile (tint colour, website, social handles, launch status, home city and point, refund policy). Personal and blocked calendars are omitted.",
         "operationId": "luma-place-calendars",
         "parameters": [
           {
@@ -566560,7 +568187,7 @@
     },
     "/luma/place-events": {
       "get": {
-        "description": "Returns public event cards for a Luma place. The optional query, page limit, and cursor mirror the place's public event feed. Follow the returned `next_cursor` only when `has_more` is true.",
+        "description": "Returns public event cards for a Luma place, each with the event's flags, cover palette, host profiles with their user ids, featured guests and calendar profile, and the event point and, when Luma serves it, the street address. The optional query, page limit, and cursor mirror the place's public event feed. Follow the returned `next_cursor` only when `has_more` is true.",
         "operationId": "luma-place-events",
         "parameters": [
           {
@@ -566685,6 +568312,134 @@
           }
         ],
         "summary": "List Luma places",
+        "tags": [
+          "Luma"
+        ]
+      }
+    },
+    "/luma/user": {
+      "get": {
+        "description": "Returns the public profile behind https://luma.com/user/<api id>: the user's api id, display name, username, first and last name, short bio, website, Instagram, Twitter, LinkedIn, TikTok and YouTube handles, avatar, time zone and verified flag, plus when they joined, how many events they have hosted and attended, and Luma's no-index flag for the page. The user is the api id (usr-...) that luma-event, luma-place-events, luma-calendar-events and luma-discover return in every host and featured guest, in event.user_api_id and in submitted_by_user_api_id; a username also resolves. Use luma-user-events for the events the user hosts. An unknown user is a not-found. Luma shows no follower, following or hosted-calendar lists on this page, so none are returned, and the viewer-specific events-together count is not returned.",
+        "operationId": "luma-user",
+        "parameters": [
+          {
+            "description": "User api id (usr-...) from a host, featured guest or user_api_id, or a username",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "usr-xXuJUE648gOLmZs"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.UserResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Luma user profile",
+        "tags": [
+          "Luma"
+        ]
+      }
+    },
+    "/luma/user-events": {
+      "get": {
+        "description": "Returns one page of the public events a Luma user hosts, upcoming (period future, the default) or past, in Luma's own order, as the same event cards luma-place-events returns, including events on the user's personal calendar. The user is the api id (usr-...) that the event routes return in hosts and user_api_id. pagination_limit is 1 to 50 (the source's page size is 50 and larger values are clamped, so they are rejected); follow next_cursor only while has_more is true. Luma answers an unknown user id with an empty list, so an empty page does not prove the user exists: check luma-user.",
+        "operationId": "luma-user-events",
+        "parameters": [
+          {
+            "description": "User api id (usr-...) from a host or user_api_id",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "usr-xXuJUE648gOLmZs"
+          },
+          {
+            "description": "Which hosted events to list",
+            "enum": [
+              "future",
+              "past"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string",
+            "x-example": "past"
+          },
+          {
+            "description": "Events per page, 1 to 50",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "pagination_limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "pagination_cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.UserEventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the public events a Luma user hosts",
         "tags": [
           "Luma"
         ]
@@ -593244,16 +594999,70 @@
         ]
       }
     },
+    "/motogp/teams/{id}": {
+      "get": {
+        "description": "Returns one native Riders API team profile: team identity, legacy_id, type (Official, Independent and similar), colors, background and main pictures, social media links, constructor and category. id is a Riders API team UUID from /motogp/teams (or a rider's current_career_step.team.id); a numeric legacy id is rejected. An unknown UUID returns 404. The season rider roster of a team stays on /motogp/teams.",
+        "operationId": "motogp-team",
+        "parameters": [
+          {
+            "description": "Riders API team UUID from /motogp/teams",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/motogp.ObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one MotoGP team profile",
+        "tags": [
+          "MotoGP"
+        ]
+      }
+    },
     "/motogp/world-standings": {
       "get": {
-        "description": "Mirrors the native v2 world-standings resource for one result-season/category UUID pair and team or constructor type. Use existing seasons and categories discovery, not calendar years, content-event UUIDs or category labels. Validates current native membership and every returned row's season/category/year before returning source positions, ordering, fractional points, event/session context, report links and official flag unchanged. A native null classification remains null; no table, rank or points are computed. Report links are metadata and are not downloaded.",
+        "description": "Mirrors the native v2 world-standings resource for one result-season/category UUID pair and rider, team or constructor type. The rider type returns the rider table with points, gaps, race and sprint wins and podiums, last positions per event and position change; its rows carry no season/category/event objects, so the season is checked through the report link. Use existing seasons and categories discovery, not calendar years, content-event UUIDs or category labels. Validates current native membership and every returned row's season/category/year before returning source positions, ordering, fractional points, event/session context, report links and official flag unchanged. A native null classification remains null; no table, rank or points are computed. Report links are metadata and are not downloaded.",
         "operationId": "motogp-world-standings",
         "parameters": [
           {
             "description": "Native standings entity",
             "enum": [
               "team",
-              "constructor"
+              "constructor",
+              "rider"
             ],
             "in": "query",
             "name": "type",
@@ -593309,7 +595118,7 @@
             "ApiKeyAuth": []
           }
         ],
-        "summary": "Read MotoGP team or constructor world standings",
+        "summary": "Read MotoGP rider, team or constructor world standings",
         "tags": [
           "MotoGP"
         ]
@@ -595286,6 +597095,66 @@
           }
         ],
         "summary": "Get NASCAR driver championship standings",
+        "tags": [
+          "NASCAR"
+        ]
+      }
+    },
+    "/nascar/standings/final-drivers/{season}/{series}": {
+      "get": {
+        "description": "Returns the native season-keyed driver points rows for one season and series: position, driver id and name, points, points earned, playoff points and rank, deltas, starts, poles, wins, stage wins, top 5/10, laps led, DNFs, winnings, car number and manufacturer. Unlike nascar-driver-standings, which always reads the current table, this route selects the season: Objects were published for all three series in every season with a race feed (2015 onward) and the series must be in that season's race feed. Season is a native resource key.",
+        "operationId": "nascar-final-driver-standings",
+        "parameters": [
+          {
+            "description": "Four-digit native season",
+            "in": "path",
+            "name": "season",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Source series ID from series discovery",
+            "in": "path",
+            "name": "series",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nascar.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NASCAR driver points for a past or current season",
         "tags": [
           "NASCAR"
         ]
@@ -598892,7 +600761,13 @@
             "description": "Leader category",
             "enum": [
               "Points",
-              "Rebounds"
+              "Rebounds",
+              "Assists",
+              "Defense",
+              "Clutch",
+              "Efficiency",
+              "Fast Break",
+              "Scoring Breakdown"
             ],
             "in": "query",
             "name": "stat_category",
@@ -598902,7 +600777,8 @@
           {
             "description": "Subject",
             "enum": [
-              "Team"
+              "Team",
+              "Player"
             ],
             "in": "query",
             "name": "player_or_team",
@@ -598911,6 +600787,10 @@
           },
           {
             "description": "Player pool",
+            "enum": [
+              "All Players",
+              "Rookies"
+            ],
             "in": "query",
             "name": "player_scope",
             "type": "string",
@@ -598919,7 +600799,9 @@
           {
             "description": "Game window",
             "enum": [
-              "Season"
+              "Season",
+              "Last 10",
+              "Yesterday"
             ],
             "in": "query",
             "name": "game_scope",
@@ -599021,9 +600903,11 @@
             "x-example": "Regular Season"
           },
           {
-            "description": "Game window; only Season is verified",
+            "description": "Game window",
             "enum": [
-              "Season"
+              "Season",
+              "Last 10",
+              "Yesterday"
             ],
             "in": "query",
             "name": "game_scope",
@@ -599031,16 +600915,21 @@
             "x-example": "Season"
           },
           {
-            "description": "Player pool; only All Players is verified",
+            "description": "Player pool",
+            "enum": [
+              "All Players",
+              "Rookies"
+            ],
             "in": "query",
             "name": "player_scope",
             "type": "string",
             "x-example": "All Players"
           },
           {
-            "description": "Subject; only Player is verified here",
+            "description": "Subject",
             "enum": [
-              "Player"
+              "Player",
+              "Team"
             ],
             "in": "query",
             "name": "player_or_team",
@@ -599048,9 +600937,11 @@
             "x-example": "Player"
           },
           {
-            "description": "Statistic family; only Traditional is verified",
+            "description": "Statistic family",
             "enum": [
-              "Traditional"
+              "Traditional",
+              "Advanced",
+              "Tracking"
             ],
             "in": "query",
             "name": "stat_type",
@@ -599877,8 +601768,11 @@
             "x-example": "PerGame"
           },
           {
-            "description": "Lineup size; only 5 is verified",
+            "description": "Lineup size, 2 to 5",
             "enum": [
+              2,
+              3,
+              4,
               5
             ],
             "in": "query",
@@ -600547,29 +602441,36 @@
             "type": "string"
           },
           {
-            "description": "Optional clutch window; only 'Last 5 Minutes' is verified.",
+            "description": "Optional clutch window",
             "enum": [
-              "Last 5 Minutes"
+              "Last 5 Minutes",
+              "Last 4 Minutes",
+              "Last 3 Minutes",
+              "Last 2 Minutes",
+              "Last 1 Minute",
+              "Last 30 Seconds",
+              "Last 10 Seconds"
             ],
             "in": "query",
             "name": "clutch_time",
             "type": "string"
           },
           {
-            "description": "Optional score-margin filter; only 'Ahead or Behind' is verified.",
+            "description": "Optional score-margin filter",
             "enum": [
-              "Ahead or Behind"
+              "Ahead or Behind",
+              "Behind or Tied",
+              "Ahead or Tied"
             ],
             "in": "query",
             "name": "ahead_behind",
             "type": "string"
           },
           {
-            "description": "Optional point margin; only 5 is verified.",
-            "enum": [
-              5
-            ],
+            "description": "Optional point margin, 1 to 100; defaults to 5",
             "in": "query",
+            "maximum": 100,
+            "minimum": 1,
             "name": "point_diff",
             "type": "integer"
           }
@@ -602017,13 +603918,15 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the league-wide player statistics table for one season, measure and aggregation: one row per player with the columns the source publishes for that measure, keyed by the source's own column names such as PLAYER_ID, PLAYER_NAME, TEAM_ID, GP, MIN, PTS, REB and AST. Base and Advanced are the two verified measures, and PerGame and Totals the two verified aggregations; read the response's headers list rather than assuming a fixed column set.",
+        "description": "Returns the league-wide player statistics table for one season, measure and aggregation: one row per player with the columns the source publishes for that measure, keyed by the source's own column names such as PLAYER_ID, PLAYER_NAME, TEAM_ID, GP, MIN, PTS, REB and AST. The measure is Base, Advanced, Misc, Scoring, Defense or Usage (player-only; Opponent and Four Factors answer empty player tables) and the aggregation any of the ten per modes; league_id 20 reads the G League and 10 the WNBA, and season_type adds PlayIn and IST (the NBA Cup). Every optional filter (the team-table filters plus college, birth country, draft year and draft-pick group) was replayed against the unfiltered table and changes its rows. Read the response's headers list rather than assuming a fixed column set.",
         "operationId": "nba-player-stats",
         "parameters": [
           {
-            "description": "League id; only 00 (NBA) is verified",
+            "description": "League id; 00 (NBA), 20 (G League) or 10 (WNBA, whose season is a four-digit year)",
             "enum": [
-              "00"
+              "00",
+              "20",
+              "10"
             ],
             "in": "query",
             "name": "league_id",
@@ -602031,19 +603934,21 @@
             "x-example": "00"
           },
           {
-            "description": "Season in YYYY-YY form; defaults to the current NBA season",
+            "description": "Season in YYYY-YY form (a four-digit year for league_id 10); defaults to the current season of the league",
             "in": "query",
             "name": "season",
             "type": "string",
             "x-example": "2026-27"
           },
           {
-            "description": "Season type; Regular Season or Playoffs",
+            "description": "Season type",
             "enum": [
               "Regular Season",
               "Playoffs",
               "Pre Season",
-              "All Star"
+              "All Star",
+              "PlayIn",
+              "IST"
             ],
             "in": "query",
             "name": "season_type",
@@ -602051,14 +603956,14 @@
             "x-example": "Regular Season"
           },
           {
-            "description": "Statistic family; Base or Advanced",
+            "description": "Statistic family; Usage is player-only",
             "enum": [
               "Base",
               "Advanced",
               "Misc",
               "Scoring",
               "Defense",
-              "Opponent"
+              "Usage"
             ],
             "in": "query",
             "name": "measure_type",
@@ -602066,13 +603971,16 @@
             "x-example": "Base"
           },
           {
-            "description": "Aggregation; PerGame or Totals",
+            "description": "Aggregation",
             "enum": [
               "PerGame",
               "Totals",
               "Per36",
               "Per48",
+              "Per40",
+              "PerMinute",
               "Per100Possessions",
+              "Per100Plays",
               "MinutesPer",
               "PerPossession"
             ],
@@ -602080,6 +603988,246 @@
             "name": "per_mode",
             "type": "string",
             "x-example": "PerGame"
+          },
+          {
+            "description": "Home or road games",
+            "enum": [
+              "Home",
+              "Road"
+            ],
+            "in": "query",
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "description": "Wins or losses",
+            "enum": [
+              "W",
+              "L"
+            ],
+            "in": "query",
+            "name": "outcome",
+            "type": "string"
+          },
+          {
+            "description": "Split at the All-Star break",
+            "enum": [
+              "Pre All-Star",
+              "Post All-Star"
+            ],
+            "in": "query",
+            "name": "season_segment",
+            "type": "string"
+          },
+          {
+            "description": "One part of each game",
+            "enum": [
+              "First Half",
+              "Second Half",
+              "Overtime"
+            ],
+            "in": "query",
+            "name": "game_segment",
+            "type": "string"
+          },
+          {
+            "description": "Most recent N games, 1 to 100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "last_n_games",
+            "type": "integer"
+          },
+          {
+            "description": "Calendar month number, 1 to 12",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer"
+          },
+          {
+            "description": "Period, 1 to 4 and 5 for the first overtime",
+            "in": "query",
+            "maximum": 5,
+            "minimum": 1,
+            "name": "period",
+            "type": "integer"
+          },
+          {
+            "description": "First game date in MM/DD/YYYY form",
+            "in": "query",
+            "name": "date_from",
+            "type": "string",
+            "x-example": "01/01/2026"
+          },
+          {
+            "description": "Last game date in MM/DD/YYYY form",
+            "in": "query",
+            "name": "date_to",
+            "type": "string",
+            "x-example": "01/31/2026"
+          },
+          {
+            "description": "Conference of the team",
+            "enum": [
+              "East",
+              "West"
+            ],
+            "in": "query",
+            "name": "conference",
+            "type": "string"
+          },
+          {
+            "description": "Opponent conference",
+            "enum": [
+              "East",
+              "West"
+            ],
+            "in": "query",
+            "name": "vs_conference",
+            "type": "string"
+          },
+          {
+            "description": "Division of the team",
+            "enum": [
+              "Atlantic",
+              "Central",
+              "Southeast",
+              "Northwest",
+              "Pacific",
+              "Southwest"
+            ],
+            "in": "query",
+            "name": "division",
+            "type": "string"
+          },
+          {
+            "description": "Opponent division",
+            "enum": [
+              "Atlantic",
+              "Central",
+              "Southeast",
+              "Northwest",
+              "Pacific",
+              "Southwest"
+            ],
+            "in": "query",
+            "name": "vs_division",
+            "type": "string"
+          },
+          {
+            "description": "Team id from nba-standings; keeps that team or its players",
+            "in": "query",
+            "name": "team_id",
+            "type": "integer"
+          },
+          {
+            "description": "Opponent team id from nba-standings; keeps the games against that team",
+            "in": "query",
+            "name": "opponent_team_id",
+            "type": "integer"
+          },
+          {
+            "description": "Position group",
+            "enum": [
+              "G",
+              "F",
+              "C"
+            ],
+            "in": "query",
+            "name": "player_position",
+            "type": "string"
+          },
+          {
+            "description": "Starters or reserves",
+            "enum": [
+              "Starters",
+              "Bench"
+            ],
+            "in": "query",
+            "name": "starter_bench",
+            "type": "string"
+          },
+          {
+            "description": "Experience group",
+            "enum": [
+              "Rookie",
+              "Sophomore",
+              "Veteran"
+            ],
+            "in": "query",
+            "name": "player_experience",
+            "type": "string"
+          },
+          {
+            "description": "Y adds plus/minus columns",
+            "enum": [
+              "Y",
+              "N"
+            ],
+            "in": "query",
+            "name": "plus_minus",
+            "type": "string"
+          },
+          {
+            "description": "Y pace-adjusts the counting statistics",
+            "enum": [
+              "Y",
+              "N"
+            ],
+            "in": "query",
+            "name": "pace_adjust",
+            "type": "string"
+          },
+          {
+            "description": "Shot-clock bucket",
+            "enum": [
+              "24-22",
+              "22-18 Very Early",
+              "18-15 Early",
+              "15-7 Average",
+              "7-4 Late",
+              "4-0 Very Late",
+              "ShotClock Off"
+            ],
+            "in": "query",
+            "name": "shot_clock_range",
+            "type": "string"
+          },
+          {
+            "description": "College name as the source spells it",
+            "in": "query",
+            "name": "college",
+            "type": "string",
+            "x-example": "Duke"
+          },
+          {
+            "description": "Birth country name as the source spells it",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "Canada"
+          },
+          {
+            "description": "Four-digit draft year",
+            "in": "query",
+            "name": "draft_year",
+            "type": "string",
+            "x-example": "2020"
+          },
+          {
+            "description": "Draft-pick group",
+            "enum": [
+              "1st Round",
+              "2nd Round",
+              "1st Pick",
+              "Lottery Pick",
+              "Undrafted"
+            ],
+            "in": "query",
+            "name": "draft_pick",
+            "type": "string"
           }
         ],
         "produces": [
@@ -602560,7 +604708,11 @@
             "description": "Defended-shot category",
             "enum": [
               "Overall",
-              "3 Pointers"
+              "3 Pointers",
+              "2 Pointers",
+              "Less Than 6Ft",
+              "Less Than 10Ft",
+              "Greater Than 15Ft"
             ],
             "in": "query",
             "name": "defense_category",
@@ -602672,14 +604824,35 @@
             "x-example": "PerGame"
           },
           {
-            "description": "Tracking measure; only SpeedDistance is verified",
+            "description": "Tracking measure",
             "enum": [
-              "SpeedDistance"
+              "SpeedDistance",
+              "Drives",
+              "Defense",
+              "CatchShoot",
+              "Passing",
+              "Possessions",
+              "PullUpShot",
+              "Rebounding",
+              "Efficiency",
+              "ElbowTouch",
+              "PostTouch",
+              "PaintTouch"
             ],
             "in": "query",
             "name": "pt_measure_type",
             "type": "string",
             "x-example": "SpeedDistance"
+          },
+          {
+            "description": "One row per player or per team; omit for the upstream default (teams)",
+            "enum": [
+              "Player",
+              "Team"
+            ],
+            "in": "query",
+            "name": "player_or_team",
+            "type": "string"
           }
         ],
         "produces": [
@@ -602880,10 +605053,20 @@
             "x-example": "Regular Season"
           },
           {
-            "description": "Shot-chart base event",
+            "description": "Shot-chart base event; FGA keeps every attempt, FGM the same rows, FG3A and FG3M the three-point subset, PTS the scoring subset",
             "enum": [
               "FGA",
-              "FG_PCT"
+              "FGM",
+              "FG3A",
+              "FG3M",
+              "FG_PCT",
+              "FG3_PCT",
+              "EFG_PCT",
+              "TS_PCT",
+              "PTS",
+              "PTS_FB",
+              "PTS_OFF_TOV",
+              "PTS_2ND_CHANCE"
             ],
             "in": "query",
             "name": "context_measure",
@@ -603082,9 +605265,18 @@
             "x-example": "Regular Season"
           },
           {
-            "description": "Synergy play type; only Isolation is verified",
+            "description": "Synergy play type",
             "enum": [
-              "Isolation"
+              "Cut",
+              "Handoff",
+              "Isolation",
+              "Misc",
+              "OffScreen",
+              "Postup",
+              "PRBallHandler",
+              "PRRollMan",
+              "Spotup",
+              "Transition"
             ],
             "in": "query",
             "name": "play_type",
@@ -603102,9 +605294,10 @@
             "x-example": "PerGame"
           },
           {
-            "description": "Subject",
+            "description": "Subject; T for one row per team, P for one row per player",
             "enum": [
-              "T"
+              "T",
+              "P"
             ],
             "in": "query",
             "name": "player_or_team",
@@ -603114,7 +605307,8 @@
           {
             "description": "Grouping",
             "enum": [
-              "offensive"
+              "offensive",
+              "defensive"
             ],
             "in": "query",
             "name": "type_grouping",
@@ -604706,7 +606900,12 @@
             "x-example": "PerGame"
           },
           {
-            "description": "Distance bucket set; only By Zone is verified",
+            "description": "Distance bucket set",
+            "enum": [
+              "By Zone",
+              "5ft Range",
+              "8ft Range"
+            ],
             "in": "query",
             "name": "distance_range",
             "type": "string",
@@ -604776,13 +606975,15 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the league-wide team statistics table for one season, measure and aggregation: one row per team with the columns the source publishes for that measure, keyed by the source's own column names such as TEAM_ID, TEAM_NAME, GP, W, L, W_PCT, PTS and PLUS_MINUS. Base and Advanced are the two verified measures, and PerGame and Totals the two verified aggregations; the columns differ between measures, so read the response's headers list rather than assuming a fixed set.",
+        "description": "Returns the league-wide team statistics table for one season, measure and aggregation: one row per team with the columns the source publishes for that measure, keyed by the source's own column names such as TEAM_ID, TEAM_NAME, GP, W, L, W_PCT, PTS and PLUS_MINUS. The measure is Base, Advanced, Misc, Scoring, Defense, Opponent or Four Factors (with the space; Usage is player-only) and the aggregation any of the ten per modes; league_id 20 reads the G League and 10 the WNBA, and season_type adds PlayIn and IST (the NBA Cup). Every optional filter (home or road, result, All-Star split, half, last N games, month, period, dates, conference and division of the team or opponent, team, opponent, position, starter or bench, experience, plus/minus, pace adjustment and shot-clock bucket) was replayed against the unfiltered table and changes its rows; Height, Weight and Rank are accepted upstream but never change the rows, so they are not offered. The columns differ between measures, so read the response's headers list rather than assuming a fixed set.",
         "operationId": "nba-team-stats",
         "parameters": [
           {
-            "description": "League id; only 00 (NBA) is verified",
+            "description": "League id; 00 (NBA), 20 (G League) or 10 (WNBA, whose season is a four-digit year)",
             "enum": [
-              "00"
+              "00",
+              "20",
+              "10"
             ],
             "in": "query",
             "name": "league_id",
@@ -604790,19 +606991,21 @@
             "x-example": "00"
           },
           {
-            "description": "Season in YYYY-YY form; defaults to the current NBA season",
+            "description": "Season in YYYY-YY form (a four-digit year for league_id 10); defaults to the current season of the league",
             "in": "query",
             "name": "season",
             "type": "string",
             "x-example": "2026-27"
           },
           {
-            "description": "Season type; Regular Season or Playoffs",
+            "description": "Season type",
             "enum": [
               "Regular Season",
               "Playoffs",
               "Pre Season",
-              "All Star"
+              "All Star",
+              "PlayIn",
+              "IST"
             ],
             "in": "query",
             "name": "season_type",
@@ -604810,14 +607013,15 @@
             "x-example": "Regular Season"
           },
           {
-            "description": "Statistic family; Base or Advanced",
+            "description": "Statistic family; Four Factors is written with the space",
             "enum": [
               "Base",
               "Advanced",
               "Misc",
               "Scoring",
               "Defense",
-              "Opponent"
+              "Opponent",
+              "Four Factors"
             ],
             "in": "query",
             "name": "measure_type",
@@ -604825,13 +607029,16 @@
             "x-example": "Base"
           },
           {
-            "description": "Aggregation; PerGame or Totals",
+            "description": "Aggregation",
             "enum": [
               "PerGame",
               "Totals",
               "Per36",
               "Per48",
+              "Per40",
+              "PerMinute",
               "Per100Possessions",
+              "Per100Plays",
               "MinutesPer",
               "PerPossession"
             ],
@@ -604839,6 +607046,212 @@
             "name": "per_mode",
             "type": "string",
             "x-example": "PerGame"
+          },
+          {
+            "description": "Home or road games",
+            "enum": [
+              "Home",
+              "Road"
+            ],
+            "in": "query",
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "description": "Wins or losses",
+            "enum": [
+              "W",
+              "L"
+            ],
+            "in": "query",
+            "name": "outcome",
+            "type": "string"
+          },
+          {
+            "description": "Split at the All-Star break",
+            "enum": [
+              "Pre All-Star",
+              "Post All-Star"
+            ],
+            "in": "query",
+            "name": "season_segment",
+            "type": "string"
+          },
+          {
+            "description": "One part of each game",
+            "enum": [
+              "First Half",
+              "Second Half",
+              "Overtime"
+            ],
+            "in": "query",
+            "name": "game_segment",
+            "type": "string"
+          },
+          {
+            "description": "Most recent N games, 1 to 100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "last_n_games",
+            "type": "integer"
+          },
+          {
+            "description": "Calendar month number, 1 to 12",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer"
+          },
+          {
+            "description": "Period, 1 to 4 and 5 for the first overtime",
+            "in": "query",
+            "maximum": 5,
+            "minimum": 1,
+            "name": "period",
+            "type": "integer"
+          },
+          {
+            "description": "First game date in MM/DD/YYYY form",
+            "in": "query",
+            "name": "date_from",
+            "type": "string",
+            "x-example": "01/01/2026"
+          },
+          {
+            "description": "Last game date in MM/DD/YYYY form",
+            "in": "query",
+            "name": "date_to",
+            "type": "string",
+            "x-example": "01/31/2026"
+          },
+          {
+            "description": "Conference of the team",
+            "enum": [
+              "East",
+              "West"
+            ],
+            "in": "query",
+            "name": "conference",
+            "type": "string"
+          },
+          {
+            "description": "Opponent conference",
+            "enum": [
+              "East",
+              "West"
+            ],
+            "in": "query",
+            "name": "vs_conference",
+            "type": "string"
+          },
+          {
+            "description": "Division of the team",
+            "enum": [
+              "Atlantic",
+              "Central",
+              "Southeast",
+              "Northwest",
+              "Pacific",
+              "Southwest"
+            ],
+            "in": "query",
+            "name": "division",
+            "type": "string"
+          },
+          {
+            "description": "Opponent division",
+            "enum": [
+              "Atlantic",
+              "Central",
+              "Southeast",
+              "Northwest",
+              "Pacific",
+              "Southwest"
+            ],
+            "in": "query",
+            "name": "vs_division",
+            "type": "string"
+          },
+          {
+            "description": "Team id from nba-standings; keeps that team or its players",
+            "in": "query",
+            "name": "team_id",
+            "type": "integer"
+          },
+          {
+            "description": "Opponent team id from nba-standings; keeps the games against that team",
+            "in": "query",
+            "name": "opponent_team_id",
+            "type": "integer"
+          },
+          {
+            "description": "Position group",
+            "enum": [
+              "G",
+              "F",
+              "C"
+            ],
+            "in": "query",
+            "name": "player_position",
+            "type": "string"
+          },
+          {
+            "description": "Starters or reserves",
+            "enum": [
+              "Starters",
+              "Bench"
+            ],
+            "in": "query",
+            "name": "starter_bench",
+            "type": "string"
+          },
+          {
+            "description": "Experience group",
+            "enum": [
+              "Rookie",
+              "Sophomore",
+              "Veteran"
+            ],
+            "in": "query",
+            "name": "player_experience",
+            "type": "string"
+          },
+          {
+            "description": "Y adds plus/minus columns",
+            "enum": [
+              "Y",
+              "N"
+            ],
+            "in": "query",
+            "name": "plus_minus",
+            "type": "string"
+          },
+          {
+            "description": "Y pace-adjusts the counting statistics",
+            "enum": [
+              "Y",
+              "N"
+            ],
+            "in": "query",
+            "name": "pace_adjust",
+            "type": "string"
+          },
+          {
+            "description": "Shot-clock bucket",
+            "enum": [
+              "24-22",
+              "22-18 Very Early",
+              "18-15 Early",
+              "15-7 Average",
+              "7-4 Late",
+              "4-0 Very Late",
+              "ShotClock Off"
+            ],
+            "in": "query",
+            "name": "shot_clock_range",
+            "type": "string"
           }
         ],
         "produces": [
@@ -604904,18 +607317,34 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the league leaders table for one ranked statistical category: one row per player with the columns the source publishes, keyed by the source's own column names such as PLAYER_ID, PLAYER_NAME, TEAM_ID, GP, MIN, PTS, REB and AST. stat_category is required and only the verified categories are accepted; the upstream answers HTTP 403 when it is omitted, so this route rejects the request locally instead.",
+        "description": "Returns the league leaders table for one ranked statistical category: one row per player with the columns the source publishes, keyed by the source's own column names such as PLAYER_ID, PLAYER_NAME, TEAM_ID, GP, MIN, PTS, REB and AST. stat_category is required and the 22 verified ranked categories are accepted; the upstream answers HTTP 403 when it is omitted, so this route rejects the request locally instead. The aggregation is limited to PerGame, Totals and Per48 because the upstream rejects Per36, Per100Possessions, MinutesPer and PerPossession on this table.",
         "operationId": "nba-team-stats-leaders",
         "parameters": [
           {
-            "description": "Ranked statistic; PTS, REB or AST",
+            "description": "Ranked statistic; 22 verified categories",
             "enum": [
               "PTS",
+              "FGM",
+              "FGA",
+              "FG_PCT",
+              "FG3M",
+              "FG3A",
+              "FG3_PCT",
+              "FTM",
+              "FTA",
+              "FT_PCT",
+              "OREB",
+              "DREB",
               "REB",
               "AST",
-              "BLK",
               "STL",
-              "TOV"
+              "BLK",
+              "TOV",
+              "PF",
+              "EFF",
+              "AST_TOV",
+              "STL_TOV",
+              "MIN"
             ],
             "in": "query",
             "name": "stat_category",
@@ -604941,12 +607370,12 @@
             "x-example": "2026-27"
           },
           {
-            "description": "Season type; Regular Season or Playoffs",
+            "description": "Season type; Regular Season, Playoffs, Pre Season or PlayIn",
             "enum": [
               "Regular Season",
               "Playoffs",
               "Pre Season",
-              "All Star"
+              "PlayIn"
             ],
             "in": "query",
             "name": "season_type",
@@ -604954,15 +607383,11 @@
             "x-example": "Regular Season"
           },
           {
-            "description": "Aggregation; PerGame or Totals",
+            "description": "Aggregation; PerGame, Totals or Per48",
             "enum": [
               "PerGame",
               "Totals",
-              "Per36",
-              "Per48",
-              "Per100Possessions",
-              "MinutesPer",
-              "PerPossession"
+              "Per48"
             ],
             "in": "query",
             "name": "per_mode",
@@ -604970,9 +607395,11 @@
             "x-example": "PerGame"
           },
           {
-            "description": "Player-pool scope; S is all players (the only verified value)",
+            "description": "Player pool; S (all players), Rookies or RS (regular-season qualifiers)",
             "enum": [
-              "S"
+              "S",
+              "Rookies",
+              "RS"
             ],
             "in": "query",
             "name": "scope",
@@ -609714,6 +612141,215 @@
         ]
       }
     },
+    "/nhl/club-schedule": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's games with date, start time, venue, opponent, score and result as the source publishes them. Choose at most one view: season (a full season), month (YYYY-MM or now) or week (a start date or now); with none the current season is returned. Month and week views also return their previous and next navigation values.",
+        "operationId": "nhl-club-schedule",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          },
+          {
+            "description": "8-digit season ID for the full season schedule; exclusive with month and week",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "Calendar month YYYY-MM or now; exclusive with season and week",
+            "in": "query",
+            "name": "month",
+            "type": "string",
+            "x-example": "2025-12"
+          },
+          {
+            "description": "Week start date YYYY-MM-DD or now; exclusive with season and month",
+            "in": "query",
+            "name": "week",
+            "type": "string",
+            "x-example": "2025-12-01"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL club schedule",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
+    "/nhl/club-stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's skater and goalie statistics for a season and game type as the source publishes them: per player games played, goals, assists, points, plus/minus, penalty minutes, shots, time on ice, faceoffs and goalie save statistics, with the season, game type and club identity. Omitting season reads the current season; game_type requires season.",
+        "operationId": "nhl-club-stats",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL club season statistics",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
+    "/nhl/club-stats/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the seasons and game types one club has statistics for, newest first, as the source publishes them, for example season 20252026 with game types 2 and 3. Use the returned season IDs and game types as the season and game_type inputs of nhl-club-stats.",
+        "operationId": "nhl-club-stats-seasons",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.arrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL club statistics seasons",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
     "/nhl/countries": {
       "get": {
         "consumes": [
@@ -609885,7 +612521,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one goalie's NHL EDGE detail for a season and game type: save and goals-against stats with league percentiles and the shot-location summary and detail, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404.",
+        "description": "Returns one goalie's NHL EDGE detail for a season and game type: save and goals-against stats with league percentiles and the shot-location summary and detail, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404. The optional section parameter selects the combined detail (default), the percentile comparison or one metric section: 5v5 save percentage, shot location or save percentage.",
         "operationId": "nhl-edge-goalie",
         "parameters": [
           {
@@ -609911,6 +612547,19 @@
             ],
             "in": "query",
             "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "EDGE resource: detail (default), comparison, 5v5, shot-location or save-percentage",
+            "enum": [
+              "detail",
+              "comparison",
+              "5v5",
+              "shot-location",
+              "save-percentage"
+            ],
+            "in": "query",
+            "name": "section",
             "type": "string"
           }
         ],
@@ -609959,7 +612608,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one skater's NHL EDGE puck and player tracking detail for a season and game type: top shot speed, skating speed and bursts, distance skated, shot-on-goal summary and location detail and zone time, each with league percentiles and averages, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404.",
+        "description": "Returns one skater's NHL EDGE puck and player tracking detail for a season and game type: top shot speed, skating speed and bursts, distance skated, shot-on-goal summary and location detail and zone time, each with league percentiles and averages, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404. The optional section parameter selects the combined detail (default), the percentile comparison or one metric section: shot speed, skating speed, skating distance, zone time or shot location.",
         "operationId": "nhl-edge-skater",
         "parameters": [
           {
@@ -609985,6 +612634,21 @@
             ],
             "in": "query",
             "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "EDGE resource: detail (default), comparison, shot-speed, skating-speed, skating-distance, zone-time or shot-location",
+            "enum": [
+              "detail",
+              "comparison",
+              "shot-speed",
+              "skating-speed",
+              "skating-distance",
+              "zone-time",
+              "shot-location"
+            ],
+            "in": "query",
+            "name": "section",
             "type": "string"
           }
         ],
@@ -610033,7 +612697,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one club's NHL EDGE detail for a season and game type: shot speed, skating speed, distance skated, shot-on-goal summary and detail and zone time with league ranks and averages, plus seasonsWithEdgeStats.",
+        "description": "Returns one club's NHL EDGE detail for a season and game type: shot speed, skating speed, distance skated, shot-on-goal summary and detail and zone time with league ranks and averages, plus seasonsWithEdgeStats. The optional section parameter selects the combined detail (default), the league comparison or one metric section: zone time, shot speed, skating speed, skating distance or shot location.",
         "operationId": "nhl-edge-team",
         "parameters": [
           {
@@ -610059,6 +612723,21 @@
             ],
             "in": "query",
             "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "EDGE resource: detail (default), comparison, zone-time, shot-speed, skating-speed, skating-distance or shot-location",
+            "enum": [
+              "detail",
+              "comparison",
+              "zone-time",
+              "shot-speed",
+              "skating-speed",
+              "skating-distance",
+              "shot-location"
+            ],
+            "in": "query",
+            "name": "section",
             "type": "string"
           }
         ],
@@ -610381,6 +613060,63 @@
         ]
       }
     },
+    "/nhl/gamecenter/story": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the game story the NHL web recap pages are built from for one game: teams, venue, final score, period summaries, scoring and penalty summaries, three stars, shots, power-play and faceoff team statistics and the per-player boxscore lines, as the source publishes them.",
+        "operationId": "nhl-gamecenter-story",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2025020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game story",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
     "/nhl/leaders/goalies": {
       "get": {
         "consumes": [
@@ -610697,6 +613433,81 @@
         ]
       }
     },
+    "/nhl/players/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches NHL players by name text and returns matching players as the source publishes them: player ID, name, position, current and last team, last season, sweater number, height, weight, birth details and active flag. Use the returned player ID with nhl-player, nhl-player-game-log and the EDGE routes.",
+        "operationId": "nhl-players-search",
+        "parameters": [
+          {
+            "description": "Player name text",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "mcdavid"
+          },
+          {
+            "description": "Players to return, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "true for active players only, false for retired players only",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "active",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.arrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search NHL players by name",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
     "/nhl/playoff-bracket": {
       "get": {
         "consumes": [
@@ -610749,6 +613560,63 @@
           }
         ],
         "summary": "Get NHL playoff bracket",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
+    "/nhl/prospects": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's drafted prospects grouped into forwards, defensemen and goalies as the source publishes them: player ID, names, position, shoots or catches, height, weight, birth details, amateur club and league, draft details and headshot link.",
+        "operationId": "nhl-prospects",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL club prospects",
         "tags": [
           "NHL"
         ]
@@ -611055,6 +613923,41 @@
           }
         ],
         "summary": "Get NHL standings",
+        "tags": [
+          "NHL"
+        ]
+      }
+    },
+    "/nhl/standings/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the standings configuration of every NHL season as the source publishes it: first and last standings date, whether conferences and divisions are used, the points format and the wildcard rule. Use it to see which dates are valid for nhl-standings in a given season.",
+        "operationId": "nhl-standings-seasons",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL standings seasons",
         "tags": [
           "NHL"
         ]
@@ -631936,6 +634839,65 @@
         ]
       }
     },
+    "/pgatour/hole-by-hole": {
+      "get": {
+        "description": "Returns the native hole-by-hole leaderboard unchanged: the current round and rounds list, course headers with each hole's number, order, display value and par, the courses, and for every player each hole's par, yardage, score, status and running round score plus out, in, total and total to par. Without round the source returns the current round; round selects one of the rounds listed in the response and a round outside that list returns 400. An unknown tournament returns 404; the source answers it with an empty shell.",
+        "operationId": "pgatour-hole-by-hole",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Round number from the response rounds list, 1 to 9; omit for the current round",
+            "in": "query",
+            "name": "round",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the hole-by-hole scoring table of a PGA TOUR tournament",
+        "tags": [
+          "PGA Tour"
+        ]
+      }
+    },
     "/pgatour/leaderboard": {
       "get": {
         "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
@@ -632303,6 +635265,156 @@
         ]
       }
     },
+    "/pgatour/priority-rankings": {
+      "get": {
+        "description": "Returns the native priority rankings unchanged: tour, year, the yearPills of every published year, the display year, the through text and every exemption category with its detail text and ranked players. tour is R, S, H or Y (default R) and year is a four-digit year from yearPills (omit for the current table). A year the tour has no table for returns 400.",
+        "operationId": "pgatour-priority-rankings",
+        "parameters": [
+          {
+            "default": "R",
+            "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Four-digit year from the response yearPills; omit for the current table",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the PGA TOUR priority rankings",
+        "tags": [
+          "PGA Tour"
+        ]
+      }
+    },
+    "/pgatour/records": {
+      "get": {
+        "description": "Returns the native all-time record catalog for the PGA Tour unchanged: every category with its sub-categories and the statistics (record ID and display text) each contains. Use a record ID with /pgatour/records/{record_id}. The source publishes records only for the PGA Tour, so there is no tour selector.",
+        "operationId": "pgatour-records",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the PGA TOUR all-time record categories",
+        "tags": [
+          "PGA Tour"
+        ]
+      }
+    },
+    "/pgatour/records/{record_id}": {
+      "get": {
+        "description": "Returns one native all-time record table unchanged: record ID, title, whether rows are player based, the column headers, the category and sub-category names, the primary column index and every row with its player ID and values. record_id comes from /pgatour/records (for example 2-1-11, Lowest 18-Hole Score). An unknown record returns 404; the source answers it with an empty shell.",
+        "operationId": "pgatour-record-stat",
+        "parameters": [
+          {
+            "description": "Record ID from /pgatour/records, such as 2-1-11",
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR all-time record table",
+        "tags": [
+          "PGA Tour"
+        ]
+      }
+    },
     "/pgatour/schedule": {
       "get": {
         "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
@@ -632601,6 +635713,44 @@
         ]
       }
     },
+    "/pgatour/signature-standings": {
+      "get": {
+        "description": "Returns the native signature-event standings for the PGA Tour unchanged: the next signature tournament's identity and status, the info texts and logos, and the official and interim player tables with each player's projected points, movement and start flag, plus the explanatory info lines. The source publishes this table only for the PGA Tour, so there is no tour selector.",
+        "operationId": "pgatour-signature-standings",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the PGA TOUR signature-event standings",
+        "tags": [
+          "PGA Tour"
+        ]
+      }
+    },
     "/pgatour/stats": {
       "get": {
         "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
@@ -632797,6 +635947,59 @@
           }
         ],
         "summary": "Discover PGA Tour statistics selectors",
+        "tags": [
+          "PGA Tour"
+        ]
+      }
+    },
+    "/pgatour/tournament-leaderboard": {
+      "get": {
+        "description": "Returns the decoded native LeaderboardV3 for one tournament unchanged: tournament status, round header, courses, every player row with position, total, today, thru, round scores, odds and betting-profile fields, winners, messages and feature flags. tournament_id is the full native ID from /pgatour/schedule (current or past, on any of the four tours). Unlike /pgatour/leaderboard, which is the website's current default event, this selects the event. An unknown tournament returns 404; the source answers it with an empty placeholder.",
+        "operationId": "pgatour-tournament-leaderboard",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the leaderboard of any PGA TOUR tournament",
         "tags": [
           "PGA Tour"
         ]
@@ -698160,6 +701363,190 @@
         ]
       }
     },
+    "/speedrun/games/{id}/derived-games": {
+      "get": {
+        "description": "Reads the anonymous Speedrun.com v1 derived games of one base game (ROM hacks and category extensions linked to it) with the same native selectors, catalog validation and filter checks as game search. Source attribution: Speedrun.com.",
+        "operationId": "speedrun-derived-games",
+        "parameters": [
+          {
+            "description": "Native opaque alphanumeric base game ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "o1y9wo6q"
+          },
+          {
+            "description": "Native game name search",
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "description": "Exact native game abbreviation",
+            "in": "query",
+            "name": "abbreviation",
+            "type": "string"
+          },
+          {
+            "description": "Native release year, including 0 for unknown",
+            "in": "query",
+            "name": "released",
+            "type": "integer"
+          },
+          {
+            "description": "Platform ID from the platforms catalog",
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "description": "Region ID from the regions catalog",
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "description": "Game-type ID from the gametypes catalog",
+            "in": "query",
+            "name": "gametype",
+            "type": "string"
+          },
+          {
+            "description": "Native genre ID from catalog",
+            "in": "query",
+            "name": "genre",
+            "type": "string"
+          },
+          {
+            "description": "Native engine ID from catalog",
+            "in": "query",
+            "name": "engine",
+            "type": "string"
+          },
+          {
+            "description": "Native developer ID from catalog",
+            "in": "query",
+            "name": "developer",
+            "type": "string"
+          },
+          {
+            "description": "Native publisher ID from catalog",
+            "in": "query",
+            "name": "publisher",
+            "type": "string"
+          },
+          {
+            "description": "Native game order; similarity requires name",
+            "enum": [
+              "name.int",
+              "name.jap",
+              "abbreviation",
+              "released",
+              "created",
+              "similarity"
+            ],
+            "in": "query",
+            "name": "orderby",
+            "type": "string"
+          },
+          {
+            "description": "Native order direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "direction",
+            "type": "string"
+          },
+          {
+            "description": "Native compact page mode, max up to 1000; disables embeds",
+            "in": "query",
+            "name": "_bulk",
+            "type": "boolean"
+          },
+          {
+            "description": "Legacy inclusion: true only typed games, false only untyped",
+            "in": "query",
+            "name": "romhack",
+            "type": "boolean"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native metadata embeds",
+            "in": "query",
+            "items": {
+              "enum": [
+                "categories",
+                "levels",
+                "variables",
+                "platforms",
+                "regions",
+                "gametypes",
+                "genres",
+                "engines",
+                "developers",
+                "publishers"
+              ],
+              "type": "string"
+            },
+            "name": "embed",
+            "type": "array"
+          },
+          {
+            "description": "Native page size 1-200, or 1-1000 with _bulk=true",
+            "in": "query",
+            "name": "max",
+            "type": "integer"
+          },
+          {
+            "description": "Native zero-based result offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/speedrun.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the games derived from one Speedrun.com game",
+        "tags": [
+          "Speedrun.com"
+        ]
+      }
+    },
     "/speedrun/games/{id}/levels": {
       "get": {
         "description": "Reads anonymous Speedrun.com v1 metadata and preserves native opaque identifiers, run context and pagination. Source attribution: Speedrun.com.",
@@ -755578,7 +758965,7 @@
     },
     "/wta/rankings/{view}": {
       "get": {
-        "description": "Returns native ranks, points, tournament counts, movement and player identity. Player views preserve the actual published rankedAt value. Team rows retain both players and do not fabricate a ranking date.",
+        "description": "Returns native ranks, points, tournament counts, movement and player identity, with every other published player field (dateOfBirth, metadata) returned unchanged. Player views preserve the actual published rankedAt value. Team rows retain both players and do not fabricate a ranking date.",
         "operationId": "wta-rankings",
         "parameters": [
           {
@@ -755865,7 +759252,7 @@
     },
     "/wta/tournaments": {
       "get": {
-        "description": "Returns one native page of up to100 events for a discovered calendar season, including lower tiers when no level is supplied. Level and surface filter the upstream resource. Event levels can differ from tournament-group defaults. Raw pageInfo is preserved even when numPages is zero with additional entries. Winners, player biographies and match details are outside this metadata response.",
+        "description": "Returns one native page of up to100 events for a discovered calendar season, including lower tiers when no level is supplied. Level and surface filter the upstream resource. Event levels can differ from tournament-group defaults. Raw pageInfo is preserved even when numPages is zero with additional entries. Every other field the source publishes on an event (liveScoringId, announcements, group metadata, winners with each player's dateOfBirth and metadata) is returned unchanged next to the typed fields.",
         "operationId": "wta-tournaments",
         "parameters": [
           {
@@ -756043,7 +759430,7 @@
     },
     "/wta/tournaments/{group_id}/{year}": {
       "get": {
-        "description": "Returns the tournament's native season metadata, live scoring identifier and published singles/doubles champions. Group and season-specific levels remain separate. Use the tournament calendar and season discovery for IDs and years.",
+        "description": "Returns the tournament's native season metadata, live scoring identifier, announcements, group metadata and published singles/doubles champions with every published player field (dateOfBirth, metadata). Group and season-specific levels remain separate. Use the tournament calendar and season discovery for IDs and years.",
         "operationId": "wta-tournament",
         "parameters": [
           {
@@ -756103,7 +759490,7 @@
     },
     "/wta/tournaments/{group_id}/{year}/draws": {
       "get": {
-        "description": "Returns all event draws published in the native tournament resource, including available singles, doubles and qualifying draws. Decodes the native nested JSON into objects while preserving field case, cardinality, scores, seeds, byes, groups and source round data. Native null draw data remains null. UI tab/round choices do not add server filters or computed bracket advancement.",
+        "description": "Returns all event draws published in the native tournament resource, including available singles, doubles and qualifying draws. Decodes the native nested JSON into objects while preserving field case, cardinality, scores, seeds, byes, groups and source round data. Native null draw data remains null. Every published field is returned, including each event's supervisor details and the tournament announcements; the payload can be several hundred KB. UI tab/round choices do not add server filters or computed bracket advancement.",
         "operationId": "wta-tournament-draws",
         "parameters": [
           {
@@ -756163,7 +759550,7 @@
     },
     "/wta/tournaments/{group_id}/{year}/matches": {
       "get": {
-        "description": "Returns all rows in the published native response with professional match, score, timing and participant fields. Optional states is a unique CSV of U,L,C from match-state discovery. No local date/type filtering, sorting, bracket updates or incremental cursor is added. Raw MatchState codes and padded EventID/MatchID strings are preserved.",
+        "description": "Returns all rows in the published native response with professional match, score, timing and participant fields. Optional states is a unique CSV of U,L,C from match-state discovery. No local date/type filtering, sorting, bracket updates or incremental cursor is added. Raw MatchState codes and padded EventID/MatchID strings are preserved, and every published field is returned, including BinPacketBase64 (null for a finished match, a base64 packet for a live one) and the tournament announcements and group metadata.",
         "operationId": "wta-tournament-matches",
         "parameters": [
           {
@@ -756227,9 +759614,143 @@
         ]
       }
     },
+    "/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point": {
+      "get": {
+        "description": "Returns the native point-by-point record of one match as published: match status, contestants and every point with its number, set and game, server, winner, timestamp and the score after the point, including tie-break scores. A match without a record is a 404. The match ID comes from the MatchID field of the tournament matches feed and is matched case-insensitively.",
+        "operationId": "wta-match-point-by-point",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native match ID such as LS010 from the tournament matches feed MatchID field",
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the point-by-point record of one WTA match",
+        "tags": [
+          "WTA"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats": {
+      "get": {
+        "description": "Returns the native statistics rows of one match as published: one row for the whole match (setnum 0) and one per set, with aces, double faults, points played and won on the first serve, points won on serve, break points played and converted, service games played and total points won for each side (suffix a and b), plus the event and match identity. A match the source holds no statistics for (unknown, not yet played or not tracked) is a 404. The match ID comes from the MatchID field of the tournament matches feed and is matched case-insensitively.",
+        "operationId": "wta-match-stats",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native match ID such as LS010 from the tournament matches feed MatchID field",
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the per-set statistics of one WTA match",
+        "tags": [
+          "WTA"
+        ]
+      }
+    },
     "/wta/tournaments/{group_id}/{year}/order-of-play": {
       "get": {
-        "description": "Decodes the whole native order-of-play resource into structured objects, preserving source days, courts, match order, participant structures, display/ISO dates and court UTC offsets. Native null schedules remain null. Personnel and unreviewed fields are excluded. No generated calendar, latest-day calculation or timezone conversion is performed.",
+        "description": "Decodes the whole native order-of-play resource into structured objects, preserving source days, courts, match order, participant structures, display/ISO dates and court UTC offsets. Native null schedules remain null. Every published field is returned, including the tournament officials, referees, supervisors and per-match official IDs. No generated calendar, latest-day calculation or timezone conversion is performed.",
         "operationId": "wta-tournament-order-of-play",
         "parameters": [
           {
@@ -756289,7 +759810,7 @@
     },
     "/wta/tournaments/{group_id}/{year}/players": {
       "get": {
-        "description": "Returns every published event and entry in source order, preserving singles, doubles teams, qualifying entries, string seeds and native status flags. Only professional participant IDs/names/country codes are retained. The native tournament context is validated before accepting this context-less roster resource. No draw reconciliation, active-player filtering or inferred winner status is added.",
+        "description": "Returns every published event and entry in source order, preserving singles, doubles teams, qualifying entries, string seeds and native status flags. Every published participant field (ID, names, country code, dateOfBirth, metadata) is returned. The native tournament context is validated before accepting this context-less roster resource. No draw reconciliation, active-player filtering or inferred winner status is added.",
         "operationId": "wta-tournament-players",
         "parameters": [
           {

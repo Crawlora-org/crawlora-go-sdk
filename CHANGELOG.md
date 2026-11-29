@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.53.6
+
+- Stable release of the Crawlora SDKs.
+- Regenerated from the public API contract (5572 operations).
+
 ## v1.53.5
 
 - Stable release of the Crawlora SDKs.
