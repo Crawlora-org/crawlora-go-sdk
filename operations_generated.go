@@ -16207,7 +16207,8 @@ type ModelContactVerifyResponseDoc struct {
 }
 
 type ModelCopartAuctionsResponse struct {
-	Sales []ModelCopartSale `json:"sales,omitempty"`
+	Sales             []ModelCopartSale `json:"sales,omitempty"`
+	TodaysAuctionDate string            `json:"todays_auction_date,omitempty"`
 }
 
 type ModelCopartFilterGroup struct {
@@ -16303,23 +16304,36 @@ type ModelCopartLotResponse struct {
 }
 
 type ModelCopartSale struct {
-	AuctionId    int                   `json:"auction_id,omitempty"`
-	Brand        string                `json:"brand,omitempty"`
-	Date         string                `json:"date,omitempty"`
-	DisplayTime  string                `json:"display_time,omitempty"`
-	Highlights   string                `json:"highlights,omitempty"`
-	Live         bool                  `json:"live,omitempty"`
-	Name         string                `json:"name,omitempty"`
-	Platform     string                `json:"platform,omitempty"`
-	StartTime    string                `json:"start_time,omitempty"`
-	TimeZoneCode string                `json:"time_zone_code,omitempty"`
-	Virtual      bool                  `json:"virtual,omitempty"`
-	Yards        []ModelCopartSaleYard `json:"yards,omitempty"`
+	AuctionHostId int                   `json:"auction_host_id,omitempty"`
+	AuctionId     int                   `json:"auction_id,omitempty"`
+	Brand         string                `json:"brand,omitempty"`
+	ClosedFlag    string                `json:"closed_flag,omitempty"`
+	Date          string                `json:"date,omitempty"`
+	DisplayTime   string                `json:"display_time,omitempty"`
+	EndOfPreBid   string                `json:"end_of_pre_bid,omitempty"`
+	Highlights    string                `json:"highlights,omitempty"`
+	IsLive        bool                  `json:"is_live,omitempty"`
+	Lanes         []map[string]any      `json:"lanes,omitempty"`
+	Live          bool                  `json:"live,omitempty"`
+	LiveBid       bool                  `json:"live_bid,omitempty"`
+	Locations     []map[string]any      `json:"locations,omitempty"`
+	Name          string                `json:"name,omitempty"`
+	NextStartsAt  string                `json:"next_starts_at,omitempty"`
+	Platform      string                `json:"platform,omitempty"`
+	RegionName    string                `json:"region_name,omitempty"`
+	SaleType      string                `json:"sale_type,omitempty"`
+	StartTime     string                `json:"start_time,omitempty"`
+	StartsAt      string                `json:"starts_at,omitempty"`
+	TimeZoneCode  string                `json:"time_zone_code,omitempty"`
+	Virtual       bool                  `json:"virtual,omitempty"`
+	YardNumber    int                   `json:"yard_number,omitempty"`
+	Yards         []ModelCopartSaleYard `json:"yards,omitempty"`
 }
 
 type ModelCopartSaleYard struct {
-	Name   string `json:"name,omitempty"`
-	Number int    `json:"number,omitempty"`
+	Name     string `json:"name,omitempty"`
+	Number   int    `json:"number,omitempty"`
+	SaleType string `json:"sale_type,omitempty"`
 }
 
 type ModelCopartSearchResponse struct {
@@ -16333,6 +16347,12 @@ type ModelCopartSearchResponse struct {
 type ModelCopartSuggestResponse struct {
 	Query       string   `json:"query,omitempty"`
 	Suggestions []string `json:"suggestions,omitempty"`
+}
+
+type ModelCopartTodaysAuctionsResponse struct {
+	LaterSales []ModelCopartSale `json:"later_sales,omitempty"`
+	LiveSales  []ModelCopartSale `json:"live_sales,omitempty"`
+	Total      int               `json:"total,omitempty"`
 }
 
 type ModelCopartYard struct {
@@ -16872,6 +16892,15 @@ type ModelCourtyardPriceSetPage struct {
 	TotalValue    string                            `json:"total_value,omitempty"`
 }
 
+type ModelCourtyardUserResponse struct {
+	Holdings     map[string]any `json:"holdings,omitempty"`
+	Lookup       string         `json:"lookup,omitempty"`
+	Profile      map[string]any `json:"profile,omitempty"`
+	UserId       string         `json:"user_id,omitempty"`
+	Username     string         `json:"username,omitempty"`
+	WalletRecord map[string]any `json:"wallet_record,omitempty"`
+}
+
 type ModelCourtyardSourceObject = map[string]any
 
 type ModelCraigslistAppliedArea struct {
@@ -17027,6 +17056,50 @@ type ModelCraigslistLocationsResponse struct {
 	Locations []ModelCraigslistLocation `json:"locations,omitempty"`
 }
 
+type ModelCraigslistNewPosting struct {
+	Id   string `json:"id,omitempty"`
+	Slug string `json:"slug,omitempty"`
+	Url  string `json:"url,omitempty"`
+}
+
+type ModelCraigslistNewPostingsFile struct {
+	Area             string `json:"area,omitempty"`
+	AreaAbbreviation string `json:"area_abbreviation,omitempty"`
+	Date             string `json:"date,omitempty"`
+	LastModified     string `json:"last_modified,omitempty"`
+	Section          string `json:"section,omitempty"`
+	SectionName      string `json:"section_name,omitempty"`
+	Url              string `json:"url,omitempty"`
+}
+
+type ModelCraigslistNewPostingsIndexResponse struct {
+	Date        string                           `json:"date,omitempty"`
+	DaysAgo     int                              `json:"days_ago,omitempty"`
+	Files       []ModelCraigslistNewPostingsFile `json:"files,omitempty"`
+	Sections    []string                         `json:"sections,omitempty"`
+	SourceUrl   string                           `json:"source_url,omitempty"`
+	Total       int                              `json:"total,omitempty"`
+	WindowEnd   string                           `json:"window_end,omitempty"`
+	WindowStart string                           `json:"window_start,omitempty"`
+}
+
+type ModelCraigslistNewPostingsResponse struct {
+	Area               string                      `json:"area,omitempty"`
+	AreaAbbreviation   string                      `json:"area_abbreviation,omitempty"`
+	AreaId             int                         `json:"area_id,omitempty"`
+	Date               string                      `json:"date,omitempty"`
+	HasMore            bool                        `json:"has_more,omitempty"`
+	Limit              int                         `json:"limit,omitempty"`
+	NextOffset         int                         `json:"next_offset,omitempty"`
+	Offset             int                         `json:"offset,omitempty"`
+	Postings           []ModelCraigslistNewPosting `json:"postings,omitempty"`
+	Section            string                      `json:"section,omitempty"`
+	SectionName        string                      `json:"section_name,omitempty"`
+	SourceUrl          string                      `json:"source_url,omitempty"`
+	Total              int                         `json:"total,omitempty"`
+	UpstreamCapReached bool                        `json:"upstream_cap_reached,omitempty"`
+}
+
 type ModelCraigslistPostingResponse struct {
 	Address     string                     `json:"address,omitempty"`
 	Attributes  []ModelCraigslistAttribute `json:"attributes,omitempty"`
@@ -17107,6 +17180,18 @@ type ModelCraigslistLocationsResponseDoc struct {
 	Code int                              `json:"code,omitempty"`
 	Data ModelCraigslistLocationsResponse `json:"data,omitempty"`
 	Msg  string                           `json:"msg,omitempty"`
+}
+
+type ModelCraigslistNewPostingsIndexResponseDoc struct {
+	Code int                                     `json:"code,omitempty"`
+	Data ModelCraigslistNewPostingsIndexResponse `json:"data,omitempty"`
+	Msg  string                                  `json:"msg,omitempty"`
+}
+
+type ModelCraigslistNewPostingsResponseDoc struct {
+	Code int                                `json:"code,omitempty"`
+	Data ModelCraigslistNewPostingsResponse `json:"data,omitempty"`
+	Msg  string                             `json:"msg,omitempty"`
 }
 
 type ModelCraigslistPostingResponseDoc struct {
@@ -62385,6 +62470,25 @@ type ModelMtggoldfishBreakdownCard struct {
 	Section       string                  `json:"section,omitempty"`
 }
 
+type ModelMtggoldfishCardDeck struct {
+	Archetype     string  `json:"archetype,omitempty"`
+	ArchetypeSlug string  `json:"archetype_slug,omitempty"`
+	Colors        string  `json:"colors,omitempty"`
+	DeckCount     int     `json:"deck_count,omitempty"`
+	Format        string  `json:"format,omitempty"`
+	PricePaper    float64 `json:"price_paper,omitempty"`
+	Rank          int     `json:"rank,omitempty"`
+	Url           string  `json:"url,omitempty"`
+}
+
+type ModelMtggoldfishCardDecksResponse struct {
+	CardId    string                     `json:"card_id,omitempty"`
+	CardName  string                     `json:"card_name,omitempty"`
+	Decks     []ModelMtggoldfishCardDeck `json:"decks,omitempty"`
+	FetchedAt string                     `json:"fetched_at,omitempty"`
+	Formats   []string                   `json:"formats,omitempty"`
+}
+
 type ModelMtggoldfishCardRef struct {
 	CardId       string `json:"card_id,omitempty"`
 	CardPath     string `json:"card_path,omitempty"`
@@ -62495,6 +62599,7 @@ type ModelMtggoldfishEventDecks struct {
 }
 
 type ModelMtggoldfishFiltersResponse struct {
+	CardDeckFormats    []string `json:"card_deck_formats,omitempty"`
 	DeckBoards         []string `json:"deck_boards,omitempty"`
 	DeckSearchFormats  []string `json:"deck_search_formats,omitempty"`
 	DeckSearchTypes    []string `json:"deck_search_types,omitempty"`
@@ -62794,6 +62899,12 @@ type ModelMtggoldfishAutocompleteResponseDoc struct {
 	Code int                                  `json:"code,omitempty"`
 	Data ModelMtggoldfishAutocompleteResponse `json:"data,omitempty"`
 	Msg  string                               `json:"msg,omitempty"`
+}
+
+type ModelMtggoldfishCardDecksResponseDoc struct {
+	Code int                               `json:"code,omitempty"`
+	Data ModelMtggoldfishCardDecksResponse `json:"data,omitempty"`
+	Msg  string                            `json:"msg,omitempty"`
 }
 
 type ModelMtggoldfishCardResponseDoc struct {
@@ -86809,6 +86920,9 @@ type ModelSnkrdunkFiltersResponse struct {
 	GradedConditions      []string                           `json:"graded_conditions,omitempty"`
 	ListMaxPerPage        int                                `json:"list_max_per_page,omitempty"`
 	ListingTypes          []string                           `json:"listing_types,omitempty"`
+	MarketCurrencies      []string                           `json:"market_currencies,omitempty"`
+	MarketDepartments     []ModelSnkrdunkMarketDepartment    `json:"market_departments,omitempty"`
+	MarketPerPage         int                                `json:"market_per_page,omitempty"`
 	RelatedTypes          []string                           `json:"related_types,omitempty"`
 	SearchMaxPerPage      int                                `json:"search_max_per_page,omitempty"`
 	SearchSorts           []string                           `json:"search_sorts,omitempty"`
@@ -86844,6 +86958,41 @@ type ModelSnkrdunkListingsResponse struct {
 	PageInfo     ModelSnkrdunkPageInfo  `json:"page_info,omitempty"`
 	ProductCode  string                 `json:"product_code,omitempty"`
 	ProductName  string                 `json:"product_name,omitempty"`
+}
+
+type ModelSnkrdunkMarketDepartment struct {
+	Department string   `json:"department,omitempty"`
+	Types      []string `json:"types,omitempty"`
+}
+
+type ModelSnkrdunkMarketItem struct {
+	BelowRegularPrice bool               `json:"below_regular_price,omitempty"`
+	Code              string             `json:"code,omitempty"`
+	Id                string             `json:"id,omitempty"`
+	IsNewRelease      bool               `json:"is_new_release,omitempty"`
+	ListingCount      int                `json:"listing_count,omitempty"`
+	ListingCountPlus  bool               `json:"listing_count_plus,omitempty"`
+	MinPrice          ModelSnkrdunkPrice `json:"min_price,omitempty"`
+	MinPriceFormat    string             `json:"min_price_format,omitempty"`
+	Name              string             `json:"name,omitempty"`
+	OfferCount        int                `json:"offer_count,omitempty"`
+	OfferCountPlus    bool               `json:"offer_count_plus,omitempty"`
+	ProductNumber     string             `json:"product_number,omitempty"`
+	ReleasedAt        string             `json:"released_at,omitempty"`
+	ThumbnailUrl      string             `json:"thumbnail_url,omitempty"`
+	Url               string             `json:"url,omitempty"`
+}
+
+type ModelSnkrdunkMarketResponse struct {
+	Country    string                    `json:"country,omitempty"`
+	Currency   string                    `json:"currency,omitempty"`
+	Department string                    `json:"department,omitempty"`
+	FetchedAt  string                    `json:"fetched_at,omitempty"`
+	HasMore    bool                      `json:"has_more,omitempty"`
+	Items      []ModelSnkrdunkMarketItem `json:"items,omitempty"`
+	Page       int                       `json:"page,omitempty"`
+	PerPage    int                       `json:"per_page,omitempty"`
+	Type       string                    `json:"type,omitempty"`
 }
 
 type ModelSnkrdunkPageInfo struct {
@@ -87090,6 +87239,12 @@ type ModelSnkrdunkListingsResponseDoc struct {
 	Code int                           `json:"code,omitempty"`
 	Data ModelSnkrdunkListingsResponse `json:"data,omitempty"`
 	Msg  string                        `json:"msg,omitempty"`
+}
+
+type ModelSnkrdunkMarketResponseDoc struct {
+	Code int                         `json:"code,omitempty"`
+	Data ModelSnkrdunkMarketResponse `json:"data,omitempty"`
+	Msg  string                      `json:"msg,omitempty"`
 }
 
 type ModelSnkrdunkPriceChartResponseDoc struct {
@@ -112684,7 +112839,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5511
+const operationCount = 5517
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -113377,6 +113532,7 @@ const (
 	OperationCopartLotImages                                                      = "copart-lot-images"
 	OperationCopartSearch                                                         = "copart-search"
 	OperationCopartSuggest                                                        = "copart-suggest"
+	OperationCopartTodaysAuctions                                                 = "copart-todays-auctions"
 	OperationCostcoCategories                                                     = "costco-categories"
 	OperationCostcoProduct                                                        = "costco-product"
 	OperationCostcoProductAvailability                                            = "costco-product-availability"
@@ -113413,12 +113569,15 @@ const (
 	OperationCourtyardRecentPulls                                                 = "courtyard-recent-pulls"
 	OperationCourtyardRecentlyListed                                              = "courtyard-recently-listed"
 	OperationCourtyardTransaction                                                 = "courtyard-transaction"
+	OperationCourtyardUser                                                        = "courtyard-user"
 	OperationCraigslistAreas                                                      = "craigslist-areas"
 	OperationCraigslistCategories                                                 = "craigslist-categories"
 	OperationCraigslistCategoryCounts                                             = "craigslist-category-counts"
 	OperationCraigslistCategoryFilters                                            = "craigslist-category-filters"
 	OperationCraigslistLikelyCategories                                           = "craigslist-likely-categories"
 	OperationCraigslistLocations                                                  = "craigslist-locations"
+	OperationCraigslistNewPostings                                                = "craigslist-new-postings"
+	OperationCraigslistNewPostingsIndex                                           = "craigslist-new-postings-index"
 	OperationCraigslistPosting                                                    = "craigslist-posting"
 	OperationCraigslistSearch                                                     = "craigslist-search"
 	OperationCraigslistSuggest                                                    = "craigslist-suggest"
@@ -115608,6 +115767,7 @@ const (
 	OperationMtggoldfishArchetype                                                 = "mtggoldfish-archetype"
 	OperationMtggoldfishAutocomplete                                              = "mtggoldfish-autocomplete"
 	OperationMtggoldfishCard                                                      = "mtggoldfish-card"
+	OperationMtggoldfishCardDecks                                                 = "mtggoldfish-card-decks"
 	OperationMtggoldfishDeck                                                      = "mtggoldfish-deck"
 	OperationMtggoldfishDeckSearch                                                = "mtggoldfish-deck-search"
 	OperationMtggoldfishFilters                                                   = "mtggoldfish-filters"
@@ -116896,6 +117056,7 @@ const (
 	OperationSnkrdunkBrands                                                       = "snkrdunk-brands"
 	OperationSnkrdunkCategories                                                   = "snkrdunk-categories"
 	OperationSnkrdunkFilters                                                      = "snkrdunk-filters"
+	OperationSnkrdunkMarket                                                       = "snkrdunk-market"
 	OperationSnkrdunkPriceChart                                                   = "snkrdunk-price-chart"
 	OperationSnkrdunkProduct                                                      = "snkrdunk-product"
 	OperationSnkrdunkProductListings                                              = "snkrdunk-product-listings"
@@ -118914,6 +119075,7 @@ var operations = map[string]operationDefinition{
 	"copart-lot-images":                               operationDefinition{Method: "GET", Path: "/copart/lot-images", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lot_number", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"copart-search":                                   operationDefinition{Method: "GET", Path: "/copart/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "make", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "model", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "model_group", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "year", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "engine", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "transmission", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "fuel", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "drive", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "cylinders", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "body_style", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "yard", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "auction_name", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "sale_date", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "featured", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "title", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "damage", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "vehicle_type", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "source", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "odometer_band", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "newly_added", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"last-24-hours", "last-7-days"}}, parameterDefinition{Name: "wholesale", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "year_from", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "year_to", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "odometer_min", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "odometer_max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sale_date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sale_date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "autograde_min", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "autograde_max", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "sale_light", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{"green", "yellow", "red"}}, parameterDefinition{Name: "latitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "longitude", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "radius_miles", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "75", "100", "125", "150", "175", "200"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"auction_date", "odometer", "year", "make", "model", "item_number", "buy_it_now", "current_bid", "sale_light", "damage"}}, parameterDefinition{Name: "sort_order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"copart-suggest":                                  operationDefinition{Method: "GET", Path: "/copart/suggest", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"copart-todays-auctions":                          operationDefinition{Method: "GET", Path: "/copart/todays-auctions", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"costco-categories":                               operationDefinition{Method: "GET", Path: "/costco/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"costco-product":                                  operationDefinition{Method: "GET", Path: "/costco/product/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"costco-product-availability":                     operationDefinition{Method: "GET", Path: "/costco/product/{id}/availability", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "postal_code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "state", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -118950,12 +119112,15 @@ var operations = map[string]operationDefinition{
 	"courtyard-price-set":                             operationDefinition{Method: "GET", Path: "/courtyard/prices/set", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "grader", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"value", "traded"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"courtyard-price-sets":                            operationDefinition{Method: "GET", Path: "/courtyard/prices/sets", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"courtyard-recent-pulls":                          operationDefinition{Method: "GET", Path: "/courtyard/pulls/recent", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "image_metadata", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"lqip"}}, parameterDefinition{Name: "vending_machine_ids", In: "query", CollectionFormat: "multi", Type: "array", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"courtyard-user":                                  operationDefinition{Method: "GET", Path: "/courtyard/user", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "user", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "wallet_type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"internal", "external", "both"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"craigslist-areas":                                operationDefinition{Method: "GET", Path: "/craigslist/areas", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "group", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"US", "Canada", "Europe", "Asia/Pacific/Middle East", "Oceania", "Latin America", "Africa"}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-categories":                           operationDefinition{Method: "GET", Path: "/craigslist/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-category-counts":                      operationDefinition{Method: "GET", Path: "/craigslist/category-counts", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "postal", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "search_distance", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "subarea", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-category-filters":                     operationDefinition{Method: "GET", Path: "/craigslist/category-filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-likely-categories":                    operationDefinition{Method: "GET", Path: "/craigslist/likely-categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-locations":                            operationDefinition{Method: "GET", Path: "/craigslist/locations", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: true, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"craigslist-new-postings":                         operationDefinition{Method: "GET", Path: "/craigslist/new-postings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"bbb", "ccc", "eee", "ggg", "hhh", "jjj", "rrr", "sss"}}, parameterDefinition{Name: "date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "days_ago", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"craigslist-new-postings-index":                   operationDefinition{Method: "GET", Path: "/craigslist/new-postings/index", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "days_ago", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"bbb", "ccc", "eee", "ggg", "hhh", "jjj", "rrr", "sss"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-posting":                              operationDefinition{Method: "GET", Path: "/craigslist/posting", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "uuid", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-search":                               operationDefinition{Method: "GET", Path: "/craigslist/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"date", "dateoldest", "rel", "priceasc", "pricedsc", "dist"}}, parameterDefinition{Name: "min_price", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "max_price", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "has_pic", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "posted_today", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "title_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "postal", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "search_distance", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-suggest":                              operationDefinition{Method: "GET", Path: "/craigslist/suggest", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"search", "makemodel", "location"}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121173,6 +121338,7 @@ var operations = map[string]operationDefinition{
 	"mtggoldfish-archetype":                           operationDefinition{Method: "GET", Path: "/mtggoldfish/archetype", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "archetype", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-autocomplete":                        operationDefinition{Method: "GET", Path: "/mtggoldfish/autocomplete", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-card":                                operationDefinition{Method: "GET", Path: "/mtggoldfish/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "path", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"mtggoldfish-card-decks":                          operationDefinition{Method: "GET", Path: "/mtggoldfish/card-decks", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "card_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "formats", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-deck":                                operationDefinition{Method: "GET", Path: "/mtggoldfish/deck", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"paper", "online", "arena"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-deck-search":                         operationDefinition{Method: "GET", Path: "/mtggoldfish/deck-search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"standard", "modern", "pioneer", "historic", "explorer", "timeless", "alchemy", "pauper", "legacy", "vintage", "penny_dreadful", "premodern", "duel_commander", "commander", "brawl", "arena_singleton", "gladiator", "artisan_historic", "cascade", "oathbreaker", "canadian_highlander", "old_school", "no_banned_list_modern", "frontier", "tiny_leaders", "limited", "block", "free_form"}}, parameterDefinition{Name: "types", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "card_board", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"maindeck", "sideboard", "commander"}}, parameterDefinition{Name: "card2", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card2_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "card2_board", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"maindeck", "sideboard", "commander"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"mtggoldfish-filters":                             operationDefinition{Method: "GET", Path: "/mtggoldfish/filters", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122448,6 +122614,7 @@ var operations = map[string]operationDefinition{
 	"snkrdunk-brands":                                 operationDefinition{Method: "GET", Path: "/snkrdunk/brands", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"snkrdunk-categories":                             operationDefinition{Method: "GET", Path: "/snkrdunk/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"snkrdunk-filters":                                operationDefinition{Method: "GET", Path: "/snkrdunk/filters", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"snkrdunk-market":                                 operationDefinition{Method: "GET", Path: "/snkrdunk/market", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "department", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"sneakers", "streetwear"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"hottest", "underRetail", "newDrop", "priceDown", "releaseCalendar", "all"}}, parameterDefinition{Name: "currency", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"USD", "JPY", "SGD", "AUD", "NZD", "HKD", "KRW", "THB", "CAD"}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"snkrdunk-product":                                operationDefinition{Method: "GET", Path: "/snkrdunk/product", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"snkrdunk-product-listings":                       operationDefinition{Method: "GET", Path: "/snkrdunk/product/listings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"used", "new"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"like_new", "minor_scratches", "moderate_scratches", "significant_damage", "psa_10", "psa_9", "psa_8_below", "bgs_10_black", "bgs_10_gold", "bgs_9_5", "bgs_9_below", "ars_10_plus", "ars_10", "ars_9", "ars_8_below", "other_grading_company"}}, parameterDefinition{Name: "size_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "price_asc"}}, parameterDefinition{Name: "on_sale_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"snkrdunk-price-chart":                            operationDefinition{Method: "GET", Path: "/snkrdunk/product/price-chart", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "market", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"used", "new"}}, parameterDefinition{Name: "range", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"all", "oneWeek", "oneMonth", "threeMonths"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"like_new", "minor_scratches", "moderate_scratches", "significant_damage", "psa_10", "psa_9", "psa_8_below", "bgs_10_black", "bgs_10_gold", "bgs_9_5", "bgs_9_below", "ars_10_plus", "ars_10", "ars_9", "ars_8_below", "other_grading_company"}}, parameterDefinition{Name: "size_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -136357,6 +136524,19 @@ func (s *CopartService) SuggestTyped(ctx context.Context, params CopartSuggestPa
 	return requestTyped[CopartSuggestResponse](s.client, ctx, "copart-suggest", paramsFromStruct(params), opts...)
 }
 
+func (s *CopartService) TodaysAuctions(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "copart-todays-auctions", params, opts...)
+}
+
+type CopartTodaysAuctionsParams struct {
+}
+
+type CopartTodaysAuctionsResponse = ModelCopartTodaysAuctionsResponse
+
+func (s *CopartService) TodaysAuctionsTyped(ctx context.Context, params CopartTodaysAuctionsParams, opts ...RequestOption) (CopartTodaysAuctionsResponse, error) {
+	return requestTyped[CopartTodaysAuctionsResponse](s.client, ctx, "copart-todays-auctions", paramsFromStruct(params), opts...)
+}
+
 type CostcoService struct{ client *Client }
 
 func (s *CostcoService) Categories(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -136900,6 +137080,23 @@ func (s *CourtyardService) RecentPullsTyped(ctx context.Context, params Courtyar
 	return requestTyped[CourtyardRecentPullsResponse](s.client, ctx, "courtyard-recent-pulls", paramsFromStruct(params), opts...)
 }
 
+func (s *CourtyardService) User(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "courtyard-user", params, opts...)
+}
+
+type CourtyardUserParams struct {
+	User       string  `crawlora:"user"`
+	WalletType *string `crawlora:"wallet_type,omitempty"`
+	Offset     *int    `crawlora:"offset,omitempty"`
+	Limit      *int    `crawlora:"limit,omitempty"`
+}
+
+type CourtyardUserResponse = any
+
+func (s *CourtyardService) UserTyped(ctx context.Context, params CourtyardUserParams, opts ...RequestOption) (CourtyardUserResponse, error) {
+	return requestTyped[CourtyardUserResponse](s.client, ctx, "courtyard-user", paramsFromStruct(params), opts...)
+}
+
 type CraigslistService struct{ client *Client }
 
 func (s *CraigslistService) Areas(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -136995,6 +137192,41 @@ type CraigslistLocationsResponse = ModelCraigslistLocationsResponseDoc
 
 func (s *CraigslistService) LocationsTyped(ctx context.Context, params CraigslistLocationsParams, opts ...RequestOption) (CraigslistLocationsResponse, error) {
 	return requestTyped[CraigslistLocationsResponse](s.client, ctx, "craigslist-locations", paramsFromStruct(params), opts...)
+}
+
+func (s *CraigslistService) NewPostings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "craigslist-new-postings", params, opts...)
+}
+
+type CraigslistNewPostingsParams struct {
+	Area    string  `crawlora:"area"`
+	Section string  `crawlora:"section"`
+	Date    *string `crawlora:"date,omitempty"`
+	DaysAgo *int    `crawlora:"days_ago,omitempty"`
+	Limit   *int    `crawlora:"limit,omitempty"`
+	Offset  *int    `crawlora:"offset,omitempty"`
+}
+
+type CraigslistNewPostingsResponse = ModelCraigslistNewPostingsResponseDoc
+
+func (s *CraigslistService) NewPostingsTyped(ctx context.Context, params CraigslistNewPostingsParams, opts ...RequestOption) (CraigslistNewPostingsResponse, error) {
+	return requestTyped[CraigslistNewPostingsResponse](s.client, ctx, "craigslist-new-postings", paramsFromStruct(params), opts...)
+}
+
+func (s *CraigslistService) NewPostingsIndex(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "craigslist-new-postings-index", params, opts...)
+}
+
+type CraigslistNewPostingsIndexParams struct {
+	DaysAgo *int    `crawlora:"days_ago,omitempty"`
+	Area    *string `crawlora:"area,omitempty"`
+	Section *string `crawlora:"section,omitempty"`
+}
+
+type CraigslistNewPostingsIndexResponse = ModelCraigslistNewPostingsIndexResponseDoc
+
+func (s *CraigslistService) NewPostingsIndexTyped(ctx context.Context, params CraigslistNewPostingsIndexParams, opts ...RequestOption) (CraigslistNewPostingsIndexResponse, error) {
+	return requestTyped[CraigslistNewPostingsIndexResponse](s.client, ctx, "craigslist-new-postings-index", paramsFromStruct(params), opts...)
 }
 
 func (s *CraigslistService) Posting(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -173016,6 +173248,21 @@ func (s *MtggoldfishService) CardTyped(ctx context.Context, params MtggoldfishCa
 	return requestTyped[MtggoldfishCardResponse](s.client, ctx, "mtggoldfish-card", paramsFromStruct(params), opts...)
 }
 
+func (s *MtggoldfishService) CardDecks(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "mtggoldfish-card-decks", params, opts...)
+}
+
+type MtggoldfishCardDecksParams struct {
+	CardId  string  `crawlora:"card_id"`
+	Formats *string `crawlora:"formats,omitempty"`
+}
+
+type MtggoldfishCardDecksResponse = ModelMtggoldfishCardDecksResponseDoc
+
+func (s *MtggoldfishService) CardDecksTyped(ctx context.Context, params MtggoldfishCardDecksParams, opts ...RequestOption) (MtggoldfishCardDecksResponse, error) {
+	return requestTyped[MtggoldfishCardDecksResponse](s.client, ctx, "mtggoldfish-card-decks", paramsFromStruct(params), opts...)
+}
+
 func (s *MtggoldfishService) Deck(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "mtggoldfish-deck", params, opts...)
 }
@@ -192891,6 +193138,24 @@ type SnkrdunkFiltersResponse = ModelSnkrdunkFiltersResponseDoc
 
 func (s *SnkrdunkService) FiltersTyped(ctx context.Context, params SnkrdunkFiltersParams, opts ...RequestOption) (SnkrdunkFiltersResponse, error) {
 	return requestTyped[SnkrdunkFiltersResponse](s.client, ctx, "snkrdunk-filters", paramsFromStruct(params), opts...)
+}
+
+func (s *SnkrdunkService) Market(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "snkrdunk-market", params, opts...)
+}
+
+type SnkrdunkMarketParams struct {
+	Department *string `crawlora:"department,omitempty"`
+	Type       *string `crawlora:"type,omitempty"`
+	Currency   *string `crawlora:"currency,omitempty"`
+	Country    *string `crawlora:"country,omitempty"`
+	Page       *int    `crawlora:"page,omitempty"`
+}
+
+type SnkrdunkMarketResponse = ModelSnkrdunkMarketResponseDoc
+
+func (s *SnkrdunkService) MarketTyped(ctx context.Context, params SnkrdunkMarketParams, opts ...RequestOption) (SnkrdunkMarketResponse, error) {
+	return requestTyped[SnkrdunkMarketResponse](s.client, ctx, "snkrdunk-market", paramsFromStruct(params), opts...)
 }
 
 func (s *SnkrdunkService) Product(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
