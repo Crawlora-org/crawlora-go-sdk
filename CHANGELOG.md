@@ -3,7 +3,7 @@
 ## v1.53.4
 
 - Stable release of the Crawlora SDKs.
-- Regenerated from the public API contract (5511 operations).
+- Regenerated from the current public API contract (5,517 operations), adding 25 Wave 6 and Wave 7 routes across Aptoide, Copart, Courtyard, Craigslist, Hemmings, MTGGoldfish, NetShort, Peacock, SNKRDUNK, and Zedge.
 
 ## v1.53.3
 

@@ -52479,6 +52479,11 @@
             "$ref": "#/definitions/copart.Sale"
           },
           "type": "array"
+        },
+        "todays_auction_date": {
+          "description": "TodaysAuctionDate is the calendar's own \"today\" instant (todaysAuctionDate).",
+          "example": "2026-11-29T03:25:56Z",
+          "type": "string"
         }
       },
       "type": "object"
@@ -52740,10 +52745,18 @@
     },
     "copart.Sale": {
       "properties": {
+        "auction_host_id": {
+          "type": "integer"
+        },
         "auction_id": {
           "type": "integer"
         },
         "brand": {
+          "type": "string"
+        },
+        "closed_flag": {
+          "description": "ClosedFlag is Copart's raw sale-state code: E (upcoming) and Y (closed)\nwere seen on the calendar; the site's today page treats I as in progress.",
+          "example": "E",
           "type": "string"
         },
         "date": {
@@ -52752,19 +52765,61 @@
         "display_time": {
           "type": "string"
         },
+        "end_of_pre_bid": {
+          "description": "EndOfPreBid is how long before the start pre-bidding closes (hh:mm:ss).",
+          "example": "00:30:00.000000",
+          "type": "string"
+        },
         "highlights": {
           "type": "string"
+        },
+        "is_live": {
+          "description": "IsLive is the upstream isLive flag the site uses to put a sale on the\nlive board; LiveBid is liveBid == \"Y\".",
+          "type": "boolean"
+        },
+        "lanes": {
+          "description": "Lanes and Locations are Copart's laneInfoList and locationDetailList,\nreturned verbatim when present (the today board's lane letters and yard\naddresses and business hours).",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
         },
         "live": {
           "type": "boolean"
         },
+        "live_bid": {
+          "type": "boolean"
+        },
+        "locations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
         "name": {
+          "type": "string"
+        },
+        "next_starts_at": {
+          "description": "NextStartsAt is the next sale time when Copart sets one (nextSaleTimeEpoch).",
           "type": "string"
         },
         "platform": {
           "type": "string"
         },
+        "region_name": {
+          "type": "string"
+        },
+        "sale_type": {
+          "description": "SaleType is Copart's raw sale type code (2 and 3 seen).",
+          "example": "2",
+          "type": "string"
+        },
         "start_time": {
+          "type": "string"
+        },
+        "starts_at": {
+          "description": "StartsAt is the sale start as an instant (currentSaleTimeEpoch).",
+          "example": "2026-12-08T20:00:00Z",
           "type": "string"
         },
         "time_zone_code": {
@@ -52772,6 +52827,10 @@
         },
         "virtual": {
           "type": "boolean"
+        },
+        "yard_number": {
+          "example": 104,
+          "type": "integer"
         },
         "yards": {
           "items": {
@@ -52789,6 +52848,9 @@
         },
         "number": {
           "type": "integer"
+        },
+        "sale_type": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -52826,6 +52888,26 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "copart.TodaysAuctionsResponse": {
+      "properties": {
+        "later_sales": {
+          "items": {
+            "$ref": "#/definitions/copart.Sale"
+          },
+          "type": "array"
+        },
+        "live_sales": {
+          "items": {
+            "$ref": "#/definitions/copart.Sale"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -54450,6 +54532,33 @@
       },
       "type": "object"
     },
+    "courtyard.UserResponse": {
+      "properties": {
+        "holdings": {
+          "description": "Holdings is the /index/ownership page for the user's account\n({assets, total}), with each asset's attributes, pictures, owner and FMV\nestimate.",
+          "type": "object"
+        },
+        "lookup": {
+          "description": "Lookup is how the user value was read: username, user_id or wallet.",
+          "type": "string"
+        },
+        "profile": {
+          "description": "Profile is Courtyard's public user record (userId, username, wallets,\nsocialNetworks).",
+          "type": "object"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "wallet_record": {
+          "description": "WalletRecord is the wallet lookup record (userId, username, wallets,\nprofile), present when the user value was a wallet address.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "courtyard.sourceObject": {
       "additionalProperties": {},
       "type": "object"
@@ -54906,6 +55015,149 @@
       },
       "type": "object"
     },
+    "craigslist.NewPosting": {
+      "properties": {
+        "id": {
+          "example": "4frSFV4a1afzRnjJ4tM91b",
+          "type": "string"
+        },
+        "slug": {
+          "example": "fairfax-pretty-22-25ft-boat-trailer",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.craigslist.org/view/d/fairfax-pretty-22-25ft-boat-trailer/4frSFV4a1afzRnjJ4tM91b",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPostingsFile": {
+      "properties": {
+        "area": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "area_abbreviation": {
+          "example": "sfo",
+          "type": "string"
+        },
+        "date": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "last_modified": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "section": {
+          "example": "sss",
+          "type": "string"
+        },
+        "section_name": {
+          "example": "for sale",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPostingsIndexResponse": {
+      "properties": {
+        "date": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "days_ago": {
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/definitions/craigslist.NewPostingsFile"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "window_end": {
+          "example": "2026-11-29",
+          "type": "string"
+        },
+        "window_start": {
+          "example": "2026-10-31",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPostingsResponse": {
+      "properties": {
+        "area": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "area_abbreviation": {
+          "example": "sfo",
+          "type": "string"
+        },
+        "area_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "date": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "postings": {
+          "items": {
+            "$ref": "#/definitions/craigslist.NewPosting"
+          },
+          "type": "array"
+        },
+        "section": {
+          "example": "sss",
+          "type": "string"
+        },
+        "section_name": {
+          "example": "for sale",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "upstream_cap_reached": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "craigslist.PostingResponse": {
       "properties": {
         "address": {
@@ -55147,6 +55399,38 @@
         },
         "data": {
           "$ref": "#/definitions/craigslist.LocationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.newPostingsIndexResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.NewPostingsIndexResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.newPostingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.NewPostingsResponse"
         },
         "msg": {
           "example": "OK",
@@ -82028,10 +82312,7 @@
         "listing_type": {
           "description": "Listing type to search",
           "enum": [
-            "active",
-            "sold",
-            "completed",
-            "sold_completed"
+            "active"
           ],
           "example": "active",
           "type": "string"
@@ -197587,6 +197868,61 @@
       },
       "type": "object"
     },
+    "mtggoldfish.CardDeck": {
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "archetype_slug": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "string"
+        },
+        "deck_count": {
+          "type": "integer"
+        },
+        "format": {
+          "type": "string"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.CardDecksResponse": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "card_name": {
+          "type": "string"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.CardDeck"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "mtggoldfish.CardRef": {
       "properties": {
         "card_id": {
@@ -197913,6 +198249,12 @@
     },
     "mtggoldfish.FiltersResponse": {
       "properties": {
+        "card_deck_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "deck_boards": {
           "items": {
             "type": "string"
@@ -198793,6 +199135,22 @@
         },
         "data": {
           "$ref": "#/definitions/mtggoldfish.AutocompleteResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.cardDecksResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.CardDecksResponse"
         },
         "msg": {
           "example": "OK",
@@ -275135,6 +275493,21 @@
           },
           "type": "array"
         },
+        "market_currencies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "market_departments": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.MarketDepartment"
+          },
+          "type": "array"
+        },
+        "market_per_page": {
+          "type": "integer"
+        },
         "related_types": {
           "items": {
             "type": "string"
@@ -275254,6 +275627,105 @@
           "type": "string"
         },
         "product_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.MarketDepartment": {
+      "properties": {
+        "department": {
+          "type": "string"
+        },
+        "types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.MarketItem": {
+      "properties": {
+        "below_regular_price": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_new_release": {
+          "type": "boolean"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "listing_count_plus": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "min_price_format": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "offer_count": {
+          "type": "integer"
+        },
+        "offer_count_plus": {
+          "type": "boolean"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "released_at": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.MarketResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.MarketItem"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "type": {
           "type": "string"
         }
       },
@@ -275964,6 +276436,22 @@
         },
         "data": {
           "$ref": "#/definitions/snkrdunk.ListingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.marketResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.MarketResponse"
         },
         "msg": {
           "example": "OK",
@@ -411773,6 +412261,38 @@
         ]
       }
     },
+    "/copart/todays-auctions": {
+      "get": {
+        "description": "Returns the sale board copart.com/todaysAuction shows for the current day: live_sales (auctions running now) and later_sales (auctions starting later today), each with its sale name, start time, time zone, lanes, yard and location details and the is_live/closed_flag state Copart uses to move a sale onto the live board. Outside US sale hours, on weekends and on holidays both lists are empty, which is a valid answer; use copart-auctions for the multi-day calendar.",
+        "operationId": "copart-todays-auctions",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/copart.TodaysAuctionsResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List today's Copart sale board",
+        "tags": [
+          "Copart"
+        ]
+      }
+    },
     "/costco/categories": {
       "get": {
         "consumes": [
@@ -414277,6 +414797,97 @@
         ]
       }
     },
+    "/courtyard/user": {
+      "get": {
+        "description": "Get a Courtyard collector by username, account UUID or 0x wallet address: the public profile Courtyard publishes (user ID, username, wallets and linked social networks) and one page of the graded collectibles vaulted in that account, with each asset's attributes, pictures, owner and FMV estimate. Filter the holdings by internal or external wallet and page them with offset and limit.",
+        "operationId": "courtyard-user",
+        "parameters": [
+          {
+            "description": "Courtyard username (case-insensitive), account UUID, or 0x wallet address",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "cococards96"
+          },
+          {
+            "description": "Holdings wallet scope",
+            "enum": [
+              "internal",
+              "external",
+              "both"
+            ],
+            "in": "query",
+            "name": "wallet_type",
+            "type": "string"
+          },
+          {
+            "description": "Zero-based holdings row offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Holdings row limit. Zero uses source behavior.",
+            "in": "query",
+            "minimum": 0,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.UserResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Courtyard collector profile and vaulted holdings",
+        "tags": [
+          "Courtyard"
+        ]
+      }
+    },
     "/craigslist/areas": {
       "get": {
         "description": "Lists every Craigslist regional site (about 700) from the worldwide sites page with its slug, name, state or country heading and geographic group (US, Canada, Europe, Asia/Pacific/Middle East, Oceania, Latin America, Africa). The slug is the area value craigslist_search and craigslist_category_filters take. Filter by group, heading or name text.",
@@ -414709,6 +415320,201 @@
           }
         ],
         "summary": "Resolve a point to a Craigslist area",
+        "tags": [
+          "Craigslist"
+        ]
+      }
+    },
+    "/craigslist/new-postings": {
+      "get": {
+        "description": "Returns the posting URLs one Craigslist area published in one section on one day, read from the daily postings feed the site advertises in robots.txt (sitemap-postings-{date}-{area}-{section}.xml). Each item has the posting id, slug and URL, which craigslist_posting accepts. area, section and one day (date, or days_ago counted back from the current UTC day) are all required: one area, one section and one day per call, with no all-areas fan-out. The feed keeps today and the 29 days before it (UTC days); craigslist_new_postings_index returns that window and the area and section files that exist for a day. A file lists at most 25,000 postings (upstream_cap_reached marks a full one); page through it with limit and offset. An area without postings in that section that day, or a day just past either edge of the window, is a not-found error; a date further outside the window is rejected as an invalid parameter.",
+        "operationId": "craigslist-new-postings",
+        "parameters": [
+          {
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "required": true,
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Feed section: bbb services, ccc community, eee event calendar, ggg gigs, hhh housing, jjj jobs, rrr resumes, sss for sale",
+            "enum": [
+              "bbb",
+              "ccc",
+              "eee",
+              "ggg",
+              "hhh",
+              "jjj",
+              "rrr",
+              "sss"
+            ],
+            "in": "query",
+            "name": "section",
+            "required": true,
+            "type": "string",
+            "x-example": "sss"
+          },
+          {
+            "description": "Feed day, YYYY-MM-DD (UTC), within the window craigslist_new_postings_index returns; required unless days_ago is set",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-11-28"
+          },
+          {
+            "description": "Alternative to date: the UTC day this many days ago (0 is today and still filling); pass date or days_ago, not both",
+            "in": "query",
+            "maximum": 29,
+            "minimum": 0,
+            "name": "days_ago",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Postings to return",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Postings to skip; use next_offset to page",
+            "in": "query",
+            "maximum": 24999,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.newPostingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one day's new Craigslist postings for an area and section",
+        "tags": [
+          "Craigslist"
+        ]
+      }
+    },
+    "/craigslist/new-postings/index": {
+      "get": {
+        "description": "Returns one daily index of the Craigslist postings feed: its date, the feed's current window (window_start to window_end, today and the 29 days before it in UTC days), the section codes, and every area and section file that exists for that day with the area slug, area abbreviation, section and file URL. days_ago picks the index (0 is today). Filter by area and section to check whether craigslist_new_postings has a file before calling it.",
+        "operationId": "craigslist-new-postings-index",
+        "parameters": [
+          {
+            "default": 0,
+            "description": "Daily index to read, 0 (today) to 29",
+            "in": "query",
+            "maximum": 29,
+            "minimum": 0,
+            "name": "days_ago",
+            "type": "integer"
+          },
+          {
+            "description": "Area slug from craigslist_areas; keeps only that area's files",
+            "in": "query",
+            "name": "area",
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Feed section; keeps only that section's files",
+            "enum": [
+              "bbb",
+              "ccc",
+              "eee",
+              "ggg",
+              "hhh",
+              "jjj",
+              "rrr",
+              "sss"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.newPostingsIndexResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the files of one day of the Craigslist postings feed",
         "tags": [
           "Craigslist"
         ]
@@ -455169,7 +455975,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Searches eBay listings by keyword from a JSON body, with page, page size (60, 120 or 240) and a listing-status filter (`active`, `sold`, `completed` or `sold_completed`). Each result has the item id, title, link, image, price or price range, bid count, seller and rating, location, shipping information, and sold and watcher counts.",
+        "description": "Searches eBay listings by keyword from a JSON body, with page, page size (60, 120 or 240) and a listing-status filter (`active` only: `sold`, `completed` and `sold_completed` return a 400 because eBay now shows them only to signed-in accounts). Each result has the item id, title, link, image, price or price range, bid count, seller and rating, location, shipping information, and sold and watcher counts.",
         "operationId": "ebay-search",
         "parameters": [
           {
@@ -589030,7 +589836,7 @@
         "operationId": "mtggoldfish-archetype",
         "parameters": [
           {
-            "description": "Archetype slug or numeric id from /mtggoldfish/metagame",
+            "description": "Archetype slug or numeric id from /mtggoldfish/metagame or /mtggoldfish/card-decks",
             "in": "query",
             "name": "archetype",
             "required": true,
@@ -589175,6 +589981,67 @@
           }
         ],
         "summary": "Get an MTGGoldfish card price page",
+        "tags": [
+          "MTGGoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/card-decks": {
+      "get": {
+        "description": "Returns the card page's \"Decks Using\" table: the up to 10 archetypes with the most recent decks that play a card, each with its deck count, format, colors, paper deck price and archetype slug for /mtggoldfish/archetype. Optionally limit to one or more formats. Every printing of a card returns the same table.",
+        "operationId": "mtggoldfish-card-decks",
+        "parameters": [
+          {
+            "description": "card_id from /mtggoldfish/card or /mtggoldfish/autocomplete",
+            "in": "query",
+            "name": "card_id",
+            "required": true,
+            "type": "string",
+            "x-example": "Orcish Bowmasters [LTR]"
+          },
+          {
+            "description": "Comma-separated formats; defaults to every format. Values: standard, modern, pioneer, historic, explorer, timeless, alchemy, pauper, legacy, vintage, penny_dreadful, premodern, duel_commander, commander, brawl, historic_brawl",
+            "in": "query",
+            "name": "formats",
+            "type": "string",
+            "x-example": "modern,legacy"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.cardDecksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get MTGGoldfish archetypes that play a card",
         "tags": [
           "MTGGoldfish"
         ]
@@ -589412,7 +590279,7 @@
     },
     "/mtggoldfish/filters": {
       "get": {
-        "description": "Returns every accepted enum value of the MTGGoldfish routes: metagame, staples, tournament and deck-search formats, staple categories, deck-search sources and boards, price and deck types, movers scopes, directions and periods, price lists, price indexes and price-history kinds. Set slugs and codes come from /mtggoldfish/sets.",
+        "description": "Returns every accepted enum value of the MTGGoldfish routes: metagame, staples, tournament, deck-search and card-deck formats, staple categories, deck-search sources and boards, price and deck types, movers scopes, directions and periods, price lists, price indexes and price-history kinds. Set slugs and codes come from /mtggoldfish/sets.",
         "operationId": "mtggoldfish-filters",
         "produces": [
           "application/json"
@@ -680657,7 +681524,7 @@
     },
     "/snkrdunk/filters": {
       "get": {
-        "description": "Returns every accepted SNKRDUNK enum value: item conditions and grades (with their Japanese sales-chart ids), search sorts and stock modes, trading-card list tabs and orders, used-listing sorts, listing types, related-product types, price-chart ranges and markets, the display currencies SNKRDUNK can return, and the page-size limits. Category ids come from /snkrdunk/categories and brand ids from /snkrdunk/brands.",
+        "description": "Returns every accepted SNKRDUNK enum value: item conditions and grades (with their Japanese sales-chart ids), search sorts and stock modes, trading-card list tabs and orders, used-listing sorts, listing types, related-product types, price-chart ranges and markets, the display currencies SNKRDUNK can return, the market-feed departments with their feed types and accepted currencies, and the page-size limits. Category ids come from /snkrdunk/categories and brand ids from /snkrdunk/brands.",
         "operationId": "snkrdunk-filters",
         "produces": [
           "application/json"
@@ -680676,6 +681543,102 @@
           }
         ],
         "summary": "List SNKRDUNK filter values",
+        "tags": [
+          "SNKRDUNK"
+        ]
+      }
+    },
+    "/snkrdunk/market": {
+      "get": {
+        "description": "Returns one page of 12 rows from a SNKRDUNK English-storefront market feed: trending (hottest), selling under retail (underRetail), new drops (newDrop), price drops (priceDown), the release calendar (releaseCalendar) or all products (all). Sneakers carry all six feeds; streetwear carries hottest, newDrop, releaseCalendar and all. Each row has the product code for /snkrdunk/product, name, lowest ask with its formatted price, listing and offer counts, thumbnail, release time and the new-release and below-retail flags. Department, feed and currency values come from /snkrdunk/filters (market_departments, market_currencies).",
+        "operationId": "snkrdunk-market",
+        "parameters": [
+          {
+            "description": "Department (default sneakers)",
+            "enum": [
+              "sneakers",
+              "streetwear"
+            ],
+            "in": "query",
+            "name": "department",
+            "type": "string"
+          },
+          {
+            "description": "Feed (default hottest); streetwear has no underRetail or priceDown",
+            "enum": [
+              "hottest",
+              "underRetail",
+              "newDrop",
+              "priceDown",
+              "releaseCalendar",
+              "all"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Price currency (default: the storefront region currency)",
+            "enum": [
+              "USD",
+              "JPY",
+              "SGD",
+              "AUD",
+              "NZD",
+              "HKD",
+              "KRW",
+              "THB",
+              "CAD"
+            ],
+            "in": "query",
+            "name": "currency",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter destination country; adds that country's shipping to every price",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1); the feed is fixed at 12 rows per page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.marketResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a SNKRDUNK sneaker or streetwear market feed",
         "tags": [
           "SNKRDUNK"
         ]
