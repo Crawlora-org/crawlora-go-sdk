@@ -2,7 +2,7 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `5591`
+Total operations: `5608`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -405,6 +405,10 @@ Total operations: `5591`
 | Bo3 | `Bo3.Tournaments` | `bo3-tournaments` | `GET /bo3/tournaments` | `game` (query string)<br>`status` (query string)<br>`tier` (query string)<br>`event_type` (query string)<br>`sort` (query string)<br>`offset` (query int)<br>`limit` (query int) | `ApiKeyAuth` | `Bo3TournamentsResponse` |  |
 | Bo3 | `Bo3.Transfers` | `bo3-transfers` | `GET /bo3/transfers` | `team_id` (query int)<br>`player_id` (query int)<br>`action` (query string)<br>`role` (query string)<br>`sort` (query string)<br>`offset` (query int)<br>`limit` (query int) | `ApiKeyAuth` | `Bo3TransfersResponse` |  |
 | Bo3 | `Bo3.ValorantLeaderboard` | `bo3-valorant-leaderboard` | `GET /bo3/valorant-leaderboard` | `from` (query string)<br>`to` (query string)<br>`sort` (query string)<br>`order` (query string)<br>`offset` (query int)<br>`limit` (query int) | `ApiKeyAuth` | `Bo3ValorantLeaderboardResponse` |  |
+| BoardGameGeek | `BoardGameGeek.BoardgamegeekBlog` | `boardgamegeek-blog` | `GET /boardgamegeek/blog/{id}` | `id` (path string required) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekBlogResponse` |  |
+| BoardGameGeek | `BoardGameGeek.BoardgamegeekBlogpost` | `boardgamegeek-blogpost` | `GET /boardgamegeek/blogpost/{id}` | `id` (path string required) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekBlogpostResponse` |  |
+| BoardGameGeek | `BoardGameGeek.BoardgamegeekBlogposts` | `boardgamegeek-blogposts` | `GET /boardgamegeek/blogposts` | `sort` (query string)<br>`bloggerid` (query int) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekBlogpostsResponse` |  |
+| BoardGameGeek | `BoardGameGeek.BoardgamegeekBlogs` | `boardgamegeek-blogs` | `GET /boardgamegeek/blogs` | `sort` (query string)<br>`pageid` (query int) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekBlogsResponse` |  |
 | BoardGameGeek | `BoardGameGeek.BoardgamegeekCardsets` | `boardgamegeek-cardsets` | `GET /boardgamegeek/cardsets/{id}` | `id` (path string required) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekCardsetsResponse` |  |
 | BoardGameGeek | `BoardGameGeek.BoardgamegeekEntity` | `boardgamegeek-entity` | `GET /boardgamegeek/entity/{type}/{id}` | `type` (path string required)<br>`id` (path string required) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekEntityResponse` |  |
 | BoardGameGeek | `BoardGameGeek.BoardgamegeekGame` | `boardgamegeek-game` | `GET /boardgamegeek/game/{id}` | `id` (path string required) | `ApiKeyAuth` | `BoardGameGeekBoardgamegeekGameResponse` |  |
@@ -1279,7 +1283,7 @@ Total operations: `5591`
 | ENews | `ENews.EonlineHeadlines` | `eonline-headlines` | `GET /eonline/headlines` | `section` (query string required) | `ApiKeyAuth` | `ENewsEonlineHeadlinesResponse` |  |
 | ENews | `ENews.EonlineNews` | `eonline-news` | `GET /eonline/news` | none | `ApiKeyAuth` | `ENewsEonlineNewsResponse` |  |
 | ENews | `ENews.EonlineSections` | `eonline-sections` | `GET /eonline/sections` | none | `ApiKeyAuth` | `ENewsEonlineSectionsResponse` |  |
-| EpicGamesStore | `EpicGamesStore.EpicgamesFreePromotions` | `epicgames-free-promotions` | `GET /epicgames/free-promotions` | `locale` (query string)<br>`country` (query string)<br>`allowCountries` (query string) | `ApiKeyAuth` | `EpicGamesStoreEpicgamesFreePromotionsResponse` |  |
+| EpicGamesStore | `EpicGamesStore.EpicgamesFreePromotions` | `epicgames-free-promotions` | `GET /epicgames/free-promotions` | `locale` (query string)<br>`country` (query string) | `ApiKeyAuth` | `EpicGamesStoreEpicgamesFreePromotionsResponse` |  |
 | Espn | `Espn.Athlete` | `espn-athlete` | `GET /espn/athlete` | `sport` (query string required)<br>`league` (query string required)<br>`athlete` (query string required) | `ApiKeyAuth` | `EspnAthleteResponse` |  |
 | Espn | `Espn.AthleteGamelog` | `espn-athlete-gamelog` | `GET /espn/athlete-gamelog` | `sport` (query string required)<br>`league` (query string required)<br>`athlete` (query string required)<br>`season` (query int)<br>`category` (query string) | `ApiKeyAuth` | `EspnAthleteGamelogResponse` |  |
 | Espn | `Espn.AthleteSplits` | `espn-athlete-splits` | `GET /espn/athlete-splits` | `sport` (query string required)<br>`league` (query string required)<br>`athlete` (query string required)<br>`season` (query int)<br>`category` (query string) | `ApiKeyAuth` | `EspnAthleteSplitsResponse` |  |
@@ -1766,6 +1770,8 @@ Total operations: `5591`
 | FussballDe | `FussballDe.FussballdeTopScorers` | `fussballde-top-scorers` | `GET /fussballde/top-scorers` | `competition_id` (query string required)<br>`limit` (query int)<br>`offset` (query int) | `ApiKeyAuth` | `FussballDeFussballdeTopScorersResponse` |  |
 | FutGg | `FutGg.FutggFc27CampaignSquads` | `futgg-fc27-campaign-squads` | `GET /futgg/fc27/campaign-squads` | none | `ApiKeyAuth` | `FutGgFutggFc27CampaignSquadsResponse` |  |
 | FutGg | `FutGg.FutggFc27Catalog` | `futgg-fc27-catalog` | `GET /futgg/fc27/catalog` | none | `ApiKeyAuth` | `FutGgFutggFc27CatalogResponse` |  |
+| FutGg | `FutGg.FutggFc27CheapestByRating` | `futgg-fc27-cheapest-by-rating` | `GET /futgg/fc27/cheapest-by-rating` | `platform` (query string)<br>`nation_id` (query int)<br>`league_id` (query int)<br>`club_id` (query int)<br>`rarity_id` (query int)<br>`rarity_squad_id` (query []int)<br>`excluded_rarity_squad_id` (query []int)<br>`positions` (query []int)<br>`foot` (query []int)<br>`gender` (query []int)<br>`body_types` (query []int)<br>`accelerate_types` (query []int)<br>`name` (query string)<br>`skill_moves` (query []int)<br>`weak_foot` (query []int)<br>`holographic_type` (query []int)<br>`show_holographics` (query string)<br>`overall__gte` (query int)<br>`overall__lte` (query int)<br>`grading_score__gte` (query int)<br>`grading_score__lte` (query int)<br>`price__gte` (query int)<br>`price__lte` (query int)<br>`number_of_positions__gte` (query int)<br>`number_of_positions__lte` (query int)<br>`playstyles_count__gte` (query int)<br>`playstyles_count__lte` (query int)<br>`playstyles_plus_count__gte` (query int)<br>`playstyles_plus_count__lte` (query int)<br>`role_plus_count__gte` (query int)<br>`role_plus_count__lte` (query int)<br>`role_plus_plus_count__gte` (query int)<br>`role_plus_plus_count__lte` (query int)<br>`pc_price__gte` (query int)<br>`pc_price__lte` (query int) | `ApiKeyAuth` | `FutGgFutggFc27CheapestByRatingResponse` |  |
+| FutGg | `FutGg.FutggFc27CheapestPricePerRating` | `futgg-fc27-cheapest-price-per-rating` | `GET /futgg/fc27/cheapest-price-per-rating` | none | `ApiKeyAuth` | `FutGgFutggFc27CheapestPricePerRatingResponse` |  |
 | FutGg | `FutGg.FutggFc27ChemistryStyleRoles` | `futgg-fc27-chemistry-style-roles` | `GET /futgg/fc27/chemistry-style-roles` | none | `ApiKeyAuth` | `FutGgFutggFc27ChemistryStyleRolesResponse` |  |
 | FutGg | `FutGg.FutggFc27Definitions` | `futgg-fc27-definitions` | `GET /futgg/fc27/definitions` | `ids` (query string required) | `ApiKeyAuth` | `FutGgFutggFc27DefinitionsResponse` |  |
 | FutGg | `FutGg.FutggFc27Evolutions` | `futgg-fc27-evolutions` | `GET /futgg/fc27/evolutions` | `page` (query int)<br>`page_size` (query int)<br>`name` (query string)<br>`only_expired` (query bool)<br>`include_cosmetics` (query bool)<br>`no_pagination` (query bool) | `ApiKeyAuth` | `FutGgFutggFc27EvolutionsResponse` |  |
@@ -1787,6 +1793,8 @@ Total operations: `5591`
 | FutGg | `FutGg.FutggFc27PriceIndex` | `futgg-fc27-price-index` | `GET /futgg/fc27/price-index` | none | `ApiKeyAuth` | `FutGgFutggFc27PriceIndexResponse` |  |
 | FutGg | `FutGg.FutggFc27PriceRangeChanges` | `futgg-fc27-price-range-changes` | `GET /futgg/fc27/price-range-changes` | `platform` (query string)<br>`extinct` (query string)<br>`before` (query int) | `ApiKeyAuth` | `FutGgFutggFc27PriceRangeChangesResponse` |  |
 | FutGg | `FutGg.FutggFc27Prices` | `futgg-fc27-prices` | `GET /futgg/fc27/prices` | `dataset` (query string) | `ApiKeyAuth` | `FutGgFutggFc27PricesResponse` |  |
+| FutGg | `FutGg.FutggFc27RecentChanges` | `futgg-fc27-recent-changes` | `GET /futgg/fc27/recent-changes` | `page` (query int) | `ApiKeyAuth` | `FutGgFutggFc27RecentChangesResponse` |  |
+| FutGg | `FutGg.FutggFc27Rush` | `futgg-fc27-rush` | `GET /futgg/fc27/rush` | none | `ApiKeyAuth` | `FutGgFutggFc27RushResponse` |  |
 | FutGg | `FutGg.FutggFc27SbcCategories` | `futgg-fc27-sbc-categories` | `GET /futgg/fc27/sbc/categories` | none | `ApiKeyAuth` | `FutGgFutggFc27SbcCategoriesResponse` |  |
 | FutGg | `FutGg.FutggFc27SbcSets` | `futgg-fc27-sbc-sets` | `GET /futgg/fc27/sbc/sets` | `page` (query int)<br>`page_size` (query int)<br>`category_slug` (query string)<br>`search` (query string)<br>`expired_only` (query bool)<br>`expiring_soon` (query bool)<br>`no_pagination` (query bool) | `ApiKeyAuth` | `FutGgFutggFc27SbcSetsResponse` |  |
 | FutGg | `FutGg.FutggFc27SbcSetByChallenge` | `futgg-fc27-sbc-set-by-challenge` | `GET /futgg/fc27/sbc/sets/by-challenge/{id}` | `id` (path int required) | `ApiKeyAuth` | `FutGgFutggFc27SbcSetByChallengeResponse` |  |
@@ -2500,6 +2508,7 @@ Total operations: `5591`
 | Klook | `Klook.AttractionsSearch` | `klook-attractions-search` | `GET /klook/attractions/search` | `city_id` (query int)<br>`category_id` (query int)<br>`sort` (query string)<br>`price_min` (query int)<br>`price_max` (query int)<br>`service_lang_tag` (query int)<br>`duration_tag` (query int)<br>`other_filters_tag` (query int)<br>`page` (query int)<br>`per_page` (query int) | `ApiKeyAuth` | `KlookAttractionsSearchResponse` |  |
 | Klook | `Klook.AttractionsSuggest` | `klook-attractions-suggest` | `GET /klook/attractions/suggest` | `query` (query string required)<br>`limit` (query int) | `ApiKeyAuth` | `KlookAttractionsSuggestResponse` |  |
 | Klook | `Klook.Categories` | `klook-categories` | `GET /klook/categories` | none | `ApiKeyAuth` | `KlookCategoriesResponse` |  |
+| Klook | `Klook.Cities` | `klook-cities` | `GET /klook/cities` | `scope` (query string)<br>`query` (query string)<br>`page` (query int)<br>`per_page` (query int) | `ApiKeyAuth` | `KlookCitiesResponse` |  |
 | Klook | `Klook.Destinations` | `klook-destinations` | `GET /klook/destinations` | none | `ApiKeyAuth` | `KlookDestinationsResponse` |  |
 | Klook | `Klook.Hot` | `klook-hot` | `GET /klook/hot` | none | `ApiKeyAuth` | `KlookHotResponse` |  |
 | Klook | `Klook.Interests` | `klook-interests` | `GET /klook/interests` | none | `ApiKeyAuth` | `KlookInterestsResponse` |  |
@@ -2964,6 +2973,8 @@ Total operations: `5591`
 | Modrinth | `Modrinth.CheckProject` | `modrinth-check-project` | `GET /modrinth/project/{id}/check` | `id` (path string required) | `ApiKeyAuth` | `ModrinthCheckProjectResponse` |  |
 | Modrinth | `Modrinth.Dependencies` | `modrinth-dependencies` | `GET /modrinth/project/{id}/dependencies` | `id` (path string required) | `ApiKeyAuth` | `ModrinthDependenciesResponse` |  |
 | Modrinth | `Modrinth.ProjectDisclosures` | `modrinth-project-disclosures` | `GET /modrinth/project/{id}/disclosures` | `id` (path string required) | `ApiKeyAuth` | `ModrinthProjectDisclosuresResponse` |  |
+| Modrinth | `Modrinth.ProjectMembers` | `modrinth-project-members` | `GET /modrinth/project/{id}/members` | `id` (path string required) | `ApiKeyAuth` | `ModrinthProjectMembersResponse` |  |
+| Modrinth | `Modrinth.ProjectOrganization` | `modrinth-project-organization` | `GET /modrinth/project/{id}/organization` | `id` (path string required) | `ApiKeyAuth` | `ModrinthProjectOrganizationResponse` |  |
 | Modrinth | `Modrinth.ProjectVersions` | `modrinth-project-versions` | `GET /modrinth/project/{id}/version` | `id` (path string required)<br>`loaders` (query string)<br>`game_versions` (query string)<br>`featured` (query bool)<br>`include_changelog` (query bool) | `ApiKeyAuth` | `ModrinthProjectVersionsResponse` |  |
 | Modrinth | `Modrinth.ProjectVersion` | `modrinth-project-version` | `GET /modrinth/project/{id}/version/{number}` | `id` (path string required)<br>`number` (path string required) | `ApiKeyAuth` | `ModrinthProjectVersionResponse` |  |
 | Modrinth | `Modrinth.Projects` | `modrinth-projects` | `GET /modrinth/projects` | `ids` (query string required) | `ApiKeyAuth` | `ModrinthProjectsResponse` |  |
@@ -2972,7 +2983,13 @@ Total operations: `5591`
 | Modrinth | `Modrinth.Statistics` | `modrinth-statistics` | `GET /modrinth/statistics` | none | `ApiKeyAuth` | `ModrinthStatisticsResponse` |  |
 | Modrinth | `Modrinth.License` | `modrinth-license` | `GET /modrinth/tag/license/{id}` | `id` (path string required) | `ApiKeyAuth` | `ModrinthLicenseResponse` |  |
 | Modrinth | `Modrinth.Tags` | `modrinth-tags` | `GET /modrinth/tag/{type}` | `type` (path string required) | `ApiKeyAuth` | `ModrinthTagsResponse` |  |
+| Modrinth | `Modrinth.TeamMembers` | `modrinth-team-members` | `GET /modrinth/team/{id}/members` | `id` (path string required) | `ApiKeyAuth` | `ModrinthTeamMembersResponse` |  |
+| Modrinth | `Modrinth.Teams` | `modrinth-teams` | `GET /modrinth/teams` | `ids` (query string required) | `ApiKeyAuth` | `ModrinthTeamsResponse` |  |
 | Modrinth | `Modrinth.ForgeUpdates` | `modrinth-forge-updates` | `GET /modrinth/updates/{id}/forge_updates.json` | `id` (path string required)<br>`neoforge` (query string) | `ApiKeyAuth` | `ModrinthForgeUpdatesResponse` |  |
+| Modrinth | `Modrinth.User` | `modrinth-user` | `GET /modrinth/user/{id}` | `id` (path string required) | `ApiKeyAuth` | `ModrinthUserResponse` |  |
+| Modrinth | `Modrinth.UserCollections` | `modrinth-user-collections` | `GET /modrinth/user/{id}/collections` | `id` (path string required) | `ApiKeyAuth` | `ModrinthUserCollectionsResponse` |  |
+| Modrinth | `Modrinth.UserProjects` | `modrinth-user-projects` | `GET /modrinth/user/{id}/projects` | `id` (path string required) | `ApiKeyAuth` | `ModrinthUserProjectsResponse` |  |
+| Modrinth | `Modrinth.Users` | `modrinth-users` | `GET /modrinth/users` | `ids` (query string required) | `ApiKeyAuth` | `ModrinthUsersResponse` |  |
 | Modrinth | `Modrinth.SearchV3` | `modrinth-search-v3` | `GET /modrinth/v3/search` | `query` (query string)<br>`index` (query string)<br>`offset` (query int)<br>`limit` (query int)<br>`new_filters` (query string)<br>`facets` (query string)<br>`filters` (query string)<br>`version` (query string) | `ApiKeyAuth` | `ModrinthSearchV3Response` |  |
 | Modrinth | `Modrinth.SearchV3Body` | `modrinth-search-v3-body` | `POST /modrinth/v3/search` | `body` (body ModelModrinthSearchV3BodyRequest required) | `ApiKeyAuth` | `ModrinthSearchV3BodyResponse` |  |
 | Modrinth | `Modrinth.SearchV3Options` | `modrinth-search-v3-options` | `GET /modrinth/v3/search/options` | none | `ApiKeyAuth` | `ModrinthSearchV3OptionsResponse` |  |

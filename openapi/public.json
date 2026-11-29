@@ -16236,6 +16236,12 @@
         "has_leasing": {
           "type": "boolean"
         },
+        "has_three_sixty_content": {
+          "type": "boolean"
+        },
+        "header_image": {
+          "type": "string"
+        },
         "id": {
           "type": "string"
         },
@@ -16244,6 +16250,9 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "is_deliverable": {
+          "type": "boolean"
         },
         "is_new": {
           "type": "boolean"
@@ -16257,8 +16266,19 @@
         "offer_reference": {
           "type": "string"
         },
+        "partner_integrations": {
+          "items": {
+            "$ref": "#/definitions/autoscout24.PartnerIntegration"
+          },
+          "type": "array"
+        },
         "price": {
           "$ref": "#/definitions/autoscout24.ListingPrice"
+        },
+        "search_result_type": {
+          "description": "The fields below are passed through from the detail page as served\n(coverage round 4, 2026-11-29): the result classification, delivery flag,\nheader image, 360 flag, twinner link, the French Carfax report link and the\npartner integrations list.",
+          "example": "Organic",
+          "type": "string"
         },
         "seller": {
           "$ref": "#/definitions/autoscout24.ListingSeller"
@@ -16269,6 +16289,9 @@
         "title": {
           "type": "string"
         },
+        "twinner_url": {
+          "type": "string"
+        },
         "url": {
           "type": "string"
         },
@@ -16276,6 +16299,9 @@
           "$ref": "#/definitions/autoscout24.Vehicle"
         },
         "vehicle_report_url": {
+          "type": "string"
+        },
+        "vehicle_report_url_fr": {
           "type": "string"
         },
         "vehicle_type": {
@@ -16687,6 +16713,22 @@
           "type": "string"
         },
         "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "autoscout24.PartnerIntegration": {
+      "properties": {
+        "name": {
+          "example": "Carfax",
+          "type": "string"
+        },
+        "type": {
+          "example": "VehicleHistory",
+          "type": "string"
+        },
+        "url": {
           "type": "string"
         }
       },
@@ -30235,6 +30277,275 @@
       },
       "type": "object"
     },
+    "boardgamegeek.Blog": {
+      "properties": {
+        "bannerimageid": {
+          "example": 8563675,
+          "type": "integer"
+        },
+        "canonical_link": {
+          "example": "https://boardgamegeek.com/blog/1/boardgamegeek-blog",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "href": {
+          "example": "/blog/1/boardgamegeek-blog",
+          "type": "string"
+        },
+        "id": {
+          "example": "1",
+          "type": "string"
+        },
+        "images": {
+          "type": "object"
+        },
+        "logoimageid": {
+          "example": 7755516,
+          "type": "integer"
+        },
+        "name": {
+          "example": "BoardGameGeek Blog",
+          "type": "string"
+        },
+        "postCount": {
+          "example": 6242,
+          "type": "integer"
+        },
+        "subscriptionCount": {
+          "example": 6657,
+          "type": "integer"
+        },
+        "type": {
+          "example": "blogs",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPost": {
+      "properties": {
+        "author": {
+          "example": 3586471,
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        },
+        "bodyXml": {
+          "type": "string"
+        },
+        "canonical_link": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "commentsAllowed": {
+          "type": "boolean"
+        },
+        "creator": {
+          "type": "object"
+        },
+        "domains": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "editdate": {
+          "type": "string"
+        },
+        "hasAngularLink": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "example": "194175",
+          "type": "string"
+        },
+        "linkedItems": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "object"
+        },
+        "postdate": {
+          "example": "2026-11-29T10:52:37+00:00",
+          "type": "string"
+        },
+        "status": {
+          "example": "published",
+          "type": "string"
+        },
+        "type": {
+          "example": "blogposts",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPostResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "post": {
+          "$ref": "#/definitions/boardgamegeek.BlogPost"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPostSummary": {
+      "properties": {
+        "creator": {
+          "type": "object"
+        },
+        "hasAngularLink": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "example": "194175",
+          "type": "string"
+        },
+        "imageSets": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "numreplies": {
+          "type": "integer"
+        },
+        "numthumbs": {
+          "type": "integer"
+        },
+        "parent": {
+          "type": "object"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "type": {
+          "example": "blogposts",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPostsResponse": {
+      "properties": {
+        "bloggerid": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.BlogPostSummary"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "example": "recent",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogResponse": {
+      "properties": {
+        "blog": {
+          "$ref": "#/definitions/boardgamegeek.Blog"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogsResponse": {
+      "properties": {
+        "blogs": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Blog"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "operations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pageid": {
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "example": 25,
+          "type": "integer"
+        },
+        "sort": {
+          "example": "active",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 6190,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "boardgamegeek.CardSet": {
       "properties": {
         "addon": {
@@ -31858,6 +32169,18 @@
     },
     "boardgamegeek.TaxonomyResponse": {
       "properties": {
+        "blog_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "blogpost_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "count": {
           "type": "integer"
         },
@@ -96072,6 +96395,9 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "whitelist_geo_countries_min_players": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -96102,11 +96428,18 @@
         "name": {
           "type": "string"
         },
+        "overview": {
+          "description": "Overview is the complete upstream match overview (detections, timers,\ngrouping and finish types); Tree is the full match-voting configuration\ntree (maps, locations, game config, voting steps). Both are verbatim.",
+          "type": "object"
+        },
         "region": {
           "type": "string"
         },
         "team_size": {
           "type": "integer"
+        },
+        "tree": {
+          "type": "object"
         }
       },
       "type": "object"
@@ -96261,11 +96594,35 @@
     },
     "faceit.ChampionshipRole": {
       "properties": {
+        "chat_visibility_editable": {
+          "type": "boolean"
+        },
+        "color": {
+          "type": "string"
+        },
         "id": {
           "type": "string"
         },
         "name": {
           "type": "string"
+        },
+        "permission_groups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ranking": {
+          "type": "integer"
+        },
+        "visible_on_chat": {
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -96924,6 +97281,9 @@
         "category": {
           "type": "string"
         },
+        "club": {
+          "type": "boolean"
+        },
         "current_players_joined": {
           "type": "integer"
         },
@@ -96947,6 +97307,12 @@
         },
         "relationship_type": {
           "type": "string"
+        },
+        "whitelist_roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -97245,6 +97611,9 @@
     },
     "faceit.HubRole": {
       "properties": {
+        "chat_visibility_editable": {
+          "type": "boolean"
+        },
         "color": {
           "type": "string"
         },
@@ -97254,11 +97623,26 @@
         "name": {
           "type": "string"
         },
+        "permission_groups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "ranking": {
           "type": "integer"
         },
         "type": {
           "type": "string"
+        },
+        "visible_on_chat": {
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -97471,7 +97855,10 @@
     },
     "faceit.LeaderboardDetail": {
       "properties": {
+        "account_linkage_required": {},
+        "allow_unfollow": {},
         "balanced_scoring": {},
+        "block_non_admin_editions": {},
         "bracket_placement": {
           "type": "integer"
         },
@@ -97500,6 +97887,7 @@
           },
           "type": "array"
         },
+        "entity_for_shop_prizes_reservation": {},
         "entity_id": {
           "type": "string"
         },
@@ -97524,6 +97912,7 @@
         "id": {
           "type": "string"
         },
+        "is_user_unfollowed": {},
         "last_modified": {
           "type": "string"
         },
@@ -97541,13 +97930,20 @@
         "min_matches": {
           "type": "integer"
         },
+        "multi_competition_id": {},
         "notify_points_updates": {
           "type": "boolean"
         },
         "organizer_id": {
           "type": "string"
         },
+        "part_of_multi_competition": {},
+        "party_penalty_enabled": {},
+        "payment_expiration_time": {},
+        "payment_schedule_time": {},
         "penalty": {},
+        "pinned": {},
+        "platform": {},
         "points_per": {},
         "points_per_draw": {
           "type": "integer"
@@ -97576,6 +97972,7 @@
         },
         "relegation_target": {},
         "requirement": {},
+        "roles_white_list": {},
         "round": {
           "type": "integer"
         },
@@ -97583,9 +97980,12 @@
         "schedule": {
           "type": "string"
         },
+        "scoring_for_points_multiplier": {},
+        "scoring_for_tag": {},
         "season": {
           "type": "integer"
         },
+        "source_entities": {},
         "start_date": {
           "type": "string"
         },
@@ -97600,10 +98000,14 @@
         "technical_name": {
           "type": "string"
         },
+        "user_unfollowed": {},
         "version": {
           "example": 1,
           "type": "integer"
-        }
+        },
+        "win_streak_bonus": {},
+        "win_streak_enabled": {},
+        "win_streak_wins_required": {}
       },
       "type": "object"
     },
@@ -97839,6 +98243,9 @@
           },
           "type": "array"
         },
+        "featuring_order": {
+          "type": "integer"
+        },
         "freemium_hub_enabled": {
           "type": "boolean"
         },
@@ -97897,6 +98304,9 @@
         "avatar_url": {
           "type": "string"
         },
+        "guid": {
+          "type": "string"
+        },
         "nickname": {
           "example": "Sabin_3",
           "type": "string"
@@ -97936,6 +98346,9 @@
         "image": {
           "type": "string"
         },
+        "is_about": {
+          "type": "object"
+        },
         "name": {
           "example": "SPONSOR",
           "type": "string"
@@ -97951,6 +98364,21 @@
     },
     "faceit.OrganizerTier": {
       "properties": {
+        "admin_tool_settings_enabled": {
+          "type": "boolean"
+        },
+        "afk_loss_settings_enabled": {
+          "type": "boolean"
+        },
+        "allowed_championship_types": {
+          "example": [
+            "bracket"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "allowed_concurrent_competitions": {
           "example": 10,
           "type": "integer"
@@ -97959,15 +98387,42 @@
           "example": 15,
           "type": "integer"
         },
+        "allowed_to_set_on_hold": {
+          "type": "boolean"
+        },
+        "ban_settings_enabled": {
+          "type": "boolean"
+        },
+        "competition_admin_settings_enabled": {
+          "type": "boolean"
+        },
+        "competition_auto_start_editing_enabled": {
+          "type": "boolean"
+        },
+        "competitions_configuration": {
+          "type": "object"
+        },
+        "create_posts": {
+          "type": "boolean"
+        },
         "custom_prizes_enabled": {
+          "type": "boolean"
+        },
+        "donations_enabled": {
           "type": "boolean"
         },
         "faceit_points_prizes_enabled": {
           "type": "boolean"
         },
+        "faceit_points_purchasing_enabled": {
+          "type": "boolean"
+        },
         "level": {
           "example": 80,
           "type": "integer"
+        },
+        "live_streaming_enabled": {
+          "type": "boolean"
         },
         "max_competition_slots": {
           "example": 128,
@@ -97981,7 +98436,28 @@
           "example": 2,
           "type": "integer"
         },
+        "partner_icon_enabled": {
+          "type": "boolean"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "prize_money_settings_enabled": {
+          "type": "boolean"
+        },
+        "rules_settings_enabled": {
+          "type": "boolean"
+        },
+        "sponsors_enabled": {
+          "type": "boolean"
+        },
+        "transfers_enabled": {
+          "type": "boolean"
+        },
+        "upgrade_cta_enabled": {
           "type": "boolean"
         }
       },
@@ -98017,6 +98493,15 @@
           "example": "cs2",
           "type": "string"
         },
+        "friends": {
+          "example": [
+            "b133d22c-0493-4f7c-b2ca-cddbeb33ec61"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "games": {
           "additionalProperties": {
             "$ref": "#/definitions/faceit.PlayerGame"
@@ -98044,6 +98529,9 @@
           "example": "dem0nnnnnnnn",
           "type": "string"
         },
+        "platforms": {
+          "type": "object"
+        },
         "registration_status": {
           "example": "active",
           "type": "string"
@@ -98051,6 +98539,9 @@
         "registration_status_v2": {
           "example": "ACTIVE",
           "type": "string"
+        },
+        "streaming": {
+          "$ref": "#/definitions/faceit.PlayerStreaming"
         },
         "tags": {
           "items": {
@@ -98062,6 +98553,10 @@
           "example": "Atlantic/Reykjavik",
           "type": "string"
         },
+        "updated_by": {
+          "example": "broker",
+          "type": "string"
+        },
         "user_type": {
           "example": "normal",
           "type": "string"
@@ -98069,6 +98564,10 @@
         "verified": {
           "example": true,
           "type": "boolean"
+        },
+        "version": {
+          "example": 4,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -98183,6 +98682,15 @@
       },
       "type": "object"
     },
+    "faceit.PlayerStreaming": {
+      "properties": {
+        "twitch_id": {
+          "example": "dem0nisio",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "faceit.RankingEntry": {
       "properties": {
         "elo": {
@@ -98284,6 +98792,9 @@
         "created_at": {
           "type": "string"
         },
+        "created_by": {
+          "type": "string"
+        },
         "game": {
           "example": "cs2",
           "type": "string"
@@ -98299,6 +98810,9 @@
           "type": "string"
         },
         "updated_at": {
+          "type": "string"
+        },
+        "updated_by": {
           "type": "string"
         }
       },
@@ -98557,6 +99071,9 @@
           "example": "Fri Sep 29 09:25:59 UTC 2023",
           "type": "string"
         },
+        "created_by": {
+          "type": "string"
+        },
         "description": {
           "type": "string"
         },
@@ -98598,6 +99115,18 @@
           "example": "TKR-",
           "type": "string"
         },
+        "officers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pending_members": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
         "pending_members_ids": {
           "items": {
             "type": "string"
@@ -98616,6 +99145,9 @@
           "type": "string"
         },
         "updated_at": {
+          "type": "string"
+        },
+        "updated_by": {
           "type": "string"
         },
         "website": {
@@ -98649,6 +99181,12 @@
         "nickname": {
           "example": "ShaZ1337",
           "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -150711,6 +151249,35 @@
       },
       "type": "object"
     },
+    "hltb.CompletionLevels": {
+      "properties": {
+        "co_op": {
+          "example": 0,
+          "type": "integer"
+        },
+        "combined": {
+          "example": 0,
+          "type": "integer"
+        },
+        "multiplayer": {
+          "example": 0,
+          "type": "integer"
+        },
+        "platform": {
+          "example": 0,
+          "type": "integer"
+        },
+        "single_player": {
+          "example": 1,
+          "type": "integer"
+        },
+        "speedrun": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "hltb.ContentRatings": {
       "properties": {
         "cero": {
@@ -150724,6 +151291,42 @@
         "pegi": {
           "example": "18",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ExternalIDs": {
+      "properties": {
+        "ign": {
+          "example": "5d270a65-2b2c-487d-a7f9-d8921c8f1705",
+          "type": "string"
+        },
+        "itch": {
+          "type": "integer"
+        },
+        "steam": {
+          "example": 1091500,
+          "type": "integer"
+        },
+        "steam_alt": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ExtraTimeEstimates": {
+      "properties": {
+        "co_op": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "multiplayer": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "speedrun": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "speedrun_100": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
         }
       },
       "type": "object"
@@ -150806,6 +151409,11 @@
     },
     "hltb.Game": {
       "properties": {
+        "added_stats_at": {
+          "description": "AddedStatsAt is the upstream added_stats timestamp.",
+          "example": "2026-11-29 10:31:02",
+          "type": "string"
+        },
         "aliases": {
           "description": "Aliases are the upstream game_alias values split on \", \" exactly as the\nsite's own frontend splits them. Empty when the record has no alias.",
           "example": [
@@ -150824,6 +151432,14 @@
           ],
           "description": "Community holds public aggregate counters only (no review content)."
         },
+        "completion_levels": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.CompletionLevels"
+            }
+          ],
+          "description": "CompletionLevels are the upstream comp_lvl_* flags saying which play\nstyles the site tracks for the record."
+        },
         "content_ratings": {
           "allOf": [
             {
@@ -150831,6 +151447,10 @@
             }
           ],
           "description": "ContentRatings holds the age-rating board values the upstream serves."
+        },
+        "custom_count": {
+          "example": 126,
+          "type": "integer"
         },
         "developers": {
           "example": [
@@ -150840,6 +151460,27 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "discussion_count": {
+          "description": "DiscussionCount and CustomCount are the upstream count_discussion and\ncount_custom counters.",
+          "example": 4,
+          "type": "integer"
+        },
+        "external_ids": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.ExternalIDs"
+            }
+          ],
+          "description": "ExternalIDs are the store and wiki identifiers the upstream links."
+        },
+        "extra_time_estimates": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.ExtraTimeEstimates"
+            }
+          ],
+          "description": "ExtraTimeEstimates holds the speedrun and co-op/multiplayer aggregates."
         },
         "genres": {
           "example": [
@@ -150855,6 +151496,16 @@
           "example": 2127,
           "type": "integer"
         },
+        "ign_wiki_slug": {
+          "description": "IGNWikiSlug is the upstream ignWikiSlug page property.",
+          "example": "cyberpunk-2077",
+          "type": "string"
+        },
+        "image": {
+          "description": "Image is the upstream cover image file name (game_image).",
+          "example": "Cyberpunk-2077-2.jpg",
+          "type": "string"
+        },
         "name": {
           "description": "Name is the upstream game_name.",
           "example": "Cyberpunk 2077",
@@ -150864,6 +151515,20 @@
           "description": "ParentID is the upstream game_parent: the base game id for a DLC, mod or\nhack record. Absent for base games.",
           "example": 2127,
           "type": "integer"
+        },
+        "platform_estimates": {
+          "description": "PlatformEstimates is the upstream platformData array: per-platform\ncompletion-time estimates, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "platform_groups": {
+          "description": "PlatformGroups is the upstream individuality array: estimates per\nplatform group, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
         },
         "platforms": {
           "description": "Platforms, Developers, Publishers and Genres are the upstream comma\nseparated profile fields split on \", \". Absent when the record has none.",
@@ -150885,6 +151550,13 @@
           },
           "type": "array"
         },
+        "relationships": {
+          "description": "Relationships is the upstream relationships array: DLC, expansions and\nrelated games with their own estimates, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
         "release_dates": {
           "allOf": [
             {
@@ -150892,6 +151564,10 @@
             }
           ],
           "description": "ReleaseDates holds the region release dates the upstream serves."
+        },
+        "summary": {
+          "description": "Summary is the upstream profile_summary editorial text.",
+          "type": "string"
         },
         "time_estimates": {
           "allOf": [
@@ -171793,12 +172469,22 @@
         "activity_type": {
           "type": "string"
         },
+        "booked": {
+          "description": "Booked is Klook's participant-count label (for example \"300K+ booked\").",
+          "example": "300K+ booked",
+          "type": "string"
+        },
         "city_id": {
           "example": 5568,
           "type": "integer"
         },
         "city_name": {
           "example": "California",
+          "type": "string"
+        },
+        "country_code": {
+          "description": "CountryCode is the ISO country code of the activity's country.",
+          "example": "US",
           "type": "string"
         },
         "country_id": {
@@ -171809,19 +172495,75 @@
           "example": "United States",
           "type": "string"
         },
+        "date_description": {
+          "description": "DateDescription is the date-selection prompt (\"Please select a visit date\").",
+          "type": "string"
+        },
+        "discount_percent": {
+          "description": "DiscountPercent is the percentage off the market price.",
+          "example": 12,
+          "type": "integer"
+        },
+        "first_publish_time": {
+          "description": "FirstPublishTime is when Klook first published the activity (UTC string as served).",
+          "example": "2017-06-01 12:08:06",
+          "type": "string"
+        },
+        "hot_state": {
+          "description": "HotState is Klook's demand label (for example normal).",
+          "example": "normal",
+          "type": "string"
+        },
+        "image_file": {
+          "description": "ImageFile is the bare CDN file name behind image_url.",
+          "example": "ftbun9szqr8m7dyea7on.jpg",
+          "type": "string"
+        },
         "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "example": "en_US",
           "type": "string"
         },
         "latitude": {
           "example": 34.1392323,
           "type": "number"
         },
+        "leaf_category_id": {
+          "example": 416,
+          "type": "integer"
+        },
         "longitude": {
           "example": -118.3543835,
           "type": "number"
         },
+        "min_trip": {
+          "description": "MinTrip is the minimum party size Klook requires, when set.",
+          "type": "integer"
+        },
+        "package_count": {
+          "example": 8,
+          "type": "integer"
+        },
+        "package_id": {
+          "description": "PackageID is the default package behind the card price; PackageCount is how many packages the activity sells.",
+          "example": 343282,
+          "type": "integer"
+        },
         "price": {
           "$ref": "#/definitions/klook.Price"
+        },
+        "published": {
+          "description": "Published is Klook's published flag when present.",
+          "type": "boolean"
+        },
+        "published_languages": {
+          "description": "PublishedLanguages lists the locales the activity is published in; Language is the card's own locale.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "rating": {
           "example": 4.8,
@@ -171835,6 +172577,16 @@
           "example": false,
           "type": "boolean"
         },
+        "start_time": {
+          "description": "StartTime is the earliest bookable start Klook shows for the card price.",
+          "example": "2026-11-29 00:00:00",
+          "type": "string"
+        },
+        "sub_category_id": {
+          "description": "SubCategoryID and LeafCategoryID are Klook's category ids for the activity.",
+          "example": 415,
+          "type": "integer"
+        },
         "tags": {
           "items": {
             "type": "string"
@@ -171847,6 +172599,10 @@
         },
         "url": {
           "example": "https://www.klook.com/en-US/activity/4099-universal-studios-hollywood-ticket-los-angeles/",
+          "type": "string"
+        },
+        "video_url": {
+          "description": "VideoURL is the promotional video Klook attaches to the card.",
           "type": "string"
         }
       },
@@ -171866,8 +172622,47 @@
           "example": 558,
           "type": "integer"
         },
+        "display_price_value": {
+          "description": "DisplayPriceValue and OriginalPriceValue are the numeric display and\noriginal prices from Klook's tracking block, in the response currency.",
+          "example": 669,
+          "type": "number"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "image_url": {
+          "description": "ImageURL is the primary card image; Images lists the whole gallery Klook returns.",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "original_price_value": {
+          "example": 669,
+          "type": "number"
+        },
+        "participant_count": {
+          "description": "ParticipantCount is Klook's lifetime participant (booked) count for the product.",
+          "example": 44934,
+          "type": "integer"
+        },
         "price": {
           "$ref": "#/definitions/klook.Price"
+        },
+        "promo_tags": {
+          "description": "PromoTags are Klook's structured promotion badges (for example Sale / 40% off).",
+          "items": {
+            "$ref": "#/definitions/klook.PromoTag"
+          },
+          "type": "array"
+        },
+        "publish_status": {
+          "description": "PublishStatus is Klook's publish_info.publish_status code (1 = published).",
+          "example": 1,
+          "type": "integer"
         },
         "rating": {
           "example": 4.8,
@@ -171877,9 +172672,24 @@
           "example": 6037,
           "type": "integer"
         },
+        "seo_description": {
+          "description": "SEODescription is Klook's search-result description blurb.",
+          "type": "string"
+        },
         "sold_out": {
           "example": false,
           "type": "boolean"
+        },
+        "summaries": {
+          "description": "Summaries are the short location and category labels shown on the card.",
+          "example": [
+            "Minamitsuru",
+            "Day trips"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "tags": {
           "example": [
@@ -171896,6 +172706,9 @@
         },
         "url": {
           "example": "https://www.klook.com/en-US/activity/4099-universal-studios-hollywood-ticket-los-angeles/",
+          "type": "string"
+        },
+        "video_url": {
           "type": "string"
         }
       },
@@ -172133,8 +172946,54 @@
           "example": "Tokyo",
           "type": "string"
         },
+        "slug": {
+          "description": "Slug is the guide's seo_url for the area.",
+          "example": "tokyo",
+          "type": "string"
+        },
         "url": {
           "example": "https://www.klook.com/en-US/experiences/list/tokyo-tours-experiences/c28/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.DestinationGroup": {
+      "properties": {
+        "area_type": {
+          "description": "AreaType is Klook's klook_area_type (1 for the country groups served).",
+          "example": 1,
+          "type": "integer"
+        },
+        "cities": {
+          "description": "Cities are the group's leaf cities; city_id is accepted by /klook/search.",
+          "items": {
+            "$ref": "#/definitions/klook.DestinationArea"
+          },
+          "type": "array"
+        },
+        "city_id": {
+          "description": "CityID is 0 for a country group; CountryID is the guide's country id.",
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "klook_id": {
+          "description": "KlookID is the group's own id in the guide (a country id for country groups).",
+          "example": 12,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "slug": {
+          "example": "japan",
+          "type": "string"
+        },
+        "url": {
           "type": "string"
         }
       },
@@ -172145,6 +173004,20 @@
         "areas": {
           "items": {
             "$ref": "#/definitions/klook.DestinationArea"
+          },
+          "type": "array"
+        },
+        "groups": {
+          "description": "Groups is the region's full country-group tree with leaf cities.",
+          "items": {
+            "$ref": "#/definitions/klook.DestinationGroup"
+          },
+          "type": "array"
+        },
+        "popular_names": {
+          "description": "PopularNames is the guide's popular-area name list for the region.",
+          "items": {
+            "type": "string"
           },
           "type": "array"
         },
@@ -172161,6 +173034,10 @@
           "example": 120,
           "type": "integer"
         },
+        "city_count": {
+          "example": 297,
+          "type": "integer"
+        },
         "countries": {
           "items": {
             "$ref": "#/definitions/klook.Country"
@@ -172169,6 +173046,11 @@
         },
         "country_count": {
           "example": 191,
+          "type": "integer"
+        },
+        "group_count": {
+          "description": "GroupCount is the number of country groups in the full guide tree and\nCityCount the number of distinct leaf cities across them.",
+          "example": 49,
           "type": "integer"
         },
         "regions": {
@@ -172461,6 +173343,10 @@
           ],
           "description": "Categories is the \"Travel Must-Haves\" navigation group when Klook\nreturns it."
         },
+        "city_count": {
+          "description": "CityCount is the upstream city_count figure as served (0 on the anonymous read).",
+          "type": "integer"
+        },
         "groups": {
           "description": "Groups are Klook's hot items (for example Popular Destinations and\nPopular Activities).",
           "items": {
@@ -172480,23 +173366,76 @@
     },
     "klook.HotValue": {
       "properties": {
+        "business_name": {
+          "description": "BusinessName is the navigation key of a Travel Must-Haves entry\n(for example things_to_do).",
+          "example": "things_to_do",
+          "type": "string"
+        },
         "country_name": {
           "description": "CountryName is present on city entries.",
           "example": "Mainland China",
+          "type": "string"
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "hot_state": {
+          "example": "normal",
           "type": "string"
         },
         "id": {
           "example": 57,
           "type": "integer"
         },
+        "image_url": {
+          "type": "string"
+        },
+        "instant": {
+          "description": "The remaining fields are the activity-card figures Popular Activities\nentries carry and the location flag of Popular Destinations entries, as\nserved; each is omitted when zero or empty.",
+          "type": "boolean"
+        },
+        "is_current_location": {
+          "type": "boolean"
+        },
+        "market_price": {
+          "type": "integer"
+        },
+        "market_price_text": {
+          "example": "208",
+          "type": "string"
+        },
         "name": {
           "example": "Beijing",
+          "type": "string"
+        },
+        "participants": {
+          "type": "integer"
+        },
+        "participants_format": {
+          "example": "9M+ booked",
           "type": "string"
         },
         "score": {
           "description": "Score is the upstream review score when the entry carries one.",
           "example": 4.7,
           "type": "number"
+        },
+        "selling_price": {
+          "type": "integer"
+        },
+        "selling_price_text": {
+          "example": "190",
+          "type": "string"
+        },
+        "seo_url": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "example": "2026-11-29 00:00:00",
+          "type": "string"
         },
         "type": {
           "example": "city",
@@ -172505,6 +173444,9 @@
         "url": {
           "description": "URL is the absolute landing link for this entry.",
           "type": "string"
+        },
+        "video": {
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -172579,6 +173521,77 @@
       },
       "type": "object"
     },
+    "klook.PlaceEntry": {
+      "properties": {
+        "city_id": {
+          "description": "CityID is the Klook city id (scope city); usable as city_id on /klook/search.",
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "description": "CountryID is the Klook country-directory id (scope country), the id space of /klook/destinations countries.",
+          "example": 1004,
+          "type": "integer"
+        },
+        "last_modified": {
+          "description": "LastModified is the sitemap lastmod date as served.",
+          "example": "2026-03-01",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the landing-page slug as served.",
+          "example": "tokyo",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the absolute landing page.",
+          "example": "https://www.klook.com/en-US/destination/c28-tokyo/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.PlacesResponse": {
+      "properties": {
+        "count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/klook.PlaceEntry"
+          },
+          "type": "array"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "example": 100,
+          "type": "integer"
+        },
+        "query": {
+          "example": "tokyo",
+          "type": "string"
+        },
+        "scope": {
+          "example": "city",
+          "type": "string"
+        },
+        "sitemap_total": {
+          "description": "SitemapTotal is the size of the whole inventory before filtering.",
+          "example": 1483,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total is the number of entries matching the filter.",
+          "example": 3,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "klook.Price": {
       "properties": {
         "currency": {
@@ -172606,6 +173619,32 @@
         "sale_price": {
           "description": "SalePrice is the current selling price string, e.g. \"HK$ 552\".",
           "example": "HK$ 552",
+          "type": "string"
+        },
+        "to_price": {
+          "description": "ToPrice is the upper end of the price range across packages (activity card only).",
+          "example": "2818",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.PromoTag": {
+      "properties": {
+        "tag_key": {
+          "example": "rate_plan:290531:d:40",
+          "type": "string"
+        },
+        "tag_text": {
+          "example": "40% off",
+          "type": "string"
+        },
+        "text": {
+          "example": "Sale",
+          "type": "string"
+        },
+        "type": {
+          "example": "vertical_promo_tag",
           "type": "string"
         }
       },
@@ -172690,6 +173729,11 @@
         },
         "time": {
           "example": "2019-07-07T11:10:30Z",
+          "type": "string"
+        },
+        "user_name": {
+          "description": "UserName is the reviewer display name exactly as Klook serves it (masked\nupstream, for example \"Hannah ***\", or the placeholder \"Klook User\").",
+          "example": "Klook User",
           "type": "string"
         }
       },
@@ -172829,6 +173873,10 @@
           "example": 93901,
           "type": "integer"
         },
+        "booked": {
+          "example": "300K+ booked",
+          "type": "string"
+        },
         "category_id": {
           "example": 2,
           "type": "integer"
@@ -172837,7 +173885,7 @@
           "type": "string"
         },
         "city_id": {
-          "description": "CityID/CityName/ImageURL are populated by the attractions autocomplete,\nwhich returns them; the experiences autocomplete omits them.",
+          "description": "CityID/CityName/ImageURL are populated by both autocompletes (the\nexperiences read serves them as city_id, city_name and image_url_host).",
           "example": 28,
           "type": "integer"
         },
@@ -172845,8 +173893,83 @@
           "example": "Tokyo",
           "type": "string"
         },
+        "country_id": {
+          "type": "integer"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "currency": {
+          "example": "HKD",
+          "type": "string"
+        },
+        "discount_percent": {
+          "type": "integer"
+        },
+        "from_price": {
+          "type": "string"
+        },
+        "hot_state": {
+          "type": "string"
+        },
+        "image_alt": {
+          "type": "string"
+        },
         "image_url": {
           "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "leaf_category_id": {
+          "type": "integer"
+        },
+        "leaf_category_name": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "string"
+        },
+        "min_trip": {
+          "type": "integer"
+        },
+        "participant_count": {
+          "type": "integer"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "rating": {
+          "example": 4.8,
+          "type": "number"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "sell_price": {
+          "type": "string"
+        },
+        "seo_description": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "subtitle": {
+          "description": "The fields below are the card fields the experiences autocomplete serves\n(coverage round 4, 2026-11-29); each is omitted when empty or zero. The\nattractions autocomplete does not carry them.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "title": {
           "example": "Mt. Fuji day trip from Tokyo",
@@ -172854,12 +173977,18 @@
         },
         "url": {
           "type": "string"
+        },
+        "video_url": {
+          "type": "string"
         }
       },
       "type": "object"
     },
     "klook.SuggestCity": {
       "properties": {
+        "banner_path": {
+          "type": "string"
+        },
         "city_id": {
           "example": 28,
           "type": "integer"
@@ -172872,8 +174001,22 @@
           "example": "Japan",
           "type": "string"
         },
+        "disabled": {
+          "type": "boolean"
+        },
+        "image_path": {
+          "type": "string"
+        },
+        "keyword_level": {
+          "type": "integer"
+        },
         "name": {
           "example": "Tokyo",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug, ImagePath, BannerPath, KeywordLevel and Disabled are the remaining\ncity fields the experiences autocomplete serves; the image values are\nthe relative image paths as served.",
+          "example": "tokyo",
           "type": "string"
         },
         "url": {
@@ -187013,6 +188156,10 @@
         "data": {
           "$ref": "#/definitions/maxpreps.RankingsGroupingsData"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -187094,6 +188241,10 @@
         },
         "data": {
           "$ref": "#/definitions/maxpreps.RequestEnumsData"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -187381,6 +188532,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -187565,6 +188720,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -187590,6 +188749,10 @@
         },
         "data": {
           "$ref": "#/definitions/maxpreps.SchoolDetail"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -187619,6 +188782,10 @@
             "$ref": "#/definitions/maxpreps.School"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -187720,6 +188887,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -187775,6 +188946,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -187821,6 +188996,10 @@
         "data": {
           "$ref": "#/definitions/maxpreps.ScoreboardData"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -187863,6 +189042,10 @@
         },
         "data": {
           "$ref": "#/definitions/maxpreps.SeasonNavigationData"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -187986,6 +189169,10 @@
             "$ref": "#/definitions/maxpreps.GenderSportGroup"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -188130,6 +189317,10 @@
             "$ref": "#/definitions/maxpreps.State"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -188411,6 +189602,10 @@
         "data": {
           "$ref": "#/definitions/maxpreps.TeamContextData"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -188529,6 +189724,10 @@
         "data": {
           "$ref": "#/definitions/maxpreps.TeamNextContestData"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -188595,6 +189794,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -188620,6 +189823,10 @@
         },
         "data": {
           "$ref": "#/definitions/maxpreps.Team"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -188667,6 +189874,10 @@
         "data": {
           "$ref": "#/definitions/maxpreps.TeamRosterSummaryData"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -188695,6 +189906,10 @@
             "$ref": "#/definitions/maxpreps.ScheduleEntry"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -188751,6 +189966,10 @@
         "data": {
           "$ref": "#/definitions/maxpreps.TeamStatLeadersData"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -188798,6 +190017,10 @@
         },
         "data": {
           "$ref": "#/definitions/maxpreps.TournamentSportsData"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -227896,6 +229119,9 @@
         "asset": {
           "$ref": "#/definitions/pokedata.ListingAsset"
         },
+        "buyer_id": {
+          "type": "string"
+        },
         "certification": {
           "type": "string"
         },
@@ -227920,6 +229146,9 @@
         "grade_label": {
           "type": "string"
         },
+        "has_active_accepted_offer": {
+          "type": "boolean"
+        },
         "id": {
           "type": "string"
         },
@@ -227929,14 +229158,39 @@
           },
           "type": "array"
         },
+        "marketplace_id": {
+          "type": "string"
+        },
         "notes": {
           "type": "string"
+        },
+        "reservation_expires_at": {
+          "type": "string"
+        },
+        "reservation_seconds_remaining": {
+          "type": "integer"
         },
         "reserved": {
           "type": "boolean"
         },
+        "reserved_at": {
+          "type": "string"
+        },
+        "reserved_by_user_id": {
+          "type": "string"
+        },
+        "reserved_payment_intent_id": {
+          "type": "string"
+        },
         "seller_handle": {
           "type": "string"
+        },
+        "seller_id": {
+          "description": "The identifiers and flags below are passed through as the public listing\nread serves them. They are empty on search hits that carry no embedded\nlisting document.",
+          "type": "string"
+        },
+        "seller_marketplace_restricted": {
+          "type": "boolean"
         },
         "seller_rating": {
           "type": "number"
@@ -227946,6 +229200,9 @@
         },
         "shipping_price": {
           "type": "number"
+        },
+        "show_market_price": {
+          "type": "boolean"
         },
         "sold_at": {
           "type": "string"
@@ -228034,9 +229291,16 @@
           "description": "CostBasis is what the owner logged paying for the holding; absent when\nthe owner hides purchase prices.",
           "type": "number"
         },
+        "date_modified": {
+          "type": "string"
+        },
         "grade": {
           "description": "Grade is the holding's grade as PokeData stores it; absent means ungraded.",
           "type": "number"
+        },
+        "holding_id": {
+          "description": "HoldingID is the holding row id; DateModified is the row's last-modified\ndate; TCG is the card's game (all as served).",
+          "type": "integer"
         },
         "image_url": {
           "type": "string"
@@ -228065,12 +229329,18 @@
         },
         "set_name": {
           "type": "string"
+        },
+        "tcg": {
+          "type": "string"
         }
       },
       "type": "object"
     },
     "pokedata.PortfolioDetail": {
       "properties": {
+        "contest": {
+          "type": "object"
+        },
         "cost_basis": {
           "type": "number"
         },
@@ -228088,6 +229358,10 @@
         },
         "portfolio_id": {
           "type": "string"
+        },
+        "show_realized_gain": {
+          "description": "ShowRealizedGain is the owner's \"show realized gain\" setting and Contest\nthe contest block when the portfolio is entered in one (both as served).",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -228096,6 +229370,13 @@
       "properties": {
         "cost_basis": {
           "type": "number"
+        },
+        "date_modified": {
+          "type": "string"
+        },
+        "holding_id": {
+          "description": "HoldingID, DateModified and TCG are the holding row id, its last-modified\ndate and the product's game, as served.",
+          "type": "integer"
         },
         "image_url": {
           "type": "string"
@@ -228122,6 +229403,9 @@
           "type": "integer"
         },
         "set_name": {
+          "type": "string"
+        },
+        "tcg": {
           "type": "string"
         },
         "type": {
@@ -228191,6 +229475,9 @@
           },
           "type": "array"
         },
+        "indexed_at": {
+          "type": "string"
+        },
         "like_count": {
           "type": "integer"
         },
@@ -228203,6 +229490,10 @@
         "portfolio_id": {
           "type": "string"
         },
+        "portfolio_uuid": {
+          "description": "PortfolioUUID is the showcase row's internal id; IndexedAt and\nSourceUpdatedAt are its search-index and source timestamps (passed\nthrough as served; maintainer decisions 2026-11-17 and 2026-11-29).",
+          "type": "string"
+        },
         "product_count": {
           "type": "integer"
         },
@@ -228211,6 +229502,9 @@
         },
         "profit_loss_percent": {
           "type": "number"
+        },
+        "source_updated_at": {
+          "type": "string"
         },
         "updated_at": {
           "type": "string"
@@ -228715,6 +230009,10 @@
     },
     "pokedata.SoldListing": {
       "properties": {
+        "card_id": {
+          "description": "CardID, SetID and ProductID are the PokeData asset ids on the sale row.",
+          "type": "integer"
+        },
         "date_sold": {
           "type": "string"
         },
@@ -228731,6 +230029,16 @@
           "type": "string"
         },
         "num_bids": {
+          "type": "integer"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "seller_handle": {
+          "description": "SellerHandle is the marketplace seller handle PokeData records for the\nsale (the eBay seller name), passed through as served.",
+          "type": "string"
+        },
+        "set_id": {
           "type": "integer"
         },
         "sold_price": {
@@ -228862,8 +230170,18 @@
     },
     "pokedata.TCGplayerSale": {
       "properties": {
+        "created_at": {
+          "type": "string"
+        },
         "date": {
           "type": "string"
+        },
+        "id": {
+          "description": "ID, CreatedAt and ProductID are the sale row's own id, record-creation\ndate and sealed-product id as served (present on product sold history).",
+          "type": "integer"
+        },
+        "product_id": {
+          "type": "integer"
         },
         "sold_price": {
           "type": "number"
@@ -229203,6 +230521,14 @@
         "name": {
           "type": "string"
         },
+        "population": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/poketrace.Population"
+            }
+          ],
+          "description": "Population is the graded population report PokeTrace shows on the card\npage; absent when the card has none."
+        },
         "price_history": {
           "additionalProperties": {
             "items": {
@@ -229526,10 +230852,41 @@
       },
       "type": "object"
     },
+    "poketrace.HistoryLanguagePoint": {
+      "properties": {
+        "approx_sale_count": {
+          "type": "boolean"
+        },
+        "price": {
+          "type": "number"
+        },
+        "sale_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "poketrace.HistoryPoint": {
       "properties": {
         "date": {
           "type": "string"
+        },
+        "languages": {
+          "additionalProperties": {
+            "$ref": "#/definitions/poketrace.HistoryLanguagePoint"
+          },
+          "description": "Languages is the per-language split on EU points.",
+          "type": "object"
+        },
+        "median_30d": {
+          "type": "number"
+        },
+        "median_3d": {
+          "description": "Median3d, Median7d and Median30d are the rolling medians PokeTrace\npublishes on each point.",
+          "type": "number"
+        },
+        "median_7d": {
+          "type": "number"
         },
         "price": {
           "type": "number"
@@ -229547,6 +230904,40 @@
         },
         "next_cursor": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poketrace.Population": {
+      "properties": {
+        "gem_rate": {
+          "type": "number"
+        },
+        "grades": {
+          "items": {
+            "$ref": "#/definitions/poketrace.PopulationGrade"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poketrace.PopulationGrade": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "qualified": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -229605,6 +230996,23 @@
       },
       "type": "object"
     },
+    "poketrace.TierLanguagePrice": {
+      "properties": {
+        "average": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        },
+        "low": {
+          "type": "number"
+        },
+        "sale_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "poketrace.TierPrice": {
       "properties": {
         "average": {
@@ -229618,6 +231026,13 @@
         },
         "high": {
           "type": "number"
+        },
+        "languages": {
+          "additionalProperties": {
+            "$ref": "#/definitions/poketrace.TierLanguagePrice"
+          },
+          "description": "Languages is the per-language split PokeTrace publishes for EU (Cardmarket)\ntiers, keyed by language code (\"ALL\", \"EN\", ...).",
+          "type": "object"
         },
         "last_updated": {
           "type": "string"
@@ -291012,6 +292427,10 @@
           },
           "type": "array"
         },
+        "fans_tracking": {
+          "example": 2881990,
+          "type": "integer"
+        },
         "live_reviews": {
           "items": {
             "$ref": "#/definitions/songkick.ArtistReview"
@@ -291022,6 +292441,10 @@
           "type": "string"
         },
         "next_page": {
+          "type": "integer"
+        },
+        "past_event_count": {
+          "example": 1093,
           "type": "integer"
         },
         "photos": {
@@ -291041,6 +292464,26 @@
         },
         "resource": {
           "type": "object"
+        },
+        "stats": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/songkick.ArtistStats"
+            }
+          ],
+          "description": "Stats is the page's Stats panel: touring history, most-played cities,\nheadline numbers, popularity ranking and most frequent co-billed artists."
+        },
+        "status": {
+          "description": "Status is the tour badge in the page header (\"On tour\"); Verified is the\nheader's verified-artist flag; FansTracking is the number of fans who get\nconcert alerts; UpcomingEventCount and PastEventCount are the badges on\nthe \"Show all events\" and \"Show all past events\" actions.",
+          "example": "On tour",
+          "type": "string"
+        },
+        "upcoming_event_count": {
+          "example": 21,
+          "type": "integer"
+        },
+        "verified": {
+          "type": "boolean"
         },
         "videos": {
           "$ref": "#/definitions/songkick.MediaPreview"
@@ -291076,6 +292519,73 @@
         "paragraphs": {
           "items": {
             "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistStatCard": {
+      "properties": {
+        "kind": {
+          "description": "Kind is the stable card key: touring_history, most_played, in_numbers,\npopularity_ranking, appears_most_with, or a slug of an unknown heading.",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/songkick.ArtistStatRow"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title is the card heading as served (\"Touring history\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistStatRow": {
+      "properties": {
+        "count": {
+          "description": "Count is the numeric part of a \"NNx\" value.",
+          "type": "integer"
+        },
+        "current": {
+          "description": "Current marks the row that is the page's own artist or the current year.",
+          "type": "boolean"
+        },
+        "image": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/songkick.MediaImage"
+            }
+          ],
+          "description": "Image is the collaborator avatar."
+        },
+        "label": {
+          "description": "Label is the row name: the year, the city, the artist, the collaborator or the metric label.",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Rank is the 1-based position for ranked rows (\"#2\" on the page).",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL is the absolute Songkick link of a city or artist row.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is the displayed value text (\"21x\", \"767,461 miles\", \"5 months\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistStats": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/songkick.ArtistStatCard"
           },
           "type": "array"
         }
@@ -291584,6 +293094,13 @@
           },
           "type": "array"
         },
+        "popular_tickets": {
+          "description": "PopularTickets is the \"Popular tickets\" carousel shown under the calendar\non the unfiltered first page; absent when the page has none.",
+          "items": {
+            "$ref": "#/definitions/songkick.MetroTicketCard"
+          },
+          "type": "array"
+        },
         "resource": {
           "type": "object"
         },
@@ -291614,6 +293131,39 @@
           "type": "string"
         },
         "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MetroTicketCard": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "artist_id": {
+          "type": "string"
+        },
+        "artist_url": {
+          "type": "string"
+        },
+        "date": {
+          "example": "Tue 27 Apr 2027",
+          "type": "string"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "event_url": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "location": {
+          "type": "string"
+        },
+        "venue": {
           "type": "string"
         }
       },
@@ -291729,6 +293279,77 @@
         },
         "url": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.VenueFact": {
+      "properties": {
+        "label": {
+          "description": "Label is the row heading as served (\"Capacity\").",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the row's outbound link when it has one (the venue website).",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is the row's text value (\"5,544\"); empty for link rows.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.VenueProfile": {
+      "properties": {
+        "description": {
+          "description": "Description is the \"Venue info\" text.",
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "description": "Facts lists the venue facts rows in page order.",
+          "items": {
+            "$ref": "#/definitions/songkick.VenueFact"
+          },
+          "type": "array"
+        },
+        "location": {
+          "description": "Location is the header location line as served (\"London, UK\"; the flag emoji is dropped).",
+          "example": "London, UK",
+          "type": "string"
+        },
+        "metro_url": {
+          "description": "MetroURL links the venue's metro-area page.",
+          "type": "string"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "past_concert_count": {
+          "example": 3629,
+          "type": "integer"
+        },
+        "photos": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/songkick.MediaPreview"
+            }
+          ],
+          "description": "Photos is the page's photo preview with its published count."
+        },
+        "resource": {
+          "type": "object"
+        },
+        "upcoming_concert_count": {
+          "description": "UpcomingConcertCount and PastConcertCount are the header stat counts.",
+          "example": 61,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -391403,6 +393024,312 @@
         ]
       }
     },
+    "/boardgamegeek/blog/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one BoardGameGeek blog: name, description, href and canonical link, post and subscription counts, logo and banner images with their image ids. Use boardgamegeek_blogs to discover blog ids.",
+        "operationId": "boardgamegeek-blog",
+        "parameters": [
+          {
+            "description": "BoardGameGeek blog id, positive integer; the BoardGameGeek Blog is 1",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The blog id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No blog exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek blog's detail",
+        "tags": [
+          "BoardGameGeek"
+        ]
+      }
+    },
+    "/boardgamegeek/blogpost/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one blog post: title, author id, creator (blogger) and parent blog, post and edit dates, plain-text body, rendered bodyXml, status, comments flag, domains, categories, linked items (the games the post mentions) and the source's discoverability links.",
+        "operationId": "boardgamegeek-blogpost",
+        "parameters": [
+          {
+            "description": "BoardGameGeek blog post id, positive integer from boardgamegeek_blogposts",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "194175"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogPostResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The blog post id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No blog post exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek blog post",
+        "tags": [
+          "BoardGameGeek"
+        ]
+      }
+    },
+    "/boardgamegeek/blogposts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the five most recent blog posts site-wide (the source serves exactly five rows and has no paging), or the five most recent posts of one blogger when bloggerid is given. Each row carries the post id, title, href, creator (blogger) and parent blog, thumb and reply counts and the preview image set. Sorted by recency (default) or hot. Use boardgamegeek_blogpost to read a post body.",
+        "operationId": "boardgamegeek-blogposts",
+        "parameters": [
+          {
+            "description": "Post sort: recent (default) or hot",
+            "enum": [
+              "recent",
+              "hot"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Optional blogger id (a post creator id), positive integer; lists only that blogger's recent posts",
+            "in": "query",
+            "name": "bloggerid",
+            "type": "integer",
+            "x-example": 20607
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogPostsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The sort or bloggerid is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent BoardGameGeek blog posts",
+        "tags": [
+          "BoardGameGeek"
+        ]
+      }
+    },
+    "/boardgamegeek/blogs": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the BoardGameGeek blog directory (25 blogs per page, about 248 pages): each blog's id, name, href, canonical link, description, post and subscription counts, logo/banner images and image ids, plus the source's own sort options. Sorted by recent activity (active, the default) or by creation (recent). Includes BoardGameGeek News and the industry and designer blogs. A page past the end is a valid empty page.",
+        "operationId": "boardgamegeek-blogs",
+        "parameters": [
+          {
+            "description": "Directory sort: active (recently updated, default) or recent (newly created)",
+            "enum": [
+              "active",
+              "recent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Page number, 1-1000; the source pages 25 blogs at a time and has about 248 pages",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The sort or page is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List BoardGameGeek blogs",
+        "tags": [
+          "BoardGameGeek"
+        ]
+      }
+    },
     "/boardgamegeek/cardsets/{id}": {
       "get": {
         "consumes": [
@@ -461966,13 +463893,6 @@
             "in": "query",
             "name": "country",
             "type": "string"
-          },
-          {
-            "default": "US",
-            "description": "Comma-separated country codes accepted by the upstream promotion query; defaults to country",
-            "in": "query",
-            "name": "allowCountries",
-            "type": "string"
           }
         ],
         "produces": [
@@ -468552,7 +470472,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one FACEIT profile: nickname, avatar and cover image, country, verified/registration status, memberships and per-game competitive state (Elo, region, skill level and level label). Exactly one of nickname and user_id is required. The ranking routes accept the user id returned here. A nickname that does not exist is an unknown entity and answers 404; profile friends, streaming ids and linked platform accounts are deliberately not mirrored.",
+        "description": "Returns one FACEIT profile: nickname, avatar and cover image, country, verified/registration status, memberships and per-game competitive state (Elo, region, skill level and level label). Exactly one of nickname and user_id is required. The ranking routes accept the user id returned here. A nickname that does not exist is an unknown entity and answers 404; the profile is passed through in full, including the friends list, the streaming id and the linked platform accounts.",
         "operationId": "faceit-player",
         "parameters": [
           {
@@ -498934,6 +500854,417 @@
         ]
       }
     },
+    "/futgg/fc27/cheapest-by-rating": {
+      "get": {
+        "description": "Returns fut.gg's Cheapest by Rating overview: for each overall rating from 81 to 93 the cheapest listed cards (up to eleven per rating, cheapest first) with price, EA id, name, position code, provider-relative URL and image paths. platform selects the Console (ps5, default) or PC market. Every player filter the source honours is accepted with the same value space as the players route (catalog eaId selectors, campaign-squad ids, positions, foot, gender, body types, acceleration types, name, stars, holographic controls and the numeric bounds); a rating with no matching card is simply absent. sorts, page and count are not accepted because the source ignores them. Prices are source-published listings, not a computed index.",
+        "operationId": "futgg-fc27-cheapest-by-rating",
+        "parameters": [
+          {
+            "description": "Market platform; omission uses the native Console default",
+            "enum": [
+              "ps5",
+              "pc"
+            ],
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "description": "Nation eaId from the catalog",
+            "in": "query",
+            "name": "nation_id",
+            "type": "integer"
+          },
+          {
+            "description": "League eaId from the catalog",
+            "in": "query",
+            "name": "league_id",
+            "type": "integer"
+          },
+          {
+            "description": "Native grouped-club eaId from the catalog",
+            "in": "query",
+            "name": "club_id",
+            "type": "integer"
+          },
+          {
+            "description": "Rarity eaId from the catalog",
+            "in": "query",
+            "name": "rarity_id",
+            "type": "integer"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native campaign-squad id values from campaign-squads; CSV OR selection, distinct from rarity/player EA IDs",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "rarity_squad_id",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native campaign-squad id values to exclude; CSV selection",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "excluded_rarity_squad_id",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated primary/alternative positions:0,3,5,7,10,12,14,16,18,23,25,27; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                0,
+                3,
+                5,
+                7,
+                10,
+                12,
+                14,
+                16,
+                18,
+                23,
+                25,
+                27
+              ],
+              "type": "integer"
+            },
+            "name": "positions",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated strong-foot codes:1 right,2 left; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "foot",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native gender codes:1 male,2 female; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "gender",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native body-type codes:1,2,3,4,5,6,7,8,9,10; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "type": "integer"
+            },
+            "name": "body_types",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated possible chemistry-style codes:1 explosive,2 lengthy,3 controlled; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "name": "accelerate_types",
+            "type": "array"
+          },
+          {
+            "description": "Native player name search text, up to 1024 bytes",
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            "name": "skill_moves",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            "name": "weak_foot",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native types:1 Regular (holographic),2 Pristine; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "holographic_type",
+            "type": "array"
+          },
+          {
+            "description": "Omit for native Hide mode; true includes holographics,only restricts to holographics",
+            "enum": [
+              "true",
+              "only"
+            ],
+            "in": "query",
+            "name": "show_holographics",
+            "type": "string"
+          },
+          {
+            "description": "Native inclusive lower bound: Min OVR (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "overall__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max OVR (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "overall__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Item Score (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "grading_score__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Item Score (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "grading_score__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Price (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "price__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Price (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "price__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Positions (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "number_of_positions__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Positions (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "number_of_positions__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min PlayStyles (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max PlayStyles (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min PlayStyles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max PlayStyles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Roles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Roles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Roles++ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Roles++ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Price (pc); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "pc_price__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Price (pc); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "pc_price__lte",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the cheapest FC27 card at each rating",
+        "tags": [
+          "FUT.GG"
+        ]
+      }
+    },
+    "/futgg/fc27/cheapest-price-per-rating": {
+      "get": {
+        "description": "Returns fut.gg's cheapest listed price for every overall rating the source publishes (76 to 97 at capture, 0 meaning nothing listed) as a rating-to-price map. The source takes no platform or edition selector on this resource and publishes the current edition; it is not a price history.",
+        "operationId": "futgg-fc27-cheapest-price-per-rating",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the cheapest FC27 price at each rating",
+        "tags": [
+          "FUT.GG"
+        ]
+      }
+    },
     "/futgg/fc27/chemistry-style-roles": {
       "get": {
         "description": "Returns the publisher's complete style, position and role gain/rank dataset with its cohort metadata and native values. It does not calculate boosts, new rankings, recommendations or player eligibility. Publication references refresh automatically.",
@@ -500631,6 +502962,91 @@
           }
         ],
         "summary": "Get FC27 published card prices",
+        "tags": [
+          "FUT.GG"
+        ]
+      }
+    },
+    "/futgg/fc27/recent-changes": {
+      "get": {
+        "description": "Returns one page of fut.gg's Recent Changes feed (club transfers and rating changes) newest first, 24 rows per page, with the source's own total, page and pageSize. Each row carries the EA id, name, change type, previous and current club EA ids, previous and current overall and the update time. A page beyond the end is an empty page with the same total. The source ignores every other selector, so only page is accepted.",
+        "operationId": "futgg-fc27-recent-changes",
+        "parameters": [
+          {
+            "description": "One-based page, default 1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent FC27 player changes",
+        "tags": [
+          "FUT.GG"
+        ]
+      }
+    },
+    "/futgg/fc27/rush": {
+      "get": {
+        "description": "Returns fut.gg's current FC Rush list: each mode's id, EA id, name, description, end time, native player requirements (including the readable requirement schema) and the filterParameters string that reproduces its player pool on the players route. The source takes no selector on this resource.",
+        "operationId": "futgg-fc27-rush",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List FC27 Rush modes",
         "tags": [
           "FUT.GG"
         ]
@@ -528646,7 +531062,7 @@
     },
     "/hltb/game/{id}": {
       "get": {
-        "description": "Returns one public HowLongToBeat game record: id, name, aliases, type, the base-game id when the record is DLC, the platform, developer, publisher and genre lists, the four regional release dates, age-rating values, public aggregate counters, and the four play-style completion-time aggregates (main, main_plus_extras, completionist, all_styles) with each style's sample count and upstream average/median/low/high where served. Mirrors HowLongToBeat's public GET /game/{id} page and the game object in its server-rendered __NEXT_DATA__ payload, read through the qualified browser_chrome_154_windows@fresh transport profile. Every time value is a community-submitted estimate in seconds, not a guarantee, and a play style with no submissions reports a zero sample count. An unknown id returns 404. No images, review text, reviewer identity, lists, accounts or other user data are returned.",
+        "description": "Returns one public HowLongToBeat game record: id, name, aliases, type, the base-game id when the record is DLC, the platform, developer, publisher and genre lists, the four regional release dates, age-rating values, public aggregate counters, and the four play-style completion-time aggregates (main, main_plus_extras, completionist, all_styles) with each style's sample count and upstream average/median/low/high where served. Mirrors HowLongToBeat's public GET /game/{id} page and the game object in its server-rendered __NEXT_DATA__ payload, read through the qualified browser_chrome_154_windows@fresh transport profile. Every time value is a community-submitted estimate in seconds, not a guarantee, and a play style with no submissions reports a zero sample count. An unknown id returns 404. Also returns the editorial summary, cover image name, external ids, speedrun and co-op/multiplayer estimates, per-platform estimates and the DLC/related-game graph. No review text, review histogram, reviewer identity, lists, accounts or other user data are returned.",
         "operationId": "hltb-game",
         "parameters": [
           {
@@ -552077,9 +554493,83 @@
         ]
       }
     },
+    "/klook/cities": {
+      "get": {
+        "description": "Returns Klook's complete destination inventory from its own en-US city or country sitemap: 1,400+ cities with the city id /klook/search accepts as city_id, or the 77 countries that have a landing page, with the country-directory id used by /klook/destinations. Each entry carries the id, the landing-page slug, the absolute destination URL and the sitemap lastmod date. scope selects city (default) or country, query filters by a case-insensitive slug substring or an exact id, and page and per_page page the filtered list (up to 500 per page). Use this when the curated /klook/destinations guide does not list a city; a page past the end returns an empty entries list.",
+        "operationId": "klook-cities",
+        "parameters": [
+          {
+            "default": "city",
+            "description": "Inventory to list",
+            "enum": [
+              "city",
+              "country"
+            ],
+            "in": "query",
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "description": "Case-insensitive slug substring or exact id; at most 80 characters",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "tokyo"
+          },
+          {
+            "default": 1,
+            "description": "1-based page of the filtered inventory",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": 100,
+            "description": "Entries per page, 1-500",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.PlacesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every Klook city or country destination",
+        "tags": [
+          "Klook"
+        ]
+      }
+    },
     "/klook/destinations": {
       "get": {
-        "description": "Returns Klook's bookable country list and its destination-guide area tree with city ids and listing URLs. Use a city_id with /klook/search to browse that destination.",
+        "description": "Returns Klook's bookable country list and its destination-guide tree: the popular areas and the full country groups with their leaf cities, with city ids and listing URLs. Use a city_id with /klook/search to browse that destination.",
         "operationId": "klook-destinations",
         "produces": [
           "application/json"
@@ -552222,7 +554712,7 @@
     },
     "/klook/reviews": {
       "get": {
-        "description": "Returns recent review cards from Klook's city-level review feed for one product vertical: the reviewed activity title and URL, the review score, the review text and its timestamp. Reviewer display names are deliberately not returned because they are personal data, even when Klook masks them. Vertical experiences (the default) reads Klook's experiences review feed and attractions reads its attractions review feed; the two feeds are separate inventories. Use a city_id from /klook/destinations.",
+        "description": "Returns recent review cards from Klook's city-level review feed for one product vertical: the reviewer display name as Klook serves it (usually masked), the reviewed activity title and URL, the review score, the review text and its timestamp. Vertical experiences (the default) reads Klook's experiences review feed and attractions reads its attractions review feed; the two feeds are separate inventories. Use a city_id from /klook/destinations.",
         "operationId": "klook-reviews",
         "parameters": [
           {
@@ -574644,7 +577134,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the focused team page context for one team season: the team identity (same shape as maxpreps-team), every school sport-season, the sport's own vocabulary (contest/athlete aliases, period alias, overtime alias), the state record, the team's ranking summaries for the current and last season, its overall and league standings, its designated market areas, its association affiliations and its content-availability flags. Site chrome, partner/commerce blocks, team photo and internal settings are excluded.",
+        "description": "Returns the focused team page context for one team season: the team identity (same shape as maxpreps-team), every school sport-season, the sport's own vocabulary (contest/athlete aliases, period alias, overtime alias), the state record, the team's ranking summaries for the current and last season, its overall and league standings, its designated market areas, its association affiliations and its content-availability flags. Site chrome, partner/commerce blocks, team photo and internal settings are returned in the response extras object.",
         "operationId": "maxpreps-team-context",
         "parameters": [
           {
@@ -574727,7 +577217,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one team season's next-contest box: the contest (date, site, teams, scores, home/away type, contest state) with the same contest shape as maxpreps-team-schedule, the derived fields the site renders (title, contest alias, canonical URL, TBA flags) and the Hudl linkage block. Videos and the gofan/NFHS stream URLs are media/commerce fields and are excluded.",
+        "description": "Returns one team season's next-contest box: the contest (date, site, teams, scores, home/away type, contest state) with the same contest shape as maxpreps-team-schedule, the derived fields the site renders (title, contest alias, canonical URL, TBA flags) and the Hudl linkage block. Videos and the gofan/NFHS stream URLs are returned in the response extras object.",
         "operationId": "maxpreps-team-next-contest",
         "parameters": [
           {
@@ -574994,7 +577484,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one team season's roster counts only: whether the team has a team photo, the athlete count, how many athletes have a photo or jersey number, and the Hudl athlete count. Coach names and staff records are personal data and are excluded; use this route for roster size, not for player records.",
+        "description": "Returns one team season's roster counts only: whether the team has a team photo, the athlete count, how many athletes have a photo or jersey number, and the Hudl athlete count. Coach names and staff records are returned in extras.staff alongside the roster counts.",
         "operationId": "maxpreps-team-roster-summary",
         "parameters": [
           {
@@ -575160,7 +577650,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one team season's stat-leader rows: the stat name and header, the stat value, the leader's rank within that stat and the leaderboard context, plus the minimum-games cutoffs the leaderboard applied. Athlete identity (name, photo, positions, class year, ids) is deliberately excluded; this route reports the statistics, not player records.",
+        "description": "Returns one team season's stat-leader rows: the stat name and header, the stat value, the leader's rank within that stat and the leaderboard context, plus the minimum-games cutoffs the leaderboard applied. Athlete identity (name, photo, positions, class year, ids) is returned in the response extras object, aligned with the leader rows.",
         "operationId": "maxpreps-team-stat-leaders",
         "parameters": [
           {
@@ -593387,7 +595877,7 @@
     },
     "/modrinth/collection/{id}": {
       "get": {
-        "description": "Reads public collection metadata and its complete native project-ID list. Retains native list order, visibility, timestamps and nullable fields while excluding the owner's account identifier. Does not fetch project details or private collections.",
+        "description": "Reads public collection metadata and its complete native project-ID list. Retains native list order, visibility, timestamps, nullable fields and the owner user id. Does not fetch project details or private collections.",
         "operationId": "modrinth-collection",
         "parameters": [
           {
@@ -593440,7 +595930,7 @@
     },
     "/modrinth/collections": {
       "get": {
-        "description": "Uses the native bulk read for a JSON array of collection IDs. Preserves the returned order, omissions and complete per-collection project-ID lists. Excludes owner account identifiers and private data. An empty array returns an empty array.",
+        "description": "Uses the native bulk read for a JSON array of collection IDs. Preserves the returned order, omissions and complete per-collection project-ID lists. Includes the owner user id; private collections are not served by the source. An empty array returns an empty array.",
         "operationId": "modrinth-collections",
         "parameters": [
           {
@@ -593672,7 +596162,7 @@
     },
     "/modrinth/organization/{id}": {
       "get": {
-        "description": "Reads an organization by its native ID or slug and returns its public name, description and icon metadata. Account, team-member and moderation data are excluded.",
+        "description": "Reads an organization by its native ID or slug and returns its public name, description, icon metadata, team id and member list. Every field the source sends is passed through; the reviewed ones are type-checked.",
         "operationId": "modrinth-organization",
         "parameters": [
           {
@@ -593725,7 +596215,7 @@
     },
     "/modrinth/organization/{id}/projects": {
       "get": {
-        "description": "Returns every anonymously visible project published by the organization in native order, including reviewed game, compatibility and public server metadata. Validates organization identity before accepting the list. Does not add project-type filters, sorting or pagination.",
+        "description": "Returns every anonymously visible project published by the organization in native order, including reviewed game, compatibility and public server metadata. Validates organization identity before accepting the list. Every field the source sends (team id, review and monetization status, thread id and so on) is passed through. Does not add project-type filters, sorting or pagination.",
         "operationId": "modrinth-organization-projects",
         "parameters": [
           {
@@ -593778,7 +596268,7 @@
     },
     "/modrinth/organizations": {
       "get": {
-        "description": "Uses the native bulk read for a JSON array of organization IDs or slugs. Preserves native response order and omissions instead of creating entries for unknown IDs. Returns public organization metadata without members or account data. An empty array returns an empty array.",
+        "description": "Uses the native bulk read for a JSON array of organization IDs or slugs. Preserves native response order and omissions instead of creating entries for unknown IDs. Returns the public organization records including team id and members. An empty array returns an empty array.",
         "operationId": "modrinth-organizations",
         "parameters": [
           {
@@ -594039,6 +596529,112 @@
           }
         ],
         "summary": "Get Modrinth public project disclosures",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/project/{id}/members": {
+      "get": {
+        "description": "Returns the project's accepted team members in native order: team id, role, ordering, payout split and permissions as the source exposes them anonymously (null when private), plus the member's public user profile.",
+        "operationId": "modrinth-project-members",
+        "parameters": [
+          {
+            "description": "Project ID or canonical slug, for example sodium",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ArrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Modrinth project's team members",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/project/{id}/organization": {
+      "get": {
+        "description": "Returns the native v3 organization record for a project owned by an organization (id, slug, name, team id, description, icon, color and its member list). A project without an organization answers 404.",
+        "operationId": "modrinth-project-organization",
+        "parameters": [
+          {
+            "description": "Project ID or canonical slug, for example sodium",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the organization that owns a Modrinth project",
         "tags": [
           "Modrinth"
         ]
@@ -594557,6 +597153,106 @@
         ]
       }
     },
+    "/modrinth/team/{id}/members": {
+      "get": {
+        "description": "Returns one team's accepted members in native order. Team ids come from the team_id of a project, organization or member row.",
+        "operationId": "modrinth-team-members",
+        "parameters": [
+          {
+            "description": "Base62 team ID, for example 4reLOAKe",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ArrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Modrinth team's members",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/teams": {
+      "get": {
+        "description": "Uses the native bulk read for a JSON array of team IDs (up to 100) and returns one member array per team in native order. Unknown teams are omitted. An empty array returns an empty array.",
+        "operationId": "modrinth-teams",
+        "parameters": [
+          {
+            "description": "Native JSON array of base62 team IDs; [] is valid",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ArrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve several Modrinth teams",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
     "/modrinth/updates/{id}/forge_updates.json": {
       "get": {
         "consumes": [
@@ -594618,6 +597314,212 @@
           }
         ],
         "summary": "Get native Forge update metadata",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/user/{id}": {
+      "get": {
+        "description": "Reads a creator profile by native user ID or username and returns the native public record: id, username, display name, avatar, bio, created time, role, badges and campaign flags. Private fields (e-mail, payout and sign-in data) are returned by the source as null and stay null.",
+        "operationId": "modrinth-user",
+        "parameters": [
+          {
+            "description": "User ID or username, for example TEZXhE2U or jellysquid3",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a public Modrinth user",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/user/{id}/collections": {
+      "get": {
+        "description": "Returns the user's anonymously visible collections in the native v3 collection shape (id, owner user id, name, description, status, timestamps and the ordered project-ID list). A user without public collections returns an empty array.",
+        "operationId": "modrinth-user-collections",
+        "parameters": [
+          {
+            "description": "User ID or username, for example Dc7EYhxG or Prospector",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ArrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Modrinth user's public collections",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/user/{id}/projects": {
+      "get": {
+        "description": "Returns every project the user owns or maintains that is anonymously visible, in the native v2 project shape (the same fields as the project route), in native order. Does not add filtering, sorting or pagination.",
+        "operationId": "modrinth-user-projects",
+        "parameters": [
+          {
+            "description": "User ID or username, for example TEZXhE2U or jellysquid3",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ArrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Modrinth user's public projects",
+        "tags": [
+          "Modrinth"
+        ]
+      }
+    },
+    "/modrinth/users": {
+      "get": {
+        "description": "Uses the native bulk read for a JSON array of user IDs or usernames (up to 100). Preserves the native order and omissions instead of creating entries for unknown users. An empty array returns an empty array.",
+        "operationId": "modrinth-users",
+        "parameters": [
+          {
+            "description": "Native JSON array of user IDs or usernames; [] is valid",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/modrinth.ArrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve public Modrinth users",
         "tags": [
           "Modrinth"
         ]
@@ -700843,7 +703745,7 @@
     },
     "/songkick/artists/profile": {
       "get": {
-        "description": "Get the artist profile and its event records, published biography, live reviews, related artists and events, and photo or video previews. Use the canonical artist slug from search, rankings, or a published artist file.",
+        "description": "Get the artist profile and its event records, tour status, verified flag, fan and event counts, the Stats panel (touring history, most-played cities, popularity ranking, frequent co-billed artists), published biography, live reviews, related artists and events, and photo or video previews. Use the canonical artist slug from search, rankings, or a published artist file.",
         "operationId": "songkick-artist",
         "parameters": [
           {
@@ -700975,7 +703877,7 @@
     },
     "/songkick/events/lookup": {
       "get": {
-        "description": "Get the native event record for a concert, festival occurrence or livestream. Provide the event slug and kind. Festival occurrences also require the parent series slug.",
+        "description": "Get the native event record for a concert, festival occurrence or livestream, plus a page object with the event page's timeline, line-up, venue block, additional details, related events, live reviews and media previews when the page shows them. Provide the event slug and kind. Festival occurrences also require the parent series slug.",
         "operationId": "songkick-event",
         "parameters": [
           {
@@ -702035,7 +704937,7 @@
     },
     "/songkick/venues/profile": {
       "get": {
-        "description": "Get a venue record and the concerts listed on its profile. Use the canonical venue slug from venue search or from a published venue URL.",
+        "description": "Get a venue record and the concerts listed on its profile, plus the header location and upcoming and past concert counts, the venue facts (website, capacity), the venue description and the photo preview. Use the canonical venue slug from venue search or from a published venue URL.",
         "operationId": "songkick-venue",
         "parameters": [
           {
@@ -702061,7 +704963,7 @@
                 {
                   "properties": {
                     "data": {
-                      "$ref": "#/definitions/songkick.Calendar"
+                      "$ref": "#/definitions/songkick.VenueProfile"
                     }
                   },
                   "type": "object"
