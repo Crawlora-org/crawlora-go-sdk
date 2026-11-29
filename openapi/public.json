@@ -16276,7 +16276,7 @@
           "$ref": "#/definitions/autoscout24.ListingPrice"
         },
         "search_result_type": {
-          "description": "The fields below are passed through from the detail page as served\n(coverage round 4, 2026-11-29): the result classification, delivery flag,\nheader image, 360 flag, twinner link, the French Carfax report link and the\npartner integrations list.",
+          "description": "Result classification from the source search record, e.g. \"Organic\".",
           "example": "Organic",
           "type": "string"
         },
@@ -34008,7 +34008,7 @@
           "type": "string"
         },
         "staff": {
-          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.\nReturned under the 2026-11-29 maintainer decision.",
+          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.",
           "type": "object"
         },
         "staffers": {
@@ -34426,7 +34426,7 @@
           "type": "number"
         },
         "staff": {
-          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.\nReturned under the 2026-11-29 maintainer decision.",
+          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.",
           "type": "object"
         },
         "staffers": {
@@ -110823,7 +110823,7 @@
           "type": "string"
         },
         "cancellation_policy": {
-          "description": "Cancellation and exchange policy, in the record's own shape (for example\nhours_before_session and allowed_times). Returned under the 2026-11-29\nmaintainer decision.",
+          "description": "Cancellation and exchange policy in the record's own shape, such as\nhours_before_session and allowed_times.",
           "type": "object"
         },
         "categories": {
@@ -173962,7 +173962,7 @@
           "type": "string"
         },
         "subtitle": {
-          "description": "The fields below are the card fields the experiences autocomplete serves\n(coverage round 4, 2026-11-29); each is omitted when empty or zero. The\nattractions autocomplete does not carry them.",
+          "description": "Subtitle shown on experience autocomplete cards when present. The\nattractions autocomplete does not include this field.",
           "type": "string"
         },
         "tags": {
@@ -204280,7 +204280,7 @@
           "type": "array"
         },
         "shot_chart_context_measures": {
-          "description": "The 2026-11-29 coverage round: the widened per-route sets and the\ndashboard filter value spaces.",
+          "description": "Measure names available in the shot-chart context filter.",
           "items": {
             "type": "string"
           },
@@ -229476,6 +229476,7 @@
           "type": "array"
         },
         "indexed_at": {
+          "description": "IndexedAt is the timestamp when the record was indexed.",
           "type": "string"
         },
         "like_count": {
@@ -229491,7 +229492,7 @@
           "type": "string"
         },
         "portfolio_uuid": {
-          "description": "PortfolioUUID is the showcase row's internal id; IndexedAt and\nSourceUpdatedAt are its search-index and source timestamps (passed\nthrough as served; maintainer decisions 2026-11-17 and 2026-11-29).",
+          "description": "PortfolioUUID identifies the showcase portfolio record.",
           "type": "string"
         },
         "product_count": {
@@ -229504,6 +229505,7 @@
           "type": "number"
         },
         "source_updated_at": {
+          "description": "SourceUpdatedAt is the update timestamp provided by the source.",
           "type": "string"
         },
         "updated_at": {
