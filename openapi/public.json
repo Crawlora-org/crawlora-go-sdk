@@ -4118,6 +4118,60 @@
       },
       "type": "object"
     },
+    "allrecipes.AuthorResponse": {
+      "properties": {
+        "bio": {
+          "description": "Bio is the full biography, one entry per paragraph.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content": {
+          "description": "Content is the latest work listed on the profile (recipes and articles).\nThe page lists a fixed set with no further pages.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.TaxonomyContent"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Description is the short biography in the page's structured data.",
+          "type": "string"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "image_credit": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "job_title": {
+          "description": "JobTitle is the title printed on the profile.",
+          "example": "Executive Culinary Director",
+          "type": "string"
+        },
+        "name": {
+          "example": "Nicole McLaughlin",
+          "type": "string"
+        },
+        "same_as": {
+          "description": "SameAs are the author's social profile links.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "allrecipes.CategoryIndexResponse": {
       "properties": {
         "categories": {
@@ -4127,6 +4181,62 @@
           "type": "array"
         },
         "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeCallout": {
+      "properties": {
+        "heading": {
+          "example": "Cook’s Note",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeDetail": {
+      "properties": {
+        "label": {
+          "example": "Prep Time",
+          "type": "string"
+        },
+        "value": {
+          "example": "15 mins",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeIngredient": {
+      "properties": {
+        "name": {
+          "example": "mashed overripe bananas",
+          "type": "string"
+        },
+        "nutritionix_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "example": "2 ⅓",
+          "type": "string"
+        },
+        "unit": {
+          "example": "cups",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeLink": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
           "type": "string"
         }
       },
@@ -4177,6 +4287,73 @@
       },
       "type": "object"
     },
+    "allrecipes.RecipeNutritionLabel": {
+      "properties": {
+        "calories": {
+          "example": "231",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeNutritionRow"
+          },
+          "type": "array"
+        },
+        "servings_per_recipe": {
+          "example": "12",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeNutritionRow": {
+      "properties": {
+        "amount": {
+          "example": "35g",
+          "type": "string"
+        },
+        "daily_value": {
+          "example": "13%",
+          "type": "string"
+        },
+        "name": {
+          "example": "Total Carbohydrate",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipePerson": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipePhoto": {
+      "properties": {
+        "alt": {
+          "type": "string"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "allrecipes.RecipeRating": {
       "properties": {
         "average": {
@@ -4190,6 +4367,46 @@
       },
       "type": "object"
     },
+    "allrecipes.RecipeRelated": {
+      "properties": {
+        "description": {
+          "example": "Saved by 55.1k home cooks!",
+          "type": "string"
+        },
+        "doc_id": {
+          "type": "integer"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "ratings_count": {
+          "type": "integer"
+        },
+        "recipe_url": {
+          "type": "string"
+        },
+        "section": {
+          "description": "Section is the rail's heading (\"Most-Saved Recipes Like This\", \"You’ll\nAlso Love\").",
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "allrecipes.RecipeResponse": {
       "properties": {
         "author": {
@@ -4198,6 +4415,26 @@
         },
         "author_url": {
           "type": "string"
+        },
+        "authors": {
+          "description": "Authors lists every credited author; Author and AuthorURL are the first.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipePerson"
+          },
+          "type": "array"
+        },
+        "breadcrumbs": {
+          "description": "Breadcrumbs is the category trail, outermost first; each URL browses with\nthe taxonomy endpoint.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeLink"
+          },
+          "type": "array"
+        },
+        "callouts": {
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeCallout"
+          },
+          "type": "array"
         },
         "category": {
           "example": [
@@ -4224,8 +4461,36 @@
         "description": {
           "type": "string"
         },
+        "details": {
+          "description": "Details is the Prep/Cook/Additional/Total Time, Servings and Yield block as printed.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeDetail"
+          },
+          "type": "array"
+        },
+        "doc_id": {
+          "description": "DocID is AllRecipes' internal document id for the recipe, the value the\nreviews endpoint takes as doc_id.",
+          "example": 6578942,
+          "type": "integer"
+        },
+        "image_credit": {
+          "type": "string"
+        },
+        "image_height": {
+          "type": "integer"
+        },
         "image_url": {
           "type": "string"
+        },
+        "image_width": {
+          "type": "integer"
+        },
+        "ingredient_items": {
+          "description": "IngredientItems splits each ingredient into quantity, unit and name, as\nthe page's ingredient list does (\"2 ⅓\" cups, where Ingredients carries the\nstructured data's raw \"2.3333332538605 cups\").",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeIngredient"
+          },
+          "type": "array"
         },
         "ingredients": {
           "items": {
@@ -4239,8 +4504,38 @@
           },
           "type": "array"
         },
+        "intro": {
+          "description": "Intro is the editorial text above the recipe card, grouped under its headings.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeSection"
+          },
+          "type": "array"
+        },
+        "keywords": {
+          "example": [
+            "publisher-tested"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "nutrition": {
           "$ref": "#/definitions/allrecipes.RecipeNutrition"
+        },
+        "nutrition_label": {
+          "$ref": "#/definitions/allrecipes.RecipeNutritionLabel"
+        },
+        "photo_count": {
+          "example": 2509,
+          "type": "integer"
+        },
+        "photos": {
+          "description": "Photos is the first page of the photo gallery.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipePhoto"
+          },
+          "type": "array"
         },
         "prep_time_minutes": {
           "example": 15,
@@ -4249,8 +4544,35 @@
         "published_at": {
           "type": "string"
         },
+        "publisher": {
+          "$ref": "#/definitions/allrecipes.RecipePerson"
+        },
         "rating": {
           "$ref": "#/definitions/allrecipes.RecipeRating"
+        },
+        "related": {
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeRelated"
+          },
+          "type": "array"
+        },
+        "review_count": {
+          "description": "ReviewCount and PhotoCount are the totals in the page's review bar.",
+          "example": 13771,
+          "type": "integer"
+        },
+        "reviewed_by": {
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipePerson"
+          },
+          "type": "array"
+        },
+        "reviews": {
+          "description": "Reviews are the few reader reviews embedded in the structured data; use\nthe reviews endpoint for the full, sortable list.",
+          "items": {
+            "$ref": "#/definitions/allrecipes.RecipeSampleReview"
+          },
+          "type": "array"
         },
         "servings": {
           "example": "10",
@@ -4261,6 +4583,10 @@
             "$ref": "#/definitions/allrecipes.RecipeStep"
           },
           "type": "array"
+        },
+        "subheading": {
+          "description": "Subheading is the one-line summary printed under the title.",
+          "type": "string"
         },
         "title": {
           "example": "Easy Oven Pulled Pork",
@@ -4279,6 +4605,44 @@
         },
         "video": {
           "$ref": "#/definitions/allrecipes.RecipeVideo"
+        },
+        "yield": {
+          "description": "Yield lists every yield the page gives (for example \"12\" servings and\n\"1 (9x5-inch) loaf\"). Servings is the first.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeSampleReview": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.RecipeSection": {
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -4296,11 +4660,21 @@
     },
     "allrecipes.RecipeVideo": {
       "properties": {
+        "description": {
+          "type": "string"
+        },
         "duration_seconds": {
           "example": 267,
           "type": "integer"
         },
+        "name": {
+          "example": "How to Make Banana Banana Bread",
+          "type": "string"
+        },
         "thumbnail_url": {
+          "type": "string"
+        },
+        "uploaded_at": {
           "type": "string"
         },
         "url": {
@@ -4310,8 +4684,178 @@
       },
       "type": "object"
     },
+    "allrecipes.Review": {
+      "properties": {
+        "author": {
+          "description": "Author is the reviewer's display name, \"MyRecipes Member\" for an anonymised account.",
+          "type": "string"
+        },
+        "badges": {
+          "description": "Badges are the reviewer badges, as published (empty for ordinary members).",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "chips": {
+          "description": "Chips are the quick-reaction tags the reviewer picked (\"A keeper!\").",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created_at": {
+          "example": "2026-11-26T18:20:04Z",
+          "type": "string"
+        },
+        "created_ms": {
+          "description": "CreatedMs is the creation time in Unix milliseconds, the value the cursor uses.",
+          "type": "integer"
+        },
+        "edited_at": {
+          "type": "string"
+        },
+        "helpful_count": {
+          "type": "integer"
+        },
+        "html": {
+          "description": "HTML is the review body exactly as published.",
+          "type": "string"
+        },
+        "id": {
+          "description": "ID is AllRecipes' review id (a hash plus the document id).",
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/allrecipes.ReviewPhoto"
+          },
+          "type": "array"
+        },
+        "profile_url": {
+          "description": "ProfileURL is the reviewer's public cook profile when they have one.",
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "reply_count": {
+          "type": "integer"
+        },
+        "text": {
+          "description": "Text is the review as plain text, without the trailing \"&[chip]\" tags.",
+          "type": "string"
+        },
+        "user_id_suffix": {
+          "description": "UserIDSuffix is the last four characters of the reviewer's id, as published.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.ReviewPhoto": {
+      "properties": {
+        "height": {
+          "type": "integer"
+        },
+        "mime_type": {
+          "example": "jpg",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.ReviewsResponse": {
+      "properties": {
+        "doc_id": {
+          "example": 6578942,
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "next_cursor": {
+          "description": "NextCursor is set when the page is full; pass it back as cursor. The\nfollowing page may still be empty.",
+          "type": "string"
+        },
+        "recipe_url": {
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/allrecipes.Review"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "example": "newest",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stars": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Total is the number of reviews matching the sort's filters (the whole\nreview count when no filter is set).",
+          "type": "integer"
+        },
+        "with_photo": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.SearchArticle": {
+      "properties": {
+        "doc_id": {
+          "type": "integer"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "allrecipes.SearchResponse": {
       "properties": {
+        "articles": {
+          "description": "Non-recipe cards on the same page (articles, features, news).",
+          "items": {
+            "$ref": "#/definitions/allrecipes.SearchArticle"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "description": "Offset to request for the next page. Omitted on a short page, which is\nthe last one. A full page can still be followed by an empty one.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Offset of the first card on this page.",
+          "type": "integer"
+        },
         "query": {
           "description": "Search query that was run.",
           "type": "string"
@@ -4332,19 +4876,37 @@
     },
     "allrecipes.SearchResult": {
       "properties": {
+        "doc_id": {
+          "description": "AllRecipes' internal document id. It is the id the reviews endpoint\ntakes as doc_id.",
+          "example": 6578942,
+          "type": "integer"
+        },
         "id": {
           "description": "AllRecipes recipe id, parsed from the result URL.",
           "example": "285153",
+          "type": "string"
+        },
+        "image_alt": {
+          "description": "Alternative text of the thumbnail, a plain description of the dish.",
           "type": "string"
         },
         "image_url": {
           "description": "URL of the recipe thumbnail image.",
           "type": "string"
         },
+        "rating": {
+          "description": "Star rating read from the card's five star icons at half-star\nresolution. The card prints no number; the recipe endpoint has the\nexact average.",
+          "example": 4.5,
+          "type": "number"
+        },
         "ratings_count": {
           "description": "Number of ratings the recipe has received, when shown on the card.",
           "example": 3299,
           "type": "integer"
+        },
+        "tag": {
+          "description": "Short topical tag the card is filed under (for example \"Chicken Breast\").",
+          "type": "string"
         },
         "title": {
           "description": "Title of the recipe as AllRecipes shows it.",
@@ -4360,10 +4922,29 @@
     },
     "allrecipes.TaxonomyContent": {
       "properties": {
+        "doc_id": {
+          "description": "DocID is AllRecipes' internal document id (the reviews endpoint's doc_id).",
+          "type": "integer"
+        },
+        "image_alt": {
+          "type": "string"
+        },
         "image_url": {
           "type": "string"
         },
+        "rating": {
+          "description": "Rating is the card's star-icon run at half-star resolution.",
+          "type": "number"
+        },
+        "ratings_count": {
+          "description": "RatingsCount is the number of ratings shown on a recipe card.",
+          "type": "integer"
+        },
         "recipe_url": {
+          "type": "string"
+        },
+        "tag": {
+          "description": "Tag is the short topical label the card is filed under.",
           "type": "string"
         },
         "title": {
@@ -4424,6 +5005,22 @@
       },
       "type": "object"
     },
+    "allrecipes.authorResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/allrecipes.AuthorResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "allrecipes.categoriesResponseDoc": {
       "properties": {
         "code": {
@@ -4460,6 +5057,22 @@
         },
         "data": {
           "$ref": "#/definitions/allrecipes.RecipeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "allrecipes.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/allrecipes.ReviewsResponse"
         },
         "msg": {
           "example": "OK",
@@ -76415,6 +77028,12 @@
         "is_verified": {
           "type": "boolean"
         },
+        "linked_games": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
         "max_participants": {
           "type": "integer"
         },
@@ -76579,6 +77198,102 @@
           "type": "integer"
         },
         "count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "discord.AppCollection": {
+      "properties": {
+        "active_state": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extra_fields": {
+          "type": "object"
+        },
+        "flags": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/discord.AppCollectionItem"
+          },
+          "type": "array"
+        },
+        "platforms": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "surface": {
+          "type": "integer"
+        },
+        "surface_name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "discord.AppCollectionItem": {
+      "properties": {
+        "application": {
+          "$ref": "#/definitions/discord.App"
+        },
+        "extra_fields": {
+          "type": "object"
+        },
+        "flags": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_hash": {
+          "type": "string"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "discord.AppCollectionsResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/discord.AppCollection"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "integer"
+        },
+        "surface": {
+          "type": "integer"
+        },
+        "surface_name": {
+          "type": "string"
+        },
+        "total": {
           "type": "integer"
         }
       },
@@ -76834,6 +77549,9 @@
     },
     "discord.Channel": {
       "properties": {
+        "extra_fields": {
+          "type": "object"
+        },
         "id": {
           "type": "string"
         },
@@ -76849,16 +77567,56 @@
       },
       "type": "object"
     },
+    "discord.DirectoryCategoryCount": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "server_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "discord.DirectoryServer": {
       "properties": {
+        "banner": {
+          "type": "string"
+        },
+        "banner_url": {
+          "type": "string"
+        },
         "description": {
           "type": "string"
+        },
+        "discovery_splash": {
+          "type": "string"
+        },
+        "extra_fields": {
+          "description": "ExtraFields carries every other field of the directory search hit.",
+          "type": "object"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "guild_id": {
           "type": "string"
         },
         "icon_url": {
           "type": "string"
+        },
+        "is_partnered": {
+          "type": "boolean"
+        },
+        "is_verified": {
+          "description": "The fields below come from the directory page's own search results and\nare omitted when the page does not carry them.",
+          "type": "boolean"
         },
         "member_count": {
           "type": "integer"
@@ -76871,6 +77629,12 @@
         },
         "position": {
           "type": "integer"
+        },
+        "preferred_locale": {
+          "type": "string"
+        },
+        "splash_url": {
+          "type": "string"
         },
         "url": {
           "type": "string"
@@ -76885,6 +77649,13 @@
         },
         "description": {
           "type": "string"
+        },
+        "discovery_splash_url": {
+          "type": "string"
+        },
+        "extra_fields": {
+          "description": "ExtraFields carries every guild field Discord returns that has no named\nfield above (for example a welcome screen), so none is dropped.",
+          "type": "object"
         },
         "features": {
           "items": {
@@ -76951,11 +77722,24 @@
         "expires_at": {
           "type": "string"
         },
+        "extra_fields": {
+          "type": "object"
+        },
         "flags": {
           "type": "integer"
         },
         "guild": {
           "$ref": "#/definitions/discord.Guild"
+        },
+        "guild_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "profile": {
+          "description": "Profile is the guild profile object Discord attaches to the invite:\nmember and online counts, tag and badge, traits, visibility, game\nactivity and the custom banner.",
+          "type": "object"
         },
         "type": {
           "type": "integer"
@@ -76982,6 +77766,9 @@
         "emoji": {
           "type": "string"
         },
+        "emoji_id": {
+          "type": "string"
+        },
         "reason": {
           "type": "string"
         }
@@ -76993,20 +77780,43 @@
         "about": {
           "type": "string"
         },
+        "announcement_channels": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
         "approximate_member_count": {
           "type": "integer"
         },
         "approximate_presence_count": {
           "type": "integer"
         },
+        "auto_published": {
+          "type": "boolean"
+        },
+        "auto_removed": {
+          "type": "boolean"
+        },
         "banner_url": {
           "type": "string"
+        },
+        "categories": {
+          "description": "Categories names every id in category_ids (and the primary category).",
+          "items": {
+            "$ref": "#/definitions/discord.ServerCategory"
+          },
+          "type": "array"
         },
         "category_ids": {
           "items": {
             "type": "integer"
           },
           "type": "array"
+        },
+        "content_type": {
+          "description": "The fields below are the rest of what the directory page returns.",
+          "type": "string"
         },
         "created_at": {
           "type": "string"
@@ -77016,6 +77826,9 @@
         },
         "discovery_splash_url": {
           "type": "string"
+        },
+        "extra_fields": {
+          "type": "object"
         },
         "features": {
           "items": {
@@ -77029,6 +77842,9 @@
         "id": {
           "type": "string"
         },
+        "is_published": {
+          "type": "boolean"
+        },
         "keywords": {
           "items": {
             "type": "string"
@@ -77036,6 +77852,15 @@
           "type": "array"
         },
         "name": {
+          "type": "string"
+        },
+        "nsfw_properties": {
+          "type": "object"
+        },
+        "page_type": {
+          "type": "string"
+        },
+        "parent_id": {
           "type": "string"
         },
         "preferred_locale": {
@@ -77056,6 +77881,10 @@
           },
           "type": "array"
         },
+        "seo": {
+          "description": "SEO is the page's seo object: title, description, canonical and image\nlinks, noindex flag and the schema.org JSON-LD.",
+          "type": "object"
+        },
         "social_links": {
           "items": {
             "type": "string"
@@ -77074,6 +77903,20 @@
       },
       "type": "object"
     },
+    "discord.ServerCategory": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "discord.ServerResponse": {
       "properties": {
         "server": {
@@ -77086,6 +77929,13 @@
       "properties": {
         "category": {
           "type": "string"
+        },
+        "category_counts": {
+          "description": "CategoryCounts are the directory's own per-category server counts for\nthis search (ids are named in DiscoveryCategories).",
+          "items": {
+            "$ref": "#/definitions/discord.DirectoryCategoryCount"
+          },
+          "type": "array"
         },
         "next_offset": {
           "type": "integer"
@@ -77103,6 +77953,136 @@
           "type": "array"
         },
         "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "discord.Template": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "creator": {
+          "type": "object"
+        },
+        "creator_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extra_fields": {
+          "type": "object"
+        },
+        "is_dirty": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "serialized_source_guild": {
+          "type": "object"
+        },
+        "source_guild_id": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "usage_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "discord.TemplateResponse": {
+      "properties": {
+        "template": {
+          "$ref": "#/definitions/discord.Template"
+        }
+      },
+      "type": "object"
+    },
+    "discord.WidgetChannel": {
+      "properties": {
+        "extra_fields": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "discord.WidgetMember": {
+      "properties": {
+        "activity": {
+          "type": "object"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "discriminator": {
+          "type": "string"
+        },
+        "extra_fields": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "discord.WidgetResponse": {
+      "properties": {
+        "channels": {
+          "items": {
+            "$ref": "#/definitions/discord.WidgetChannel"
+          },
+          "type": "array"
+        },
+        "extra_fields": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "instant_invite": {
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/discord.WidgetMember"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "presence_count": {
           "type": "integer"
         }
       },
@@ -147656,6 +148636,13 @@
     },
     "hearthstone.CardFiltersResponse": {
       "properties": {
+        "card_api_settings": {
+          "type": "object"
+        },
+        "config_values": {
+          "description": "ConfigValues are the gallery config's non-array values (the Standard set\nicon URL), and CardAPISettings the page's own API paths, kept so the\ncatalog drops nothing the page carries besides the card records.",
+          "type": "object"
+        },
         "filters": {
           "type": "object"
         },
@@ -176913,6 +177900,72 @@
       },
       "type": "object"
     },
+    "limitless.AverageCard": {
+      "properties": {
+        "avg_count": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.AverageCardSection": {
+      "properties": {
+        "avg_count": {
+          "type": "number"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageCard"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.AverageChoice": {
+      "properties": {
+        "decklists": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "limitless.CardAbility": {
       "properties": {
         "effect": {
@@ -176936,6 +177989,163 @@
           "type": "string"
         },
         "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardDecklistRef": {
+      "properties": {
+        "decklist_id": {
+          "type": "string"
+        },
+        "decklist_url": {
+          "type": "string"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardFormatGroup": {
+      "properties": {
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardLegality"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardLegality": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "legal": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardPageResponse": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "city_league_decklists_total": {
+          "type": "integer"
+        },
+        "city_league_decklists_url": {
+          "type": "string"
+        },
+        "decklists": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardDecklistRef"
+          },
+          "type": "array"
+        },
+        "decklists_total": {
+          "type": "integer"
+        },
+        "decklists_url": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format_groups": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardFormatGroup"
+          },
+          "type": "array"
+        },
+        "legality": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardLegality"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "prints": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardPrint"
+          },
+          "type": "array"
+        },
+        "regulation_mark": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardPrint": {
+      "properties": {
+        "current": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "region": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
           "type": "string"
         }
       },
@@ -177128,6 +178338,77 @@
         },
         "url": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckCardsResponse": {
+      "properties": {
+        "decklist_count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "format_name": {
+          "type": "string"
+        },
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageChoice"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageCardSection"
+          },
+          "type": "array"
+        },
+        "total_money_usd": {
+          "type": "integer"
+        },
+        "total_points": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/limitless.DeckVariant"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -178189,6 +179470,82 @@
       },
       "type": "object"
     },
+    "limitless.OnlineOrganizerRef": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineOrganizerResponse": {
+      "properties": {
+        "completed": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "description_html": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "in_progress": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineSeries"
+          },
+          "type": "array"
+        },
+        "socials": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineSocialLink"
+          },
+          "type": "array"
+        },
+        "upcoming": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "limitless.OnlinePairing": {
       "properties": {
         "bans": {
@@ -178271,6 +179628,17 @@
       },
       "type": "object"
     },
+    "limitless.OnlinePlatformRef": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "limitless.OnlineRecord": {
       "properties": {
         "losses": {
@@ -178281,6 +179649,143 @@
         },
         "wins": {
           "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineScheduleResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineScheduleRow": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "capacity": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "in_person": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "organizer": {
+          "$ref": "#/definitions/limitless.OnlineOrganizerRef"
+        },
+        "platform": {
+          "$ref": "#/definitions/limitless.OnlinePlatformRef"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "register_url": {
+          "type": "string"
+        },
+        "registration_open": {
+          "type": "boolean"
+        },
+        "registrations": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "winner": {
+          "$ref": "#/definitions/limitless.OnlineWinnerRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineSeries": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tournaments": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineSocialLink": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -178462,6 +179967,20 @@
             "$ref": "#/definitions/limitless.OnlineTournamentSummary"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineWinnerRef": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -178904,6 +180423,86 @@
       },
       "type": "object"
     },
+    "limitless.TournamentCardsResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "deck": {
+          "type": "string"
+        },
+        "deck_name": {
+          "type": "string"
+        },
+        "decklist_count": {
+          "type": "integer"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageChoice"
+          },
+          "type": "array"
+        },
+        "division": {
+          "type": "string"
+        },
+        "divisions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/limitless.Format"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageCardSection"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "limitless.TournamentDeckStat": {
       "properties": {
         "count": {
@@ -179162,6 +180761,22 @@
       },
       "type": "object"
     },
+    "limitless.cardPageResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.CardPageResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "limitless.cardResponseDoc": {
       "properties": {
         "code": {
@@ -179186,6 +180801,22 @@
         },
         "data": {
           "$ref": "#/definitions/limitless.CardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.deckCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.DeckCardsResponse"
         },
         "msg": {
           "example": "OK",
@@ -179370,6 +181001,22 @@
       },
       "type": "object"
     },
+    "limitless.onlineOrganizerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineOrganizerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "limitless.onlinePairingsResponseDoc": {
       "properties": {
         "code": {
@@ -179378,6 +181025,22 @@
         },
         "data": {
           "$ref": "#/definitions/limitless.OnlinePairingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineScheduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineScheduleResponse"
         },
         "msg": {
           "example": "OK",
@@ -179490,6 +181153,22 @@
         },
         "data": {
           "$ref": "#/definitions/limitless.PocketCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.tournamentCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.TournamentCardsResponse"
         },
         "msg": {
           "example": "OK",
@@ -295898,6 +297577,14 @@
       },
       "type": "object"
     },
+    "spothero.EventDetailsResponse": {
+      "properties": {
+        "event": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "spothero.EventResponse": {
       "properties": {
         "event": {
@@ -295954,6 +297641,29 @@
       },
       "type": "object"
     },
+    "spothero.FacilitiesLookupResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "facilities": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "spothero.Facility": {
       "properties": {
         "common": {
@@ -295988,6 +297698,14 @@
       },
       "type": "object"
     },
+    "spothero.FacilityDetailsResponse": {
+      "properties": {
+        "details": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "spothero.FacilityRatesResponse": {
       "properties": {
         "result": {
@@ -296003,6 +297721,74 @@
       "properties": {
         "facility": {
           "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilityReviewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "facility_id": {
+          "type": "integer"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.PerformerResponse": {
+      "properties": {
+        "performer": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.PerformersResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "performers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.PerformersSearchResponse": {
+      "properties": {
+        "performers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -338516,8 +340302,16 @@
           "example": 584,
           "type": "integer"
         },
+        "page_id": {
+          "description": "The community page the comment belongs to (for example w_7830_1) and the\npage's own URL, as the API returns them.",
+          "example": "w_7830_1",
+          "type": "string"
+        },
         "page_owner_reply_count": {
           "type": "integer"
+        },
+        "page_url": {
+          "type": "string"
         },
         "parent_id": {
           "description": "Parent comment id, set on replies.",
@@ -338572,8 +340366,19 @@
           "description": "The author's public community user id (cuid).",
           "type": "string"
         },
+        "enc_user_id": {
+          "description": "The author's encoded community user id (encUserId), as published.",
+          "type": "string"
+        },
+        "home_page_id": {
+          "description": "The home page's own id and URL path, when the author has one.",
+          "type": "string"
+        },
         "home_page_status": {
           "description": "Status of the author's community home page, e.g. \"WAITING\".",
+          "type": "string"
+        },
+        "home_page_url": {
           "type": "string"
         },
         "id": {
@@ -339230,6 +341035,46 @@
       },
       "type": "object"
     },
+    "webtoon.RelatedSeries": {
+      "properties": {
+        "authors": {
+          "description": "Author names as printed, split on the site's own separators.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genre": {
+          "description": "The card's genre label when it prints one (Other Works), otherwise the\ngenre segment of its URL (the \"You may also like\" rail), which is\nhyphenated for multi-word genres.",
+          "example": "Action",
+          "type": "string"
+        },
+        "is_adult": {
+          "description": "True when the card is flagged unsuitable for children (the card's own\ndata-title-unsuitable-for-children attribute).",
+          "type": "boolean"
+        },
+        "thumbnail": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Return to Player",
+          "type": "string"
+        },
+        "title_no": {
+          "example": 2574,
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "view_count": {
+          "description": "The site's own view counter, e.g. \"86.5M\". Only the recommendation rail prints it.",
+          "example": "86.5M",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "webtoon.SearchResponse": {
       "properties": {
         "has_next_page": {
@@ -339286,6 +341131,39 @@
       },
       "type": "object"
     },
+    "webtoon.SearchSuggestResponse": {
+      "properties": {
+        "authors": {
+          "items": {
+            "$ref": "#/definitions/webtoon.SuggestAuthor"
+          },
+          "type": "array"
+        },
+        "display": {
+          "example": 10,
+          "type": "integer"
+        },
+        "keyword": {
+          "example": "tower",
+          "type": "string"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "start": {
+          "example": 1,
+          "type": "integer"
+        },
+        "titles": {
+          "items": {
+            "$ref": "#/definitions/webtoon.SuggestTitle"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "webtoon.SearchTitle": {
       "properties": {
         "authors": {
@@ -339337,6 +341215,30 @@
       },
       "type": "object"
     },
+    "webtoon.SeriesCredit": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "links": {
+          "description": "Social links the panel lists for this creator.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Dedart",
+          "type": "string"
+        },
+        "role": {
+          "description": "The role label as printed, e.g. \"Art by\", \"Adapted by\", \"Original work by\".",
+          "example": "Original work by",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "webtoon.SeriesResponse": {
       "properties": {
         "authors": {
@@ -339353,12 +341255,28 @@
           },
           "type": "array"
         },
+        "credits": {
+          "description": "Credited roles with each creator's links, from the author-info panel.",
+          "items": {
+            "$ref": "#/definitions/webtoon.SeriesCredit"
+          },
+          "type": "array"
+        },
+        "episode_count": {
+          "description": "Total number of episodes, from the page's own \"86 Episodes\" line. Omitted\nwhen the page prints none (Canvas series). TotalPages is that count over\nthe fixed ten-episode window.",
+          "example": 86,
+          "type": "integer"
+        },
         "episodes": {
-          "description": "Episodes in this page window, newest first.",
+          "description": "Episodes in this page window, in the requested sort order.",
           "items": {
             "$ref": "#/definitions/webtoon.Episode"
           },
           "type": "array"
+        },
+        "first_episode_url": {
+          "description": "Viewer URL of the first episode (\"Read Episode 1\").",
+          "type": "string"
         },
         "genre": {
           "example": "Action",
@@ -339373,15 +341291,33 @@
           "description": "True when the series is currently flagged UP (paid early access).",
           "type": "boolean"
         },
+        "keywords": {
+          "description": "Page keywords (the series title, genre and the site name).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "language": {
           "description": "Catalogue language of the series, read from its canonical URL.",
           "example": "en",
           "type": "string"
         },
+        "other_works": {
+          "description": "Other series by the credited creators.",
+          "items": {
+            "$ref": "#/definitions/webtoon.RelatedSeries"
+          },
+          "type": "array"
+        },
         "page": {
           "description": "The page actually served, read from the page's own paginator. A request\npast the last page is served as the last page, so this can be lower than\nthe requested page. The window size is fixed.",
           "example": 1,
           "type": "integer"
+        },
+        "paywall_note": {
+          "description": "The note printed above the episode list (for example \"This is a Global\nLaunch series with new episodes publishing simultaneously worldwide.\").",
+          "type": "string"
         },
         "per_page": {
           "example": 10,
@@ -339389,6 +341325,22 @@
         },
         "rss_url": {
           "description": "RSS feed of the newest 20 episodes (Originals only; empty for Canvas,\nwhich publishes no feed). webtoon-episodes-feed reads it.",
+          "type": "string"
+        },
+        "similar": {
+          "description": "The \"You may also like\" recommendation rail.",
+          "items": {
+            "$ref": "#/definitions/webtoon.RelatedSeries"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "description": "Episode order of this window, newest or oldest.",
+          "example": "newest",
+          "type": "string"
+        },
+        "square_thumbnail": {
+          "description": "Square cover image (the page's twitter:image); Thumbnail is the poster.",
           "type": "string"
         },
         "subscribe_count": {
@@ -339409,6 +341361,10 @@
         },
         "title_no": {
           "example": 7830,
+          "type": "integer"
+        },
+        "total_pages": {
+          "example": 9,
           "type": "integer"
         },
         "type": {
@@ -339432,6 +341388,70 @@
       },
       "type": "object"
     },
+    "webtoon.SuggestAuthor": {
+      "properties": {
+        "name": {
+          "example": "SIU",
+          "type": "string"
+        },
+        "titles": {
+          "description": "Titles the creator is credited on, as the site lists them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "webtoon.SuggestTitle": {
+      "properties": {
+        "authors": {
+          "description": "Author names as the site lists them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "badges": {
+          "description": "Badges the entry carries, e.g. \"NEW_EPISODE\".",
+          "example": [
+            "NEW_EPISODE"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genre": {
+          "description": "The series' representative genre as the site prints it, e.g. \"FANTASY\".",
+          "example": "FANTASY",
+          "type": "string"
+        },
+        "is_adult": {
+          "description": "True when the entry is flagged unsuitable for children.",
+          "type": "boolean"
+        },
+        "read_count": {
+          "description": "Exact read count, an integer (the HTML cards print display strings such as \"1.2B\").",
+          "example": 1251078026,
+          "type": "integer"
+        },
+        "thumbnail": {
+          "description": "Square thumbnail URL.",
+          "type": "string"
+        },
+        "title": {
+          "example": "Tower of God",
+          "type": "string"
+        },
+        "title_no": {
+          "example": 95,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "webtoon.Title": {
       "properties": {
         "authors": {
@@ -339445,6 +341465,10 @@
           "description": "Genre display label from the card (or the listing context).",
           "example": "ROMANCE",
           "type": "string"
+        },
+        "is_adult": {
+          "description": "True when the card is flagged unsuitable for children (the card's own\ndata-title-unsuitable-for-children attribute).",
+          "type": "boolean"
         },
         "is_up": {
           "description": "True when the card carries the UP (paid early access) badge.",
@@ -339474,6 +341498,11 @@
         "view_count": {
           "description": "The site's own view/like counter string, e.g. \"3.5M\".",
           "example": "3.5M",
+          "type": "string"
+        },
+        "webtoon_type": {
+          "description": "Normalised content type, \"originals\" or \"canvas\", from the card's\ndata-webtoon-type. Only the ranking cards carry it.",
+          "example": "originals",
           "type": "string"
         }
       },
@@ -339663,6 +341692,22 @@
         },
         "data": {
           "$ref": "#/definitions/webtoon.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "webtoon.searchSuggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/webtoon.SearchSuggestResponse"
         },
         "msg": {
           "example": "OK",
@@ -365893,6 +367938,69 @@
         ]
       }
     },
+    "/allrecipes/author": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an AllRecipes author or editorial-team profile: name, job title, short and full biography, photo, social links, and the latest recipes and articles listed on the profile. Get the URL from a recipe's authors or reviewed_by fields. The page lists a fixed set of work with no further pages.",
+        "operationId": "allrecipes-author",
+        "parameters": [
+          {
+            "description": "AllRecipes author profile URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.allrecipes.com/author/nicole-mclaughlin/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/allrecipes.authorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an AllRecipes author profile",
+        "tags": [
+          "AllRecipes"
+        ]
+      }
+    },
     "/allrecipes/categories": {
       "get": {
         "consumes": [
@@ -366004,7 +368112,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns an AllRecipes recipe: title, description, author, prep/cook/total time, servings, category, cuisine, ingredients, step-by-step instructions, nutrition facts, and aggregate rating. Parsed from the recipe page's own schema.org/Recipe structured data.",
+        "description": "Returns an AllRecipes recipe: title, description, authors, prep/cook/total time, servings and yield, category and cuisine, breadcrumbs, ingredients (raw and split into quantity, unit and name), step-by-step instructions with photos, nutrition facts and the full nutrition label, aggregate rating, sample reviews, cook's notes, editorial intro, photo gallery, video, the document id for the reviews endpoint, and related recipes. Parsed from the recipe page's schema.org/Recipe structured data and its own markup.",
         "operationId": "allrecipes-recipe",
         "parameters": [
           {
@@ -366062,12 +368170,123 @@
         ]
       }
     },
+    "/allrecipes/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a recipe's reader reviews: star rating, text (plain and as published), quick-reaction chips, helpful and reply counts, reviewer display name and profile link, posted and edited times, and attached photos. Sort by newest, oldest, most helpful, most positive or least positive; filter by star rating and by reviews with photos; page with the returned next_cursor. Identify the recipe by doc_id (from the recipe, search or taxonomy endpoints) or by its URL.",
+        "operationId": "allrecipes-reviews",
+        "parameters": [
+          {
+            "description": "AllRecipes document id of the recipe. Give this or url",
+            "in": "query",
+            "name": "doc_id",
+            "type": "integer",
+            "x-example": 6578942
+          },
+          {
+            "description": "Canonical recipe URL. Give this or doc_id",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.allrecipes.com/recipe/285153/easy-oven-pulled-pork/"
+          },
+          {
+            "default": "newest",
+            "description": "Order of the reviews",
+            "enum": [
+              "newest",
+              "oldest",
+              "most_helpful",
+              "most_positive",
+              "least_positive"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated star ratings to keep, each 1 to 5",
+            "in": "query",
+            "name": "stars",
+            "type": "string",
+            "x-example": "1,2"
+          },
+          {
+            "description": "Only reviews that carry photos",
+            "in": "query",
+            "name": "with_photo",
+            "type": "boolean"
+          },
+          {
+            "default": 20,
+            "description": "Reviews per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "next_cursor from the previous page; keep sort and the filters the same",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/allrecipes.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List AllRecipes recipe reviews",
+        "tags": [
+          "AllRecipes"
+        ]
+      }
+    },
     "/allrecipes/search": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Searches AllRecipes by keyword, returning each matching recipe's id, title, ratings count, thumbnail image, and canonical URL (pass straight to the recipe endpoint's url param). AllRecipes' public search page returns a single, uncapped-by-us result page with no further pagination.",
+        "description": "Searches AllRecipes by keyword, returning each matching recipe's id, document id, title, ratings count, star rating, tag, thumbnail image, and canonical URL (pass straight to the recipe endpoint's url param), plus the non-recipe article cards on the page. Pages of 24 cards: pass offset (0, 24, 48 ...) or the previous next_offset; an offset past the end is an empty result.",
         "operationId": "allrecipes-search",
         "parameters": [
           {
@@ -366077,6 +368296,16 @@
             "required": true,
             "type": "string",
             "x-example": "pulled pork"
+          },
+          {
+            "default": 0,
+            "description": "Index of the first result card (24 per page: 0, 24, 48 ...); use next_offset from the previous page",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer",
+            "x-example": 24
           }
         ],
         "produces": [
@@ -451062,6 +453291,107 @@
         ]
       }
     },
+    "/discord/app-collections": {
+      "get": {
+        "description": "Returns the App Directory's editorial collections (Promoted Games, Card Games, Chill Together, Bot Games and others), each with its ordered entries: the full application listing of every entry (name, descriptions, icon, flags, tags, categories, install links, activity configuration, directory entry and linked games), the entry's position, type and banner image hash, and the collection's title, position, platform flags and surface. Optional surface (web directory or in-app launcher), platform bit flags and locale for category names.",
+        "operationId": "discord-app-collections",
+        "parameters": [
+          {
+            "default": 1,
+            "description": "Request surface: 1 application directory, 2 app launcher in text channels, 3 app launcher voice banner",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "in": "query",
+            "name": "surface",
+            "type": "integer"
+          },
+          {
+            "description": "Platform bit flags 0-7 (1 iOS, 2 Android, 4 web); 0 sends no filter",
+            "in": "query",
+            "maximum": 7,
+            "minimum": 0,
+            "name": "platform",
+            "type": "integer"
+          },
+          {
+            "default": "en-US",
+            "description": "Discord locale for category names and localized text",
+            "enum": [
+              "id",
+              "da",
+              "de",
+              "en-GB",
+              "en-US",
+              "es-ES",
+              "es-419",
+              "fr",
+              "hr",
+              "it",
+              "lt",
+              "hu",
+              "nl",
+              "no",
+              "pl",
+              "pt-BR",
+              "ro",
+              "fi",
+              "sv-SE",
+              "vi",
+              "tr",
+              "cs",
+              "el",
+              "bg",
+              "ru",
+              "uk",
+              "hi",
+              "th",
+              "zh-CN",
+              "ja",
+              "zh-TW",
+              "ko"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/discord.AppCollectionsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Discord App Directory collections",
+        "tags": [
+          "Discord"
+        ]
+      }
+    },
     "/discord/app-rpc": {
       "get": {
         "description": "Returns the public RPC metadata Discord serves for any application id, including apps that are not listed in the App Directory: name, description, icon and cover image, verified, monetized and discoverable flags, tags, bot account, support server id, install parameters and links, terms and privacy links and flags.",
@@ -451327,7 +453657,7 @@
     },
     "/discord/invite": {
       "get": {
-        "description": "Returns public server metadata for a Discord invite code or link: server name, description, icon/banner/splash links, features, verification and NSFW level, boost tier and count, vanity code, server tag, approximate member and online counts, target channel and expiry. Mirrors the discord.com invite page request. Only server invites are returned; inviter and user data are never included.",
+        "description": "Returns public server metadata for a Discord invite code or link: server name, description, icon/banner/splash links, features, verification and NSFW level, boost tier and count, vanity code, server tag, approximate member and online counts, target channel and expiry, plus the invite's full guild profile object (tag and badge, traits, visibility, game activity) and every other field Discord returns, including an inviter when Discord serves one. Mirrors the discord.com invite page request. Only server invites are returned.",
         "operationId": "discord-invite",
         "parameters": [
           {
@@ -451381,7 +453711,7 @@
     },
     "/discord/server": {
       "get": {
-        "description": "Returns the public Server Directory page of one Discord server: about text, keywords, category ids and primary category, preferred locale, creation date, social links, reasons to join, member and online counts and image links.",
+        "description": "Returns the public Server Directory page of one Discord server: about text, keywords, category ids with names and the primary category, preferred locale, creation date, social links, reasons to join, member and online counts, image links, publication flags and the page's SEO data.",
         "operationId": "discord-server",
         "parameters": [
           {
@@ -451435,7 +453765,7 @@
     },
     "/discord/servers": {
       "get": {
-        "description": "Returns one page (12 servers) of Discord's public Server Directory (discord.com/servers) for a category and optional search text: server id, name, description, icon, member and online counts and directory link. Follow `next_offset` for more.",
+        "description": "Returns one page (12 servers) of Discord's public Server Directory (discord.com/servers) for a category and optional search text: server id, name, description, icon, member and online counts, verified and partnered flags, features, locale, banner and splash links and directory link, plus the directory's per-category server counts. Follow `next_offset` for more.",
         "operationId": "discord-servers",
         "parameters": [
           {
@@ -451499,6 +453829,114 @@
           }
         ],
         "summary": "Browse the Discord Server Directory",
+        "tags": [
+          "Discord"
+        ]
+      }
+    },
+    "/discord/template": {
+      "get": {
+        "description": "Returns a public Discord server template (discord.new link) by code: name, description, usage count, creator, creation and update times, source server id and the serialized source server (roles, channels, categories and settings the template creates). Unknown codes return 404.",
+        "operationId": "discord-template",
+        "parameters": [
+          {
+            "description": "Server template code or link (discord.new/…, discord.com/template/…)",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "hgM48av5Q69A"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/discord.TemplateResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Discord server template",
+        "tags": [
+          "Discord"
+        ]
+      }
+    },
+    "/discord/widget": {
+      "get": {
+        "description": "Returns the public widget of a Discord server that has enabled it: server name, instant invite link, presence count, the voice channels it lists and up to 100 online members with their username, status, avatar link and current activity. Discord anonymizes member ids to list positions. Servers without an enabled widget return 404.",
+        "operationId": "discord-widget",
+        "parameters": [
+          {
+            "description": "Discord server (guild) id",
+            "in": "query",
+            "name": "guild_id",
+            "required": true,
+            "type": "string",
+            "x-example": "267624335836053506"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/discord.WidgetResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Discord server widget",
         "tags": [
           "Discord"
         ]
@@ -522060,9 +524498,19 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns a card-gallery page with native constructed, Battlegrounds, Mercenaries, and card-back filters. Dynamic filter values are discoverable from hearthstone_filters; sort mappings are returned there as well. The default view is all-class Standard with page size 450.",
+        "description": "Returns a card-gallery page with native constructed, Battlegrounds, Mercenaries and Arena filters; the response is the source payload unchanged (cards, cardCount, pageCount, page). Dynamic filter values are discoverable from hearthstone_filters; sort mappings are returned there as well. The default view is all-class Standard with page size 450. Only controls the source acts on are exposed; unknown slug values return an empty page.",
         "operationId": "hearthstone-cards",
         "parameters": [
+          {
+            "collectionFormat": "csv",
+            "description": "Batch lookup of up to 100 numeric card IDs (repeatable or comma-separated); cannot be combined with other filters except locale",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "ids",
+            "type": "array"
+          },
           {
             "default": 1,
             "description": "Upstream page number",
@@ -522103,25 +524551,28 @@
             "type": "string"
           },
           {
-            "description": "Source class selector; use hearthstone_filters to discover current classes",
+            "description": "Class slug or comma-separated list: all (default), neutral, deathknight, demonhunter, druid, hunter, mage, paladin, priest, rogue, shaman, warlock, warrior (case-insensitive; see hearthstone_filters)",
             "in": "query",
             "name": "class",
-            "type": "string"
+            "type": "string",
+            "x-example": "mage"
           },
           {
-            "description": "Source set selector; use hearthstone_filters to discover current sets",
+            "description": "Set slug: standard (default without gameMode), wild, core, legacy or an expansion slug from hearthstone_filters (sets); not valid with gameMode arena or duels",
             "in": "query",
             "name": "set",
-            "type": "string"
+            "type": "string",
+            "x-example": "standard"
           },
           {
-            "description": "Native source sort expression; see sort_options from hearthstone_filters",
+            "description": "Comma-separated field or field:asc|desc; fields manaCost, tier, name, attack, health, dateadded, classes, groupByClass, groupByRole (see sort_options from hearthstone_filters)",
             "in": "query",
             "name": "sort",
-            "type": "string"
+            "type": "string",
+            "x-example": "attack:desc"
           },
           {
-            "description": "Source sort direction",
+            "description": "Direction for a sort given as a bare field",
             "enum": [
               "asc",
               "desc"
@@ -522131,7 +524582,13 @@
             "type": "string"
           },
           {
-            "description": "Source game mode; Arena and Duels select their matching set",
+            "description": "Game mode: arena (current Arena pool), battlegrounds, mercenaries or duels (retired, no cards); constructed formats use set=standard or set=wild",
+            "enum": [
+              "arena",
+              "battlegrounds",
+              "duels",
+              "mercenaries"
+            ],
             "in": "query",
             "name": "gameMode",
             "type": "string"
@@ -522157,56 +524614,26 @@
             "type": "string"
           },
           {
-            "description": "Locale for textFilter; defaults to en-us",
+            "description": "Site locale for textFilter (en-us or en_US spelling); defaults to en-us",
+            "enum": [
+              "de-de",
+              "en-gb",
+              "en-us",
+              "es-es",
+              "es-mx",
+              "fr-fr",
+              "it-it",
+              "ja-jp",
+              "ko-kr",
+              "pl-pl",
+              "pt-br",
+              "ru-ru",
+              "th-th",
+              "zh-tw"
+            ],
             "in": "query",
             "name": "filterLocale",
             "type": "string"
-          },
-          {
-            "description": "Optional source deck code filter",
-            "in": "query",
-            "name": "deckcode",
-            "type": "string"
-          },
-          {
-            "collectionFormat": "csv",
-            "description": "Repeatable card-set ID filter",
-            "in": "query",
-            "items": {
-              "type": "integer"
-            },
-            "name": "cardSetId",
-            "type": "array"
-          },
-          {
-            "collectionFormat": "csv",
-            "description": "Repeatable spell-school ID filter",
-            "in": "query",
-            "items": {
-              "type": "integer"
-            },
-            "name": "spellSchoolId",
-            "type": "array"
-          },
-          {
-            "collectionFormat": "csv",
-            "description": "Repeatable rarity ID filter",
-            "in": "query",
-            "items": {
-              "type": "integer"
-            },
-            "name": "rarityId",
-            "type": "array"
-          },
-          {
-            "collectionFormat": "csv",
-            "description": "Repeatable card-type ID filter",
-            "in": "query",
-            "items": {
-              "type": "integer"
-            },
-            "name": "cardTypeId",
-            "type": "array"
           },
           {
             "collectionFormat": "csv",
@@ -522239,24 +524666,15 @@
             "type": "array"
           },
           {
-            "collectionFormat": "csv",
-            "description": "Repeatable armor filter",
-            "in": "query",
-            "items": {
-              "type": "string"
-            },
-            "name": "armor",
-            "type": "array"
-          },
-          {
-            "description": "Source rarity filter; see hearthstone_filters",
+            "description": "Rarity slug or comma-separated list: free, common, rare, epic, legendary",
             "in": "query",
             "name": "rarity",
-            "type": "string"
+            "type": "string",
+            "x-example": "legendary"
           },
           {
             "collectionFormat": "csv",
-            "description": "Repeatable source type filter; see hearthstone_filters",
+            "description": "Repeatable card type slug: minion, spell, weapon, hero, location, hero power, trinket, dark gift, timewarp, baconquestreward (see hearthstone_filters types)",
             "in": "query",
             "items": {
               "type": "string"
@@ -522265,27 +524683,22 @@
             "type": "array"
           },
           {
-            "description": "Battlegrounds card-type selector from the source gallery",
+            "description": "Battlegrounds card type: hero, minion, quest, reward, anomaly, spell, trinket or timewarp (live-verified values; an unknown value returns no cards)",
             "in": "query",
             "name": "bgCardType",
             "type": "string"
           },
           {
-            "description": "Source keyword filter; see hearthstone_filters",
+            "description": "Keyword slug such as taunt or divine-shield (see hearthstone_filters keywords); matched case-insensitively and sent exactly as the source lists it",
             "in": "query",
             "name": "keyword",
-            "type": "string"
+            "type": "string",
+            "x-example": "taunt"
           },
           {
-            "description": "Source minion-type filter; see hearthstone_filters",
+            "description": "Minion-type slug such as beast or murloc (see hearthstone_filters minionTypes)",
             "in": "query",
             "name": "minionType",
-            "type": "string"
-          },
-          {
-            "description": "Source deck-format selector",
-            "in": "query",
-            "name": "deckFormat",
             "type": "string"
           },
           {
@@ -522308,56 +524721,60 @@
             "type": "array"
           },
           {
-            "description": "Source Mercenary role filter; see hearthstone_filters",
+            "description": "Mercenaries role",
+            "enum": [
+              "caster",
+              "fighter",
+              "tank"
+            ],
             "in": "query",
             "name": "mercenaryRole",
             "type": "string"
           },
           {
-            "description": "Source Mercenary faction filter; see hearthstone_filters",
+            "description": "Mercenaries faction",
+            "enum": [
+              "alliance",
+              "horde",
+              "empire",
+              "explorer",
+              "legion",
+              "pirate",
+              "scourge"
+            ],
             "in": "query",
             "name": "mercenaryFaction",
             "type": "string"
           },
           {
-            "description": "Card-gallery view mode",
-            "enum": [
-              "grid",
-              "table"
-            ],
-            "in": "query",
-            "name": "viewMode",
-            "type": "string"
-          },
-          {
-            "description": "Source card-back category filter; see hearthstone_filters",
-            "in": "query",
-            "name": "cardBackCategory",
-            "type": "string"
-          },
-          {
-            "description": "Source spell-school filter; see hearthstone_filters",
+            "description": "Spell-school slug or comma-separated list: arcane, fire, frost, nature, holy, shadow, fel, lesser_trinket, greater_trinket",
             "in": "query",
             "name": "spellSchool",
             "type": "string"
           },
           {
-            "description": "Source faction filter; see hearthstone_filters",
+            "description": "Faction slug",
+            "enum": [
+              "grimy_goons",
+              "jade_lotus",
+              "kabal",
+              "zerg",
+              "terran",
+              "protoss"
+            ],
             "in": "query",
             "name": "faction",
             "type": "string"
           },
           {
-            "description": "Battlegrounds mode filter; see hearthstone_filters",
+            "description": "Battlegrounds mode (use with gameMode battlegrounds)",
+            "enum": [
+              "solos",
+              "duos"
+            ],
             "in": "query",
             "name": "bgGameMode",
             "type": "string"
-          },
-          {
-            "description": "Source Zilliax module filter",
-            "in": "query",
-            "name": "zilliaxMod",
-            "type": "boolean"
           }
         ],
         "produces": [
@@ -559757,6 +562174,84 @@
         ]
       }
     },
+    "/limitless/card/page": {
+      "get": {
+        "description": "Returns the parts of a Limitless card page that the card detail route does not carry: artist, regulation mark, legality in Standard, Expanded and their Japanese forms (all_formats=true adds every block and historic format), every international and Japanese print with TCGplayer and Cardmarket prices, the latest tournament decklists that play the card with the total counts and the buy-button prices.",
+        "operationId": "limitless-card-page",
+        "parameters": [
+          {
+            "description": "Set code",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "TEF"
+          },
+          {
+            "description": "Card number within the set",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "97"
+          },
+          {
+            "description": "global (default) or japan for a City League print",
+            "enum": [
+              "global",
+              "japan"
+            ],
+            "in": "query",
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "description": "Also read the card's full format list (global cards only)",
+            "in": "query",
+            "name": "all_formats",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.cardPageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG card's legality, prints and decklists",
+        "tags": [
+          "Limitless TCG"
+        ]
+      }
+    },
     "/limitless/cards": {
       "get": {
         "description": "Searches the card database with plain names or the Limitless search syntax (type:fire hp>200 format:standard artist:...) and returns set, number, name, energy type, category, rarity and USD/EUR prices with the result total. lang=jp searches Japanese prints; jp-en uses English translations of them.",
@@ -559930,6 +562425,102 @@
           }
         ],
         "summary": "Get a Pokémon TCG deck archetype",
+        "tags": [
+          "Limitless TCG"
+        ]
+      }
+    },
+    "/limitless/deck/cards": {
+      "get": {
+        "description": "Returns the mean number of copies of every card across an archetype's tournament decklists in one format (the archetype's Cards tab): Pokémon, Trainer and Energy sections with the average count, set, number, print and TCGplayer/Cardmarket prices, the decklist count, the archetype's variants and every format that has decklists. Without format the most recent format is shown; variant narrows to one variant.",
+        "operationId": "limitless-deck-cards",
+        "parameters": [
+          {
+            "description": "Archetype ID from /limitless/decks",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "284"
+          },
+          {
+            "description": "Variant ID from the variants list of /limitless/deck",
+            "in": "query",
+            "name": "variant",
+            "type": "string",
+            "x-example": "3"
+          },
+          {
+            "description": "Format: standard, expanded, standard-jp, expanded-jp or a rotation code such as TEF-30C from the formats list of a previous response",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "TEF-30C"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Print version; defaults to regular",
+            "enum": [
+              "regular",
+              "bling",
+              "cheapest",
+              "chaos"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.deckCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG archetype's average card counts",
         "tags": [
           "Limitless TCG"
         ]
@@ -560700,6 +563291,60 @@
         ]
       }
     },
+    "/limitless/online/organizer": {
+      "get": {
+        "description": "Returns one online tournament organizer's public profile from play.limitlesstcg.com: name, description (text and HTML) with its links, contact and social links, logo, the series it runs and every in-progress, upcoming and completed tournament with registrations or winners. Organizer IDs come from the organizer_id of /limitless/online/tournaments and the organizer of /limitless/online/schedule.",
+        "operationId": "limitless-online-organizer",
+        "parameters": [
+          {
+            "description": "Organizer ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineOrganizerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Limitless online tournament organizer",
+        "tags": [
+          "Limitless TCG"
+        ]
+      }
+    },
     "/limitless/online/pairings": {
       "get": {
         "description": "Returns every match of an online tournament with round, phase, table or bracket label, both players, the winner and a result class (player1, player2, tie, double_loss, bye, tardiness_loss, pending, unknown).",
@@ -560749,6 +563394,152 @@
           }
         ],
         "summary": "Get a Limitless online tournament's pairings",
+        "tags": [
+          "Limitless TCG"
+        ]
+      }
+    },
+    "/limitless/online/schedule": {
+      "get": {
+        "description": "Returns the online tournament platform's upcoming, ongoing or completed tournament list across every game with the site's own filters: game, format, platform and type (online, in-person, 3v3 and tags). Upcoming rows carry the registration count, capacity and registration link; completed rows carry the winner; every row keeps the data attributes the page publishes. Completed supports a time window (7days, 4weeks, 3months, any number of days, weeks or months, or all) and paging. Use /limitless/online/tournaments for the platform's JSON listing of finished events by game, format and organizer.",
+        "operationId": "limitless-online-schedule",
+        "parameters": [
+          {
+            "description": "Which list; defaults to upcoming",
+            "enum": [
+              "upcoming",
+              "ongoing",
+              "completed"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated game IDs from /limitless/games",
+            "in": "query",
+            "items": {
+              "enum": [
+                "PTCG",
+                "VGC",
+                "OP",
+                "DCG",
+                "FW",
+                "DBS",
+                "BSS",
+                "GUNDAM",
+                "LORCANA",
+                "SWU",
+                "RB",
+                "POCKET",
+                "PGO",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "game",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated format IDs from /limitless/games",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "STANDARD"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated platform codes",
+            "in": "query",
+            "items": {
+              "enum": [
+                "PTCGL",
+                "PTCGO",
+                "SIM",
+                "CAM",
+                "SWITCH",
+                "PB",
+                "TTS"
+              ],
+              "type": "string"
+            },
+            "name": "platform",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated tournament types and tags",
+            "in": "query",
+            "items": {
+              "enum": [
+                "online",
+                "irl",
+                "3v3",
+                "featured",
+                "special",
+                "multideck"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Completed only: all or a window such as 7days, 4weeks, 3months or 90days; omitted means the past 4 weeks",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "7days"
+          },
+          {
+            "description": "Completed only: 1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Completed only: rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineScheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming, ongoing or completed Limitless online tournaments",
         "tags": [
           "Limitless TCG"
         ]
@@ -561471,6 +564262,106 @@
           }
         ],
         "summary": "Get a Pokémon TCG tournament's standings",
+        "tags": [
+          "Limitless TCG"
+        ]
+      }
+    },
+    "/limitless/tournament/cards": {
+      "get": {
+        "description": "Returns the mean number of copies of every card in one archetype's decklists at a global tournament (the event's Cards tab): Pokémon, Trainer and Energy sections with the average count, set, number, print and TCGplayer/Cardmarket prices, the number of decklists behind it and the list of every archetype that has decklists at the event. Without deck the page shows the event's most played archetype. City League events have no cards tab.",
+        "operationId": "limitless-tournament-cards",
+        "parameters": [
+          {
+            "description": "Tournament ID from /limitless/tournaments",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "500"
+          },
+          {
+            "description": "Age division; defaults to masters",
+            "enum": [
+              "masters",
+              "seniors",
+              "juniors"
+            ],
+            "in": "query",
+            "name": "division",
+            "type": "string"
+          },
+          {
+            "description": "Archetype key from the decks list of a previous response, an archetype id with an optional variant such as 267 or 284.30",
+            "in": "query",
+            "name": "deck",
+            "type": "string",
+            "x-example": "284.30"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Print version; defaults to regular",
+            "enum": [
+              "regular",
+              "bling",
+              "cheapest",
+              "chaos"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.tournamentCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG tournament's average card counts",
         "tags": [
           "Limitless TCG"
         ]
@@ -707747,16 +710638,36 @@
     },
     "/spothero/events": {
       "get": {
-        "description": "Mirrors SpotHero's GET /api/v1/events/: one page of a destination's events (title, start/end, recommended parking window, SEO and search URLs), optionally limited to events starting between starts and ends. Use the parking window as starts/ends for spothero-transient-search.",
+        "description": "Mirrors SpotHero's GET /api/v1/events/: one page of events (title, start/end, recommended parking window, SEO and search URLs) filtered by destination, city and start window and sorted by start, end or title. Every filter is optional; with none the whole event calendar is listed oldest first. Use the parking window as starts/ends for spothero-transient-search.",
         "operationId": "spothero-events",
         "parameters": [
           {
-            "description": "SpotHero destination id",
+            "description": "SpotHero destination id from spothero-destinations",
             "in": "query",
             "name": "destination_id",
-            "required": true,
             "type": "integer",
-            "x-example": 78615
+            "x-example": 745
+          },
+          {
+            "description": "City slug or id from spothero-cities, e.g. nyc or 15",
+            "in": "query",
+            "name": "city",
+            "type": "string",
+            "x-example": "nyc"
+          },
+          {
+            "description": "Sort order, default starts; a leading minus reverses it",
+            "enum": [
+              "starts",
+              "-starts",
+              "ends",
+              "-ends",
+              "title",
+              "-title"
+            ],
+            "in": "query",
+            "name": "ordering",
+            "type": "string"
           },
           {
             "description": "Events starting at or after, date or ISO-8601 date-time",
@@ -707817,7 +710728,7 @@
             "ApiKeyAuth": []
           }
         ],
-        "summary": "List a SpotHero destination's events",
+        "summary": "List SpotHero events",
         "tags": [
           "SpotHero"
         ]
@@ -707925,6 +710836,12 @@
             "in": "query",
             "name": "limit",
             "type": "integer"
+          },
+          {
+            "description": "Only events up to this RFC 3339 date-time with seconds and an offset, e.g. 2026-12-31T23:59:59-05:00",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
           }
         ],
         "produces": [
@@ -708015,6 +710932,126 @@
         ]
       }
     },
+    "/spothero/events/{id}/details": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/events/{id} and returns its native record as published: title, start/end, recommended parking window, SEO URL, popularity score, event types (such as All Sports, NHL, Night, Weekday) and the destination summary (id, title, city, time zone, coordinates). spothero-event returns the booking-site record with SEO copy; this route adds the event types and popularity.",
+        "operationId": "spothero-event-details",
+        "parameters": [
+          {
+            "description": "SpotHero event id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1393592
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.EventDetailsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero event types and popularity",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
+    "/spothero/facilities/lookup": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/facilities/?ids=: the public display record of up to 100 facilities in one call (address, coordinates, hours, restrictions, status, redemption instructions), the same record spothero-facility returns for one id. Ids SpotHero does not list are absent from the results.",
+        "operationId": "spothero-facilities-lookup",
+        "parameters": [
+          {
+            "description": "Comma-separated facility ids, 1 to 100",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string",
+            "x-example": "2488,40510"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Facilities per page, 1 to 100, default 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilitiesLookupResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up many SpotHero facilities by id",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
     "/spothero/facilities/{id}": {
       "get": {
         "description": "Mirrors SpotHero's GET /api/v1/facilities/{id}/: one garage or lot's public record: title, operator, status, address(es) and coordinates, facility and parking type, hours of operation, height and vehicle restrictions, getting-here and redemption instructions, cancellation policy and images.",
@@ -708064,6 +711101,60 @@
           }
         ],
         "summary": "SpotHero facility detail",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}/details": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/facilities/{id} and returns its native record as published: the common block (vehicle and oversize policy, clearance and dimension limits, operator disclosures and terms links, inventory type, hours, images, navigation tip, barcode type), the transient and airport redemption instructions (illustrated steps and shuttle details) and the monthly price bounds. It carries no live prices; use the facility transient and monthly routes for those.",
+        "operationId": "spothero-facility-details",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2488
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityDetailsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility policies and redemption instructions",
         "tags": [
           "SpotHero"
         ]
@@ -708124,6 +711215,66 @@
           }
         ],
         "summary": "SpotHero facility monthly availability and prices",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}/reviews": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/reviews/?facility_id=: one page (10, newest first) of a facility's public customer reviews as SpotHero publishes them: id, created time, star rating, comment, the rating prompts the customer ticked (such as Clean facility or Friendly staff) and the reviewed rental (id, daily or monthly type, window, vehicle make and model, venue). The total review count is returned and a page past the last answers 404.",
+        "operationId": "spothero-facility-reviews",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 40510
+          },
+          {
+            "description": "1-based page number, default 1; 10 reviews per page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityReviewsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility customer reviews",
         "tags": [
           "SpotHero"
         ]
@@ -708315,6 +711466,172 @@
           }
         ],
         "summary": "Search SpotHero monthly parking with prices",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
+    "/spothero/performers": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/performers/: one page of the performer directory (artists, teams, festivals and shows that have event parking pages) with id and name, alphabetical, 33,634 performers on 2026-11-29. The directory has no text filter; use spothero-performers-search to find a performer by name.",
+        "operationId": "spothero-performers",
+        "parameters": [
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Performers per page, 1 to 500, default 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.PerformersResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero performers",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
+    "/spothero/performers/search": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/performers/search: free-text search over performers (artist, team, festival), at most 10 results, each with its name, performer id and spothero.com performer parking page URL.",
+        "operationId": "spothero-performers-search",
+        "parameters": [
+          {
+            "description": "Free text, e.g. taylor",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "taylor"
+          },
+          {
+            "description": "Maximum performers, 1 to 10",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.PerformersSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SpotHero performers",
+        "tags": [
+          "SpotHero"
+        ]
+      }
+    },
+    "/spothero/performers/{id}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/performers/{id}/: one performer's id and name.",
+        "operationId": "spothero-performer",
+        "parameters": [
+          {
+            "description": "SpotHero performer id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 287
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.PerformerResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero performer by id",
         "tags": [
           "SpotHero"
         ]
@@ -755142,12 +758459,101 @@
         ]
       }
     },
+    "/webtoon/search-suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the suggestions WEBTOON's own search box shows as a visitor types (webtoons.com): matching series with title number, title, authors, representative genre, EXACT read count as an integer (the page cards only print strings such as 1.2B), square thumbnail, adult flag and badges, plus matching creators with the series they are credited on. Pass a series' title_no to webtoon-series. keyword matches series titles and creator names; start (1-based) and display (1 to 100, default 10) are forwarded to the site, which applies them to titles and creators separately, so they shift both lists rather than paging one. A keyword that matches nothing is a valid 200 with empty lists. Each language suggests from its own catalogue.",
+        "operationId": "webtoon-search-suggest",
+        "parameters": [
+          {
+            "description": "Keyword matched against series titles and creator names",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string",
+            "x-example": "tower"
+          },
+          {
+            "description": "Catalogue language, defaults to en",
+            "enum": [
+              "en",
+              "zh-hant",
+              "th",
+              "id",
+              "es",
+              "fr",
+              "de"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "1-based start position, default 1",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Number of suggestions, 1 to 100, default 10",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "display",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/webtoon.searchSuggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get WEBTOON search-box suggestions with exact read counts",
+        "tags": [
+          "WEBTOON"
+        ]
+      }
+    },
     "/webtoon/series": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one WEBTOON (webtoons.com) series: title, genre, authors, summary, cover, the site's own view and subscribe counters, the release-day line, and a ten-episode page window (episode number, title, release date, thumbnail, viewer URL, UP badge). Take title_no from any listing endpoint's card. The page window is fixed at ten episodes and WEBTOON publishes no total episode count, so has_next_page reads the page's own paginator (a full window with a later page linked), not an exact remaining count, and page reports the page actually served: a page past the end is served as the last page. An unknown title number is a 404. Pass type=canvas for a Canvas title number (a separate namespace); the response reports the title's catalogue language and type, each episode's like counter, and the creators whose bylines link to a community profile. Panel images and Fast Pass state are never returned.",
+        "description": "Returns one WEBTOON (webtoons.com) series: title, genre, authors, summary, cover, the site's own view and subscribe counters, the release-day line, and a ten-episode page window (episode number, title, release date, thumbnail, viewer URL, UP badge). Take title_no from any listing endpoint's card. The page window is fixed at ten episodes; episode_count is the page's own total (\"86 Episodes\") with total_pages, and has_next_page reads the page's paginator. sort=oldest lists from episode 1. page reports the page actually served: a page past the end is served as the last page. The response also carries the paywall note, first-episode link, keywords, square cover, the credited roles from the author-info panel with their social links, the creators' other works and the \"You may also like\" rail. An unknown title number is a 404. Pass type=canvas for a Canvas title number (a separate namespace); the response reports the title's catalogue language and type, each episode's like counter, and the creators whose bylines link to a community profile. Panel images and Fast Pass state are never returned.",
         "operationId": "webtoon-series",
         "parameters": [
           {
@@ -755175,6 +758581,17 @@
             "name": "type",
             "type": "string",
             "x-example": "originals"
+          },
+          {
+            "description": "Episode order: newest (default, newest first) or oldest (from episode 1); page numbers count in that order",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "newest"
           }
         ],
         "produces": [

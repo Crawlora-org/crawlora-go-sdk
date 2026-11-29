@@ -1355,9 +1355,45 @@ type ModelAljazeeraTopicResponseDoc struct {
 	Msg  string                      `json:"msg,omitempty"`
 }
 
+type ModelAllrecipesAuthorResponse struct {
+	Bio         []string                         `json:"bio,omitempty"`
+	Content     []ModelAllrecipesTaxonomyContent `json:"content,omitempty"`
+	Description string                           `json:"description,omitempty"`
+	ImageAlt    string                           `json:"image_alt,omitempty"`
+	ImageCredit string                           `json:"image_credit,omitempty"`
+	ImageUrl    string                           `json:"image_url,omitempty"`
+	JobTitle    string                           `json:"job_title,omitempty"`
+	Name        string                           `json:"name,omitempty"`
+	SameAs      []string                         `json:"same_as,omitempty"`
+	SourceUrl   string                           `json:"source_url,omitempty"`
+	Url         string                           `json:"url,omitempty"`
+}
+
 type ModelAllrecipesCategoryIndexResponse struct {
 	Categories []ModelAllrecipesTaxonomyLink `json:"categories,omitempty"`
 	SourceUrl  string                        `json:"source_url,omitempty"`
+}
+
+type ModelAllrecipesRecipeCallout struct {
+	Heading string `json:"heading,omitempty"`
+	Text    string `json:"text,omitempty"`
+}
+
+type ModelAllrecipesRecipeDetail struct {
+	Label string `json:"label,omitempty"`
+	Value string `json:"value,omitempty"`
+}
+
+type ModelAllrecipesRecipeIngredient struct {
+	Name          string `json:"name,omitempty"`
+	NutritionixId string `json:"nutritionix_id,omitempty"`
+	Quantity      string `json:"quantity,omitempty"`
+	Unit          string `json:"unit,omitempty"`
+}
+
+type ModelAllrecipesRecipeLink struct {
+	Name string `json:"name,omitempty"`
+	Url  string `json:"url,omitempty"`
 }
 
 type ModelAllrecipesRecipeNutrition struct {
@@ -1373,32 +1409,104 @@ type ModelAllrecipesRecipeNutrition struct {
 	UnsaturatedFatContent string `json:"unsaturated_fat_content,omitempty"`
 }
 
+type ModelAllrecipesRecipeNutritionLabel struct {
+	Calories          string                              `json:"calories,omitempty"`
+	Rows              []ModelAllrecipesRecipeNutritionRow `json:"rows,omitempty"`
+	ServingsPerRecipe string                              `json:"servings_per_recipe,omitempty"`
+}
+
+type ModelAllrecipesRecipeNutritionRow struct {
+	Amount     string `json:"amount,omitempty"`
+	DailyValue string `json:"daily_value,omitempty"`
+	Name       string `json:"name,omitempty"`
+}
+
+type ModelAllrecipesRecipePerson struct {
+	Name string `json:"name,omitempty"`
+	Url  string `json:"url,omitempty"`
+}
+
+type ModelAllrecipesRecipePhoto struct {
+	Alt      string `json:"alt,omitempty"`
+	Credit   string `json:"credit,omitempty"`
+	Height   int    `json:"height,omitempty"`
+	ImageUrl string `json:"image_url,omitempty"`
+	Width    int    `json:"width,omitempty"`
+}
+
 type ModelAllrecipesRecipeRating struct {
 	Average float64 `json:"average,omitempty"`
 	Count   int     `json:"count,omitempty"`
 }
 
+type ModelAllrecipesRecipeRelated struct {
+	Description  string  `json:"description,omitempty"`
+	DocId        int     `json:"doc_id,omitempty"`
+	ImageAlt     string  `json:"image_alt,omitempty"`
+	ImageUrl     string  `json:"image_url,omitempty"`
+	Rating       float64 `json:"rating,omitempty"`
+	RatingsCount int     `json:"ratings_count,omitempty"`
+	RecipeUrl    string  `json:"recipe_url,omitempty"`
+	Section      string  `json:"section,omitempty"`
+	Time         string  `json:"time,omitempty"`
+	Title        string  `json:"title,omitempty"`
+	Url          string  `json:"url,omitempty"`
+}
+
 type ModelAllrecipesRecipeResponse struct {
-	Author           string                         `json:"author,omitempty"`
-	AuthorUrl        string                         `json:"author_url,omitempty"`
-	Category         []string                       `json:"category,omitempty"`
-	CookTimeMinutes  int                            `json:"cook_time_minutes,omitempty"`
-	Cuisine          []string                       `json:"cuisine,omitempty"`
-	Description      string                         `json:"description,omitempty"`
-	ImageUrl         string                         `json:"image_url,omitempty"`
-	Ingredients      []string                       `json:"ingredients,omitempty"`
-	Instructions     []string                       `json:"instructions,omitempty"`
-	Nutrition        ModelAllrecipesRecipeNutrition `json:"nutrition,omitempty"`
-	PrepTimeMinutes  int                            `json:"prep_time_minutes,omitempty"`
-	PublishedAt      string                         `json:"published_at,omitempty"`
-	Rating           ModelAllrecipesRecipeRating    `json:"rating,omitempty"`
-	Servings         string                         `json:"servings,omitempty"`
-	Steps            []ModelAllrecipesRecipeStep    `json:"steps,omitempty"`
-	Title            string                         `json:"title,omitempty"`
-	TotalTimeMinutes int                            `json:"total_time_minutes,omitempty"`
-	UpdatedAt        string                         `json:"updated_at,omitempty"`
-	Url              string                         `json:"url,omitempty"`
-	Video            ModelAllrecipesRecipeVideo     `json:"video,omitempty"`
+	Author           string                              `json:"author,omitempty"`
+	AuthorUrl        string                              `json:"author_url,omitempty"`
+	Authors          []ModelAllrecipesRecipePerson       `json:"authors,omitempty"`
+	Breadcrumbs      []ModelAllrecipesRecipeLink         `json:"breadcrumbs,omitempty"`
+	Callouts         []ModelAllrecipesRecipeCallout      `json:"callouts,omitempty"`
+	Category         []string                            `json:"category,omitempty"`
+	CookTimeMinutes  int                                 `json:"cook_time_minutes,omitempty"`
+	Cuisine          []string                            `json:"cuisine,omitempty"`
+	Description      string                              `json:"description,omitempty"`
+	Details          []ModelAllrecipesRecipeDetail       `json:"details,omitempty"`
+	DocId            int                                 `json:"doc_id,omitempty"`
+	ImageCredit      string                              `json:"image_credit,omitempty"`
+	ImageHeight      int                                 `json:"image_height,omitempty"`
+	ImageUrl         string                              `json:"image_url,omitempty"`
+	ImageWidth       int                                 `json:"image_width,omitempty"`
+	IngredientItems  []ModelAllrecipesRecipeIngredient   `json:"ingredient_items,omitempty"`
+	Ingredients      []string                            `json:"ingredients,omitempty"`
+	Instructions     []string                            `json:"instructions,omitempty"`
+	Intro            []ModelAllrecipesRecipeSection      `json:"intro,omitempty"`
+	Keywords         []string                            `json:"keywords,omitempty"`
+	Nutrition        ModelAllrecipesRecipeNutrition      `json:"nutrition,omitempty"`
+	NutritionLabel   ModelAllrecipesRecipeNutritionLabel `json:"nutrition_label,omitempty"`
+	PhotoCount       int                                 `json:"photo_count,omitempty"`
+	Photos           []ModelAllrecipesRecipePhoto        `json:"photos,omitempty"`
+	PrepTimeMinutes  int                                 `json:"prep_time_minutes,omitempty"`
+	PublishedAt      string                              `json:"published_at,omitempty"`
+	Publisher        ModelAllrecipesRecipePerson         `json:"publisher,omitempty"`
+	Rating           ModelAllrecipesRecipeRating         `json:"rating,omitempty"`
+	Related          []ModelAllrecipesRecipeRelated      `json:"related,omitempty"`
+	ReviewCount      int                                 `json:"review_count,omitempty"`
+	ReviewedBy       []ModelAllrecipesRecipePerson       `json:"reviewed_by,omitempty"`
+	Reviews          []ModelAllrecipesRecipeSampleReview `json:"reviews,omitempty"`
+	Servings         string                              `json:"servings,omitempty"`
+	Steps            []ModelAllrecipesRecipeStep         `json:"steps,omitempty"`
+	Subheading       string                              `json:"subheading,omitempty"`
+	Title            string                              `json:"title,omitempty"`
+	TotalTimeMinutes int                                 `json:"total_time_minutes,omitempty"`
+	UpdatedAt        string                              `json:"updated_at,omitempty"`
+	Url              string                              `json:"url,omitempty"`
+	Video            ModelAllrecipesRecipeVideo          `json:"video,omitempty"`
+	Yield            []string                            `json:"yield,omitempty"`
+}
+
+type ModelAllrecipesRecipeSampleReview struct {
+	Author      string `json:"author,omitempty"`
+	Body        string `json:"body,omitempty"`
+	PublishedAt string `json:"published_at,omitempty"`
+	Rating      int    `json:"rating,omitempty"`
+}
+
+type ModelAllrecipesRecipeSection struct {
+	Heading    string   `json:"heading,omitempty"`
+	Paragraphs []string `json:"paragraphs,omitempty"`
 }
 
 type ModelAllrecipesRecipeStep struct {
@@ -1407,30 +1515,92 @@ type ModelAllrecipesRecipeStep struct {
 }
 
 type ModelAllrecipesRecipeVideo struct {
+	Description     string `json:"description,omitempty"`
 	DurationSeconds int    `json:"duration_seconds,omitempty"`
+	Name            string `json:"name,omitempty"`
 	ThumbnailUrl    string `json:"thumbnail_url,omitempty"`
+	UploadedAt      string `json:"uploaded_at,omitempty"`
 	Url             string `json:"url,omitempty"`
 }
 
+type ModelAllrecipesReview struct {
+	Author       string                       `json:"author,omitempty"`
+	Badges       []map[string]any             `json:"badges,omitempty"`
+	Chips        []string                     `json:"chips,omitempty"`
+	CreatedAt    string                       `json:"created_at,omitempty"`
+	CreatedMs    int                          `json:"created_ms,omitempty"`
+	EditedAt     string                       `json:"edited_at,omitempty"`
+	HelpfulCount int                          `json:"helpful_count,omitempty"`
+	Html         string                       `json:"html,omitempty"`
+	Id           string                       `json:"id,omitempty"`
+	Photos       []ModelAllrecipesReviewPhoto `json:"photos,omitempty"`
+	ProfileUrl   string                       `json:"profile_url,omitempty"`
+	Rating       int                          `json:"rating,omitempty"`
+	ReplyCount   int                          `json:"reply_count,omitempty"`
+	Text         string                       `json:"text,omitempty"`
+	UserIdSuffix string                       `json:"user_id_suffix,omitempty"`
+}
+
+type ModelAllrecipesReviewPhoto struct {
+	Height   int    `json:"height,omitempty"`
+	MimeType string `json:"mime_type,omitempty"`
+	Url      string `json:"url,omitempty"`
+	Width    int    `json:"width,omitempty"`
+}
+
+type ModelAllrecipesReviewsResponse struct {
+	DocId      int                     `json:"doc_id,omitempty"`
+	Limit      int                     `json:"limit,omitempty"`
+	NextCursor string                  `json:"next_cursor,omitempty"`
+	RecipeUrl  string                  `json:"recipe_url,omitempty"`
+	Reviews    []ModelAllrecipesReview `json:"reviews,omitempty"`
+	Sort       string                  `json:"sort,omitempty"`
+	SourceUrl  string                  `json:"source_url,omitempty"`
+	Stars      []int                   `json:"stars,omitempty"`
+	Total      int                     `json:"total,omitempty"`
+	WithPhoto  bool                    `json:"with_photo,omitempty"`
+}
+
+type ModelAllrecipesSearchArticle struct {
+	DocId    int    `json:"doc_id,omitempty"`
+	ImageAlt string `json:"image_alt,omitempty"`
+	ImageUrl string `json:"image_url,omitempty"`
+	Tag      string `json:"tag,omitempty"`
+	Title    string `json:"title,omitempty"`
+	Url      string `json:"url,omitempty"`
+}
+
 type ModelAllrecipesSearchResponse struct {
-	Query     string                        `json:"query,omitempty"`
-	Results   []ModelAllrecipesSearchResult `json:"results,omitempty"`
-	SourceUrl string                        `json:"source_url,omitempty"`
+	Articles   []ModelAllrecipesSearchArticle `json:"articles,omitempty"`
+	NextOffset int                            `json:"next_offset,omitempty"`
+	Offset     int                            `json:"offset,omitempty"`
+	Query      string                         `json:"query,omitempty"`
+	Results    []ModelAllrecipesSearchResult  `json:"results,omitempty"`
+	SourceUrl  string                         `json:"source_url,omitempty"`
 }
 
 type ModelAllrecipesSearchResult struct {
-	Id           string `json:"id,omitempty"`
-	ImageUrl     string `json:"image_url,omitempty"`
-	RatingsCount int    `json:"ratings_count,omitempty"`
-	Title        string `json:"title,omitempty"`
-	Url          string `json:"url,omitempty"`
+	DocId        int     `json:"doc_id,omitempty"`
+	Id           string  `json:"id,omitempty"`
+	ImageAlt     string  `json:"image_alt,omitempty"`
+	ImageUrl     string  `json:"image_url,omitempty"`
+	Rating       float64 `json:"rating,omitempty"`
+	RatingsCount int     `json:"ratings_count,omitempty"`
+	Tag          string  `json:"tag,omitempty"`
+	Title        string  `json:"title,omitempty"`
+	Url          string  `json:"url,omitempty"`
 }
 
 type ModelAllrecipesTaxonomyContent struct {
-	ImageUrl  string `json:"image_url,omitempty"`
-	RecipeUrl string `json:"recipe_url,omitempty"`
-	Title     string `json:"title,omitempty"`
-	Url       string `json:"url,omitempty"`
+	DocId        int     `json:"doc_id,omitempty"`
+	ImageAlt     string  `json:"image_alt,omitempty"`
+	ImageUrl     string  `json:"image_url,omitempty"`
+	Rating       float64 `json:"rating,omitempty"`
+	RatingsCount int     `json:"ratings_count,omitempty"`
+	RecipeUrl    string  `json:"recipe_url,omitempty"`
+	Tag          string  `json:"tag,omitempty"`
+	Title        string  `json:"title,omitempty"`
+	Url          string  `json:"url,omitempty"`
 }
 
 type ModelAllrecipesTaxonomyLink struct {
@@ -1449,6 +1619,12 @@ type ModelAllrecipesTaxonomyResponse struct {
 	Url         string                           `json:"url,omitempty"`
 }
 
+type ModelAllrecipesAuthorResponseDoc struct {
+	Code int                           `json:"code,omitempty"`
+	Data ModelAllrecipesAuthorResponse `json:"data,omitempty"`
+	Msg  string                        `json:"msg,omitempty"`
+}
+
 type ModelAllrecipesCategoriesResponseDoc struct {
 	Code int                                  `json:"code,omitempty"`
 	Data ModelAllrecipesCategoryIndexResponse `json:"data,omitempty"`
@@ -1465,6 +1641,12 @@ type ModelAllrecipesRecipeResponseDoc struct {
 	Code int                           `json:"code,omitempty"`
 	Data ModelAllrecipesRecipeResponse `json:"data,omitempty"`
 	Msg  string                        `json:"msg,omitempty"`
+}
+
+type ModelAllrecipesReviewsResponseDoc struct {
+	Code int                            `json:"code,omitempty"`
+	Data ModelAllrecipesReviewsResponse `json:"data,omitempty"`
+	Msg  string                         `json:"msg,omitempty"`
 }
 
 type ModelAllrecipesSearchResponseDoc struct {
@@ -24223,6 +24405,7 @@ type ModelDiscordApp struct {
 	IsDiscoverable         bool                          `json:"is_discoverable,omitempty"`
 	IsMonetized            bool                          `json:"is_monetized,omitempty"`
 	IsVerified             bool                          `json:"is_verified,omitempty"`
+	LinkedGames            []map[string]any              `json:"linked_games,omitempty"`
 	MaxParticipants        int                           `json:"max_participants,omitempty"`
 	Name                   string                        `json:"name,omitempty"`
 	PrimarySku             map[string]any                `json:"primary_sku,omitempty"`
@@ -24282,6 +24465,40 @@ type ModelDiscordAppCategory struct {
 type ModelDiscordAppCategoryCount struct {
 	CategoryId int `json:"category_id,omitempty"`
 	Count      int `json:"count,omitempty"`
+}
+
+type ModelDiscordAppCollection struct {
+	ActiveState int                             `json:"active_state,omitempty"`
+	Description string                          `json:"description,omitempty"`
+	ExtraFields map[string]any                  `json:"extra_fields,omitempty"`
+	Flags       int                             `json:"flags,omitempty"`
+	Id          string                          `json:"id,omitempty"`
+	Items       []ModelDiscordAppCollectionItem `json:"items,omitempty"`
+	Platforms   int                             `json:"platforms,omitempty"`
+	Position    int                             `json:"position,omitempty"`
+	Surface     int                             `json:"surface,omitempty"`
+	SurfaceName string                          `json:"surface_name,omitempty"`
+	Title       string                          `json:"title,omitempty"`
+	Type        int                             `json:"type,omitempty"`
+}
+
+type ModelDiscordAppCollectionItem struct {
+	Application ModelDiscordApp `json:"application,omitempty"`
+	ExtraFields map[string]any  `json:"extra_fields,omitempty"`
+	Flags       int             `json:"flags,omitempty"`
+	Id          string          `json:"id,omitempty"`
+	ImageHash   string          `json:"image_hash,omitempty"`
+	Position    int             `json:"position,omitempty"`
+	Type        int             `json:"type,omitempty"`
+}
+
+type ModelDiscordAppCollectionsResponse struct {
+	Collections []ModelDiscordAppCollection `json:"collections,omitempty"`
+	Locale      string                      `json:"locale,omitempty"`
+	Platform    int                         `json:"platform,omitempty"`
+	Surface     int                         `json:"surface,omitempty"`
+	SurfaceName string                      `json:"surface_name,omitempty"`
+	Total       int                         `json:"total,omitempty"`
 }
 
 type ModelDiscordAppDirectoryCategory struct {
@@ -24368,40 +24585,58 @@ type ModelDiscordAppsResponse struct {
 }
 
 type ModelDiscordChannel struct {
-	Id       string `json:"id,omitempty"`
-	Name     string `json:"name,omitempty"`
-	Type     int    `json:"type,omitempty"`
-	TypeName string `json:"type_name,omitempty"`
+	ExtraFields map[string]any `json:"extra_fields,omitempty"`
+	Id          string         `json:"id,omitempty"`
+	Name        string         `json:"name,omitempty"`
+	Type        int            `json:"type,omitempty"`
+	TypeName    string         `json:"type_name,omitempty"`
+}
+
+type ModelDiscordDirectoryCategoryCount struct {
+	Id          int    `json:"id,omitempty"`
+	Name        string `json:"name,omitempty"`
+	ServerCount int    `json:"server_count,omitempty"`
 }
 
 type ModelDiscordDirectoryServer struct {
-	Description string `json:"description,omitempty"`
-	GuildId     string `json:"guild_id,omitempty"`
-	IconUrl     string `json:"icon_url,omitempty"`
-	MemberCount int    `json:"member_count,omitempty"`
-	Name        string `json:"name,omitempty"`
-	OnlineCount int    `json:"online_count,omitempty"`
-	Position    int    `json:"position,omitempty"`
-	Url         string `json:"url,omitempty"`
+	Banner          string         `json:"banner,omitempty"`
+	BannerUrl       string         `json:"banner_url,omitempty"`
+	Description     string         `json:"description,omitempty"`
+	DiscoverySplash string         `json:"discovery_splash,omitempty"`
+	ExtraFields     map[string]any `json:"extra_fields,omitempty"`
+	Features        []string       `json:"features,omitempty"`
+	GuildId         string         `json:"guild_id,omitempty"`
+	IconUrl         string         `json:"icon_url,omitempty"`
+	IsPartnered     bool           `json:"is_partnered,omitempty"`
+	IsVerified      bool           `json:"is_verified,omitempty"`
+	MemberCount     int            `json:"member_count,omitempty"`
+	Name            string         `json:"name,omitempty"`
+	OnlineCount     int            `json:"online_count,omitempty"`
+	Position        int            `json:"position,omitempty"`
+	PreferredLocale string         `json:"preferred_locale,omitempty"`
+	SplashUrl       string         `json:"splash_url,omitempty"`
+	Url             string         `json:"url,omitempty"`
 }
 
 type ModelDiscordGuild struct {
-	BannerUrl                string   `json:"banner_url,omitempty"`
-	Description              string   `json:"description,omitempty"`
-	Features                 []string `json:"features,omitempty"`
-	IconUrl                  string   `json:"icon_url,omitempty"`
-	Id                       string   `json:"id,omitempty"`
-	Name                     string   `json:"name,omitempty"`
-	Nsfw                     bool     `json:"nsfw,omitempty"`
-	NsfwLevel                int      `json:"nsfw_level,omitempty"`
-	NsfwLevelName            string   `json:"nsfw_level_name,omitempty"`
-	PremiumSubscriptionCount int      `json:"premium_subscription_count,omitempty"`
-	PremiumTier              int      `json:"premium_tier,omitempty"`
-	SplashUrl                string   `json:"splash_url,omitempty"`
-	Tag                      string   `json:"tag,omitempty"`
-	VanityUrlCode            string   `json:"vanity_url_code,omitempty"`
-	VerificationLevel        int      `json:"verification_level,omitempty"`
-	VerificationLevelName    string   `json:"verification_level_name,omitempty"`
+	BannerUrl                string         `json:"banner_url,omitempty"`
+	Description              string         `json:"description,omitempty"`
+	DiscoverySplashUrl       string         `json:"discovery_splash_url,omitempty"`
+	ExtraFields              map[string]any `json:"extra_fields,omitempty"`
+	Features                 []string       `json:"features,omitempty"`
+	IconUrl                  string         `json:"icon_url,omitempty"`
+	Id                       string         `json:"id,omitempty"`
+	Name                     string         `json:"name,omitempty"`
+	Nsfw                     bool           `json:"nsfw,omitempty"`
+	NsfwLevel                int            `json:"nsfw_level,omitempty"`
+	NsfwLevelName            string         `json:"nsfw_level_name,omitempty"`
+	PremiumSubscriptionCount int            `json:"premium_subscription_count,omitempty"`
+	PremiumTier              int            `json:"premium_tier,omitempty"`
+	SplashUrl                string         `json:"splash_url,omitempty"`
+	Tag                      string         `json:"tag,omitempty"`
+	VanityUrlCode            string         `json:"vanity_url_code,omitempty"`
+	VerificationLevel        int            `json:"verification_level,omitempty"`
+	VerificationLevelName    string         `json:"verification_level_name,omitempty"`
 }
 
 type ModelDiscordInvite struct {
@@ -24410,8 +24645,12 @@ type ModelDiscordInvite struct {
 	Channel                  ModelDiscordChannel `json:"channel,omitempty"`
 	Code                     string              `json:"code,omitempty"`
 	ExpiresAt                string              `json:"expires_at,omitempty"`
+	ExtraFields              map[string]any      `json:"extra_fields,omitempty"`
 	Flags                    int                 `json:"flags,omitempty"`
 	Guild                    ModelDiscordGuild   `json:"guild,omitempty"`
+	GuildId                  string              `json:"guild_id,omitempty"`
+	Id                       string              `json:"id,omitempty"`
+	Profile                  map[string]any      `json:"profile,omitempty"`
 	Type                     int                 `json:"type,omitempty"`
 	TypeName                 string              `json:"type_name,omitempty"`
 	Url                      string              `json:"url,omitempty"`
@@ -24422,33 +24661,51 @@ type ModelDiscordInviteResponse struct {
 }
 
 type ModelDiscordReasonToJoin struct {
-	Emoji  string `json:"emoji,omitempty"`
-	Reason string `json:"reason,omitempty"`
+	Emoji   string `json:"emoji,omitempty"`
+	EmojiId string `json:"emoji_id,omitempty"`
+	Reason  string `json:"reason,omitempty"`
 }
 
 type ModelDiscordServer struct {
-	About                    string                     `json:"about,omitempty"`
-	ApproximateMemberCount   int                        `json:"approximate_member_count,omitempty"`
-	ApproximatePresenceCount int                        `json:"approximate_presence_count,omitempty"`
-	BannerUrl                string                     `json:"banner_url,omitempty"`
-	CategoryIds              []int                      `json:"category_ids,omitempty"`
-	CreatedAt                string                     `json:"created_at,omitempty"`
-	Description              string                     `json:"description,omitempty"`
-	DiscoverySplashUrl       string                     `json:"discovery_splash_url,omitempty"`
-	Features                 []string                   `json:"features,omitempty"`
-	IconUrl                  string                     `json:"icon_url,omitempty"`
-	Id                       string                     `json:"id,omitempty"`
-	Keywords                 []string                   `json:"keywords,omitempty"`
-	Name                     string                     `json:"name,omitempty"`
-	PreferredLocale          string                     `json:"preferred_locale,omitempty"`
-	PremiumSubscriptionCount int                        `json:"premium_subscription_count,omitempty"`
-	PrimaryCategoryId        int                        `json:"primary_category_id,omitempty"`
-	PrimaryCategoryName      string                     `json:"primary_category_name,omitempty"`
-	ReasonsToJoin            []ModelDiscordReasonToJoin `json:"reasons_to_join,omitempty"`
-	SocialLinks              []string                   `json:"social_links,omitempty"`
-	SplashUrl                string                     `json:"splash_url,omitempty"`
-	Url                      string                     `json:"url,omitempty"`
-	VanityUrlCode            string                     `json:"vanity_url_code,omitempty"`
+	About                    string                       `json:"about,omitempty"`
+	AnnouncementChannels     []map[string]any             `json:"announcement_channels,omitempty"`
+	ApproximateMemberCount   int                          `json:"approximate_member_count,omitempty"`
+	ApproximatePresenceCount int                          `json:"approximate_presence_count,omitempty"`
+	AutoPublished            bool                         `json:"auto_published,omitempty"`
+	AutoRemoved              bool                         `json:"auto_removed,omitempty"`
+	BannerUrl                string                       `json:"banner_url,omitempty"`
+	Categories               []ModelDiscordServerCategory `json:"categories,omitempty"`
+	CategoryIds              []int                        `json:"category_ids,omitempty"`
+	ContentType              string                       `json:"content_type,omitempty"`
+	CreatedAt                string                       `json:"created_at,omitempty"`
+	Description              string                       `json:"description,omitempty"`
+	DiscoverySplashUrl       string                       `json:"discovery_splash_url,omitempty"`
+	ExtraFields              map[string]any               `json:"extra_fields,omitempty"`
+	Features                 []string                     `json:"features,omitempty"`
+	IconUrl                  string                       `json:"icon_url,omitempty"`
+	Id                       string                       `json:"id,omitempty"`
+	IsPublished              bool                         `json:"is_published,omitempty"`
+	Keywords                 []string                     `json:"keywords,omitempty"`
+	Name                     string                       `json:"name,omitempty"`
+	NsfwProperties           map[string]any               `json:"nsfw_properties,omitempty"`
+	PageType                 string                       `json:"page_type,omitempty"`
+	ParentId                 string                       `json:"parent_id,omitempty"`
+	PreferredLocale          string                       `json:"preferred_locale,omitempty"`
+	PremiumSubscriptionCount int                          `json:"premium_subscription_count,omitempty"`
+	PrimaryCategoryId        int                          `json:"primary_category_id,omitempty"`
+	PrimaryCategoryName      string                       `json:"primary_category_name,omitempty"`
+	ReasonsToJoin            []ModelDiscordReasonToJoin   `json:"reasons_to_join,omitempty"`
+	Seo                      map[string]any               `json:"seo,omitempty"`
+	SocialLinks              []string                     `json:"social_links,omitempty"`
+	SplashUrl                string                       `json:"splash_url,omitempty"`
+	Url                      string                       `json:"url,omitempty"`
+	VanityUrlCode            string                       `json:"vanity_url_code,omitempty"`
+}
+
+type ModelDiscordServerCategory struct {
+	Id      int    `json:"id,omitempty"`
+	Name    string `json:"name,omitempty"`
+	Primary bool   `json:"primary,omitempty"`
 }
 
 type ModelDiscordServerResponse struct {
@@ -24456,12 +24713,61 @@ type ModelDiscordServerResponse struct {
 }
 
 type ModelDiscordServersResponse struct {
-	Category   string                        `json:"category,omitempty"`
-	NextOffset int                           `json:"next_offset,omitempty"`
-	Offset     int                           `json:"offset,omitempty"`
-	Query      string                        `json:"query,omitempty"`
-	Servers    []ModelDiscordDirectoryServer `json:"servers,omitempty"`
-	Total      int                           `json:"total,omitempty"`
+	Category       string                               `json:"category,omitempty"`
+	CategoryCounts []ModelDiscordDirectoryCategoryCount `json:"category_counts,omitempty"`
+	NextOffset     int                                  `json:"next_offset,omitempty"`
+	Offset         int                                  `json:"offset,omitempty"`
+	Query          string                               `json:"query,omitempty"`
+	Servers        []ModelDiscordDirectoryServer        `json:"servers,omitempty"`
+	Total          int                                  `json:"total,omitempty"`
+}
+
+type ModelDiscordTemplate struct {
+	Code                  string         `json:"code,omitempty"`
+	CreatedAt             string         `json:"created_at,omitempty"`
+	Creator               map[string]any `json:"creator,omitempty"`
+	CreatorId             string         `json:"creator_id,omitempty"`
+	Description           string         `json:"description,omitempty"`
+	ExtraFields           map[string]any `json:"extra_fields,omitempty"`
+	IsDirty               bool           `json:"is_dirty,omitempty"`
+	Name                  string         `json:"name,omitempty"`
+	SerializedSourceGuild map[string]any `json:"serialized_source_guild,omitempty"`
+	SourceGuildId         string         `json:"source_guild_id,omitempty"`
+	UpdatedAt             string         `json:"updated_at,omitempty"`
+	Url                   string         `json:"url,omitempty"`
+	UsageCount            int            `json:"usage_count,omitempty"`
+}
+
+type ModelDiscordTemplateResponse struct {
+	Template ModelDiscordTemplate `json:"template,omitempty"`
+}
+
+type ModelDiscordWidgetChannel struct {
+	ExtraFields map[string]any `json:"extra_fields,omitempty"`
+	Id          string         `json:"id,omitempty"`
+	Name        string         `json:"name,omitempty"`
+	Position    int            `json:"position,omitempty"`
+}
+
+type ModelDiscordWidgetMember struct {
+	Activity      map[string]any `json:"activity,omitempty"`
+	Avatar        string         `json:"avatar,omitempty"`
+	AvatarUrl     string         `json:"avatar_url,omitempty"`
+	Discriminator string         `json:"discriminator,omitempty"`
+	ExtraFields   map[string]any `json:"extra_fields,omitempty"`
+	Id            string         `json:"id,omitempty"`
+	Status        string         `json:"status,omitempty"`
+	Username      string         `json:"username,omitempty"`
+}
+
+type ModelDiscordWidgetResponse struct {
+	Channels      []ModelDiscordWidgetChannel `json:"channels,omitempty"`
+	ExtraFields   map[string]any              `json:"extra_fields,omitempty"`
+	Id            string                      `json:"id,omitempty"`
+	InstantInvite string                      `json:"instant_invite,omitempty"`
+	Members       []ModelDiscordWidgetMember  `json:"members,omitempty"`
+	Name          string                      `json:"name,omitempty"`
+	PresenceCount int                         `json:"presence_count,omitempty"`
 }
 
 type ModelDollartreeBlogArticleResponse struct {
@@ -46633,13 +46939,15 @@ type ModelHealthgradesSuggestionsResponseDoc struct {
 }
 
 type ModelHearthstoneCardFiltersResponse struct {
-	Filters       map[string]any                    `json:"filters,omitempty"`
-	QueryOptions  map[string][]string               `json:"query_options,omitempty"`
-	SortGroups    []string                          `json:"sort_groups,omitempty"`
-	SortMappings  []ModelHearthstoneCardSortMapping `json:"sort_mappings,omitempty"`
-	SortOptions   []string                          `json:"sort_options,omitempty"`
-	SortSourceUrl string                            `json:"sort_source_url,omitempty"`
-	SourceUrl     string                            `json:"source_url,omitempty"`
+	CardApiSettings map[string]any                    `json:"card_api_settings,omitempty"`
+	ConfigValues    map[string]any                    `json:"config_values,omitempty"`
+	Filters         map[string]any                    `json:"filters,omitempty"`
+	QueryOptions    map[string][]string               `json:"query_options,omitempty"`
+	SortGroups      []string                          `json:"sort_groups,omitempty"`
+	SortMappings    []ModelHearthstoneCardSortMapping `json:"sort_mappings,omitempty"`
+	SortOptions     []string                          `json:"sort_options,omitempty"`
+	SortSourceUrl   string                            `json:"sort_source_url,omitempty"`
+	SourceUrl       string                            `json:"source_url,omitempty"`
 }
 
 type ModelHearthstoneCardSortMapping struct {
@@ -55983,6 +56291,31 @@ type ModelLimitlessArchetypeShare struct {
 	VariantId  string   `json:"variant_id,omitempty"`
 }
 
+type ModelLimitlessAverageCard struct {
+	AvgCount float64 `json:"avg_count,omitempty"`
+	Id       string  `json:"id,omitempty"`
+	Lang     string  `json:"lang,omitempty"`
+	Name     string  `json:"name,omitempty"`
+	Number   string  `json:"number,omitempty"`
+	PriceEur float64 `json:"price_eur,omitempty"`
+	PriceUsd float64 `json:"price_usd,omitempty"`
+	Set      string  `json:"set,omitempty"`
+	SetName  string  `json:"set_name,omitempty"`
+	Url      string  `json:"url,omitempty"`
+}
+
+type ModelLimitlessAverageCardSection struct {
+	AvgCount float64                     `json:"avg_count,omitempty"`
+	Cards    []ModelLimitlessAverageCard `json:"cards,omitempty"`
+	Name     string                      `json:"name,omitempty"`
+}
+
+type ModelLimitlessAverageChoice struct {
+	Decklists int    `json:"decklists,omitempty"`
+	Label     string `json:"label,omitempty"`
+	Value     string `json:"value,omitempty"`
+}
+
 type ModelLimitlessCardAbility struct {
 	Effect string `json:"effect,omitempty"`
 	Name   string `json:"name,omitempty"`
@@ -55993,6 +56326,59 @@ type ModelLimitlessCardAttack struct {
 	Damage string `json:"damage,omitempty"`
 	Effect string `json:"effect,omitempty"`
 	Name   string `json:"name,omitempty"`
+}
+
+type ModelLimitlessCardDecklistRef struct {
+	DecklistId  string                      `json:"decklist_id,omitempty"`
+	DecklistUrl string                      `json:"decklist_url,omitempty"`
+	Icons       []string                    `json:"icons,omitempty"`
+	Placing     int                         `json:"placing,omitempty"`
+	Title       string                      `json:"title,omitempty"`
+	Tournament  ModelLimitlessTournamentRef `json:"tournament,omitempty"`
+}
+
+type ModelLimitlessCardFormatGroup struct {
+	Formats []ModelLimitlessCardLegality `json:"formats,omitempty"`
+	Name    string                       `json:"name,omitempty"`
+}
+
+type ModelLimitlessCardLegality struct {
+	Format string `json:"format,omitempty"`
+	Legal  bool   `json:"legal,omitempty"`
+	Name   string `json:"name,omitempty"`
+	Status string `json:"status,omitempty"`
+}
+
+type ModelLimitlessCardPageResponse struct {
+	Artist                   string                          `json:"artist,omitempty"`
+	CityLeagueDecklistsTotal int                             `json:"city_league_decklists_total,omitempty"`
+	CityLeagueDecklistsUrl   string                          `json:"city_league_decklists_url,omitempty"`
+	Decklists                []ModelLimitlessCardDecklistRef `json:"decklists,omitempty"`
+	DecklistsTotal           int                             `json:"decklists_total,omitempty"`
+	DecklistsUrl             string                          `json:"decklists_url,omitempty"`
+	FetchedAt                string                          `json:"fetched_at,omitempty"`
+	FormatGroups             []ModelLimitlessCardFormatGroup `json:"format_groups,omitempty"`
+	Legality                 []ModelLimitlessCardLegality    `json:"legality,omitempty"`
+	Name                     string                          `json:"name,omitempty"`
+	Number                   string                          `json:"number,omitempty"`
+	PriceEur                 float64                         `json:"price_eur,omitempty"`
+	PriceUsd                 float64                         `json:"price_usd,omitempty"`
+	Prints                   []ModelLimitlessCardPrint       `json:"prints,omitempty"`
+	RegulationMark           string                          `json:"regulation_mark,omitempty"`
+	Set                      string                          `json:"set,omitempty"`
+	Source                   string                          `json:"source,omitempty"`
+	Url                      string                          `json:"url,omitempty"`
+}
+
+type ModelLimitlessCardPrint struct {
+	Current  bool    `json:"current,omitempty"`
+	Number   string  `json:"number,omitempty"`
+	PriceEur float64 `json:"price_eur,omitempty"`
+	PriceUsd float64 `json:"price_usd,omitempty"`
+	Region   string  `json:"region,omitempty"`
+	Set      string  `json:"set,omitempty"`
+	SetName  string  `json:"set_name,omitempty"`
+	Url      string  `json:"url,omitempty"`
 }
 
 type ModelLimitlessCardResponse struct {
@@ -56060,6 +56446,28 @@ type ModelLimitlessCoreCard struct {
 	Set      string  `json:"set,omitempty"`
 	SharePct float64 `json:"share_pct,omitempty"`
 	Url      string  `json:"url,omitempty"`
+}
+
+type ModelLimitlessDeckCardsResponse struct {
+	DecklistCount int                                `json:"decklist_count,omitempty"`
+	FetchedAt     string                             `json:"fetched_at,omitempty"`
+	Format        string                             `json:"format,omitempty"`
+	FormatName    string                             `json:"format_name,omitempty"`
+	Formats       []ModelLimitlessAverageChoice      `json:"formats,omitempty"`
+	Id            int                                `json:"id,omitempty"`
+	Label         string                             `json:"label,omitempty"`
+	Lang          string                             `json:"lang,omitempty"`
+	Mode          string                             `json:"mode,omitempty"`
+	Name          string                             `json:"name,omitempty"`
+	Note          string                             `json:"note,omitempty"`
+	PriceEur      float64                            `json:"price_eur,omitempty"`
+	PriceUsd      float64                            `json:"price_usd,omitempty"`
+	Sections      []ModelLimitlessAverageCardSection `json:"sections,omitempty"`
+	TotalMoneyUsd int                                `json:"total_money_usd,omitempty"`
+	TotalPoints   int                                `json:"total_points,omitempty"`
+	Url           string                             `json:"url,omitempty"`
+	Variant       string                             `json:"variant,omitempty"`
+	Variants      []ModelLimitlessDeckVariant        `json:"variants,omitempty"`
 }
 
 type ModelLimitlessDeckPlayer struct {
@@ -56404,6 +56812,28 @@ type ModelLimitlessOnlineOrganizer struct {
 	Name string `json:"name,omitempty"`
 }
 
+type ModelLimitlessOnlineOrganizerRef struct {
+	Id   int    `json:"id,omitempty"`
+	Name string `json:"name,omitempty"`
+	Url  string `json:"url,omitempty"`
+}
+
+type ModelLimitlessOnlineOrganizerResponse struct {
+	Completed       []ModelLimitlessOnlineScheduleRow `json:"completed,omitempty"`
+	Description     string                            `json:"description,omitempty"`
+	DescriptionHtml string                            `json:"description_html,omitempty"`
+	FetchedAt       string                            `json:"fetched_at,omitempty"`
+	Id              int                               `json:"id,omitempty"`
+	InProgress      []ModelLimitlessOnlineScheduleRow `json:"in_progress,omitempty"`
+	Links           []string                          `json:"links,omitempty"`
+	LogoUrl         string                            `json:"logo_url,omitempty"`
+	Name            string                            `json:"name,omitempty"`
+	Series          []ModelLimitlessOnlineSeries      `json:"series,omitempty"`
+	Socials         []ModelLimitlessOnlineSocialLink  `json:"socials,omitempty"`
+	Upcoming        []ModelLimitlessOnlineScheduleRow `json:"upcoming,omitempty"`
+	Url             string                            `json:"url,omitempty"`
+}
+
 type ModelLimitlessOnlinePairing struct {
 	Bans    map[string]any `json:"bans,omitempty"`
 	Games   map[string]any `json:"games,omitempty"`
@@ -56431,10 +56861,63 @@ type ModelLimitlessOnlinePhase struct {
 	Type   string `json:"type,omitempty"`
 }
 
+type ModelLimitlessOnlinePlatformRef struct {
+	Code string `json:"code,omitempty"`
+	Name string `json:"name,omitempty"`
+}
+
 type ModelLimitlessOnlineRecord struct {
 	Losses int `json:"losses,omitempty"`
 	Ties   int `json:"ties,omitempty"`
 	Wins   int `json:"wins,omitempty"`
+}
+
+type ModelLimitlessOnlineScheduleResponse struct {
+	FetchedAt   string                            `json:"fetched_at,omitempty"`
+	Format      string                            `json:"format,omitempty"`
+	Game        string                            `json:"game,omitempty"`
+	Page        int                               `json:"page,omitempty"`
+	PerPage     int                               `json:"per_page,omitempty"`
+	Platform    string                            `json:"platform,omitempty"`
+	Status      string                            `json:"status,omitempty"`
+	Time        string                            `json:"time,omitempty"`
+	TotalPages  int                               `json:"total_pages,omitempty"`
+	Tournaments []ModelLimitlessOnlineScheduleRow `json:"tournaments,omitempty"`
+	Type        string                            `json:"type,omitempty"`
+	Url         string                            `json:"url,omitempty"`
+}
+
+type ModelLimitlessOnlineScheduleRow struct {
+	Attributes       map[string]string                `json:"attributes,omitempty"`
+	Capacity         int                              `json:"capacity,omitempty"`
+	Date             string                           `json:"date,omitempty"`
+	Format           string                           `json:"format,omitempty"`
+	Game             string                           `json:"game,omitempty"`
+	Id               string                           `json:"id,omitempty"`
+	InPerson         bool                             `json:"in_person,omitempty"`
+	Name             string                           `json:"name,omitempty"`
+	Organizer        ModelLimitlessOnlineOrganizerRef `json:"organizer,omitempty"`
+	Platform         ModelLimitlessOnlinePlatformRef  `json:"platform,omitempty"`
+	Players          int                              `json:"players,omitempty"`
+	RegisterUrl      string                           `json:"register_url,omitempty"`
+	RegistrationOpen bool                             `json:"registration_open,omitempty"`
+	Registrations    string                           `json:"registrations,omitempty"`
+	Tags             []string                         `json:"tags,omitempty"`
+	Url              string                           `json:"url,omitempty"`
+	Winner           ModelLimitlessOnlineWinnerRef    `json:"winner,omitempty"`
+}
+
+type ModelLimitlessOnlineSeries struct {
+	Name        string `json:"name,omitempty"`
+	Slug        string `json:"slug,omitempty"`
+	Status      string `json:"status,omitempty"`
+	Tournaments string `json:"tournaments,omitempty"`
+	Url         string `json:"url,omitempty"`
+}
+
+type ModelLimitlessOnlineSocialLink struct {
+	Kind string `json:"kind,omitempty"`
+	Url  string `json:"url,omitempty"`
 }
 
 type ModelLimitlessOnlineStanding struct {
@@ -56497,6 +56980,12 @@ type ModelLimitlessOnlineTournamentsResponse struct {
 	OrganizerId int                                     `json:"organizer_id,omitempty"`
 	Page        int                                     `json:"page,omitempty"`
 	Tournaments []ModelLimitlessOnlineTournamentSummary `json:"tournaments,omitempty"`
+}
+
+type ModelLimitlessOnlineWinnerRef struct {
+	Country  string `json:"country,omitempty"`
+	Name     string `json:"name,omitempty"`
+	Username string `json:"username,omitempty"`
 }
 
 type ModelLimitlessPlayerRanking struct {
@@ -56649,6 +57138,31 @@ type ModelLimitlessTopCutStats struct {
 	Total    int    `json:"total,omitempty"`
 }
 
+type ModelLimitlessTournamentCardsResponse struct {
+	Country       string                             `json:"country,omitempty"`
+	CountryName   string                             `json:"country_name,omitempty"`
+	Date          string                             `json:"date,omitempty"`
+	Deck          string                             `json:"deck,omitempty"`
+	DeckName      string                             `json:"deck_name,omitempty"`
+	DecklistCount int                                `json:"decklist_count,omitempty"`
+	Decks         []ModelLimitlessAverageChoice      `json:"decks,omitempty"`
+	Division      string                             `json:"division,omitempty"`
+	Divisions     []string                           `json:"divisions,omitempty"`
+	FetchedAt     string                             `json:"fetched_at,omitempty"`
+	Format        ModelLimitlessFormat               `json:"format,omitempty"`
+	Id            int                                `json:"id,omitempty"`
+	Label         string                             `json:"label,omitempty"`
+	Lang          string                             `json:"lang,omitempty"`
+	Mode          string                             `json:"mode,omitempty"`
+	Name          string                             `json:"name,omitempty"`
+	Note          string                             `json:"note,omitempty"`
+	Players       int                                `json:"players,omitempty"`
+	PriceEur      float64                            `json:"price_eur,omitempty"`
+	PriceUsd      float64                            `json:"price_usd,omitempty"`
+	Sections      []ModelLimitlessAverageCardSection `json:"sections,omitempty"`
+	Url           string                             `json:"url,omitempty"`
+}
+
 type ModelLimitlessTournamentDeckStat struct {
 	Count     int                              `json:"count,omitempty"`
 	Icons     []string                         `json:"icons,omitempty"`
@@ -56734,6 +57248,12 @@ type ModelLimitlessTournamentsResponse struct {
 	Tournaments []ModelLimitlessTournamentSummary `json:"tournaments,omitempty"`
 }
 
+type ModelLimitlessCardPageResponseDoc struct {
+	Code int                            `json:"code,omitempty"`
+	Data ModelLimitlessCardPageResponse `json:"data,omitempty"`
+	Msg  string                         `json:"msg,omitempty"`
+}
+
 type ModelLimitlessCardResponseDoc struct {
 	Code int                        `json:"code,omitempty"`
 	Data ModelLimitlessCardResponse `json:"data,omitempty"`
@@ -56744,6 +57264,12 @@ type ModelLimitlessCardsResponseDoc struct {
 	Code int                         `json:"code,omitempty"`
 	Data ModelLimitlessCardsResponse `json:"data,omitempty"`
 	Msg  string                      `json:"msg,omitempty"`
+}
+
+type ModelLimitlessDeckCardsResponseDoc struct {
+	Code int                             `json:"code,omitempty"`
+	Data ModelLimitlessDeckCardsResponse `json:"data,omitempty"`
+	Msg  string                          `json:"msg,omitempty"`
 }
 
 type ModelLimitlessDeckResponseDoc struct {
@@ -56812,9 +57338,21 @@ type ModelLimitlessOnlineMetagameResponseDoc struct {
 	Msg  string                               `json:"msg,omitempty"`
 }
 
+type ModelLimitlessOnlineOrganizerResponseDoc struct {
+	Code int                                   `json:"code,omitempty"`
+	Data ModelLimitlessOnlineOrganizerResponse `json:"data,omitempty"`
+	Msg  string                                `json:"msg,omitempty"`
+}
+
 type ModelLimitlessOnlinePairingsResponseDoc struct {
 	Code int                                  `json:"code,omitempty"`
 	Data ModelLimitlessOnlinePairingsResponse `json:"data,omitempty"`
+	Msg  string                               `json:"msg,omitempty"`
+}
+
+type ModelLimitlessOnlineScheduleResponseDoc struct {
+	Code int                                  `json:"code,omitempty"`
+	Data ModelLimitlessOnlineScheduleResponse `json:"data,omitempty"`
 	Msg  string                               `json:"msg,omitempty"`
 }
 
@@ -56858,6 +57396,12 @@ type ModelLimitlessPocketCardsResponseDoc struct {
 	Code int                               `json:"code,omitempty"`
 	Data ModelLimitlessPocketCardsResponse `json:"data,omitempty"`
 	Msg  string                            `json:"msg,omitempty"`
+}
+
+type ModelLimitlessTournamentCardsResponseDoc struct {
+	Code int                                   `json:"code,omitempty"`
+	Data ModelLimitlessTournamentCardsResponse `json:"data,omitempty"`
+	Msg  string                                `json:"msg,omitempty"`
 }
 
 type ModelLimitlessTournamentResponseDoc struct {
@@ -93402,6 +93946,10 @@ type ModelSpotheroDistance struct {
 	WalkingMeters int `json:"walking_meters,omitempty"`
 }
 
+type ModelSpotheroEventDetailsResponse struct {
+	Event map[string]any `json:"event,omitempty"`
+}
+
 type ModelSpotheroEventResponse struct {
 	Event map[string]any `json:"event,omitempty"`
 }
@@ -93423,6 +93971,14 @@ type ModelSpotheroEventsSearchResponse struct {
 	Events []map[string]any `json:"events,omitempty"`
 }
 
+type ModelSpotheroFacilitiesLookupResponse struct {
+	Count      int              `json:"count,omitempty"`
+	Facilities []map[string]any `json:"facilities,omitempty"`
+	HasNext    bool             `json:"has_next,omitempty"`
+	Page       int              `json:"page,omitempty"`
+	PageSize   int              `json:"page_size,omitempty"`
+}
+
 type ModelSpotheroFacility struct {
 	Common ModelSpotheroFacilityCommon `json:"common,omitempty"`
 }
@@ -93436,6 +93992,10 @@ type ModelSpotheroFacilityCommon struct {
 	Title       string                 `json:"title,omitempty"`
 }
 
+type ModelSpotheroFacilityDetailsResponse struct {
+	Details map[string]any `json:"details,omitempty"`
+}
+
 type ModelSpotheroFacilityRatesResponse struct {
 	Result   map[string]any `json:"result,omitempty"`
 	Tracking map[string]any `json:"tracking,omitempty"`
@@ -93443,6 +94003,31 @@ type ModelSpotheroFacilityRatesResponse struct {
 
 type ModelSpotheroFacilityResponse struct {
 	Facility map[string]any `json:"facility,omitempty"`
+}
+
+type ModelSpotheroFacilityReviewsResponse struct {
+	Count      int              `json:"count,omitempty"`
+	FacilityId int              `json:"facility_id,omitempty"`
+	HasNext    bool             `json:"has_next,omitempty"`
+	Page       int              `json:"page,omitempty"`
+	PageSize   int              `json:"page_size,omitempty"`
+	Reviews    []map[string]any `json:"reviews,omitempty"`
+}
+
+type ModelSpotheroPerformerResponse struct {
+	Performer map[string]any `json:"performer,omitempty"`
+}
+
+type ModelSpotheroPerformersResponse struct {
+	Count      int              `json:"count,omitempty"`
+	HasNext    bool             `json:"has_next,omitempty"`
+	Page       int              `json:"page,omitempty"`
+	PageSize   int              `json:"page_size,omitempty"`
+	Performers []map[string]any `json:"performers,omitempty"`
+}
+
+type ModelSpotheroPerformersSearchResponse struct {
+	Performers []map[string]any `json:"performers,omitempty"`
 }
 
 type ModelSpotheroRating struct {
@@ -106560,7 +107145,9 @@ type ModelWebtoonComment struct {
 	IsRecentTop               bool                         `json:"is_recent_top,omitempty"`
 	IsTop                     bool                         `json:"is_top,omitempty"`
 	LikeCount                 int                          `json:"like_count,omitempty"`
+	PageId                    string                       `json:"page_id,omitempty"`
 	PageOwnerReplyCount       int                          `json:"page_owner_reply_count,omitempty"`
+	PageUrl                   string                       `json:"page_url,omitempty"`
 	ParentId                  string                       `json:"parent_id,omitempty"`
 	ReplyCount                int                          `json:"reply_count,omitempty"`
 	RootId                    string                       `json:"root_id,omitempty"`
@@ -106574,7 +107161,10 @@ type ModelWebtoonComment struct {
 type ModelWebtoonCommentAuthor struct {
 	Badges         []map[string]any `json:"badges,omitempty"`
 	Cuid           string           `json:"cuid,omitempty"`
+	EncUserId      string           `json:"enc_user_id,omitempty"`
+	HomePageId     string           `json:"home_page_id,omitempty"`
 	HomePageStatus string           `json:"home_page_status,omitempty"`
+	HomePageUrl    string           `json:"home_page_url,omitempty"`
 	Id             string           `json:"id,omitempty"`
 	IsCreator      bool             `json:"is_creator,omitempty"`
 	IsPageOwner    bool             `json:"is_page_owner,omitempty"`
@@ -106760,6 +107350,17 @@ type ModelWebtoonRankingsResponse struct {
 	Titles   []ModelWebtoonTitle `json:"titles,omitempty"`
 }
 
+type ModelWebtoonRelatedSeries struct {
+	Authors   []string `json:"authors,omitempty"`
+	Genre     string   `json:"genre,omitempty"`
+	IsAdult   bool     `json:"is_adult,omitempty"`
+	Thumbnail string   `json:"thumbnail,omitempty"`
+	Title     string   `json:"title,omitempty"`
+	TitleNo   int      `json:"title_no,omitempty"`
+	Url       string   `json:"url,omitempty"`
+	ViewCount string   `json:"view_count,omitempty"`
+}
+
 type ModelWebtoonSearchResponse struct {
 	HasNextPage bool                        `json:"has_next_page,omitempty"`
 	Keyword     string                      `json:"keyword,omitempty"`
@@ -106775,6 +107376,15 @@ type ModelWebtoonSearchSection struct {
 	Total  int                       `json:"total,omitempty"`
 }
 
+type ModelWebtoonSearchSuggestResponse struct {
+	Authors  []ModelWebtoonSuggestAuthor `json:"authors,omitempty"`
+	Display  int                         `json:"display,omitempty"`
+	Keyword  string                      `json:"keyword,omitempty"`
+	Language string                      `json:"language,omitempty"`
+	Start    int                         `json:"start,omitempty"`
+	Titles   []ModelWebtoonSuggestTitle  `json:"titles,omitempty"`
+}
+
 type ModelWebtoonSearchTitle struct {
 	Authors     []string `json:"authors,omitempty"`
 	Genre       string   `json:"genre,omitempty"`
@@ -106788,38 +107398,73 @@ type ModelWebtoonSearchTitle struct {
 	WebtoonType string   `json:"webtoon_type,omitempty"`
 }
 
-type ModelWebtoonSeriesResponse struct {
-	Authors        []string              `json:"authors,omitempty"`
-	Creators       []ModelWebtoonCreator `json:"creators,omitempty"`
-	Episodes       []ModelWebtoonEpisode `json:"episodes,omitempty"`
-	Genre          string                `json:"genre,omitempty"`
-	HasNextPage    bool                  `json:"has_next_page,omitempty"`
-	IsUp           bool                  `json:"is_up,omitempty"`
-	Language       string                `json:"language,omitempty"`
-	Page           int                   `json:"page,omitempty"`
-	PerPage        int                   `json:"per_page,omitempty"`
-	RssUrl         string                `json:"rss_url,omitempty"`
-	SubscribeCount string                `json:"subscribe_count,omitempty"`
-	Summary        string                `json:"summary,omitempty"`
-	Thumbnail      string                `json:"thumbnail,omitempty"`
-	Title          string                `json:"title,omitempty"`
-	TitleNo        int                   `json:"title_no,omitempty"`
-	Type           string                `json:"type,omitempty"`
-	UpdateDay      string                `json:"update_day,omitempty"`
-	Url            string                `json:"url,omitempty"`
-	ViewCount      string                `json:"view_count,omitempty"`
+type ModelWebtoonSeriesCredit struct {
+	Description string   `json:"description,omitempty"`
+	Links       []string `json:"links,omitempty"`
+	Name        string   `json:"name,omitempty"`
+	Role        string   `json:"role,omitempty"`
 }
 
-type ModelWebtoonTitle struct {
+type ModelWebtoonSeriesResponse struct {
+	Authors         []string                    `json:"authors,omitempty"`
+	Creators        []ModelWebtoonCreator       `json:"creators,omitempty"`
+	Credits         []ModelWebtoonSeriesCredit  `json:"credits,omitempty"`
+	EpisodeCount    int                         `json:"episode_count,omitempty"`
+	Episodes        []ModelWebtoonEpisode       `json:"episodes,omitempty"`
+	FirstEpisodeUrl string                      `json:"first_episode_url,omitempty"`
+	Genre           string                      `json:"genre,omitempty"`
+	HasNextPage     bool                        `json:"has_next_page,omitempty"`
+	IsUp            bool                        `json:"is_up,omitempty"`
+	Keywords        []string                    `json:"keywords,omitempty"`
+	Language        string                      `json:"language,omitempty"`
+	OtherWorks      []ModelWebtoonRelatedSeries `json:"other_works,omitempty"`
+	Page            int                         `json:"page,omitempty"`
+	PaywallNote     string                      `json:"paywall_note,omitempty"`
+	PerPage         int                         `json:"per_page,omitempty"`
+	RssUrl          string                      `json:"rss_url,omitempty"`
+	Similar         []ModelWebtoonRelatedSeries `json:"similar,omitempty"`
+	Sort            string                      `json:"sort,omitempty"`
+	SquareThumbnail string                      `json:"square_thumbnail,omitempty"`
+	SubscribeCount  string                      `json:"subscribe_count,omitempty"`
+	Summary         string                      `json:"summary,omitempty"`
+	Thumbnail       string                      `json:"thumbnail,omitempty"`
+	Title           string                      `json:"title,omitempty"`
+	TitleNo         int                         `json:"title_no,omitempty"`
+	TotalPages      int                         `json:"total_pages,omitempty"`
+	Type            string                      `json:"type,omitempty"`
+	UpdateDay       string                      `json:"update_day,omitempty"`
+	Url             string                      `json:"url,omitempty"`
+	ViewCount       string                      `json:"view_count,omitempty"`
+}
+
+type ModelWebtoonSuggestAuthor struct {
+	Name   string   `json:"name,omitempty"`
+	Titles []string `json:"titles,omitempty"`
+}
+
+type ModelWebtoonSuggestTitle struct {
 	Authors   []string `json:"authors,omitempty"`
+	Badges    []string `json:"badges,omitempty"`
 	Genre     string   `json:"genre,omitempty"`
-	IsUp      bool     `json:"is_up,omitempty"`
-	Rank      int      `json:"rank,omitempty"`
+	IsAdult   bool     `json:"is_adult,omitempty"`
+	ReadCount int      `json:"read_count,omitempty"`
 	Thumbnail string   `json:"thumbnail,omitempty"`
 	Title     string   `json:"title,omitempty"`
 	TitleNo   int      `json:"title_no,omitempty"`
-	Url       string   `json:"url,omitempty"`
-	ViewCount string   `json:"view_count,omitempty"`
+}
+
+type ModelWebtoonTitle struct {
+	Authors     []string `json:"authors,omitempty"`
+	Genre       string   `json:"genre,omitempty"`
+	IsAdult     bool     `json:"is_adult,omitempty"`
+	IsUp        bool     `json:"is_up,omitempty"`
+	Rank        int      `json:"rank,omitempty"`
+	Thumbnail   string   `json:"thumbnail,omitempty"`
+	Title       string   `json:"title,omitempty"`
+	TitleNo     int      `json:"title_no,omitempty"`
+	Url         string   `json:"url,omitempty"`
+	ViewCount   string   `json:"view_count,omitempty"`
+	WebtoonType string   `json:"webtoon_type,omitempty"`
 }
 
 type ModelWebtoonCanvasResponseDoc struct {
@@ -106892,6 +107537,12 @@ type ModelWebtoonSearchResponseDoc struct {
 	Code int                        `json:"code,omitempty"`
 	Data ModelWebtoonSearchResponse `json:"data,omitempty"`
 	Msg  string                     `json:"msg,omitempty"`
+}
+
+type ModelWebtoonSearchSuggestResponseDoc struct {
+	Code int                               `json:"code,omitempty"`
+	Data ModelWebtoonSearchSuggestResponse `json:"data,omitempty"`
+	Msg  string                            `json:"msg,omitempty"`
 }
 
 type ModelWebtoonSeriesResponseDoc struct {
@@ -113371,7 +114022,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5572
+const operationCount = 5590
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -113433,9 +114084,11 @@ const (
 	OperationAliExpressAliexpressSearchFilters                                    = "aliexpress-search-filters"
 	OperationAliExpressAliexpressSuggest                                          = "aliexpress-suggest"
 	OperationAliExpressAliexpressTrendingSearches                                 = "aliexpress-trending-searches"
+	OperationAllRecipesAllrecipesAuthor                                           = "allrecipes-author"
 	OperationAllRecipesAllrecipesCategories                                       = "allrecipes-categories"
 	OperationAllRecipesAllrecipesCuisines                                         = "allrecipes-cuisines"
 	OperationAllRecipesAllrecipesRecipe                                           = "allrecipes-recipe"
+	OperationAllRecipesAllrecipesReviews                                          = "allrecipes-reviews"
 	OperationAllRecipesAllrecipesSearch                                           = "allrecipes-search"
 	OperationAllRecipesAllrecipesTaxonomy                                         = "allrecipes-taxonomy"
 	OperationAllbirdsCollectionProducts                                           = "allbirds-collection-products"
@@ -114465,12 +115118,15 @@ const (
 	OperationDiscogsSearch                                                        = "discogs-search"
 	OperationDiscordApp                                                           = "discord-app"
 	OperationDiscordAppCategories                                                 = "discord-app-categories"
+	OperationDiscordAppCollections                                                = "discord-app-collections"
 	OperationDiscordAppRpc                                                        = "discord-app-rpc"
 	OperationDiscordAppSimilar                                                    = "discord-app-similar"
 	OperationDiscordApps                                                          = "discord-apps"
 	OperationDiscordInvite                                                        = "discord-invite"
 	OperationDiscordServer                                                        = "discord-server"
 	OperationDiscordServers                                                       = "discord-servers"
+	OperationDiscordTemplate                                                      = "discord-template"
+	OperationDiscordWidget                                                        = "discord-widget"
 	OperationDollarTreeDollartreeBlogArticle                                      = "dollartree-blog-article"
 	OperationDollarTreeDollartreeCategories                                       = "dollartree-categories"
 	OperationDollarTreeDollartreeKeywordTypeahead                                 = "dollartree-keyword-typeahead"
@@ -115938,8 +116594,10 @@ const (
 	OperationLichessUsersStatus                                                   = "lichess-users-status"
 	OperationLichessVersion                                                       = "lichess-version"
 	OperationLimitlessTcgLimitlessCard                                            = "limitless-card"
+	OperationLimitlessTcgLimitlessCardPage                                        = "limitless-card-page"
 	OperationLimitlessTcgLimitlessCards                                           = "limitless-cards"
 	OperationLimitlessTcgLimitlessDeck                                            = "limitless-deck"
+	OperationLimitlessTcgLimitlessDeckCards                                       = "limitless-deck-cards"
 	OperationLimitlessTcgLimitlessDecklist                                        = "limitless-decklist"
 	OperationLimitlessTcgLimitlessDecklists                                       = "limitless-decklists"
 	OperationLimitlessTcgLimitlessDecks                                           = "limitless-decks"
@@ -115949,7 +116607,9 @@ const (
 	OperationLimitlessTcgLimitlessOnepieceCards                                   = "limitless-onepiece-cards"
 	OperationLimitlessTcgLimitlessOnlineMetagame                                  = "limitless-online-metagame"
 	OperationLimitlessTcgLimitlessOnlineMetagameFilters                           = "limitless-online-metagame-filters"
+	OperationLimitlessTcgLimitlessOnlineOrganizer                                 = "limitless-online-organizer"
 	OperationLimitlessTcgLimitlessOnlinePairings                                  = "limitless-online-pairings"
+	OperationLimitlessTcgLimitlessOnlineSchedule                                  = "limitless-online-schedule"
 	OperationLimitlessTcgLimitlessOnlineStandings                                 = "limitless-online-standings"
 	OperationLimitlessTcgLimitlessOnlineTournament                                = "limitless-online-tournament"
 	OperationLimitlessTcgLimitlessOnlineTournaments                               = "limitless-online-tournaments"
@@ -115958,6 +116618,7 @@ const (
 	OperationLimitlessTcgLimitlessPocketCard                                      = "limitless-pocket-card"
 	OperationLimitlessTcgLimitlessPocketCards                                     = "limitless-pocket-cards"
 	OperationLimitlessTcgLimitlessTournament                                      = "limitless-tournament"
+	OperationLimitlessTcgLimitlessTournamentCards                                 = "limitless-tournament-cards"
 	OperationLimitlessTcgLimitlessTournamentStatistics                            = "limitless-tournament-statistics"
 	OperationLimitlessTcgLimitlessTournaments                                     = "limitless-tournaments"
 	OperationLimitlessTcgLimitlessTournamentsJapan                                = "limitless-tournaments-japan"
@@ -117904,13 +118565,20 @@ const (
 	OperationSpotHeroSpotheroDestinationRates                                     = "spothero-destination-rates"
 	OperationSpotHeroSpotheroDestinations                                         = "spothero-destinations"
 	OperationSpotHeroSpotheroEvent                                                = "spothero-event"
+	OperationSpotHeroSpotheroEventDetails                                         = "spothero-event-details"
 	OperationSpotHeroSpotheroEvents                                               = "spothero-events"
 	OperationSpotHeroSpotheroEventsNearby                                         = "spothero-events-nearby"
 	OperationSpotHeroSpotheroEventsSearch                                         = "spothero-events-search"
+	OperationSpotHeroSpotheroFacilitiesLookup                                     = "spothero-facilities-lookup"
 	OperationSpotHeroSpotheroFacility                                             = "spothero-facility"
+	OperationSpotHeroSpotheroFacilityDetails                                      = "spothero-facility-details"
 	OperationSpotHeroSpotheroFacilityMonthly                                      = "spothero-facility-monthly"
+	OperationSpotHeroSpotheroFacilityReviews                                      = "spothero-facility-reviews"
 	OperationSpotHeroSpotheroFacilityTransient                                    = "spothero-facility-transient"
 	OperationSpotHeroSpotheroMonthlySearch                                        = "spothero-monthly-search"
+	OperationSpotHeroSpotheroPerformer                                            = "spothero-performer"
+	OperationSpotHeroSpotheroPerformers                                           = "spothero-performers"
+	OperationSpotHeroSpotheroPerformersSearch                                     = "spothero-performers-search"
 	OperationSpotHeroSpotheroSearchParams                                         = "spothero-search-params"
 	OperationSpotHeroSpotheroTransientSearch                                      = "spothero-transient-search"
 	OperationSpotifyAlbum                                                         = "spotify-album"
@@ -118646,6 +119314,7 @@ const (
 	OperationWebtoonOriginals                                                     = "webtoon-originals"
 	OperationWebtoonRankings                                                      = "webtoon-rankings"
 	OperationWebtoonSearch                                                        = "webtoon-search"
+	OperationWebtoonSearchSuggest                                                 = "webtoon-search-suggest"
 	OperationWebtoonSeries                                                        = "webtoon-series"
 	OperationWendysCategories                                                     = "wendys-categories"
 	OperationWendysDirectory                                                      = "wendys-directory"
@@ -119041,10 +119710,12 @@ var operations = map[string]operationDefinition{
 	"allbirds-sitemap-urls":                           operationDefinition{Method: "GET", Path: "/allbirds/sitemap/urls", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"all", "products", "collections", "pages", "blogs", "agentic_discovery", "other"}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"allbirds-sitemaps":                               operationDefinition{Method: "GET", Path: "/allbirds/sitemaps", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"allbirds-store":                                  operationDefinition{Method: "GET", Path: "/allbirds/store", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"allrecipes-author":                               operationDefinition{Method: "GET", Path: "/allrecipes/author", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"allrecipes-categories":                           operationDefinition{Method: "GET", Path: "/allrecipes/categories", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"allrecipes-cuisines":                             operationDefinition{Method: "GET", Path: "/allrecipes/cuisines", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"allrecipes-recipe":                               operationDefinition{Method: "GET", Path: "/allrecipes/recipe", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"allrecipes-search":                               operationDefinition{Method: "GET", Path: "/allrecipes/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"allrecipes-reviews":                              operationDefinition{Method: "GET", Path: "/allrecipes/reviews", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "doc_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"newest", "oldest", "most_helpful", "most_positive", "least_positive"}}, parameterDefinition{Name: "stars", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "with_photo", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "cursor", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"cursor"}},
+	"allrecipes-search":                               operationDefinition{Method: "GET", Path: "/allrecipes/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"allrecipes-taxonomy":                             operationDefinition{Method: "GET", Path: "/allrecipes/taxonomy", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"alt-asset":                                       operationDefinition{Method: "GET", Path: "/alt/asset", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "asset_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"alt-auctions":                                    operationDefinition{Method: "GET", Path: "/alt/auctions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"BASEBALL_CARDS", "POKEMON_CARDS", "FOOTBALL_CARDS", "BASKETBALL_CARDS", "POP-CULTURE_CARDS", "HOCKEY_CARDS", "SOCCER_CARDS", "ONE_PIECE_CARDS", "OTHER_CARDS", "TCG_CARDS", "COMBAT_SPORTS_CARDS", "RACING_CARDS", "MAGIC_CARDS", "YUGIOH_CARDS", "GOLF_CARDS", "TENNIS_CARDS"}}, parameterDefinition{Name: "grading_company", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PSA", "CGC", "BGS", "CSG", "SGC", "PSA/DNA", "BVG", "BCCG", "Factory Sealed", "BAS", "AUTHENTIC", "TAG", "RELABEL", "RECASE", "JSA/BVG", "REVIEW", "INTERNAL", "NEW/", "BULK", "OTHERS", "UNGRADED"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"recommended", "alt_value_desc", "alt_value_asc", "price_desc", "price_asc", "watched_desc", "ending_soonest_asc", "timestamp_desc"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -120076,12 +120747,15 @@ var operations = map[string]operationDefinition{
 	"discogs-search":                                  operationDefinition{Method: "GET", Path: "/discogs/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"release", "master", "artist", "label"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"discord-app":                                     operationDefinition{Method: "GET", Path: "/discord/app", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "with_localizations", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"discord-app-categories":                          operationDefinition{Method: "GET", Path: "/discord/app-categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"id", "da", "de", "en-GB", "en-US", "es-ES", "es-419", "fr", "hr", "it", "lt", "hu", "nl", "no", "pl", "pt-BR", "ro", "fi", "sv-SE", "vi", "tr", "cs", "el", "bg", "ru", "uk", "hi", "th", "zh-CN", "ja", "zh-TW", "ko"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"discord-app-collections":                         operationDefinition{Method: "GET", Path: "/discord/app-collections", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "surface", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"1", "2", "3"}}, parameterDefinition{Name: "platform", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"id", "da", "de", "en-GB", "en-US", "es-ES", "es-419", "fr", "hr", "it", "lt", "hu", "nl", "no", "pl", "pt-BR", "ro", "fi", "sv-SE", "vi", "tr", "cs", "el", "bg", "ru", "uk", "hi", "th", "zh-CN", "ja", "zh-TW", "ko"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"discord-app-rpc":                                 operationDefinition{Method: "GET", Path: "/discord/app-rpc", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"discord-app-similar":                             operationDefinition{Method: "GET", Path: "/discord/app-similar", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"id", "da", "de", "en-GB", "en-US", "es-ES", "es-419", "fr", "hr", "it", "lt", "hu", "nl", "no", "pl", "pt-BR", "ro", "fi", "sv-SE", "vi", "tr", "cs", "el", "bg", "ru", "uk", "hi", "th", "zh-CN", "ja", "zh-TW", "ko"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"discord-apps":                                    operationDefinition{Method: "GET", Path: "/discord/apps", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "category_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "min_user_install_command_count", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "exclude_apps_with_custom_install_url", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "exclude_non_embedded_apps", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "exclude_embedded_apps_without_primary_entry_point_app_command", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"discord-invite":                                  operationDefinition{Method: "GET", Path: "/discord/invite", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"discord-server":                                  operationDefinition{Method: "GET", Path: "/discord/server", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "guild_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"discord-servers":                                 operationDefinition{Method: "GET", Path: "/discord/servers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"all", "gaming", "music", "education", "science_tech", "entertainment"}}, parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"discord-template":                                operationDefinition{Method: "GET", Path: "/discord/template", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"discord-widget":                                  operationDefinition{Method: "GET", Path: "/discord/widget", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "guild_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"dollartree-blog-article":                         operationDefinition{Method: "GET", Path: "/dollartree/blog/article", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "article_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"dollartree-categories":                           operationDefinition{Method: "GET", Path: "/dollartree/categories", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"dollartree-price":                                operationDefinition{Method: "GET", Path: "/dollartree/price", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "product_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121040,7 +121714,7 @@ var operations = map[string]operationDefinition{
 	"healthgrades-specialties":                        operationDefinition{Method: "GET", Path: "/healthgrades/specialties", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"healthgrades-top-searches":                       operationDefinition{Method: "GET", Path: "/healthgrades/top-searches", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hearthstone-card":                                operationDefinition{Method: "GET", Path: "/hearthstone/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"hearthstone-cards":                               operationDefinition{Method: "GET", Path: "/hearthstone/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "pageSize", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"de_DE", "en_GB", "en_US", "es_ES", "es_MX", "fr_FR", "it_IT", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ru_RU", "th_TH", "zh_TW", "zh_CN"}}, parameterDefinition{Name: "class", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "gameMode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "collectible", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"0", "1"}}, parameterDefinition{Name: "textFilter", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "filterLocale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "deckcode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "cardSetId", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "spellSchoolId", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "rarityId", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "cardTypeId", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "manaCost", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "attack", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "health", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "armor", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "rarity", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "bgCardType", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "minionType", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "deckFormat", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "tier", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2", "3", "4", "5", "6", "7"}}, parameterDefinition{Name: "mercenaryRole", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "mercenaryFaction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "viewMode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"grid", "table"}}, parameterDefinition{Name: "cardBackCategory", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "spellSchool", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "faction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "bgGameMode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "zilliaxMod", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"hearthstone-cards":                               operationDefinition{Method: "GET", Path: "/hearthstone/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "pageSize", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"de_DE", "en_GB", "en_US", "es_ES", "es_MX", "fr_FR", "it_IT", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ru_RU", "th_TH", "zh_TW", "zh_CN"}}, parameterDefinition{Name: "class", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "gameMode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"arena", "battlegrounds", "duels", "mercenaries"}}, parameterDefinition{Name: "collectible", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"0", "1"}}, parameterDefinition{Name: "textFilter", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "filterLocale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"de-de", "en-gb", "en-us", "es-es", "es-mx", "fr-fr", "it-it", "ja-jp", "ko-kr", "pl-pl", "pt-br", "ru-ru", "th-th", "zh-tw"}}, parameterDefinition{Name: "manaCost", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "attack", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "health", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "rarity", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "bgCardType", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "minionType", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "tier", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"1", "2", "3", "4", "5", "6", "7"}}, parameterDefinition{Name: "mercenaryRole", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"caster", "fighter", "tank"}}, parameterDefinition{Name: "mercenaryFaction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"alliance", "horde", "empire", "explorer", "legion", "pirate", "scourge"}}, parameterDefinition{Name: "spellSchool", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "faction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"grimy_goons", "jade_lotus", "kabal", "zerg", "terran", "protoss"}}, parameterDefinition{Name: "bgGameMode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"solos", "duos"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"hearthstone-deck":                                operationDefinition{Method: "GET", Path: "/hearthstone/deck", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ids", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"wild", "standard"}}, parameterDefinition{Name: "hero", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sideboardCards", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"de_DE", "en_GB", "en_US", "es_ES", "es_MX", "fr_FR", "it_IT", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ru_RU", "th_TH", "zh_TW"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hearthstone-filters":                             operationDefinition{Method: "GET", Path: "/hearthstone/filters", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"hearthstone-leaderboards":                        operationDefinition{Method: "GET", Path: "/hearthstone/leaderboards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "region", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"US", "EU", "AP"}}, parameterDefinition{Name: "leaderboardId", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"standard", "wild", "classic", "twist", "arena", "battlegrounds", "battlegroundsduo", "mercenaries", "undergroundarena"}}, parameterDefinition{Name: "seasonId", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "locale", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"de_DE", "en_GB", "en_US", "es_ES", "es_MX", "fr_FR", "it_IT", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ru_RU", "th_TH", "zh_TW"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -121571,8 +122245,10 @@ var operations = map[string]operationDefinition{
 	"lichess-users-status":                            operationDefinition{Method: "GET", Path: "/lichess/users/status", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "withSignal", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "withGameIds", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "withGameMetas", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-version":                                 operationDefinition{Method: "GET", Path: "/lichess/version", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-card":                                  operationDefinition{Method: "GET", Path: "/limitless/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "number", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "de", "fr", "it", "es", "la", "pt", "jp", "jp-en"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"limitless-card-page":                             operationDefinition{Method: "GET", Path: "/limitless/card/page", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "number", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "source", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"global", "japan"}}, parameterDefinition{Name: "all_formats", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-cards":                                 operationDefinition{Method: "GET", Path: "/limitless/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "de", "fr", "it", "es", "la", "pt", "jp", "jp-en", "all"}}, parameterDefinition{Name: "unique", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"prints", "cards", "text"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"set", "name", "type", "usd", "eur", "pokedex", "rarity"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"limitless-deck":                                  operationDefinition{Method: "GET", Path: "/limitless/deck", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "variant", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"limitless-deck-cards":                            operationDefinition{Method: "GET", Path: "/limitless/deck/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "variant", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "jp", "de", "fr", "it", "es", "la", "pt"}}, parameterDefinition{Name: "mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"regular", "bling", "cheapest", "chaos"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-decklist":                              operationDefinition{Method: "GET", Path: "/limitless/decklist", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "source", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"global", "japan"}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "jp", "de", "fr", "it", "es", "la", "pt"}}, parameterDefinition{Name: "mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"regular", "bling", "cheapest", "chaos"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-decklists":                             operationDefinition{Method: "GET", Path: "/limitless/decklists", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"last", "rank"}}, parameterDefinition{Name: "time", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"regional", "international", "worlds", "special", "national", "cl", "rl", "pbl", "mbl", "online", "players_cup", "invitational"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"eu", "na", "la", "oc", "asia", "other"}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"ma", "sr", "jr"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"limitless-decks":                                 operationDefinition{Method: "GET", Path: "/limitless/decks", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "rank", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"points", "money", "day2s", "cuts", "wins"}}, parameterDefinition{Name: "time", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"regional", "international", "worlds", "special", "national", "cl", "rl", "pbl", "mbl", "online", "players_cup", "invitational"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"eu", "na", "la", "oc", "asia", "other"}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"ma", "sr", "jr"}}, parameterDefinition{Name: "variants", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -121582,7 +122258,9 @@ var operations = map[string]operationDefinition{
 	"limitless-onepiece-cards":                        operationDefinition{Method: "GET", Path: "/limitless/onepiece/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "jp", "all"}}, parameterDefinition{Name: "unique", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"prints", "cards", "text"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"set", "id", "name", "category", "color", "cost", "power", "rarity", "usd", "eur"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"limitless-online-metagame":                       operationDefinition{Method: "GET", Path: "/limitless/online/metagame", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PTCG", "OP", "DCG", "POCKET"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "rotation", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "combine", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-online-metagame-filters":               operationDefinition{Method: "GET", Path: "/limitless/online/metagame/filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PTCG", "OP", "DCG", "POCKET"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"limitless-online-organizer":                      operationDefinition{Method: "GET", Path: "/limitless/online/organizer", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-online-pairings":                       operationDefinition{Method: "GET", Path: "/limitless/online/pairings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"limitless-online-schedule":                       operationDefinition{Method: "GET", Path: "/limitless/online/schedule", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"upcoming", "ongoing", "completed"}}, parameterDefinition{Name: "game", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"PTCG", "VGC", "OP", "DCG", "FW", "DBS", "BSS", "GUNDAM", "LORCANA", "SWU", "RB", "POCKET", "PGO", "other"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "platform", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"PTCGL", "PTCGO", "SIM", "CAM", "SWITCH", "PB", "TTS"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"online", "irl", "3v3", "featured", "special", "multideck"}}, parameterDefinition{Name: "time", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"limitless-online-standings":                      operationDefinition{Method: "GET", Path: "/limitless/online/standings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-online-tournament":                     operationDefinition{Method: "GET", Path: "/limitless/online/tournament", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-online-tournaments":                    operationDefinition{Method: "GET", Path: "/limitless/online/tournaments", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "game", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"PTCG", "VGC", "OP", "DCG", "FW", "DBS", "BSS", "GUNDAM", "LORCANA", "SWU", "RB", "POCKET", "PGO", "other"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "organizer_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -121591,6 +122269,7 @@ var operations = map[string]operationDefinition{
 	"limitless-pocket-card":                           operationDefinition{Method: "GET", Path: "/limitless/pocket/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "number", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-pocket-cards":                          operationDefinition{Method: "GET", Path: "/limitless/pocket/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "unique", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"prints", "cards"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"set", "name", "type", "rarity", "pokedex"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"limitless-tournament":                            operationDefinition{Method: "GET", Path: "/limitless/tournament", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "source", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"global", "japan"}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"masters", "seniors", "juniors"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"limitless-tournament-cards":                      operationDefinition{Method: "GET", Path: "/limitless/tournament/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"masters", "seniors", "juniors"}}, parameterDefinition{Name: "deck", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "jp", "de", "fr", "it", "es", "la", "pt"}}, parameterDefinition{Name: "mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"regular", "bling", "cheapest", "chaos"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-tournament-statistics":                 operationDefinition{Method: "GET", Path: "/limitless/tournament/statistics", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"masters", "seniors", "juniors"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-tournaments":                           operationDefinition{Method: "GET", Path: "/limitless/tournaments", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "time", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"regional", "international", "worlds", "special", "national", "cl", "rl", "pbl", "mbl", "online", "players_cup", "invitational"}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "region", In: "query", CollectionFormat: "csv", Type: "array", Required: false, Enum: []string{"eu", "na", "la", "oc", "asia", "other"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"limitless-tournaments-japan":                     operationDefinition{Method: "GET", Path: "/limitless/tournaments/japan", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -123516,14 +124195,21 @@ var operations = map[string]operationDefinition{
 	"spothero-destinations":                           operationDefinition{Method: "GET", Path: "/spothero/destinations", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "city_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "47", "48", "49", "82", "83", "84", "117", "150", "neighborhood", "theaters-and-venues", "landmark", "airport", "hotel", "restaurant", "points-of-interest", "university-parking", "stadium", "festival", "office-buildings", "boroughs", "businesses", "fitness", "condo-buildings", "intersections", "parking-spots", "addresses", "zip-codes", "travel", "cities", "Cruise"}}, parameterDefinition{Name: "title", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"spothero-destination":                            operationDefinition{Method: "GET", Path: "/spothero/destinations/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spothero-destination-rates":                      operationDefinition{Method: "GET", Path: "/spothero/destinations/{id}/rates", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"spothero-events":                                 operationDefinition{Method: "GET", Path: "/spothero/events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "destination_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ends", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"spothero-events":                                 operationDefinition{Method: "GET", Path: "/spothero/events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "destination_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "city", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ordering", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"starts", "-starts", "ends", "-ends", "title", "-title"}}, parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ends", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"spothero-events-nearby":                          operationDefinition{Method: "GET", Path: "/spothero/events/nearby", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"us", "ca"}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"spothero-events-search":                          operationDefinition{Method: "GET", Path: "/spothero/events/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-events-search":                          operationDefinition{Method: "GET", Path: "/spothero/events/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "ends", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spothero-event":                                  operationDefinition{Method: "GET", Path: "/spothero/events/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-event-details":                          operationDefinition{Method: "GET", Path: "/spothero/events/{id}/details", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-facilities-lookup":                      operationDefinition{Method: "GET", Path: "/spothero/facilities/lookup", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"spothero-facility":                               operationDefinition{Method: "GET", Path: "/spothero/facilities/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-facility-details":                       operationDefinition{Method: "GET", Path: "/spothero/facilities/{id}/details", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spothero-facility-monthly":                       operationDefinition{Method: "GET", Path: "/spothero/facilities/{id}/monthly", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-facility-reviews":                       operationDefinition{Method: "GET", Path: "/spothero/facilities/{id}/reviews", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"spothero-facility-transient":                     operationDefinition{Method: "GET", Path: "/spothero/facilities/{id}/transient", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ends", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "oversize", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spothero-monthly-search":                         operationDefinition{Method: "GET", Path: "/spothero/monthly-search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "oversize", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}, parameterDefinition{Name: "max_distance_meters", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "include_walking_distance", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}, parameterDefinition{Name: "show_unavailable", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}, parameterDefinition{Name: "sort_by", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevance"}}, parameterDefinition{Name: "after", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-performers":                             operationDefinition{Method: "GET", Path: "/spothero/performers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"spothero-performers-search":                      operationDefinition{Method: "GET", Path: "/spothero/performers/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"spothero-performer":                              operationDefinition{Method: "GET", Path: "/spothero/performers/{id}", PathParams: []string{"id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spothero-search-params":                          operationDefinition{Method: "GET", Path: "/spothero/search-params", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "monthly", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ends", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spothero-transient-search":                       operationDefinition{Method: "GET", Path: "/spothero/transient-search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "starts", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "ends", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "oversize", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}, parameterDefinition{Name: "max_distance_meters", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "include_walking_distance", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}, parameterDefinition{Name: "show_unavailable", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"true", "false"}}, parameterDefinition{Name: "after", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "overflow_candidates", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"spotify-podcasts-categories":                     operationDefinition{Method: "GET", Path: "/spotify-podcasts/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "uri", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "section_offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "section_limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "include_episode_content_ratings_v2", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -124219,7 +124905,8 @@ var operations = map[string]operationDefinition{
 	"webtoon-originals":                               operationDefinition{Method: "GET", Path: "/webtoon/originals", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "day", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "complete"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"MANA", "LIKEIT", "UPDATE"}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "zh-hant", "th", "id", "es", "fr", "de"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"webtoon-rankings":                                operationDefinition{Method: "GET", Path: "/webtoon/rankings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "tab", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"trending", "popular", "originals", "canvas"}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "zh-hant", "th", "id", "es", "fr", "de"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"webtoon-search":                                  operationDefinition{Method: "GET", Path: "/webtoon/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"all", "originals", "canvas"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "zh-hant", "th", "id", "es", "fr", "de"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"webtoon-series":                                  operationDefinition{Method: "GET", Path: "/webtoon/series", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "title_no", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"originals", "canvas"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"webtoon-search-suggest":                          operationDefinition{Method: "GET", Path: "/webtoon/search-suggest", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "keyword", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "zh-hant", "th", "id", "es", "fr", "de"}}, parameterDefinition{Name: "start", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "display", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true, CursorParams: []string{"start"}},
+	"webtoon-series":                                  operationDefinition{Method: "GET", Path: "/webtoon/series", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "title_no", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"originals", "canvas"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"newest", "oldest"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"wendys-categories":                               operationDefinition{Method: "GET", Path: "/wendys/categories", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wendys-directory":                                operationDefinition{Method: "GET", Path: "/wendys/directory", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "path", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"wendys-item":                                     operationDefinition{Method: "GET", Path: "/wendys/item", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "item", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -127131,6 +127818,20 @@ func (s *AllbirdsService) StoreTyped(ctx context.Context, params AllbirdsStorePa
 
 type AllRecipesService struct{ client *Client }
 
+func (s *AllRecipesService) AllrecipesAuthor(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "allrecipes-author", params, opts...)
+}
+
+type AllRecipesAllrecipesAuthorParams struct {
+	Url string `crawlora:"url"`
+}
+
+type AllRecipesAllrecipesAuthorResponse = ModelAllrecipesAuthorResponseDoc
+
+func (s *AllRecipesService) AllrecipesAuthorTyped(ctx context.Context, params AllRecipesAllrecipesAuthorParams, opts ...RequestOption) (AllRecipesAllrecipesAuthorResponse, error) {
+	return requestTyped[AllRecipesAllrecipesAuthorResponse](s.client, ctx, "allrecipes-author", paramsFromStruct(params), opts...)
+}
+
 func (s *AllRecipesService) AllrecipesCategories(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "allrecipes-categories", params, opts...)
 }
@@ -127171,12 +127872,33 @@ func (s *AllRecipesService) AllrecipesRecipeTyped(ctx context.Context, params Al
 	return requestTyped[AllRecipesAllrecipesRecipeResponse](s.client, ctx, "allrecipes-recipe", paramsFromStruct(params), opts...)
 }
 
+func (s *AllRecipesService) AllrecipesReviews(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "allrecipes-reviews", params, opts...)
+}
+
+type AllRecipesAllrecipesReviewsParams struct {
+	DocId     *int    `crawlora:"doc_id,omitempty"`
+	Url       *string `crawlora:"url,omitempty"`
+	Sort      *string `crawlora:"sort,omitempty"`
+	Stars     *string `crawlora:"stars,omitempty"`
+	WithPhoto *bool   `crawlora:"with_photo,omitempty"`
+	Limit     *int    `crawlora:"limit,omitempty"`
+	Cursor    *string `crawlora:"cursor,omitempty"`
+}
+
+type AllRecipesAllrecipesReviewsResponse = ModelAllrecipesReviewsResponseDoc
+
+func (s *AllRecipesService) AllrecipesReviewsTyped(ctx context.Context, params AllRecipesAllrecipesReviewsParams, opts ...RequestOption) (AllRecipesAllrecipesReviewsResponse, error) {
+	return requestTyped[AllRecipesAllrecipesReviewsResponse](s.client, ctx, "allrecipes-reviews", paramsFromStruct(params), opts...)
+}
+
 func (s *AllRecipesService) AllrecipesSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "allrecipes-search", params, opts...)
 }
 
 type AllRecipesAllrecipesSearchParams struct {
-	Q string `crawlora:"q"`
+	Q      string `crawlora:"q"`
+	Offset *int   `crawlora:"offset,omitempty"`
 }
 
 type AllRecipesAllrecipesSearchResponse = ModelAllrecipesSearchResponseDoc
@@ -144754,6 +145476,22 @@ func (s *DiscordService) AppCategoriesTyped(ctx context.Context, params DiscordA
 	return requestTyped[DiscordAppCategoriesResponse](s.client, ctx, "discord-app-categories", paramsFromStruct(params), opts...)
 }
 
+func (s *DiscordService) AppCollections(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "discord-app-collections", params, opts...)
+}
+
+type DiscordAppCollectionsParams struct {
+	Surface  *int    `crawlora:"surface,omitempty"`
+	Platform *int    `crawlora:"platform,omitempty"`
+	Locale   *string `crawlora:"locale,omitempty"`
+}
+
+type DiscordAppCollectionsResponse = ModelDiscordAppCollectionsResponse
+
+func (s *DiscordService) AppCollectionsTyped(ctx context.Context, params DiscordAppCollectionsParams, opts ...RequestOption) (DiscordAppCollectionsResponse, error) {
+	return requestTyped[DiscordAppCollectionsResponse](s.client, ctx, "discord-app-collections", paramsFromStruct(params), opts...)
+}
+
 func (s *DiscordService) AppRpc(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "discord-app-rpc", params, opts...)
 }
@@ -144847,6 +145585,34 @@ type DiscordServersResponse = ModelDiscordServersResponse
 
 func (s *DiscordService) ServersTyped(ctx context.Context, params DiscordServersParams, opts ...RequestOption) (DiscordServersResponse, error) {
 	return requestTyped[DiscordServersResponse](s.client, ctx, "discord-servers", paramsFromStruct(params), opts...)
+}
+
+func (s *DiscordService) Template(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "discord-template", params, opts...)
+}
+
+type DiscordTemplateParams struct {
+	Code string `crawlora:"code"`
+}
+
+type DiscordTemplateResponse = ModelDiscordTemplateResponse
+
+func (s *DiscordService) TemplateTyped(ctx context.Context, params DiscordTemplateParams, opts ...RequestOption) (DiscordTemplateResponse, error) {
+	return requestTyped[DiscordTemplateResponse](s.client, ctx, "discord-template", paramsFromStruct(params), opts...)
+}
+
+func (s *DiscordService) Widget(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "discord-widget", params, opts...)
+}
+
+type DiscordWidgetParams struct {
+	GuildId string `crawlora:"guild_id"`
+}
+
+type DiscordWidgetResponse = ModelDiscordWidgetResponse
+
+func (s *DiscordService) WidgetTyped(ctx context.Context, params DiscordWidgetParams, opts ...RequestOption) (DiscordWidgetResponse, error) {
+	return requestTyped[DiscordWidgetResponse](s.client, ctx, "discord-widget", paramsFromStruct(params), opts...)
 }
 
 type DollarTreeService struct{ client *Client }
@@ -159679,6 +160445,7 @@ func (s *HearthstoneService) Cards(ctx context.Context, params Params, opts ...R
 }
 
 type HearthstoneCardsParams struct {
+	Ids              []string `crawlora:"ids"`
 	Page             *int     `crawlora:"page,omitempty"`
 	PageSize         *int     `crawlora:"pageSize,omitempty"`
 	Locale           *string  `crawlora:"locale,omitempty"`
@@ -159690,30 +160457,20 @@ type HearthstoneCardsParams struct {
 	Collectible      []string `crawlora:"collectible"`
 	TextFilter       *string  `crawlora:"textFilter,omitempty"`
 	FilterLocale     *string  `crawlora:"filterLocale,omitempty"`
-	Deckcode         *string  `crawlora:"deckcode,omitempty"`
-	CardSetId        []int    `crawlora:"cardSetId"`
-	SpellSchoolId    []int    `crawlora:"spellSchoolId"`
-	RarityId         []int    `crawlora:"rarityId"`
-	CardTypeId       []int    `crawlora:"cardTypeId"`
 	ManaCost         []string `crawlora:"manaCost"`
 	Attack           []string `crawlora:"attack"`
 	Health           []string `crawlora:"health"`
-	Armor            []string `crawlora:"armor"`
 	Rarity           *string  `crawlora:"rarity,omitempty"`
 	Type             []string `crawlora:"type"`
 	BgCardType       *string  `crawlora:"bgCardType,omitempty"`
 	Keyword          *string  `crawlora:"keyword,omitempty"`
 	MinionType       *string  `crawlora:"minionType,omitempty"`
-	DeckFormat       *string  `crawlora:"deckFormat,omitempty"`
 	Tier             []string `crawlora:"tier"`
 	MercenaryRole    *string  `crawlora:"mercenaryRole,omitempty"`
 	MercenaryFaction *string  `crawlora:"mercenaryFaction,omitempty"`
-	ViewMode         *string  `crawlora:"viewMode,omitempty"`
-	CardBackCategory *string  `crawlora:"cardBackCategory,omitempty"`
 	SpellSchool      *string  `crawlora:"spellSchool,omitempty"`
 	Faction          *string  `crawlora:"faction,omitempty"`
 	BgGameMode       *string  `crawlora:"bgGameMode,omitempty"`
-	ZilliaxMod       *bool    `crawlora:"zilliaxMod,omitempty"`
 }
 
 type HearthstoneCardsResponse = ModelHearthstoneCardsListResponseDoc
@@ -167965,6 +168722,23 @@ func (s *LimitlessTcgService) LimitlessCardTyped(ctx context.Context, params Lim
 	return requestTyped[LimitlessTcgLimitlessCardResponse](s.client, ctx, "limitless-card", paramsFromStruct(params), opts...)
 }
 
+func (s *LimitlessTcgService) LimitlessCardPage(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "limitless-card-page", params, opts...)
+}
+
+type LimitlessTcgLimitlessCardPageParams struct {
+	Set        string  `crawlora:"set"`
+	Number     string  `crawlora:"number"`
+	Source     *string `crawlora:"source,omitempty"`
+	AllFormats *bool   `crawlora:"all_formats,omitempty"`
+}
+
+type LimitlessTcgLimitlessCardPageResponse = ModelLimitlessCardPageResponseDoc
+
+func (s *LimitlessTcgService) LimitlessCardPageTyped(ctx context.Context, params LimitlessTcgLimitlessCardPageParams, opts ...RequestOption) (LimitlessTcgLimitlessCardPageResponse, error) {
+	return requestTyped[LimitlessTcgLimitlessCardPageResponse](s.client, ctx, "limitless-card-page", paramsFromStruct(params), opts...)
+}
+
 func (s *LimitlessTcgService) LimitlessCards(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "limitless-cards", params, opts...)
 }
@@ -167998,6 +168772,24 @@ type LimitlessTcgLimitlessDeckResponse = ModelLimitlessDeckResponseDoc
 
 func (s *LimitlessTcgService) LimitlessDeckTyped(ctx context.Context, params LimitlessTcgLimitlessDeckParams, opts ...RequestOption) (LimitlessTcgLimitlessDeckResponse, error) {
 	return requestTyped[LimitlessTcgLimitlessDeckResponse](s.client, ctx, "limitless-deck", paramsFromStruct(params), opts...)
+}
+
+func (s *LimitlessTcgService) LimitlessDeckCards(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "limitless-deck-cards", params, opts...)
+}
+
+type LimitlessTcgLimitlessDeckCardsParams struct {
+	Id      string  `crawlora:"id"`
+	Variant *string `crawlora:"variant,omitempty"`
+	Format  *string `crawlora:"format,omitempty"`
+	Lang    *string `crawlora:"lang,omitempty"`
+	Mode    *string `crawlora:"mode,omitempty"`
+}
+
+type LimitlessTcgLimitlessDeckCardsResponse = ModelLimitlessDeckCardsResponseDoc
+
+func (s *LimitlessTcgService) LimitlessDeckCardsTyped(ctx context.Context, params LimitlessTcgLimitlessDeckCardsParams, opts ...RequestOption) (LimitlessTcgLimitlessDeckCardsResponse, error) {
+	return requestTyped[LimitlessTcgLimitlessDeckCardsResponse](s.client, ctx, "limitless-deck-cards", paramsFromStruct(params), opts...)
 }
 
 func (s *LimitlessTcgService) LimitlessDecklist(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -168155,6 +168947,20 @@ func (s *LimitlessTcgService) LimitlessOnlineMetagameFiltersTyped(ctx context.Co
 	return requestTyped[LimitlessTcgLimitlessOnlineMetagameFiltersResponse](s.client, ctx, "limitless-online-metagame-filters", paramsFromStruct(params), opts...)
 }
 
+func (s *LimitlessTcgService) LimitlessOnlineOrganizer(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "limitless-online-organizer", params, opts...)
+}
+
+type LimitlessTcgLimitlessOnlineOrganizerParams struct {
+	Id int `crawlora:"id"`
+}
+
+type LimitlessTcgLimitlessOnlineOrganizerResponse = ModelLimitlessOnlineOrganizerResponseDoc
+
+func (s *LimitlessTcgService) LimitlessOnlineOrganizerTyped(ctx context.Context, params LimitlessTcgLimitlessOnlineOrganizerParams, opts ...RequestOption) (LimitlessTcgLimitlessOnlineOrganizerResponse, error) {
+	return requestTyped[LimitlessTcgLimitlessOnlineOrganizerResponse](s.client, ctx, "limitless-online-organizer", paramsFromStruct(params), opts...)
+}
+
 func (s *LimitlessTcgService) LimitlessOnlinePairings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "limitless-online-pairings", params, opts...)
 }
@@ -168167,6 +168973,27 @@ type LimitlessTcgLimitlessOnlinePairingsResponse = ModelLimitlessOnlinePairingsR
 
 func (s *LimitlessTcgService) LimitlessOnlinePairingsTyped(ctx context.Context, params LimitlessTcgLimitlessOnlinePairingsParams, opts ...RequestOption) (LimitlessTcgLimitlessOnlinePairingsResponse, error) {
 	return requestTyped[LimitlessTcgLimitlessOnlinePairingsResponse](s.client, ctx, "limitless-online-pairings", paramsFromStruct(params), opts...)
+}
+
+func (s *LimitlessTcgService) LimitlessOnlineSchedule(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "limitless-online-schedule", params, opts...)
+}
+
+type LimitlessTcgLimitlessOnlineScheduleParams struct {
+	Status   *string  `crawlora:"status,omitempty"`
+	Game     []string `crawlora:"game"`
+	Format   *string  `crawlora:"format,omitempty"`
+	Platform []string `crawlora:"platform"`
+	Type     []string `crawlora:"type"`
+	Time     *string  `crawlora:"time,omitempty"`
+	Page     *int     `crawlora:"page,omitempty"`
+	PerPage  *int     `crawlora:"per_page,omitempty"`
+}
+
+type LimitlessTcgLimitlessOnlineScheduleResponse = ModelLimitlessOnlineScheduleResponseDoc
+
+func (s *LimitlessTcgService) LimitlessOnlineScheduleTyped(ctx context.Context, params LimitlessTcgLimitlessOnlineScheduleParams, opts ...RequestOption) (LimitlessTcgLimitlessOnlineScheduleResponse, error) {
+	return requestTyped[LimitlessTcgLimitlessOnlineScheduleResponse](s.client, ctx, "limitless-online-schedule", paramsFromStruct(params), opts...)
 }
 
 func (s *LimitlessTcgService) LimitlessOnlineStandings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -168306,6 +169133,24 @@ type LimitlessTcgLimitlessTournamentResponse = ModelLimitlessTournamentResponseD
 
 func (s *LimitlessTcgService) LimitlessTournamentTyped(ctx context.Context, params LimitlessTcgLimitlessTournamentParams, opts ...RequestOption) (LimitlessTcgLimitlessTournamentResponse, error) {
 	return requestTyped[LimitlessTcgLimitlessTournamentResponse](s.client, ctx, "limitless-tournament", paramsFromStruct(params), opts...)
+}
+
+func (s *LimitlessTcgService) LimitlessTournamentCards(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "limitless-tournament-cards", params, opts...)
+}
+
+type LimitlessTcgLimitlessTournamentCardsParams struct {
+	Id       string  `crawlora:"id"`
+	Division *string `crawlora:"division,omitempty"`
+	Deck     *string `crawlora:"deck,omitempty"`
+	Lang     *string `crawlora:"lang,omitempty"`
+	Mode     *string `crawlora:"mode,omitempty"`
+}
+
+type LimitlessTcgLimitlessTournamentCardsResponse = ModelLimitlessTournamentCardsResponseDoc
+
+func (s *LimitlessTcgService) LimitlessTournamentCardsTyped(ctx context.Context, params LimitlessTcgLimitlessTournamentCardsParams, opts ...RequestOption) (LimitlessTcgLimitlessTournamentCardsResponse, error) {
+	return requestTyped[LimitlessTcgLimitlessTournamentCardsResponse](s.client, ctx, "limitless-tournament-cards", paramsFromStruct(params), opts...)
 }
 
 func (s *LimitlessTcgService) LimitlessTournamentStatistics(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -198788,7 +199633,9 @@ func (s *SpotHeroService) SpotheroEvents(ctx context.Context, params Params, opt
 }
 
 type SpotHeroSpotheroEventsParams struct {
-	DestinationId int     `crawlora:"destination_id"`
+	DestinationId *int    `crawlora:"destination_id,omitempty"`
+	City          *string `crawlora:"city,omitempty"`
+	Ordering      *string `crawlora:"ordering,omitempty"`
 	Starts        *string `crawlora:"starts,omitempty"`
 	Ends          *string `crawlora:"ends,omitempty"`
 	Page          *int    `crawlora:"page,omitempty"`
@@ -198827,6 +199674,7 @@ type SpotHeroSpotheroEventsSearchParams struct {
 	Lat   *string `crawlora:"lat,omitempty"`
 	Lon   *string `crawlora:"lon,omitempty"`
 	Limit *int    `crawlora:"limit,omitempty"`
+	Ends  *string `crawlora:"ends,omitempty"`
 }
 
 type SpotHeroSpotheroEventsSearchResponse = ModelSpotheroEventsSearchResponse
@@ -198849,6 +199697,36 @@ func (s *SpotHeroService) SpotheroEventTyped(ctx context.Context, params SpotHer
 	return requestTyped[SpotHeroSpotheroEventResponse](s.client, ctx, "spothero-event", paramsFromStruct(params), opts...)
 }
 
+func (s *SpotHeroService) SpotheroEventDetails(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-event-details", params, opts...)
+}
+
+type SpotHeroSpotheroEventDetailsParams struct {
+	Id int `crawlora:"id"`
+}
+
+type SpotHeroSpotheroEventDetailsResponse = ModelSpotheroEventDetailsResponse
+
+func (s *SpotHeroService) SpotheroEventDetailsTyped(ctx context.Context, params SpotHeroSpotheroEventDetailsParams, opts ...RequestOption) (SpotHeroSpotheroEventDetailsResponse, error) {
+	return requestTyped[SpotHeroSpotheroEventDetailsResponse](s.client, ctx, "spothero-event-details", paramsFromStruct(params), opts...)
+}
+
+func (s *SpotHeroService) SpotheroFacilitiesLookup(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-facilities-lookup", params, opts...)
+}
+
+type SpotHeroSpotheroFacilitiesLookupParams struct {
+	Ids      string `crawlora:"ids"`
+	Page     *int   `crawlora:"page,omitempty"`
+	PageSize *int   `crawlora:"page_size,omitempty"`
+}
+
+type SpotHeroSpotheroFacilitiesLookupResponse = ModelSpotheroFacilitiesLookupResponse
+
+func (s *SpotHeroService) SpotheroFacilitiesLookupTyped(ctx context.Context, params SpotHeroSpotheroFacilitiesLookupParams, opts ...RequestOption) (SpotHeroSpotheroFacilitiesLookupResponse, error) {
+	return requestTyped[SpotHeroSpotheroFacilitiesLookupResponse](s.client, ctx, "spothero-facilities-lookup", paramsFromStruct(params), opts...)
+}
+
 func (s *SpotHeroService) SpotheroFacility(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "spothero-facility", params, opts...)
 }
@@ -198861,6 +199739,20 @@ type SpotHeroSpotheroFacilityResponse = ModelSpotheroFacilityResponse
 
 func (s *SpotHeroService) SpotheroFacilityTyped(ctx context.Context, params SpotHeroSpotheroFacilityParams, opts ...RequestOption) (SpotHeroSpotheroFacilityResponse, error) {
 	return requestTyped[SpotHeroSpotheroFacilityResponse](s.client, ctx, "spothero-facility", paramsFromStruct(params), opts...)
+}
+
+func (s *SpotHeroService) SpotheroFacilityDetails(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-facility-details", params, opts...)
+}
+
+type SpotHeroSpotheroFacilityDetailsParams struct {
+	Id int `crawlora:"id"`
+}
+
+type SpotHeroSpotheroFacilityDetailsResponse = ModelSpotheroFacilityDetailsResponse
+
+func (s *SpotHeroService) SpotheroFacilityDetailsTyped(ctx context.Context, params SpotHeroSpotheroFacilityDetailsParams, opts ...RequestOption) (SpotHeroSpotheroFacilityDetailsResponse, error) {
+	return requestTyped[SpotHeroSpotheroFacilityDetailsResponse](s.client, ctx, "spothero-facility-details", paramsFromStruct(params), opts...)
 }
 
 func (s *SpotHeroService) SpotheroFacilityMonthly(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -198876,6 +199768,21 @@ type SpotHeroSpotheroFacilityMonthlyResponse = ModelSpotheroFacilityRatesRespons
 
 func (s *SpotHeroService) SpotheroFacilityMonthlyTyped(ctx context.Context, params SpotHeroSpotheroFacilityMonthlyParams, opts ...RequestOption) (SpotHeroSpotheroFacilityMonthlyResponse, error) {
 	return requestTyped[SpotHeroSpotheroFacilityMonthlyResponse](s.client, ctx, "spothero-facility-monthly", paramsFromStruct(params), opts...)
+}
+
+func (s *SpotHeroService) SpotheroFacilityReviews(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-facility-reviews", params, opts...)
+}
+
+type SpotHeroSpotheroFacilityReviewsParams struct {
+	Id   int  `crawlora:"id"`
+	Page *int `crawlora:"page,omitempty"`
+}
+
+type SpotHeroSpotheroFacilityReviewsResponse = ModelSpotheroFacilityReviewsResponse
+
+func (s *SpotHeroService) SpotheroFacilityReviewsTyped(ctx context.Context, params SpotHeroSpotheroFacilityReviewsParams, opts ...RequestOption) (SpotHeroSpotheroFacilityReviewsResponse, error) {
+	return requestTyped[SpotHeroSpotheroFacilityReviewsResponse](s.client, ctx, "spothero-facility-reviews", paramsFromStruct(params), opts...)
 }
 
 func (s *SpotHeroService) SpotheroFacilityTransient(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -198916,6 +199823,50 @@ type SpotHeroSpotheroMonthlySearchResponse = ModelSpotheroTransientSearchRespons
 
 func (s *SpotHeroService) SpotheroMonthlySearchTyped(ctx context.Context, params SpotHeroSpotheroMonthlySearchParams, opts ...RequestOption) (SpotHeroSpotheroMonthlySearchResponse, error) {
 	return requestTyped[SpotHeroSpotheroMonthlySearchResponse](s.client, ctx, "spothero-monthly-search", paramsFromStruct(params), opts...)
+}
+
+func (s *SpotHeroService) SpotheroPerformers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-performers", params, opts...)
+}
+
+type SpotHeroSpotheroPerformersParams struct {
+	Page     *int `crawlora:"page,omitempty"`
+	PageSize *int `crawlora:"page_size,omitempty"`
+}
+
+type SpotHeroSpotheroPerformersResponse = ModelSpotheroPerformersResponse
+
+func (s *SpotHeroService) SpotheroPerformersTyped(ctx context.Context, params SpotHeroSpotheroPerformersParams, opts ...RequestOption) (SpotHeroSpotheroPerformersResponse, error) {
+	return requestTyped[SpotHeroSpotheroPerformersResponse](s.client, ctx, "spothero-performers", paramsFromStruct(params), opts...)
+}
+
+func (s *SpotHeroService) SpotheroPerformersSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-performers-search", params, opts...)
+}
+
+type SpotHeroSpotheroPerformersSearchParams struct {
+	Query string `crawlora:"query"`
+	Limit *int   `crawlora:"limit,omitempty"`
+}
+
+type SpotHeroSpotheroPerformersSearchResponse = ModelSpotheroPerformersSearchResponse
+
+func (s *SpotHeroService) SpotheroPerformersSearchTyped(ctx context.Context, params SpotHeroSpotheroPerformersSearchParams, opts ...RequestOption) (SpotHeroSpotheroPerformersSearchResponse, error) {
+	return requestTyped[SpotHeroSpotheroPerformersSearchResponse](s.client, ctx, "spothero-performers-search", paramsFromStruct(params), opts...)
+}
+
+func (s *SpotHeroService) SpotheroPerformer(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "spothero-performer", params, opts...)
+}
+
+type SpotHeroSpotheroPerformerParams struct {
+	Id int `crawlora:"id"`
+}
+
+type SpotHeroSpotheroPerformerResponse = ModelSpotheroPerformerResponse
+
+func (s *SpotHeroService) SpotheroPerformerTyped(ctx context.Context, params SpotHeroSpotheroPerformerParams, opts ...RequestOption) (SpotHeroSpotheroPerformerResponse, error) {
+	return requestTyped[SpotHeroSpotheroPerformerResponse](s.client, ctx, "spothero-performer", paramsFromStruct(params), opts...)
 }
 
 func (s *SpotHeroService) SpotheroSearchParams(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -209532,6 +210483,23 @@ func (s *WebtoonService) SearchTyped(ctx context.Context, params WebtoonSearchPa
 	return requestTyped[WebtoonSearchResponse](s.client, ctx, "webtoon-search", paramsFromStruct(params), opts...)
 }
 
+func (s *WebtoonService) SearchSuggest(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "webtoon-search-suggest", params, opts...)
+}
+
+type WebtoonSearchSuggestParams struct {
+	Keyword  string  `crawlora:"keyword"`
+	Language *string `crawlora:"language,omitempty"`
+	Start    *int    `crawlora:"start,omitempty"`
+	Display  *int    `crawlora:"display,omitempty"`
+}
+
+type WebtoonSearchSuggestResponse = ModelWebtoonSearchSuggestResponseDoc
+
+func (s *WebtoonService) SearchSuggestTyped(ctx context.Context, params WebtoonSearchSuggestParams, opts ...RequestOption) (WebtoonSearchSuggestResponse, error) {
+	return requestTyped[WebtoonSearchSuggestResponse](s.client, ctx, "webtoon-search-suggest", paramsFromStruct(params), opts...)
+}
+
 func (s *WebtoonService) Series(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "webtoon-series", params, opts...)
 }
@@ -209540,6 +210508,7 @@ type WebtoonSeriesParams struct {
 	TitleNo int     `crawlora:"title_no"`
 	Page    *int    `crawlora:"page,omitempty"`
 	Type    *string `crawlora:"type,omitempty"`
+	Sort    *string `crawlora:"sort,omitempty"`
 }
 
 type WebtoonSeriesResponse = ModelWebtoonSeriesResponseDoc
