@@ -2,8 +2,8 @@
 
 ## v1.53.7
 
-- Stable release of the Crawlora SDKs.
-- Regenerated from the public API contract (5590 operations).
+- Regenerated from the latest public OpenAPI contract (5,611 operations).
+- Added MaxPreps season brackets, team-season statistics, and team-season game statistics.
 
 ## v1.53.6
 
