@@ -4115,6 +4115,7 @@ type ModelAptoideReviewsResponse struct {
 	Limit      int                  `json:"limit,omitempty"`
 	NextOffset int                  `json:"next_offset,omitempty"`
 	Offset     int                  `json:"offset,omitempty"`
+	Order      string               `json:"order,omitempty"`
 	Package    string               `json:"package,omitempty"`
 	Reviews    []ModelAptoideReview `json:"reviews,omitempty"`
 	Sort       string               `json:"sort,omitempty"`
@@ -17014,6 +17015,16 @@ type ModelCraigslistHub struct {
 	Name  string `json:"name,omitempty"`
 }
 
+type ModelCraigslistHubsResponse struct {
+	Area             string   `json:"area,omitempty"`
+	AreaAbbreviation string   `json:"area_abbreviation,omitempty"`
+	AreaId           int      `json:"area_id,omitempty"`
+	Categories       []string `json:"categories,omitempty"`
+	Hubs             []string `json:"hubs,omitempty"`
+	OtherUrls        []string `json:"other_urls,omitempty"`
+	SourceUrl        string   `json:"source_url,omitempty"`
+}
+
 type ModelCraigslistLikelyCategoriesResponse struct {
 	Area       string   `json:"area,omitempty"`
 	Categories []string `json:"categories,omitempty"`
@@ -17054,6 +17065,28 @@ type ModelCraigslistLocation struct {
 
 type ModelCraigslistLocationsResponse struct {
 	Locations []ModelCraigslistLocation `json:"locations,omitempty"`
+}
+
+type ModelCraigslistNearbyPostal struct {
+	Area          string  `json:"area,omitempty"`
+	AreaId        int     `json:"area_id,omitempty"`
+	City          string  `json:"city,omitempty"`
+	Country       string  `json:"country,omitempty"`
+	DistanceMiles float64 `json:"distance_miles,omitempty"`
+	Hostname      string  `json:"hostname,omitempty"`
+	Lat           float64 `json:"lat,omitempty"`
+	Lon           float64 `json:"lon,omitempty"`
+	Postal        string  `json:"postal,omitempty"`
+	RadiusMiles   float64 `json:"radius_miles,omitempty"`
+	Region        string  `json:"region,omitempty"`
+	SubareaId     int     `json:"subarea_id,omitempty"`
+}
+
+type ModelCraigslistNearbyPostalResponse struct {
+	Lat     float64                       `json:"lat,omitempty"`
+	Lon     float64                       `json:"lon,omitempty"`
+	Postals []ModelCraigslistNearbyPostal `json:"postals,omitempty"`
+	Total   int                           `json:"total,omitempty"`
 }
 
 type ModelCraigslistNewPosting struct {
@@ -17170,6 +17203,12 @@ type ModelCraigslistCategoryFiltersResponseDoc struct {
 	Msg  string                                 `json:"msg,omitempty"`
 }
 
+type ModelCraigslistHubsResponseDoc struct {
+	Code int                         `json:"code,omitempty"`
+	Data ModelCraigslistHubsResponse `json:"data,omitempty"`
+	Msg  string                      `json:"msg,omitempty"`
+}
+
 type ModelCraigslistLikelyCategoriesResponseDoc struct {
 	Code int                                     `json:"code,omitempty"`
 	Data ModelCraigslistLikelyCategoriesResponse `json:"data,omitempty"`
@@ -17180,6 +17219,12 @@ type ModelCraigslistLocationsResponseDoc struct {
 	Code int                              `json:"code,omitempty"`
 	Data ModelCraigslistLocationsResponse `json:"data,omitempty"`
 	Msg  string                           `json:"msg,omitempty"`
+}
+
+type ModelCraigslistNearbyPostalResponseDoc struct {
+	Code int                                 `json:"code,omitempty"`
+	Data ModelCraigslistNearbyPostalResponse `json:"data,omitempty"`
+	Msg  string                              `json:"msg,omitempty"`
 }
 
 type ModelCraigslistNewPostingsIndexResponseDoc struct {
@@ -55702,6 +55747,10 @@ type ModelLichessEnumsResponse struct {
 	StandardDtc                   []string                         `json:"standard_dtc,omitempty"`
 	SwissStatuses                 []string                         `json:"swiss_statuses,omitempty"`
 	TablebaseVariants             []string                         `json:"tablebase_variants,omitempty"`
+	TournamentStatuses            []string                         `json:"tournament_statuses,omitempty"`
+	TvChannels                    []string                         `json:"tv_channels,omitempty"`
+	UserGameColors                []string                         `json:"user_game_colors,omitempty"`
+	UserGameSorts                 []string                         `json:"user_game_sorts,omitempty"`
 	UserPerfTypes                 []string                         `json:"user_perf_types,omitempty"`
 }
 
@@ -55724,6 +55773,12 @@ type ModelLichessServerVersion struct {
 type ModelLichessServerVersionResponse struct {
 	Server    ModelLichessServerVersion `json:"server,omitempty"`
 	SourceUrl string                    `json:"source_url,omitempty"`
+}
+
+type ModelLichessTextResponse struct {
+	Lines     int    `json:"lines,omitempty"`
+	SourceUrl string `json:"source_url,omitempty"`
+	Text      string `json:"text,omitempty"`
 }
 
 type ModelLimitlessArchetypeShare struct {
@@ -62742,6 +62797,45 @@ type ModelMtggoldfishPrinting struct {
 	PricePaper  float64                 `json:"price_paper,omitempty"`
 }
 
+type ModelMtggoldfishSearchCard struct {
+	Card       ModelMtggoldfishCardRef `json:"card,omitempty"`
+	Foil       bool                    `json:"foil,omitempty"`
+	PricePaper float64                 `json:"price_paper,omitempty"`
+	Rarity     string                  `json:"rarity,omitempty"`
+	SetCode    string                  `json:"set_code,omitempty"`
+	SetName    string                  `json:"set_name,omitempty"`
+}
+
+type ModelMtggoldfishSearchDeck struct {
+	Archetype     string `json:"archetype,omitempty"`
+	ArchetypeSlug string `json:"archetype_slug,omitempty"`
+	Colors        string `json:"colors,omitempty"`
+	Format        string `json:"format,omitempty"`
+	Url           string `json:"url,omitempty"`
+}
+
+type ModelMtggoldfishSearchResponse struct {
+	Cards         []ModelMtggoldfishSearchCard       `json:"cards,omitempty"`
+	Decks         []ModelMtggoldfishSearchDeck       `json:"decks,omitempty"`
+	FetchedAt     string                             `json:"fetched_at,omitempty"`
+	HasMore       bool                               `json:"has_more,omitempty"`
+	Mode          string                             `json:"mode,omitempty"`
+	Page          int                                `json:"page,omitempty"`
+	Query         string                             `json:"query,omitempty"`
+	SortBy        string                             `json:"sort_by,omitempty"`
+	SortDirection string                             `json:"sort_direction,omitempty"`
+	Total         int                                `json:"total,omitempty"`
+	Tournaments   []ModelMtggoldfishSearchTournament `json:"tournaments,omitempty"`
+}
+
+type ModelMtggoldfishSearchTournament struct {
+	Date         string `json:"date,omitempty"`
+	Format       string `json:"format,omitempty"`
+	Name         string `json:"name,omitempty"`
+	TournamentId string `json:"tournament_id,omitempty"`
+	Url          string `json:"url,omitempty"`
+}
+
 type ModelMtggoldfishSetCard struct {
 	Arena    ModelMtggoldfishPriceChange `json:"arena,omitempty"`
 	CardId   string                      `json:"card_id,omitempty"`
@@ -62959,6 +63053,12 @@ type ModelMtggoldfishPriceListResponseDoc struct {
 	Code int                               `json:"code,omitempty"`
 	Data ModelMtggoldfishPriceListResponse `json:"data,omitempty"`
 	Msg  string                            `json:"msg,omitempty"`
+}
+
+type ModelMtggoldfishSearchResponseDoc struct {
+	Code int                            `json:"code,omitempty"`
+	Data ModelMtggoldfishSearchResponse `json:"data,omitempty"`
+	Msg  string                         `json:"msg,omitempty"`
 }
 
 type ModelMtggoldfishSetResponseDoc struct {
@@ -63588,15 +63688,33 @@ type ModelNdtvVideosResponse struct {
 }
 
 type ModelNetshortCard struct {
-	Cover        string               `json:"cover,omitempty"`
-	EpisodeCount int                  `json:"episode_count,omitempty"`
-	Id           string               `json:"id,omitempty"`
-	IsFinished   bool                 `json:"is_finished,omitempty"`
-	Labels       []ModelNetshortLabel `json:"labels,omitempty"`
-	LibraryId    string               `json:"library_id,omitempty"`
-	Name         string               `json:"name,omitempty"`
-	Synopsis     string               `json:"synopsis,omitempty"`
-	Url          string               `json:"url,omitempty"`
+	Cover           string               `json:"cover,omitempty"`
+	EpisodeCount    int                  `json:"episode_count,omitempty"`
+	FullEpisodesUrl string               `json:"full_episodes_url,omitempty"`
+	Id              string               `json:"id,omitempty"`
+	IsFinished      bool                 `json:"is_finished,omitempty"`
+	Labels          []ModelNetshortLabel `json:"labels,omitempty"`
+	Language        string               `json:"language,omitempty"`
+	LibraryId       string               `json:"library_id,omitempty"`
+	Name            string               `json:"name,omitempty"`
+	Synopsis        string               `json:"synopsis,omitempty"`
+	Url             string               `json:"url,omitempty"`
+}
+
+type ModelNetshortCurrentEpisode struct {
+	Cover           string  `json:"cover,omitempty"`
+	CreatedAt       string  `json:"created_at,omitempty"`
+	DurationSeconds float64 `json:"duration_seconds,omitempty"`
+	EpisodeId       string  `json:"episode_id,omitempty"`
+	GoldCoinPrice   int     `json:"gold_coin_price,omitempty"`
+	Introduce       string  `json:"introduce,omitempty"`
+	Locked          bool    `json:"locked,omitempty"`
+	Number          int     `json:"number,omitempty"`
+	PublishedAt     string  `json:"published_at,omitempty"`
+	Title           string  `json:"title,omitempty"`
+	UpdatedAt       string  `json:"updated_at,omitempty"`
+	UploadedAt      string  `json:"uploaded_at,omitempty"`
+	WebCover        string  `json:"web_cover,omitempty"`
 }
 
 type ModelNetshortEpisode struct {
@@ -63604,6 +63722,7 @@ type ModelNetshortEpisode struct {
 	EpisodeId string `json:"episode_id,omitempty"`
 	Locked    bool   `json:"locked,omitempty"`
 	Number    int    `json:"number,omitempty"`
+	Url       string `json:"url,omitempty"`
 }
 
 type ModelNetshortGenreLabel struct {
@@ -63629,6 +63748,7 @@ type ModelNetshortGenresResponse struct {
 }
 
 type ModelNetshortHomeResponse struct {
+	Hero     []ModelNetshortCard  `json:"hero,omitempty"`
 	Language string               `json:"language,omitempty"`
 	Shelves  []ModelNetshortShelf `json:"shelves,omitempty"`
 }
@@ -63646,10 +63766,12 @@ type ModelNetshortHotTitle struct {
 	Cover           string               `json:"cover,omitempty"`
 	EntryId         string               `json:"entry_id,omitempty"`
 	EpisodeCount    int                  `json:"episode_count,omitempty"`
+	FullEpisodesUrl string               `json:"full_episodes_url,omitempty"`
 	HotUrl          string               `json:"hot_url,omitempty"`
 	Id              string               `json:"id,omitempty"`
 	IsFinished      bool                 `json:"is_finished,omitempty"`
 	Labels          []ModelNetshortLabel `json:"labels,omitempty"`
+	Language        string               `json:"language,omitempty"`
 	LibraryId       string               `json:"library_id,omitempty"`
 	Name            string               `json:"name,omitempty"`
 	Synopsis        string               `json:"synopsis,omitempty"`
@@ -63663,11 +63785,12 @@ type ModelNetshortLabel struct {
 }
 
 type ModelNetshortListingResponse struct {
-	Language string              `json:"language,omitempty"`
-	Page     int                 `json:"page,omitempty"`
-	PageSize int                 `json:"page_size,omitempty"`
-	Titles   []ModelNetshortCard `json:"titles,omitempty"`
-	Total    int                 `json:"total,omitempty"`
+	FeaturedLabels []ModelNetshortLabel `json:"featured_labels,omitempty"`
+	Language       string               `json:"language,omitempty"`
+	Page           int                  `json:"page,omitempty"`
+	PageSize       int                  `json:"page_size,omitempty"`
+	Titles         []ModelNetshortCard  `json:"titles,omitempty"`
+	Total          int                  `json:"total,omitempty"`
 }
 
 type ModelNetshortPopularLabel struct {
@@ -63699,26 +63822,40 @@ type ModelNetshortShelf struct {
 }
 
 type ModelNetshortTitleResponse struct {
-	ChaseCount      string                 `json:"chase_count,omitempty"`
-	Cover           string                 `json:"cover,omitempty"`
-	EpisodeCount    int                    `json:"episode_count,omitempty"`
-	Episodes        []ModelNetshortEpisode `json:"episodes,omitempty"`
-	HasMoreEpisodes bool                   `json:"has_more_episodes,omitempty"`
-	Id              string                 `json:"id,omitempty"`
-	IsDelisted      bool                   `json:"is_delisted,omitempty"`
-	Labels          []ModelNetshortLabel   `json:"labels,omitempty"`
-	LibraryId       string                 `json:"library_id,omitempty"`
-	LikeCount       string                 `json:"like_count,omitempty"`
-	Name            string                 `json:"name,omitempty"`
-	PublishTime     string                 `json:"publish_time,omitempty"`
-	Synopsis        string                 `json:"synopsis,omitempty"`
-	Url             string                 `json:"url,omitempty"`
+	ChaseCount      string                      `json:"chase_count,omitempty"`
+	Cover           string                      `json:"cover,omitempty"`
+	CurrentEpisode  ModelNetshortCurrentEpisode `json:"current_episode,omitempty"`
+	EpisodeCount    int                         `json:"episode_count,omitempty"`
+	Episodes        []ModelNetshortEpisode      `json:"episodes,omitempty"`
+	HasMoreEpisodes bool                        `json:"has_more_episodes,omitempty"`
+	HotUrl          string                      `json:"hot_url,omitempty"`
+	Id              string                      `json:"id,omitempty"`
+	IsDelisted      bool                        `json:"is_delisted,omitempty"`
+	Labels          []ModelNetshortLabel        `json:"labels,omitempty"`
+	Language        string                      `json:"language,omitempty"`
+	LibraryId       string                      `json:"library_id,omitempty"`
+	LikeCount       string                      `json:"like_count,omitempty"`
+	Name            string                      `json:"name,omitempty"`
+	PublishTime     string                      `json:"publish_time,omitempty"`
+	Recommendations []ModelNetshortCard         `json:"recommendations,omitempty"`
+	Synopsis        string                      `json:"synopsis,omitempty"`
+	Translations    []ModelNetshortTranslation  `json:"translations,omitempty"`
+	Url             string                      `json:"url,omitempty"`
 }
 
 type ModelNetshortToplistResponse struct {
 	Board  string              `json:"board,omitempty"`
 	Name   string              `json:"name,omitempty"`
 	Titles []ModelNetshortCard `json:"titles,omitempty"`
+}
+
+type ModelNetshortTranslation struct {
+	EpisodeCount int    `json:"episode_count,omitempty"`
+	Iso          string `json:"iso,omitempty"`
+	Label        string `json:"label,omitempty"`
+	Locale       string `json:"locale,omitempty"`
+	TitleId      string `json:"title_id,omitempty"`
+	Url          string `json:"url,omitempty"`
 }
 
 type ModelNetshortBrowseResponseDoc struct {
@@ -69396,26 +69533,42 @@ type ModelPeacockCollectionResponse struct {
 }
 
 type ModelPeacockEpisode struct {
-	AudioDescribed  bool              `json:"audio_described,omitempty"`
-	Available       bool              `json:"available,omitempty"`
-	Badging         []string          `json:"badging,omitempty"`
-	Certificate     string            `json:"certificate,omitempty"`
-	ClosedCaptioned bool              `json:"closed_captioned,omitempty"`
-	ContentId       string            `json:"content_id,omitempty"`
-	DurationMinutes int               `json:"duration_minutes,omitempty"`
-	Images          map[string]string `json:"images,omitempty"`
-	Number          int               `json:"number,omitempty"`
-	SeasonNumber    int               `json:"season_number,omitempty"`
-	Slug            string            `json:"slug,omitempty"`
-	Synopsis        string            `json:"synopsis,omitempty"`
-	Title           string            `json:"title,omitempty"`
-	Url             string            `json:"url,omitempty"`
+	AudioDescribed     bool              `json:"audio_described,omitempty"`
+	Available          bool              `json:"available,omitempty"`
+	Badging            []string          `json:"badging,omitempty"`
+	Cast               []string          `json:"cast,omitempty"`
+	Certificate        string            `json:"certificate,omitempty"`
+	ClosedCaptioned    bool              `json:"closed_captioned,omitempty"`
+	ContentId          string            `json:"content_id,omitempty"`
+	Directors          []string          `json:"directors,omitempty"`
+	DurationMinutes    int               `json:"duration_minutes,omitempty"`
+	ExtendedOfferEndMs int               `json:"extended_offer_end_ms,omitempty"`
+	Genres             []string          `json:"genres,omitempty"`
+	Id                 string            `json:"id,omitempty"`
+	Images             map[string]string `json:"images,omitempty"`
+	Number             int               `json:"number,omitempty"`
+	OfferEndMs         int               `json:"offer_end_ms,omitempty"`
+	OfferStartMs       int               `json:"offer_start_ms,omitempty"`
+	Producers          []string          `json:"producers,omitempty"`
+	SeasonNumber       int               `json:"season_number,omitempty"`
+	Slug               string            `json:"slug,omitempty"`
+	Synopsis           string            `json:"synopsis,omitempty"`
+	TargetAudience     string            `json:"target_audience,omitempty"`
+	Title              string            `json:"title,omitempty"`
+	TitleLong          string            `json:"title_long,omitempty"`
+	TitleMedium        string            `json:"title_medium,omitempty"`
+	Url                string            `json:"url,omitempty"`
 }
 
 type ModelPeacockGenre struct {
 	Slug  string `json:"slug,omitempty"`
 	Title string `json:"title,omitempty"`
 	Url   string `json:"url,omitempty"`
+}
+
+type ModelPeacockGenrePair struct {
+	Genre    []string `json:"genre,omitempty"`
+	Subgenre []string `json:"subgenre,omitempty"`
 }
 
 type ModelPeacockGenresResponse struct {
@@ -69438,12 +69591,15 @@ type ModelPeacockRail struct {
 }
 
 type ModelPeacockSeason struct {
-	EpisodeCount int               `json:"episode_count,omitempty"`
-	Images       map[string]string `json:"images,omitempty"`
-	Number       int               `json:"number,omitempty"`
-	Slug         string            `json:"slug,omitempty"`
-	Title        string            `json:"title,omitempty"`
-	Url          string            `json:"url,omitempty"`
+	EpisodeCount     int               `json:"episode_count,omitempty"`
+	Images           map[string]string `json:"images,omitempty"`
+	Number           int               `json:"number,omitempty"`
+	ProviderSeasonId string            `json:"provider_season_id,omitempty"`
+	Slug             string            `json:"slug,omitempty"`
+	Synopsis         string            `json:"synopsis,omitempty"`
+	Title            string            `json:"title,omitempty"`
+	TitleMedium      string            `json:"title_medium,omitempty"`
+	Url              string            `json:"url,omitempty"`
 }
 
 type ModelPeacockSeasonResponse struct {
@@ -69576,47 +69732,81 @@ type ModelPeacockSportsResponse struct {
 }
 
 type ModelPeacockTitleRef struct {
-	Available       bool              `json:"available,omitempty"`
-	Certificate     string            `json:"certificate,omitempty"`
-	DurationMinutes int               `json:"duration_minutes,omitempty"`
-	EpisodeCount    int               `json:"episode_count,omitempty"`
-	Genres          []string          `json:"genres,omitempty"`
-	Images          map[string]string `json:"images,omitempty"`
-	OfferEndMs      int               `json:"offer_end_ms,omitempty"`
-	OfferStartMs    int               `json:"offer_start_ms,omitempty"`
-	SeasonCount     int               `json:"season_count,omitempty"`
-	Segments        []string          `json:"segments,omitempty"`
-	Slug            string            `json:"slug,omitempty"`
-	Synopsis        string            `json:"synopsis,omitempty"`
-	Title           string            `json:"title,omitempty"`
-	Type            string            `json:"type,omitempty"`
-	Url             string            `json:"url,omitempty"`
+	Available         bool              `json:"available,omitempty"`
+	Cast              []string          `json:"cast,omitempty"`
+	Certificate       string            `json:"certificate,omitempty"`
+	ChannelName       string            `json:"channel_name,omitempty"`
+	Classification    string            `json:"classification,omitempty"`
+	Directors         []string          `json:"directors,omitempty"`
+	DurationMinutes   int               `json:"duration_minutes,omitempty"`
+	EpisodeCount      int               `json:"episode_count,omitempty"`
+	Genres            []string          `json:"genres,omitempty"`
+	GracenoteSeriesId string            `json:"gracenote_series_id,omitempty"`
+	Id                string            `json:"id,omitempty"`
+	Images            map[string]string `json:"images,omitempty"`
+	MerlinSeriesId    string            `json:"merlin_series_id,omitempty"`
+	OfferEndMs        int               `json:"offer_end_ms,omitempty"`
+	OfferStartMs      int               `json:"offer_start_ms,omitempty"`
+	Producers         []string          `json:"producers,omitempty"`
+	ProviderSeriesId  string            `json:"provider_series_id,omitempty"`
+	SeasonCount       int               `json:"season_count,omitempty"`
+	Segments          []string          `json:"segments,omitempty"`
+	Slug              string            `json:"slug,omitempty"`
+	Synopsis          string            `json:"synopsis,omitempty"`
+	SynopsisLong      string            `json:"synopsis_long,omitempty"`
+	TargetAudience    string            `json:"target_audience,omitempty"`
+	Title             string            `json:"title,omitempty"`
+	Type              string            `json:"type,omitempty"`
+	Url               string            `json:"url,omitempty"`
 }
 
 type ModelPeacockTitleResponse struct {
-	Available       bool                   `json:"available,omitempty"`
-	Badging         []string               `json:"badging,omitempty"`
-	Cast            []string               `json:"cast,omitempty"`
-	Certificate     string                 `json:"certificate,omitempty"`
-	Directors       []string               `json:"directors,omitempty"`
-	EpisodeCount    int                    `json:"episode_count,omitempty"`
-	Episodes        []ModelPeacockEpisode  `json:"episodes,omitempty"`
-	Genres          []string               `json:"genres,omitempty"`
-	Images          map[string]string      `json:"images,omitempty"`
-	MediaType       string                 `json:"media_type,omitempty"`
-	OfferEndMs      int                    `json:"offer_end_ms,omitempty"`
-	OfferStartMs    int                    `json:"offer_start_ms,omitempty"`
-	Producers       []string               `json:"producers,omitempty"`
-	Recommendations []ModelPeacockTitleRef `json:"recommendations,omitempty"`
-	SeasonCount     int                    `json:"season_count,omitempty"`
-	Seasons         []ModelPeacockSeason   `json:"seasons,omitempty"`
-	Segments        []string               `json:"segments,omitempty"`
-	Slug            string                 `json:"slug,omitempty"`
-	Synopsis        string                 `json:"synopsis,omitempty"`
-	Title           string                 `json:"title,omitempty"`
-	Type            string                 `json:"type,omitempty"`
-	Upcoming        bool                   `json:"upcoming,omitempty"`
-	Url             string                 `json:"url,omitempty"`
+	AccessChannel      string                  `json:"access_channel,omitempty"`
+	AlternativeDate    string                  `json:"alternative_date,omitempty"`
+	AudioDescribed     bool                    `json:"audio_described,omitempty"`
+	Available          bool                    `json:"available,omitempty"`
+	Badging            []string                `json:"badging,omitempty"`
+	Cast               []string                `json:"cast,omitempty"`
+	Certificate        string                  `json:"certificate,omitempty"`
+	ChannelName        string                  `json:"channel_name,omitempty"`
+	Classification     string                  `json:"classification,omitempty"`
+	Classifications    []string                `json:"classifications,omitempty"`
+	ClosedCaptioned    bool                    `json:"closed_captioned,omitempty"`
+	ContentId          string                  `json:"content_id,omitempty"`
+	Directors          []string                `json:"directors,omitempty"`
+	DurationMinutes    int                     `json:"duration_minutes,omitempty"`
+	EpisodeCount       int                     `json:"episode_count,omitempty"`
+	Episodes           []ModelPeacockEpisode   `json:"episodes,omitempty"`
+	ExtendedOfferEndMs int                     `json:"extended_offer_end_ms,omitempty"`
+	FanCriticSource    string                  `json:"fan_critic_source,omitempty"`
+	GenreList          []ModelPeacockGenrePair `json:"genre_list,omitempty"`
+	Genres             []string                `json:"genres,omitempty"`
+	GracenoteSeriesId  string                  `json:"gracenote_series_id,omitempty"`
+	Id                 string                  `json:"id,omitempty"`
+	Images             map[string]string       `json:"images,omitempty"`
+	MediaType          string                  `json:"media_type,omitempty"`
+	MerlinSeriesId     string                  `json:"merlin_series_id,omitempty"`
+	OfferEndMs         int                     `json:"offer_end_ms,omitempty"`
+	OfferStartMs       int                     `json:"offer_start_ms,omitempty"`
+	Producers          []string                `json:"producers,omitempty"`
+	ProviderSeriesId   string                  `json:"provider_series_id,omitempty"`
+	Rating             string                  `json:"rating,omitempty"`
+	Recommendations    []ModelPeacockTitleRef  `json:"recommendations,omitempty"`
+	SeasonCount        int                     `json:"season_count,omitempty"`
+	Seasons            []ModelPeacockSeason    `json:"seasons,omitempty"`
+	Segments           []string                `json:"segments,omitempty"`
+	Shortforms         []map[string]any        `json:"shortforms,omitempty"`
+	Slug               string                  `json:"slug,omitempty"`
+	Synopsis           string                  `json:"synopsis,omitempty"`
+	SynopsisSeo        string                  `json:"synopsis_seo,omitempty"`
+	TargetAudience     string                  `json:"target_audience,omitempty"`
+	Title              string                  `json:"title,omitempty"`
+	TitleMedium        string                  `json:"title_medium,omitempty"`
+	TitleSeo           string                  `json:"title_seo,omitempty"`
+	Type               string                  `json:"type,omitempty"`
+	Upcoming           bool                    `json:"upcoming,omitempty"`
+	Url                string                  `json:"url,omitempty"`
+	Year               int                     `json:"year,omitempty"`
 }
 
 type ModelPeacockVodchannel struct {
@@ -112260,6 +112450,12 @@ type ModelZdnetAuthorTopic struct {
 	Url  string `json:"url,omitempty"`
 }
 
+type ModelZedgeBatteryLevelEntry struct {
+	BatteryLevel string `json:"battery_level,omitempty"`
+	PreviewUrl   string `json:"preview_url,omitempty"`
+	ThumbnailUrl string `json:"thumbnail_url,omitempty"`
+}
+
 type ModelZedgeBrowseResponse struct {
 	HasMore         bool             `json:"has_more,omitempty"`
 	ItemType        string           `json:"item_type,omitempty"`
@@ -112320,23 +112516,40 @@ type ModelZedgeCreatorsResponse struct {
 	Next     string              `json:"next,omitempty"`
 }
 
+type ModelZedgeDynamicEntry struct {
+	DayPhase     string `json:"day_phase,omitempty"`
+	PreviewUrl   string `json:"preview_url,omitempty"`
+	ThumbnailUrl string `json:"thumbnail_url,omitempty"`
+}
+
+type ModelZedgeImagePair struct {
+	PreviewUrl   string `json:"preview_url,omitempty"`
+	ThumbnailUrl string `json:"thumbnail_url,omitempty"`
+}
+
 type ModelZedgeItem struct {
-	Category      string            `json:"category,omitempty"`
-	Creator       ModelZedgeCreator `json:"creator,omitempty"`
-	Description   string            `json:"description,omitempty"`
-	DownloadCount int               `json:"download_count,omitempty"`
-	DurationMs    int               `json:"duration_ms,omitempty"`
-	Id            string            `json:"id,omitempty"`
-	Licensed      bool              `json:"licensed,omitempty"`
-	Origin        string            `json:"origin,omitempty"`
-	PreviewUrl    string            `json:"preview_url,omitempty"`
-	Price         ModelZedgePrice   `json:"price,omitempty"`
-	Tags          []string          `json:"tags,omitempty"`
-	ThumbnailUrl  string            `json:"thumbnail_url,omitempty"`
-	Title         string            `json:"title,omitempty"`
-	Type          string            `json:"type,omitempty"`
-	UploadedAt    string            `json:"uploaded_at,omitempty"`
-	Url           string            `json:"url,omitempty"`
+	BatteryLevelEntries []ModelZedgeBatteryLevelEntry `json:"battery_level_entries,omitempty"`
+	Category            string                        `json:"category,omitempty"`
+	Creator             ModelZedgeCreator             `json:"creator,omitempty"`
+	Description         string                        `json:"description,omitempty"`
+	DownloadCount       int                           `json:"download_count,omitempty"`
+	DurationMs          int                           `json:"duration_ms,omitempty"`
+	DynamicEntries      []ModelZedgeDynamicEntry      `json:"dynamic_entries,omitempty"`
+	GradientEnd         string                        `json:"gradient_end,omitempty"`
+	GradientStart       string                        `json:"gradient_start,omitempty"`
+	Id                  string                        `json:"id,omitempty"`
+	Landscape           ModelZedgeImagePair           `json:"landscape,omitempty"`
+	Licensed            bool                          `json:"licensed,omitempty"`
+	MicroThumbnail      string                        `json:"micro_thumbnail,omitempty"`
+	Origin              string                        `json:"origin,omitempty"`
+	PreviewUrl          string                        `json:"preview_url,omitempty"`
+	Price               ModelZedgePrice               `json:"price,omitempty"`
+	Tags                []string                      `json:"tags,omitempty"`
+	ThumbnailUrl        string                        `json:"thumbnail_url,omitempty"`
+	Title               string                        `json:"title,omitempty"`
+	Type                string                        `json:"type,omitempty"`
+	UploadedAt          string                        `json:"uploaded_at,omitempty"`
+	Url                 string                        `json:"url,omitempty"`
 }
 
 type ModelZedgeItemResponse struct {
@@ -112839,7 +113052,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5517
+const operationCount = 5548
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -113387,7 +113600,6 @@ const (
 	OperationChessComChesscomPlayerGamesToMove                                    = "chesscom-player-games-to-move"
 	OperationChessComChesscomPlayerIsOnline                                       = "chesscom-player-is-online"
 	OperationChessComChesscomPlayerLiveGames                                      = "chesscom-player-live-games"
-	OperationChessComChesscomPlayerLiveGamesBaseTime                              = "chesscom-player-live-games-base-time"
 	OperationChessComChesscomPlayerMatches                                        = "chesscom-player-matches"
 	OperationChessComChesscomPlayerStats                                          = "chesscom-player-stats"
 	OperationChessComChesscomPlayerTournaments                                    = "chesscom-player-tournaments"
@@ -113574,8 +113786,10 @@ const (
 	OperationCraigslistCategories                                                 = "craigslist-categories"
 	OperationCraigslistCategoryCounts                                             = "craigslist-category-counts"
 	OperationCraigslistCategoryFilters                                            = "craigslist-category-filters"
+	OperationCraigslistHubs                                                       = "craigslist-hubs"
 	OperationCraigslistLikelyCategories                                           = "craigslist-likely-categories"
 	OperationCraigslistLocations                                                  = "craigslist-locations"
+	OperationCraigslistNearbyPostal                                               = "craigslist-nearby-postal"
 	OperationCraigslistNewPostings                                                = "craigslist-new-postings"
 	OperationCraigslistNewPostingsIndex                                           = "craigslist-new-postings-index"
 	OperationCraigslistPosting                                                    = "craigslist-posting"
@@ -115341,18 +115555,27 @@ const (
 	OperationLevelsFyiLevelsfyiSitemap                                            = "levelsfyi-sitemap"
 	OperationLevelsFyiLevelsfyiTopCompanies                                       = "levelsfyi-top-companies"
 	OperationLichessBroadcast                                                     = "lichess-broadcast"
+	OperationLichessBroadcastPgn                                                  = "lichess-broadcast-pgn"
+	OperationLichessBroadcastPlayer                                               = "lichess-broadcast-player"
+	OperationLichessBroadcastPlayers                                              = "lichess-broadcast-players"
 	OperationLichessBroadcastRound                                                = "lichess-broadcast-round"
 	OperationLichessBroadcastRoundPgn                                             = "lichess-broadcast-round-pgn"
+	OperationLichessBroadcastTeams                                                = "lichess-broadcast-teams"
+	OperationLichessBroadcasts                                                    = "lichess-broadcasts"
+	OperationLichessBroadcastsByUser                                              = "lichess-broadcasts-by-user"
 	OperationLichessBroadcastsSearch                                              = "lichess-broadcasts-search"
 	OperationLichessBroadcastsTop                                                 = "lichess-broadcasts-top"
 	OperationLichessCloudEval                                                     = "lichess-cloud-eval"
 	OperationLichessCrosstable                                                    = "lichess-crosstable"
 	OperationLichessEnums                                                         = "lichess-enums"
 	OperationLichessFidePlayer                                                    = "lichess-fide-player"
+	OperationLichessFideRatings                                                   = "lichess-fide-ratings"
 	OperationLichessFideSearch                                                    = "lichess-fide-search"
+	OperationLichessGame                                                          = "lichess-game"
 	OperationLichessLeaderboard                                                   = "lichess-leaderboard"
 	OperationLichessLeaderboards                                                  = "lichess-leaderboards"
 	OperationLichessOpeningMasters                                                = "lichess-opening-masters"
+	OperationLichessPlayerAutocomplete                                            = "lichess-player-autocomplete"
 	OperationLichessPuzzle                                                        = "lichess-puzzle"
 	OperationLichessPuzzleBatch                                                   = "lichess-puzzle-batch"
 	OperationLichessPuzzleDaily                                                   = "lichess-puzzle-daily"
@@ -115360,18 +115583,36 @@ const (
 	OperationLichessPuzzleNext                                                    = "lichess-puzzle-next"
 	OperationLichessPuzzleThemes                                                  = "lichess-puzzle-themes"
 	OperationLichessSimuls                                                        = "lichess-simuls"
+	OperationLichessStreamers                                                     = "lichess-streamers"
+	OperationLichessStudies                                                       = "lichess-studies"
+	OperationLichessStudyChapterPgn                                               = "lichess-study-chapter-pgn"
+	OperationLichessStudyPgn                                                      = "lichess-study-pgn"
 	OperationLichessSwiss                                                         = "lichess-swiss"
+	OperationLichessSwissGames                                                    = "lichess-swiss-games"
+	OperationLichessSwissResults                                                  = "lichess-swiss-results"
+	OperationLichessSwissTrf                                                      = "lichess-swiss-trf"
 	OperationLichessTablebase                                                     = "lichess-tablebase"
+	OperationLichessTeam                                                          = "lichess-team"
+	OperationLichessTeamArena                                                     = "lichess-team-arena"
 	OperationLichessTeamSwiss                                                     = "lichess-team-swiss"
 	OperationLichessTeams                                                         = "lichess-teams"
 	OperationLichessTeamsSearch                                                   = "lichess-teams-search"
 	OperationLichessTournament                                                    = "lichess-tournament"
+	OperationLichessTournamentGames                                               = "lichess-tournament-games"
 	OperationLichessTournamentResults                                             = "lichess-tournament-results"
+	OperationLichessTournamentTeams                                               = "lichess-tournament-teams"
 	OperationLichessTournaments                                                   = "lichess-tournaments"
 	OperationLichessTvChannels                                                    = "lichess-tv-channels"
+	OperationLichessTvGames                                                       = "lichess-tv-games"
 	OperationLichessUser                                                          = "lichess-user"
+	OperationLichessUserActivity                                                  = "lichess-user-activity"
+	OperationLichessUserCurrentGame                                               = "lichess-user-current-game"
+	OperationLichessUserGames                                                     = "lichess-user-games"
 	OperationLichessUserPerf                                                      = "lichess-user-perf"
 	OperationLichessUserRatingHistory                                             = "lichess-user-rating-history"
+	OperationLichessUserTournamentsCreated                                        = "lichess-user-tournaments-created"
+	OperationLichessUserTournamentsPlayed                                         = "lichess-user-tournaments-played"
+	OperationLichessUsersStatus                                                   = "lichess-users-status"
 	OperationLichessVersion                                                       = "lichess-version"
 	OperationLimitlessTcgLimitlessCard                                            = "limitless-card"
 	OperationLimitlessTcgLimitlessCards                                           = "limitless-cards"
@@ -115776,6 +116017,7 @@ const (
 	OperationMtggoldfishPriceHistory                                              = "mtggoldfish-price-history"
 	OperationMtggoldfishPriceIndex                                                = "mtggoldfish-price-index"
 	OperationMtggoldfishPriceList                                                 = "mtggoldfish-price-list"
+	OperationMtggoldfishSearch                                                    = "mtggoldfish-search"
 	OperationMtggoldfishSet                                                       = "mtggoldfish-set"
 	OperationMtggoldfishSets                                                      = "mtggoldfish-sets"
 	OperationMtggoldfishStaples                                                   = "mtggoldfish-staples"
@@ -117895,6 +118137,8 @@ const (
 	OperationUberEatsUbereatsStore                                                = "ubereats-store"
 	OperationUberEatsUbereatsStoreMenu                                            = "ubereats-store-menu"
 	OperationUberEatsUbereatsStoreReviews                                         = "ubereats-store-reviews"
+	OperationUfcAthlete                                                           = "ufc-athlete"
+	OperationUfcAthletes                                                          = "ufc-athletes"
 	OperationUfcEvent                                                             = "ufc-event"
 	OperationUfcEvents                                                            = "ufc-events"
 	OperationUfcFight                                                             = "ufc-fight"
@@ -118565,14 +118809,14 @@ var operations = map[string]operationDefinition{
 	"appstore-similar":                                operationDefinition{Method: "GET", Path: "/appstore/similar", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"appstore-suggest":                                operationDefinition{Method: "GET", Path: "/appstore/suggest/{term}", PathParams: []string{"term"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"appstore-version-history":                        operationDefinition{Method: "GET", Path: "/appstore/version-history/{id}", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"aptoide-app":                                     operationDefinition{Method: "GET", Path: "/aptoide/app", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "md5", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "ar_SA", "bg_BG", "bn_BD", "de_DE", "el_GR", "es_ES", "fa_IR", "fr_FR", "hi_IN", "hu_HU", "id_ID", "it_IT", "mr_IN", "ms_MY", "my_MM", "nl_NL", "pa_IN", "pl_PL", "pt_BR", "pt_PT", "ro_RO", "ru_RU", "sr_CS", "th_TH", "tr_TR", "vi_VN", "zh_CN", "es_MX", "ja_JP", "ko_KR", "uk_UA"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"aptoide-app":                                     operationDefinition{Method: "GET", Path: "/aptoide/app", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "md5", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "vercode", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "ar_SA", "bg_BG", "bn_BD", "de_DE", "el_GR", "es_ES", "fa_IR", "fr_FR", "hi_IN", "hu_HU", "id_ID", "it_IT", "mr_IN", "ms_MY", "my_MM", "nl_NL", "pa_IN", "pl_PL", "pt_BR", "pt_PT", "ro_RO", "ru_RU", "sr_CS", "th_TH", "tr_TR", "vi_VN", "zh_CN", "es_MX", "ja_JP", "ko_KR", "uk_UA"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"aptoide-categories":                              operationDefinition{Method: "GET", Path: "/aptoide/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"applications", "games"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"aptoide-collections":                             operationDefinition{Method: "GET", Path: "/aptoide/collections", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"aptoide-list":                                    operationDefinition{Method: "GET", Path: "/aptoide/list", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "collection", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "added", "downloads", "rating", "trending7d", "trending30d", "trending90d"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"aptoide-reviews":                                 operationDefinition{Method: "GET", Path: "/aptoide/reviews", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "source", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"reviews", "comments"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevance", "latest", "points", "rating"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"aptoide-search":                                  operationDefinition{Method: "GET", Path: "/aptoide/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"apps", "stores"}}, parameterDefinition{Name: "trusted", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"aptoide-list":                                    operationDefinition{Method: "GET", Path: "/aptoide/list", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "collection", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "added", "downloads", "rating", "trending7d", "trending30d", "trending90d"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "added_min", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "added_max", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"aptoide-reviews":                                 operationDefinition{Method: "GET", Path: "/aptoide/reviews", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "source", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"reviews", "comments"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"relevance", "latest", "points", "rating"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"aptoide-search":                                  operationDefinition{Method: "GET", Path: "/aptoide/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"apps", "stores"}}, parameterDefinition{Name: "trusted", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"aptoide-similar":                                 operationDefinition{Method: "GET", Path: "/aptoide/similar", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"aptoide-store":                                   operationDefinition{Method: "GET", Path: "/aptoide/store", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "added", "downloads", "rating", "trending7d", "trending30d", "trending90d"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"aptoide-store":                                   operationDefinition{Method: "GET", Path: "/aptoide/store", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "added", "downloads", "rating", "trending7d", "trending30d", "trending90d"}}, parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "added_min", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "added_max", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"aptoide-stores":                                  operationDefinition{Method: "GET", Path: "/aptoide/stores", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "order", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"desc", "asc"}}, parameterDefinition{Name: "featured", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"aptoide-updates":                                 operationDefinition{Method: "POST", Path: "/aptoide/updates", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "body", BodyRequired: true, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"aptoide-versions":                                operationDefinition{Method: "GET", Path: "/aptoide/versions", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "package", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "app_id", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "store", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -118926,7 +119170,6 @@ var operations = map[string]operationDefinition{
 	"chesscom-player-game-month":                      operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/games/archive/{year}/{month}", PathParams: []string{"username", "year", "month"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-player-game-month-pgn":                  operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/games/archive/{year}/{month}/pgn", PathParams: []string{"username", "year", "month"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-player-game-archives":                   operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/games/archives", PathParams: []string{"username"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"chesscom-player-live-games-base-time":            operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/games/live/{base_time}", PathParams: []string{"username", "base_time"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-player-live-games":                      operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/games/live/{base_time}/{increment}", PathParams: []string{"username", "base_time", "increment"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-player-games-to-move":                   operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/games/to-move", PathParams: []string{"username"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"chesscom-player-is-online":                       operationDefinition{Method: "GET", Path: "/chesscom/player/{username}/is-online", PathParams: []string{"username"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -119117,8 +119360,10 @@ var operations = map[string]operationDefinition{
 	"craigslist-categories":                           operationDefinition{Method: "GET", Path: "/craigslist/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-category-counts":                      operationDefinition{Method: "GET", Path: "/craigslist/category-counts", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "postal", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: false, Enum: []string{}}, parameterDefinition{Name: "search_distance", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "subarea", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-category-filters":                     operationDefinition{Method: "GET", Path: "/craigslist/category-filters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"craigslist-hubs":                                 operationDefinition{Method: "GET", Path: "/craigslist/hubs", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-likely-categories":                    operationDefinition{Method: "GET", Path: "/craigslist/likely-categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-locations":                            operationDefinition{Method: "GET", Path: "/craigslist/locations", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: true, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"craigslist-nearby-postal":                        operationDefinition{Method: "GET", Path: "/craigslist/nearby-postal", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "lat", In: "query", CollectionFormat: "", Type: "number", Required: true, Enum: []string{}}, parameterDefinition{Name: "lon", In: "query", CollectionFormat: "", Type: "number", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-new-postings":                         operationDefinition{Method: "GET", Path: "/craigslist/new-postings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"bbb", "ccc", "eee", "ggg", "hhh", "jjj", "rrr", "sss"}}, parameterDefinition{Name: "date", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "days_ago", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "limit", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "offset", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"craigslist-new-postings-index":                   operationDefinition{Method: "GET", Path: "/craigslist/new-postings/index", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "days_ago", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "area", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "section", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"bbb", "ccc", "eee", "ggg", "hhh", "jjj", "rrr", "sss"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"craigslist-posting":                              operationDefinition{Method: "GET", Path: "/craigslist/posting", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "uuid", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -120919,18 +121164,27 @@ var operations = map[string]operationDefinition{
 	"levelsfyi-sitemap":                               operationDefinition{Method: "GET", Path: "/levelsfyi/sitemap", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"levelsfyi-top-companies":                         operationDefinition{Method: "GET", Path: "/levelsfyi/top-companies", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "job_family_slug", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "country_id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-broadcast":                               operationDefinition{Method: "GET", Path: "/lichess/broadcast", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-pgn":                           operationDefinition{Method: "GET", Path: "/lichess/broadcast/pgn", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "comments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-player":                        operationDefinition{Method: "GET", Path: "/lichess/broadcast/player", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "playerId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-players":                       operationDefinition{Method: "GET", Path: "/lichess/broadcast/players", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-broadcast-round":                         operationDefinition{Method: "GET", Path: "/lichess/broadcast/round", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-broadcast-round-pgn":                     operationDefinition{Method: "GET", Path: "/lichess/broadcast/round/pgn", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "comments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-teams":                         operationDefinition{Method: "GET", Path: "/lichess/broadcast/teams", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts":                              operationDefinition{Method: "GET", Path: "/lichess/broadcasts", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "live", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "html", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts-by-user":                      operationDefinition{Method: "GET", Path: "/lichess/broadcasts/by-user", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"lichess-broadcasts-search":                       operationDefinition{Method: "GET", Path: "/lichess/broadcasts/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"lichess-broadcasts-top":                          operationDefinition{Method: "GET", Path: "/lichess/broadcasts/top", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"lichess-cloud-eval":                              operationDefinition{Method: "GET", Path: "/lichess/cloud-eval", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "multiPv", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "variant", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"standard", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck", "fromPosition"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-crosstable":                              operationDefinition{Method: "GET", Path: "/lichess/crosstable", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "user1", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "user2", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-enums":                                   operationDefinition{Method: "GET", Path: "/lichess/enums", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-fide-player":                             operationDefinition{Method: "GET", Path: "/lichess/fide/player", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-fide-ratings":                            operationDefinition{Method: "GET", Path: "/lichess/fide/ratings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-fide-search":                             operationDefinition{Method: "GET", Path: "/lichess/fide/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-game":                                    operationDefinition{Method: "GET", Path: "/lichess/game", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "pgnInJson", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "evals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accuracy", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "opening", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "literate", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-leaderboard":                             operationDefinition{Method: "GET", Path: "/lichess/leaderboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "perfType", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-leaderboards":                            operationDefinition{Method: "GET", Path: "/lichess/leaderboards", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-opening-masters":                         operationDefinition{Method: "GET", Path: "/lichess/opening-explorer/masters", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "play", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "since", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "until", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "topGames", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-player-autocomplete":                     operationDefinition{Method: "GET", Path: "/lichess/player/autocomplete", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "term", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "object", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "names", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "team", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "tour", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "swiss", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "teacher", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle":                                  operationDefinition{Method: "GET", Path: "/lichess/puzzle", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle-batch":                            operationDefinition{Method: "GET", Path: "/lichess/puzzle/batch", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "difficulty", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "color", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"white", "black"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle-daily":                            operationDefinition{Method: "GET", Path: "/lichess/puzzle/daily", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -120938,18 +121192,36 @@ var operations = map[string]operationDefinition{
 	"lichess-puzzle-next":                             operationDefinition{Method: "GET", Path: "/lichess/puzzle/next", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "difficulty", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "color", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"white", "black"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-puzzle-themes":                           operationDefinition{Method: "GET", Path: "/lichess/puzzle/themes", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-simuls":                                  operationDefinition{Method: "GET", Path: "/lichess/simuls", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-streamers":                               operationDefinition{Method: "GET", Path: "/lichess/streamers", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-studies":                                 operationDefinition{Method: "GET", Path: "/lichess/studies", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "topics", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-study-chapter-pgn":                       operationDefinition{Method: "GET", Path: "/lichess/study/chapter/pgn", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "studyId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "chapterId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "comments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "variations", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "orientation", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-study-pgn":                               operationDefinition{Method: "GET", Path: "/lichess/study/pgn", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "studyId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "comments", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "variations", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "orientation", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-swiss":                                   operationDefinition{Method: "GET", Path: "/lichess/swiss", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss-games":                             operationDefinition{Method: "GET", Path: "/lichess/swiss/games", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "pgnInJson", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "evals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accuracy", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "opening", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss-results":                           operationDefinition{Method: "GET", Path: "/lichess/swiss/results", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss-trf":                               operationDefinition{Method: "GET", Path: "/lichess/swiss/trf", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-tablebase":                               operationDefinition{Method: "GET", Path: "/lichess/tablebase", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "variant", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"standard", "atomic", "antichess"}}, parameterDefinition{Name: "fen", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "dtc", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"never", "auxiliary", "always"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-team":                                    operationDefinition{Method: "GET", Path: "/lichess/team", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-team-arena":                              operationDefinition{Method: "GET", Path: "/lichess/team/arena", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"created", "started", "finished"}}, parameterDefinition{Name: "createdBy", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-team-swiss":                              operationDefinition{Method: "GET", Path: "/lichess/team/swiss", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"created", "started", "finished"}}, parameterDefinition{Name: "createdBy", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-teams":                                   operationDefinition{Method: "GET", Path: "/lichess/teams", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"lichess-teams-search":                            operationDefinition{Method: "GET", Path: "/lichess/teams/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"lichess-tournament":                              operationDefinition{Method: "GET", Path: "/lichess/tournament", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"lichess-tournament-games":                        operationDefinition{Method: "GET", Path: "/lichess/tournament/games", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "pgnInJson", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "evals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accuracy", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "opening", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-tournament-results":                      operationDefinition{Method: "GET", Path: "/lichess/tournament/results", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "sheet", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournament-teams":                        operationDefinition{Method: "GET", Path: "/lichess/tournament/teams", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-tournaments":                             operationDefinition{Method: "GET", Path: "/lichess/tournaments", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-tv-channels":                             operationDefinition{Method: "GET", Path: "/lichess/tv/channels", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tv-games":                                operationDefinition{Method: "GET", Path: "/lichess/tv/games", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "channel", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"best", "bot", "blitz", "racingKings", "ultraBullet", "bullet", "classical", "threeCheck", "antichess", "computer", "horde", "rapid", "atomic", "crazyhouse", "chess960", "kingOfTheHill"}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "pgnInJson", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "opening", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-user":                                    operationDefinition{Method: "GET", Path: "/lichess/user", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "trophies", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "profile", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "rank", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-activity":                           operationDefinition{Method: "GET", Path: "/lichess/user/activity", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-current-game":                       operationDefinition{Method: "GET", Path: "/lichess/user/current-game", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "pgnInJson", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "evals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accuracy", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "opening", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "literate", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-games":                              operationDefinition{Method: "GET", Path: "/lichess/user/games", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "max", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "since", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "until", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "vs", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "rated", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "perfType", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "correspondence", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}, parameterDefinition{Name: "color", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"white", "black"}}, parameterDefinition{Name: "analysed", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "moves", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "pgnInJson", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "tags", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "clocks", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "evals", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "accuracy", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "opening", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "division", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "ongoing", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "finished", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "literate", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "lastFen", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"dateAsc", "dateDesc"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-user-perf":                               operationDefinition{Method: "GET", Path: "/lichess/user/perf", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "perf", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "correspondence", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-user-rating-history":                     operationDefinition{Method: "GET", Path: "/lichess/user/rating-history", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-tournaments-created":                operationDefinition{Method: "GET", Path: "/lichess/user/tournaments/created", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "status", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"created", "started", "finished"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-tournaments-played":                 operationDefinition{Method: "GET", Path: "/lichess/user/tournaments/played", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "nb", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "performance", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-users-status":                            operationDefinition{Method: "GET", Path: "/lichess/users/status", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "withSignal", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "withGameIds", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "withGameMetas", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"lichess-version":                                 operationDefinition{Method: "GET", Path: "/lichess/version", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-card":                                  operationDefinition{Method: "GET", Path: "/limitless/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "number", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "de", "fr", "it", "es", "la", "pt", "jp", "jp-en"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"limitless-cards":                                 operationDefinition{Method: "GET", Path: "/limitless/cards", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "lang", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "de", "fr", "it", "es", "la", "pt", "jp", "jp-en", "all"}}, parameterDefinition{Name: "unique", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"prints", "cards", "text"}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"set", "name", "type", "usd", "eur", "pokedex", "rarity"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{"25", "50", "100"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
@@ -121340,13 +121612,14 @@ var operations = map[string]operationDefinition{
 	"mtggoldfish-card":                                operationDefinition{Method: "GET", Path: "/mtggoldfish/card", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "path", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-card-decks":                          operationDefinition{Method: "GET", Path: "/mtggoldfish/card-decks", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "card_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "formats", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-deck":                                operationDefinition{Method: "GET", Path: "/mtggoldfish/deck", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"paper", "online", "arena"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"mtggoldfish-deck-search":                         operationDefinition{Method: "GET", Path: "/mtggoldfish/deck-search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"standard", "modern", "pioneer", "historic", "explorer", "timeless", "alchemy", "pauper", "legacy", "vintage", "penny_dreadful", "premodern", "duel_commander", "commander", "brawl", "arena_singleton", "gladiator", "artisan_historic", "cascade", "oathbreaker", "canadian_highlander", "old_school", "no_banned_list_modern", "frontier", "tiny_leaders", "limited", "block", "free_form"}}, parameterDefinition{Name: "types", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "card_board", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"maindeck", "sideboard", "commander"}}, parameterDefinition{Name: "card2", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card2_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "card2_board", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"maindeck", "sideboard", "commander"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"mtggoldfish-deck-search":                         operationDefinition{Method: "GET", Path: "/mtggoldfish/deck-search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"standard", "modern", "pioneer", "historic", "explorer", "timeless", "alchemy", "pauper", "legacy", "vintage", "penny_dreadful", "premodern", "duel_commander", "commander", "brawl", "arena_singleton", "gladiator", "artisan_historic", "cascade", "oathbreaker", "canadian_highlander", "old_school", "no_banned_list_modern", "frontier", "tiny_leaders", "limited", "block", "free_form"}}, parameterDefinition{Name: "types", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "player", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_from", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "date_to", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "card_board", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"maindeck", "sideboard", "commander"}}, parameterDefinition{Name: "card2", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "card2_quantity", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "card2_board", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"maindeck", "sideboard", "commander"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"mtggoldfish-filters":                             operationDefinition{Method: "GET", Path: "/mtggoldfish/filters", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-metagame":                            operationDefinition{Method: "GET", Path: "/mtggoldfish/metagame", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"standard", "modern", "pioneer", "historic", "explorer", "timeless", "alchemy", "pauper", "legacy", "vintage", "penny_dreadful", "premodern", "duel_commander", "commander", "brawl"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"mtggoldfish-movers":                              operationDefinition{Method: "GET", Path: "/mtggoldfish/movers", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"paper", "online"}}, parameterDefinition{Name: "scope", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"winners", "losers"}}, parameterDefinition{Name: "period", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"dod", "wow"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-price-history":                       operationDefinition{Method: "GET", Path: "/mtggoldfish/price-history", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "kind", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"card", "set"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"paper", "online"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-price-index":                         operationDefinition{Method: "GET", Path: "/mtggoldfish/price-index", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "index", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"WOE_EOE", "pioneer", "modern", "legacy", "vintage", "PAUPER", "RESERVED_LIST"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"paper", "online"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-price-list":                          operationDefinition{Method: "GET", Path: "/mtggoldfish/price-list", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "list", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"standard", "pioneer", "modern_one", "modern_two", "legacy_one", "legacy_two", "special", "boosters"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"paper", "online"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"mtggoldfish-search":                              operationDefinition{Method: "GET", Path: "/mtggoldfish/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "mode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"cards", "printings", "decks", "tournaments"}}, parameterDefinition{Name: "sort_by", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"name", "set", "rarity"}}, parameterDefinition{Name: "sort_direction", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"asc", "desc"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"mtggoldfish-set":                                 operationDefinition{Method: "GET", Path: "/mtggoldfish/set", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "set", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "subset", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-sets":                                operationDefinition{Method: "GET", Path: "/mtggoldfish/sets", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mtggoldfish-staples":                             operationDefinition{Method: "GET", Path: "/mtggoldfish/staples", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "format", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"standard", "modern", "pioneer", "historic", "explorer", "timeless", "alchemy", "pauper", "legacy", "vintage", "penny_dreadful", "premodern", "duel_commander"}}, parameterDefinition{Name: "category", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"all", "creatures", "spells", "lands"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -121486,8 +121759,8 @@ var operations = map[string]operationDefinition{
 	"netshort-hot":                                    operationDefinition{Method: "GET", Path: "/netshort/hot", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-label":                                  operationDefinition{Method: "GET", Path: "/netshort/label", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "label_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "name", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-plots":                                  operationDefinition{Method: "GET", Path: "/netshort/plots", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en", "ar", "cn", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "th", "tr", "vi", "zh"}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
-	"netshort-popular-labels":                         operationDefinition{Method: "GET", Path: "/netshort/popular-labels", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "ja_JP"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"netshort-search":                                 operationDefinition{Method: "GET", Path: "/netshort/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "ja_JP"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"netshort-popular-labels":                         operationDefinition{Method: "GET", Path: "/netshort/popular-labels", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "zh_TW", "ja_JP", "ko_KR", "es_ES", "th_TH", "id_ID", "pt_PT", "zh_CN", "it_IT", "de_DE", "fr_FR", "tr_TR", "ms_MY", "ar_AE", "vi_VN", "hi_IN"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"netshort-search":                                 operationDefinition{Method: "GET", Path: "/netshort/search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "query", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page_size", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "language", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"en_US", "zh_TW", "ja_JP", "ko_KR", "es_ES", "th_TH", "id_ID", "pt_PT", "zh_CN", "it_IT", "de_DE", "fr_FR", "tr_TR", "ms_MY", "ar_AE", "vi_VN", "hi_IN"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"netshort-title":                                  operationDefinition{Method: "GET", Path: "/netshort/title", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "title_id", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "slug", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"netshort-toplist":                                operationDefinition{Method: "GET", Path: "/netshort/toplist", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "board", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"trending-short-dramas", "new-short-drama-releases", "recommended-short-dramas", "exclusive-original-short-dramas"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"news18-article":                                  operationDefinition{Method: "GET", Path: "/news18/article", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "url", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122614,7 +122887,7 @@ var operations = map[string]operationDefinition{
 	"snkrdunk-brands":                                 operationDefinition{Method: "GET", Path: "/snkrdunk/brands", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"snkrdunk-categories":                             operationDefinition{Method: "GET", Path: "/snkrdunk/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"snkrdunk-filters":                                operationDefinition{Method: "GET", Path: "/snkrdunk/filters", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"snkrdunk-market":                                 operationDefinition{Method: "GET", Path: "/snkrdunk/market", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "department", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"sneakers", "streetwear"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"hottest", "underRetail", "newDrop", "priceDown", "releaseCalendar", "all"}}, parameterDefinition{Name: "currency", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"USD", "JPY", "SGD", "AUD", "NZD", "HKD", "KRW", "THB", "CAD"}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"snkrdunk-market":                                 operationDefinition{Method: "GET", Path: "/snkrdunk/market", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "department", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"sneakers", "streetwear", "trading-cards"}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"hottest", "underRetail", "newDrop", "priceDown", "releaseCalendar", "all"}}, parameterDefinition{Name: "currency", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"USD", "JPY", "SGD", "AUD", "NZD", "HKD", "KRW", "THB", "CAD"}}, parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"snkrdunk-product":                                operationDefinition{Method: "GET", Path: "/snkrdunk/product", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"snkrdunk-product-listings":                       operationDefinition{Method: "GET", Path: "/snkrdunk/product/listings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"used", "new"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"like_new", "minor_scratches", "moderate_scratches", "significant_damage", "psa_10", "psa_9", "psa_8_below", "bgs_10_black", "bgs_10_gold", "bgs_9_5", "bgs_9_below", "ars_10_plus", "ars_10", "ars_9", "ars_8_below", "other_grading_company"}}, parameterDefinition{Name: "size_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sort", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"latest", "price_asc"}}, parameterDefinition{Name: "on_sale_only", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "per_page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"snkrdunk-price-chart":                            operationDefinition{Method: "GET", Path: "/snkrdunk/product/price-chart", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "market", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"used", "new"}}, parameterDefinition{Name: "range", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"all", "oneWeek", "oneMonth", "threeMonths"}}, parameterDefinition{Name: "condition", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"like_new", "minor_scratches", "moderate_scratches", "significant_damage", "psa_10", "psa_9", "psa_8_below", "bgs_10_black", "bgs_10_gold", "bgs_9_5", "bgs_9_below", "ars_10_plus", "ars_10", "ars_9", "ars_8_below", "other_grading_company"}}, parameterDefinition{Name: "size_id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -123409,6 +123682,8 @@ var operations = map[string]operationDefinition{
 	"ubereats-store":                                  operationDefinition{Method: "GET", Path: "/ubereats/store/{store_id}", PathParams: []string{"store_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ubereats-store-menu":                             operationDefinition{Method: "GET", Path: "/ubereats/store/{store_id}/menu", PathParams: []string{"store_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ubereats-store-reviews":                          operationDefinition{Method: "GET", Path: "/ubereats/store/{store_id}/reviews", PathParams: []string{"store_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"ufc-athletes":                                    operationDefinition{Method: "GET", Path: "/ufc/athletes", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "search", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
+	"ufc-athlete":                                     operationDefinition{Method: "GET", Path: "/ufc/athletes/{slug}", PathParams: []string{"slug"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"ufc-events":                                      operationDefinition{Method: "GET", Path: "/ufc/events", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"ufc-event":                                       operationDefinition{Method: "GET", Path: "/ufc/events/{event}", PathParams: []string{"event"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"ufc-fight":                                       operationDefinition{Method: "GET", Path: "/ufc/fights/{fight_id}", PathParams: []string{"fight_id"}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -128324,6 +128599,7 @@ type AptoideAppParams struct {
 	Package  *string `crawlora:"package,omitempty"`
 	AppId    *int    `crawlora:"app_id,omitempty"`
 	Md5      *string `crawlora:"md5,omitempty"`
+	Vercode  *int    `crawlora:"vercode,omitempty"`
 	Store    *string `crawlora:"store,omitempty"`
 	Language *string `crawlora:"language,omitempty"`
 }
@@ -128372,6 +128648,8 @@ type AptoideListParams struct {
 	Collection *string `crawlora:"collection,omitempty"`
 	Sort       *string `crawlora:"sort,omitempty"`
 	Order      *string `crawlora:"order,omitempty"`
+	AddedMin   *string `crawlora:"added_min,omitempty"`
+	AddedMax   *string `crawlora:"added_max,omitempty"`
 	Offset     *int    `crawlora:"offset,omitempty"`
 	Limit      *int    `crawlora:"limit,omitempty"`
 }
@@ -128390,6 +128668,7 @@ type AptoideReviewsParams struct {
 	Package string  `crawlora:"package"`
 	Source  *string `crawlora:"source,omitempty"`
 	Sort    *string `crawlora:"sort,omitempty"`
+	Order   *string `crawlora:"order,omitempty"`
 	Offset  *int    `crawlora:"offset,omitempty"`
 	Limit   *int    `crawlora:"limit,omitempty"`
 }
@@ -128408,6 +128687,7 @@ type AptoideSearchParams struct {
 	Query   string  `crawlora:"query"`
 	Type    *string `crawlora:"type,omitempty"`
 	Trusted *bool   `crawlora:"trusted,omitempty"`
+	Store   *string `crawlora:"store,omitempty"`
 	Offset  *int    `crawlora:"offset,omitempty"`
 	Limit   *int    `crawlora:"limit,omitempty"`
 }
@@ -128440,11 +128720,13 @@ func (s *AptoideService) Store(ctx context.Context, params Params, opts ...Reque
 }
 
 type AptoideStoreParams struct {
-	Store  string  `crawlora:"store"`
-	Sort   *string `crawlora:"sort,omitempty"`
-	Order  *string `crawlora:"order,omitempty"`
-	Offset *int    `crawlora:"offset,omitempty"`
-	Limit  *int    `crawlora:"limit,omitempty"`
+	Store    string  `crawlora:"store"`
+	Sort     *string `crawlora:"sort,omitempty"`
+	Order    *string `crawlora:"order,omitempty"`
+	AddedMin *string `crawlora:"added_min,omitempty"`
+	AddedMax *string `crawlora:"added_max,omitempty"`
+	Offset   *int    `crawlora:"offset,omitempty"`
+	Limit    *int    `crawlora:"limit,omitempty"`
 }
 
 type AptoideStoreResponse = ModelAptoideStoreResponse
@@ -134060,21 +134342,6 @@ func (s *ChessComService) ChesscomPlayerGameArchivesTyped(ctx context.Context, p
 	return requestTyped[ChessComChesscomPlayerGameArchivesResponse](s.client, ctx, "chesscom-player-game-archives", paramsFromStruct(params), opts...)
 }
 
-func (s *ChessComService) ChesscomPlayerLiveGamesBaseTime(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
-	return s.client.Request(ctx, "chesscom-player-live-games-base-time", params, opts...)
-}
-
-type ChessComChesscomPlayerLiveGamesBaseTimeParams struct {
-	Username string `crawlora:"username"`
-	BaseTime int    `crawlora:"base_time"`
-}
-
-type ChessComChesscomPlayerLiveGamesBaseTimeResponse = any
-
-func (s *ChessComService) ChesscomPlayerLiveGamesBaseTimeTyped(ctx context.Context, params ChessComChesscomPlayerLiveGamesBaseTimeParams, opts ...RequestOption) (ChessComChesscomPlayerLiveGamesBaseTimeResponse, error) {
-	return requestTyped[ChessComChesscomPlayerLiveGamesBaseTimeResponse](s.client, ctx, "chesscom-player-live-games-base-time", paramsFromStruct(params), opts...)
-}
-
 func (s *ChessComService) ChesscomPlayerLiveGames(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "chesscom-player-live-games", params, opts...)
 }
@@ -137164,6 +137431,20 @@ func (s *CraigslistService) CategoryFiltersTyped(ctx context.Context, params Cra
 	return requestTyped[CraigslistCategoryFiltersResponse](s.client, ctx, "craigslist-category-filters", paramsFromStruct(params), opts...)
 }
 
+func (s *CraigslistService) Hubs(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "craigslist-hubs", params, opts...)
+}
+
+type CraigslistHubsParams struct {
+	Area string `crawlora:"area"`
+}
+
+type CraigslistHubsResponse = ModelCraigslistHubsResponseDoc
+
+func (s *CraigslistService) HubsTyped(ctx context.Context, params CraigslistHubsParams, opts ...RequestOption) (CraigslistHubsResponse, error) {
+	return requestTyped[CraigslistHubsResponse](s.client, ctx, "craigslist-hubs", paramsFromStruct(params), opts...)
+}
+
 func (s *CraigslistService) LikelyCategories(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "craigslist-likely-categories", params, opts...)
 }
@@ -137192,6 +137473,21 @@ type CraigslistLocationsResponse = ModelCraigslistLocationsResponseDoc
 
 func (s *CraigslistService) LocationsTyped(ctx context.Context, params CraigslistLocationsParams, opts ...RequestOption) (CraigslistLocationsResponse, error) {
 	return requestTyped[CraigslistLocationsResponse](s.client, ctx, "craigslist-locations", paramsFromStruct(params), opts...)
+}
+
+func (s *CraigslistService) NearbyPostal(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "craigslist-nearby-postal", params, opts...)
+}
+
+type CraigslistNearbyPostalParams struct {
+	Lat float64 `crawlora:"lat"`
+	Lon float64 `crawlora:"lon"`
+}
+
+type CraigslistNearbyPostalResponse = ModelCraigslistNearbyPostalResponseDoc
+
+func (s *CraigslistService) NearbyPostalTyped(ctx context.Context, params CraigslistNearbyPostalParams, opts ...RequestOption) (CraigslistNearbyPostalResponse, error) {
+	return requestTyped[CraigslistNearbyPostalResponse](s.client, ctx, "craigslist-nearby-postal", paramsFromStruct(params), opts...)
 }
 
 func (s *CraigslistService) NewPostings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166250,6 +166546,51 @@ func (s *LichessService) BroadcastTyped(ctx context.Context, params LichessBroad
 	return requestTyped[LichessBroadcastResponse](s.client, ctx, "lichess-broadcast", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) BroadcastPgn(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast-pgn", params, opts...)
+}
+
+type LichessBroadcastPgnParams struct {
+	Id       string `crawlora:"id"`
+	Clocks   *bool  `crawlora:"clocks,omitempty"`
+	Comments *bool  `crawlora:"comments,omitempty"`
+}
+
+type LichessBroadcastPgnResponse = any
+
+func (s *LichessService) BroadcastPgnTyped(ctx context.Context, params LichessBroadcastPgnParams, opts ...RequestOption) (LichessBroadcastPgnResponse, error) {
+	return requestTyped[LichessBroadcastPgnResponse](s.client, ctx, "lichess-broadcast-pgn", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastPlayer(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast-player", params, opts...)
+}
+
+type LichessBroadcastPlayerParams struct {
+	Id       string `crawlora:"id"`
+	PlayerId string `crawlora:"playerId"`
+}
+
+type LichessBroadcastPlayerResponse = any
+
+func (s *LichessService) BroadcastPlayerTyped(ctx context.Context, params LichessBroadcastPlayerParams, opts ...RequestOption) (LichessBroadcastPlayerResponse, error) {
+	return requestTyped[LichessBroadcastPlayerResponse](s.client, ctx, "lichess-broadcast-player", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastPlayers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast-players", params, opts...)
+}
+
+type LichessBroadcastPlayersParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessBroadcastPlayersResponse = any
+
+func (s *LichessService) BroadcastPlayersTyped(ctx context.Context, params LichessBroadcastPlayersParams, opts ...RequestOption) (LichessBroadcastPlayersResponse, error) {
+	return requestTyped[LichessBroadcastPlayersResponse](s.client, ctx, "lichess-broadcast-players", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) BroadcastRound(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-broadcast-round", params, opts...)
 }
@@ -166278,6 +166619,51 @@ type LichessBroadcastRoundPgnResponse = any
 
 func (s *LichessService) BroadcastRoundPgnTyped(ctx context.Context, params LichessBroadcastRoundPgnParams, opts ...RequestOption) (LichessBroadcastRoundPgnResponse, error) {
 	return requestTyped[LichessBroadcastRoundPgnResponse](s.client, ctx, "lichess-broadcast-round-pgn", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastTeams(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcast-teams", params, opts...)
+}
+
+type LichessBroadcastTeamsParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessBroadcastTeamsResponse = any
+
+func (s *LichessService) BroadcastTeamsTyped(ctx context.Context, params LichessBroadcastTeamsParams, opts ...RequestOption) (LichessBroadcastTeamsResponse, error) {
+	return requestTyped[LichessBroadcastTeamsResponse](s.client, ctx, "lichess-broadcast-teams", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Broadcasts(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcasts", params, opts...)
+}
+
+type LichessBroadcastsParams struct {
+	Nb   *int  `crawlora:"nb,omitempty"`
+	Live *bool `crawlora:"live,omitempty"`
+	Html *bool `crawlora:"html,omitempty"`
+}
+
+type LichessBroadcastsResponse = any
+
+func (s *LichessService) BroadcastsTyped(ctx context.Context, params LichessBroadcastsParams, opts ...RequestOption) (LichessBroadcastsResponse, error) {
+	return requestTyped[LichessBroadcastsResponse](s.client, ctx, "lichess-broadcasts", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) BroadcastsByUser(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-broadcasts-by-user", params, opts...)
+}
+
+type LichessBroadcastsByUserParams struct {
+	Username string `crawlora:"username"`
+	Page     *int   `crawlora:"page,omitempty"`
+}
+
+type LichessBroadcastsByUserResponse = any
+
+func (s *LichessService) BroadcastsByUserTyped(ctx context.Context, params LichessBroadcastsByUserParams, opts ...RequestOption) (LichessBroadcastsByUserResponse, error) {
+	return requestTyped[LichessBroadcastsByUserResponse](s.client, ctx, "lichess-broadcasts-by-user", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) BroadcastsSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166367,6 +166753,20 @@ func (s *LichessService) FidePlayerTyped(ctx context.Context, params LichessFide
 	return requestTyped[LichessFidePlayerResponse](s.client, ctx, "lichess-fide-player", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) FideRatings(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-fide-ratings", params, opts...)
+}
+
+type LichessFideRatingsParams struct {
+	Id int `crawlora:"id"`
+}
+
+type LichessFideRatingsResponse = any
+
+func (s *LichessService) FideRatingsTyped(ctx context.Context, params LichessFideRatingsParams, opts ...RequestOption) (LichessFideRatingsResponse, error) {
+	return requestTyped[LichessFideRatingsResponse](s.client, ctx, "lichess-fide-ratings", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) FideSearch(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-fide-search", params, opts...)
 }
@@ -166379,6 +166779,29 @@ type LichessFideSearchResponse = any
 
 func (s *LichessService) FideSearchTyped(ctx context.Context, params LichessFideSearchParams, opts ...RequestOption) (LichessFideSearchResponse, error) {
 	return requestTyped[LichessFideSearchResponse](s.client, ctx, "lichess-fide-search", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Game(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-game", params, opts...)
+}
+
+type LichessGameParams struct {
+	Id        string `crawlora:"id"`
+	Moves     *bool  `crawlora:"moves,omitempty"`
+	PgnInJson *bool  `crawlora:"pgnInJson,omitempty"`
+	Tags      *bool  `crawlora:"tags,omitempty"`
+	Clocks    *bool  `crawlora:"clocks,omitempty"`
+	Evals     *bool  `crawlora:"evals,omitempty"`
+	Accuracy  *bool  `crawlora:"accuracy,omitempty"`
+	Opening   *bool  `crawlora:"opening,omitempty"`
+	Division  *bool  `crawlora:"division,omitempty"`
+	Literate  *bool  `crawlora:"literate,omitempty"`
+}
+
+type LichessGameResponse = any
+
+func (s *LichessService) GameTyped(ctx context.Context, params LichessGameParams, opts ...RequestOption) (LichessGameResponse, error) {
+	return requestTyped[LichessGameResponse](s.client, ctx, "lichess-game", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Leaderboard(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166426,6 +166849,26 @@ type LichessOpeningMastersResponse = any
 
 func (s *LichessService) OpeningMastersTyped(ctx context.Context, params LichessOpeningMastersParams, opts ...RequestOption) (LichessOpeningMastersResponse, error) {
 	return requestTyped[LichessOpeningMastersResponse](s.client, ctx, "lichess-opening-masters", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) PlayerAutocomplete(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-player-autocomplete", params, opts...)
+}
+
+type LichessPlayerAutocompleteParams struct {
+	Term    string  `crawlora:"term"`
+	Object  *bool   `crawlora:"object,omitempty"`
+	Names   *bool   `crawlora:"names,omitempty"`
+	Team    *string `crawlora:"team,omitempty"`
+	Tour    *string `crawlora:"tour,omitempty"`
+	Swiss   *string `crawlora:"swiss,omitempty"`
+	Teacher *bool   `crawlora:"teacher,omitempty"`
+}
+
+type LichessPlayerAutocompleteResponse = any
+
+func (s *LichessService) PlayerAutocompleteTyped(ctx context.Context, params LichessPlayerAutocompleteParams, opts ...RequestOption) (LichessPlayerAutocompleteResponse, error) {
+	return requestTyped[LichessPlayerAutocompleteResponse](s.client, ctx, "lichess-player-autocomplete", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Puzzle(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166528,6 +166971,72 @@ func (s *LichessService) SimulsTyped(ctx context.Context, params LichessSimulsPa
 	return requestTyped[LichessSimulsResponse](s.client, ctx, "lichess-simuls", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) Streamers(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-streamers", params, opts...)
+}
+
+type LichessStreamersParams struct {
+}
+
+type LichessStreamersResponse = any
+
+func (s *LichessService) StreamersTyped(ctx context.Context, params LichessStreamersParams, opts ...RequestOption) (LichessStreamersResponse, error) {
+	return requestTyped[LichessStreamersResponse](s.client, ctx, "lichess-streamers", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Studies(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-studies", params, opts...)
+}
+
+type LichessStudiesParams struct {
+	Username string `crawlora:"username"`
+	Topics   *bool  `crawlora:"topics,omitempty"`
+	Max      *int   `crawlora:"max,omitempty"`
+}
+
+type LichessStudiesResponse = any
+
+func (s *LichessService) StudiesTyped(ctx context.Context, params LichessStudiesParams, opts ...RequestOption) (LichessStudiesResponse, error) {
+	return requestTyped[LichessStudiesResponse](s.client, ctx, "lichess-studies", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) StudyChapterPgn(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-study-chapter-pgn", params, opts...)
+}
+
+type LichessStudyChapterPgnParams struct {
+	StudyId     string `crawlora:"studyId"`
+	ChapterId   string `crawlora:"chapterId"`
+	Clocks      *bool  `crawlora:"clocks,omitempty"`
+	Comments    *bool  `crawlora:"comments,omitempty"`
+	Variations  *bool  `crawlora:"variations,omitempty"`
+	Orientation *bool  `crawlora:"orientation,omitempty"`
+}
+
+type LichessStudyChapterPgnResponse = any
+
+func (s *LichessService) StudyChapterPgnTyped(ctx context.Context, params LichessStudyChapterPgnParams, opts ...RequestOption) (LichessStudyChapterPgnResponse, error) {
+	return requestTyped[LichessStudyChapterPgnResponse](s.client, ctx, "lichess-study-chapter-pgn", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) StudyPgn(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-study-pgn", params, opts...)
+}
+
+type LichessStudyPgnParams struct {
+	StudyId     string `crawlora:"studyId"`
+	Clocks      *bool  `crawlora:"clocks,omitempty"`
+	Comments    *bool  `crawlora:"comments,omitempty"`
+	Variations  *bool  `crawlora:"variations,omitempty"`
+	Orientation *bool  `crawlora:"orientation,omitempty"`
+}
+
+type LichessStudyPgnResponse = any
+
+func (s *LichessService) StudyPgnTyped(ctx context.Context, params LichessStudyPgnParams, opts ...RequestOption) (LichessStudyPgnResponse, error) {
+	return requestTyped[LichessStudyPgnResponse](s.client, ctx, "lichess-study-pgn", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) Swiss(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-swiss", params, opts...)
 }
@@ -166540,6 +167049,58 @@ type LichessSwissResponse = any
 
 func (s *LichessService) SwissTyped(ctx context.Context, params LichessSwissParams, opts ...RequestOption) (LichessSwissResponse, error) {
 	return requestTyped[LichessSwissResponse](s.client, ctx, "lichess-swiss", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) SwissGames(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-swiss-games", params, opts...)
+}
+
+type LichessSwissGamesParams struct {
+	Id        string `crawlora:"id"`
+	Player    string `crawlora:"player"`
+	Moves     *bool  `crawlora:"moves,omitempty"`
+	PgnInJson *bool  `crawlora:"pgnInJson,omitempty"`
+	Tags      *bool  `crawlora:"tags,omitempty"`
+	Clocks    *bool  `crawlora:"clocks,omitempty"`
+	Evals     *bool  `crawlora:"evals,omitempty"`
+	Accuracy  *bool  `crawlora:"accuracy,omitempty"`
+	Opening   *bool  `crawlora:"opening,omitempty"`
+	Division  *bool  `crawlora:"division,omitempty"`
+}
+
+type LichessSwissGamesResponse = any
+
+func (s *LichessService) SwissGamesTyped(ctx context.Context, params LichessSwissGamesParams, opts ...RequestOption) (LichessSwissGamesResponse, error) {
+	return requestTyped[LichessSwissGamesResponse](s.client, ctx, "lichess-swiss-games", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) SwissResults(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-swiss-results", params, opts...)
+}
+
+type LichessSwissResultsParams struct {
+	Id string `crawlora:"id"`
+	Nb *int   `crawlora:"nb,omitempty"`
+}
+
+type LichessSwissResultsResponse = any
+
+func (s *LichessService) SwissResultsTyped(ctx context.Context, params LichessSwissResultsParams, opts ...RequestOption) (LichessSwissResultsResponse, error) {
+	return requestTyped[LichessSwissResultsResponse](s.client, ctx, "lichess-swiss-results", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) SwissTrf(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-swiss-trf", params, opts...)
+}
+
+type LichessSwissTrfParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessSwissTrfResponse = any
+
+func (s *LichessService) SwissTrfTyped(ctx context.Context, params LichessSwissTrfParams, opts ...RequestOption) (LichessSwissTrfResponse, error) {
+	return requestTyped[LichessSwissTrfResponse](s.client, ctx, "lichess-swiss-trf", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Tablebase(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166556,6 +167117,38 @@ type LichessTablebaseResponse = any
 
 func (s *LichessService) TablebaseTyped(ctx context.Context, params LichessTablebaseParams, opts ...RequestOption) (LichessTablebaseResponse, error) {
 	return requestTyped[LichessTablebaseResponse](s.client, ctx, "lichess-tablebase", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) Team(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-team", params, opts...)
+}
+
+type LichessTeamParams struct {
+	TeamId string `crawlora:"teamId"`
+}
+
+type LichessTeamResponse = any
+
+func (s *LichessService) TeamTyped(ctx context.Context, params LichessTeamParams, opts ...RequestOption) (LichessTeamResponse, error) {
+	return requestTyped[LichessTeamResponse](s.client, ctx, "lichess-team", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) TeamArena(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-team-arena", params, opts...)
+}
+
+type LichessTeamArenaParams struct {
+	TeamId    string  `crawlora:"teamId"`
+	Max       *int    `crawlora:"max,omitempty"`
+	Status    *string `crawlora:"status,omitempty"`
+	CreatedBy *string `crawlora:"createdBy,omitempty"`
+	Name      *string `crawlora:"name,omitempty"`
+}
+
+type LichessTeamArenaResponse = any
+
+func (s *LichessService) TeamArenaTyped(ctx context.Context, params LichessTeamArenaParams, opts ...RequestOption) (LichessTeamArenaResponse, error) {
+	return requestTyped[LichessTeamArenaResponse](s.client, ctx, "lichess-team-arena", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) TeamSwiss(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166620,6 +167213,29 @@ func (s *LichessService) TournamentTyped(ctx context.Context, params LichessTour
 	return requestTyped[LichessTournamentResponse](s.client, ctx, "lichess-tournament", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) TournamentGames(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tournament-games", params, opts...)
+}
+
+type LichessTournamentGamesParams struct {
+	Id        string `crawlora:"id"`
+	Player    string `crawlora:"player"`
+	Moves     *bool  `crawlora:"moves,omitempty"`
+	PgnInJson *bool  `crawlora:"pgnInJson,omitempty"`
+	Tags      *bool  `crawlora:"tags,omitempty"`
+	Clocks    *bool  `crawlora:"clocks,omitempty"`
+	Evals     *bool  `crawlora:"evals,omitempty"`
+	Accuracy  *bool  `crawlora:"accuracy,omitempty"`
+	Opening   *bool  `crawlora:"opening,omitempty"`
+	Division  *bool  `crawlora:"division,omitempty"`
+}
+
+type LichessTournamentGamesResponse = any
+
+func (s *LichessService) TournamentGamesTyped(ctx context.Context, params LichessTournamentGamesParams, opts ...RequestOption) (LichessTournamentGamesResponse, error) {
+	return requestTyped[LichessTournamentGamesResponse](s.client, ctx, "lichess-tournament-games", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) TournamentResults(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-tournament-results", params, opts...)
 }
@@ -166634,6 +167250,20 @@ type LichessTournamentResultsResponse = any
 
 func (s *LichessService) TournamentResultsTyped(ctx context.Context, params LichessTournamentResultsParams, opts ...RequestOption) (LichessTournamentResultsResponse, error) {
 	return requestTyped[LichessTournamentResultsResponse](s.client, ctx, "lichess-tournament-results", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) TournamentTeams(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tournament-teams", params, opts...)
+}
+
+type LichessTournamentTeamsParams struct {
+	Id string `crawlora:"id"`
+}
+
+type LichessTournamentTeamsResponse = any
+
+func (s *LichessService) TournamentTeamsTyped(ctx context.Context, params LichessTournamentTeamsParams, opts ...RequestOption) (LichessTournamentTeamsResponse, error) {
+	return requestTyped[LichessTournamentTeamsResponse](s.client, ctx, "lichess-tournament-teams", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Tournaments(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166662,6 +167292,26 @@ func (s *LichessService) TvChannelsTyped(ctx context.Context, params LichessTvCh
 	return requestTyped[LichessTvChannelsResponse](s.client, ctx, "lichess-tv-channels", paramsFromStruct(params), opts...)
 }
 
+func (s *LichessService) TvGames(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-tv-games", params, opts...)
+}
+
+type LichessTvGamesParams struct {
+	Channel   string `crawlora:"channel"`
+	Nb        *int   `crawlora:"nb,omitempty"`
+	Moves     *bool  `crawlora:"moves,omitempty"`
+	PgnInJson *bool  `crawlora:"pgnInJson,omitempty"`
+	Tags      *bool  `crawlora:"tags,omitempty"`
+	Clocks    *bool  `crawlora:"clocks,omitempty"`
+	Opening   *bool  `crawlora:"opening,omitempty"`
+}
+
+type LichessTvGamesResponse = any
+
+func (s *LichessService) TvGamesTyped(ctx context.Context, params LichessTvGamesParams, opts ...RequestOption) (LichessTvGamesResponse, error) {
+	return requestTyped[LichessTvGamesResponse](s.client, ctx, "lichess-tv-games", paramsFromStruct(params), opts...)
+}
+
 func (s *LichessService) User(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "lichess-user", params, opts...)
 }
@@ -166677,6 +167327,78 @@ type LichessUserResponse = any
 
 func (s *LichessService) UserTyped(ctx context.Context, params LichessUserParams, opts ...RequestOption) (LichessUserResponse, error) {
 	return requestTyped[LichessUserResponse](s.client, ctx, "lichess-user", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserActivity(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-activity", params, opts...)
+}
+
+type LichessUserActivityParams struct {
+	Username string `crawlora:"username"`
+}
+
+type LichessUserActivityResponse = any
+
+func (s *LichessService) UserActivityTyped(ctx context.Context, params LichessUserActivityParams, opts ...RequestOption) (LichessUserActivityResponse, error) {
+	return requestTyped[LichessUserActivityResponse](s.client, ctx, "lichess-user-activity", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserCurrentGame(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-current-game", params, opts...)
+}
+
+type LichessUserCurrentGameParams struct {
+	Username  string `crawlora:"username"`
+	Moves     *bool  `crawlora:"moves,omitempty"`
+	PgnInJson *bool  `crawlora:"pgnInJson,omitempty"`
+	Tags      *bool  `crawlora:"tags,omitempty"`
+	Clocks    *bool  `crawlora:"clocks,omitempty"`
+	Evals     *bool  `crawlora:"evals,omitempty"`
+	Accuracy  *bool  `crawlora:"accuracy,omitempty"`
+	Opening   *bool  `crawlora:"opening,omitempty"`
+	Division  *bool  `crawlora:"division,omitempty"`
+	Literate  *bool  `crawlora:"literate,omitempty"`
+}
+
+type LichessUserCurrentGameResponse = any
+
+func (s *LichessService) UserCurrentGameTyped(ctx context.Context, params LichessUserCurrentGameParams, opts ...RequestOption) (LichessUserCurrentGameResponse, error) {
+	return requestTyped[LichessUserCurrentGameResponse](s.client, ctx, "lichess-user-current-game", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserGames(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-games", params, opts...)
+}
+
+type LichessUserGamesParams struct {
+	Username  string  `crawlora:"username"`
+	Max       *int    `crawlora:"max,omitempty"`
+	Since     *int    `crawlora:"since,omitempty"`
+	Until     *int    `crawlora:"until,omitempty"`
+	Vs        *string `crawlora:"vs,omitempty"`
+	Rated     *bool   `crawlora:"rated,omitempty"`
+	PerfType  *string `crawlora:"perfType,omitempty"`
+	Color     *string `crawlora:"color,omitempty"`
+	Analysed  *bool   `crawlora:"analysed,omitempty"`
+	Moves     *bool   `crawlora:"moves,omitempty"`
+	PgnInJson *bool   `crawlora:"pgnInJson,omitempty"`
+	Tags      *bool   `crawlora:"tags,omitempty"`
+	Clocks    *bool   `crawlora:"clocks,omitempty"`
+	Evals     *bool   `crawlora:"evals,omitempty"`
+	Accuracy  *bool   `crawlora:"accuracy,omitempty"`
+	Opening   *bool   `crawlora:"opening,omitempty"`
+	Division  *bool   `crawlora:"division,omitempty"`
+	Ongoing   *bool   `crawlora:"ongoing,omitempty"`
+	Finished  *bool   `crawlora:"finished,omitempty"`
+	Literate  *bool   `crawlora:"literate,omitempty"`
+	LastFen   *bool   `crawlora:"lastFen,omitempty"`
+	Sort      *string `crawlora:"sort,omitempty"`
+}
+
+type LichessUserGamesResponse = any
+
+func (s *LichessService) UserGamesTyped(ctx context.Context, params LichessUserGamesParams, opts ...RequestOption) (LichessUserGamesResponse, error) {
+	return requestTyped[LichessUserGamesResponse](s.client, ctx, "lichess-user-games", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) UserPerf(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -166706,6 +167428,55 @@ type LichessUserRatingHistoryResponse = any
 
 func (s *LichessService) UserRatingHistoryTyped(ctx context.Context, params LichessUserRatingHistoryParams, opts ...RequestOption) (LichessUserRatingHistoryResponse, error) {
 	return requestTyped[LichessUserRatingHistoryResponse](s.client, ctx, "lichess-user-rating-history", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserTournamentsCreated(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-tournaments-created", params, opts...)
+}
+
+type LichessUserTournamentsCreatedParams struct {
+	Username string  `crawlora:"username"`
+	Nb       *int    `crawlora:"nb,omitempty"`
+	Status   *string `crawlora:"status,omitempty"`
+}
+
+type LichessUserTournamentsCreatedResponse = any
+
+func (s *LichessService) UserTournamentsCreatedTyped(ctx context.Context, params LichessUserTournamentsCreatedParams, opts ...RequestOption) (LichessUserTournamentsCreatedResponse, error) {
+	return requestTyped[LichessUserTournamentsCreatedResponse](s.client, ctx, "lichess-user-tournaments-created", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UserTournamentsPlayed(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-user-tournaments-played", params, opts...)
+}
+
+type LichessUserTournamentsPlayedParams struct {
+	Username    string `crawlora:"username"`
+	Nb          *int   `crawlora:"nb,omitempty"`
+	Performance *bool  `crawlora:"performance,omitempty"`
+}
+
+type LichessUserTournamentsPlayedResponse = any
+
+func (s *LichessService) UserTournamentsPlayedTyped(ctx context.Context, params LichessUserTournamentsPlayedParams, opts ...RequestOption) (LichessUserTournamentsPlayedResponse, error) {
+	return requestTyped[LichessUserTournamentsPlayedResponse](s.client, ctx, "lichess-user-tournaments-played", paramsFromStruct(params), opts...)
+}
+
+func (s *LichessService) UsersStatus(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "lichess-users-status", params, opts...)
+}
+
+type LichessUsersStatusParams struct {
+	Ids           string `crawlora:"ids"`
+	WithSignal    *bool  `crawlora:"withSignal,omitempty"`
+	WithGameIds   *bool  `crawlora:"withGameIds,omitempty"`
+	WithGameMetas *bool  `crawlora:"withGameMetas,omitempty"`
+}
+
+type LichessUsersStatusResponse = any
+
+func (s *LichessService) UsersStatusTyped(ctx context.Context, params LichessUsersStatusParams, opts ...RequestOption) (LichessUsersStatusResponse, error) {
+	return requestTyped[LichessUsersStatusResponse](s.client, ctx, "lichess-users-status", paramsFromStruct(params), opts...)
 }
 
 func (s *LichessService) Version(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -173283,6 +174054,7 @@ func (s *MtggoldfishService) DeckSearch(ctx context.Context, params Params, opts
 }
 
 type MtggoldfishDeckSearchParams struct {
+	Query         *string `crawlora:"query,omitempty"`
 	Name          *string `crawlora:"name,omitempty"`
 	Format        *string `crawlora:"format,omitempty"`
 	Types         *string `crawlora:"types,omitempty"`
@@ -173393,6 +174165,24 @@ type MtggoldfishPriceListResponse = ModelMtggoldfishPriceListResponseDoc
 
 func (s *MtggoldfishService) PriceListTyped(ctx context.Context, params MtggoldfishPriceListParams, opts ...RequestOption) (MtggoldfishPriceListResponse, error) {
 	return requestTyped[MtggoldfishPriceListResponse](s.client, ctx, "mtggoldfish-price-list", paramsFromStruct(params), opts...)
+}
+
+func (s *MtggoldfishService) Search(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "mtggoldfish-search", params, opts...)
+}
+
+type MtggoldfishSearchParams struct {
+	Query         string  `crawlora:"query"`
+	Mode          *string `crawlora:"mode,omitempty"`
+	SortBy        *string `crawlora:"sort_by,omitempty"`
+	SortDirection *string `crawlora:"sort_direction,omitempty"`
+	Page          *int    `crawlora:"page,omitempty"`
+}
+
+type MtggoldfishSearchResponse = ModelMtggoldfishSearchResponseDoc
+
+func (s *MtggoldfishService) SearchTyped(ctx context.Context, params MtggoldfishSearchParams, opts ...RequestOption) (MtggoldfishSearchResponse, error) {
+	return requestTyped[MtggoldfishSearchResponse](s.client, ctx, "mtggoldfish-search", paramsFromStruct(params), opts...)
 }
 
 func (s *MtggoldfishService) Set(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
@@ -205505,6 +206295,36 @@ func (s *UberEatsService) UbereatsStoreReviewsTyped(ctx context.Context, params 
 }
 
 type UfcService struct{ client *Client }
+
+func (s *UfcService) Athletes(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "ufc-athletes", params, opts...)
+}
+
+type UfcAthletesParams struct {
+	Page   *int    `crawlora:"page,omitempty"`
+	Search *string `crawlora:"search,omitempty"`
+}
+
+type UfcAthletesResponse = ModelAppResponse
+
+func (s *UfcService) AthletesTyped(ctx context.Context, params UfcAthletesParams, opts ...RequestOption) (UfcAthletesResponse, error) {
+	return requestTyped[UfcAthletesResponse](s.client, ctx, "ufc-athletes", paramsFromStruct(params), opts...)
+}
+
+func (s *UfcService) Athlete(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "ufc-athlete", params, opts...)
+}
+
+type UfcAthleteParams struct {
+	Slug string `crawlora:"slug"`
+	Page *int   `crawlora:"page,omitempty"`
+}
+
+type UfcAthleteResponse = ModelAppResponse
+
+func (s *UfcService) AthleteTyped(ctx context.Context, params UfcAthleteParams, opts ...RequestOption) (UfcAthleteResponse, error) {
+	return requestTyped[UfcAthleteResponse](s.client, ctx, "ufc-athlete", paramsFromStruct(params), opts...)
+}
 
 func (s *UfcService) Events(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "ufc-events", params, opts...)
