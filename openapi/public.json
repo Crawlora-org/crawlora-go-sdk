@@ -119825,6 +119825,10 @@
     },
     "flickreels.Category": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "name": {
           "description": "Display name as the site prints it for this locale.",
           "example": "Takedown",
@@ -119853,6 +119857,10 @@
         "empty": {
           "description": "True when the requested page was past the end. The upstream answers 200\nwith an empty list in that case, so this is a result, not an error.",
           "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "has_next_page": {
           "description": "True when page*page_size is still below the site's own total.",
@@ -119901,6 +119909,10 @@
           "example": 119,
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "id": {
           "description": "Chapter id.",
           "example": 621691,
@@ -119932,6 +119944,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "language": {
           "example": "en",
           "type": "string"
@@ -119948,6 +119964,10 @@
     },
     "flickreels.HomeResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "language": {
           "example": "en",
           "type": "string"
@@ -119968,6 +119988,10 @@
           "description": "Code to pass as the language parameter, e.g. \"en\".",
           "example": "en",
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "description": "Site id for the language. Ids are not contiguous upstream (9 is absent).",
@@ -120003,6 +120027,10 @@
             "$ref": "#/definitions/flickreels.Episode"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "example": 9321,
@@ -120048,6 +120076,10 @@
     },
     "flickreels.Shelf": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "id": {
           "description": "Column id, the id flickreels-shelf requires.",
           "example": 9236,
@@ -120083,6 +120115,10 @@
         "empty": {
           "description": "True when the requested page was past the end: the upstream answers 200\nwith no rows in that case.",
           "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "description": "Column id this shelf belongs to.",
@@ -120128,6 +120164,10 @@
           "description": "Episode count from the site's own upload_num.",
           "example": 42,
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, keyed as\nthe site sent it (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "description": "Playlet id, the id the movie route requires.",
@@ -187723,6 +187763,75 @@
       },
       "type": "object"
     },
+    "maxpreps.GameStatCell": {
+      "properties": {
+        "caption": {},
+        "href": {
+          "type": "string"
+        },
+        "schoolNameAcronym": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.GameStatColumn": {
+      "properties": {
+        "columnType": {
+          "type": "integer"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "header": {
+          "type": "string"
+        },
+        "isSortedColumn": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "overallValue": {
+          "type": "string"
+        },
+        "sortDirection": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.GameStatRow": {
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.GameStatCell"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.GameStatTable": {
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.GameStatColumn"
+          },
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.GameStatRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "maxpreps.GenderSportGroup": {
       "properties": {
         "gender": {
@@ -188171,6 +188280,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188257,6 +188373,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188547,6 +188670,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188735,6 +188865,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188765,6 +188902,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188798,6 +188942,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188902,6 +189053,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -188961,6 +189119,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189011,6 +189176,183 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.SeasonBracket": {
+      "properties": {
+        "autoAdvanceMatchupSeeding": {
+          "type": "boolean"
+        },
+        "bracketLevel": {
+          "type": "string"
+        },
+        "canonicalUrl": {
+          "type": "string"
+        },
+        "championshipText": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "finalFourText": {
+          "type": "string"
+        },
+        "gamesInMatchup": {
+          "type": "integer"
+        },
+        "guaranteedGameCount": {
+          "type": "integer"
+        },
+        "hasLogo": {
+          "type": "boolean"
+        },
+        "hideGameNumbers": {
+          "type": "boolean"
+        },
+        "hideLogo": {
+          "type": "boolean"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "lastModifiedOn": {
+          "type": "string"
+        },
+        "lockGameDetails": {
+          "type": "boolean"
+        },
+        "logoClickUrl": {
+          "type": "string"
+        },
+        "logoHeight": {
+          "type": "integer"
+        },
+        "logoWidth": {
+          "type": "integer"
+        },
+        "losersBracketMustWinTwice": {
+          "type": "boolean"
+        },
+        "losersPlayBackIn": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "pdfDate": {
+          "type": "string"
+        },
+        "pdfFileName": {
+          "type": "string"
+        },
+        "publishedOn": {},
+        "quadName1": {
+          "type": "string"
+        },
+        "quadName2": {
+          "type": "string"
+        },
+        "quadName3": {
+          "type": "string"
+        },
+        "quadName4": {
+          "type": "string"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "sportSeasonId": {
+          "type": "string"
+        },
+        "teamCount": {
+          "type": "integer"
+        },
+        "timeZone": {},
+        "tournamentBracketId": {
+          "type": "string"
+        },
+        "tournamentId": {
+          "type": "string"
+        },
+        "tournamentOrganizationId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "victoryPlacement": {},
+        "victoryPlacementCount": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.SeasonBracketsData": {
+      "properties": {
+        "brackets": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.SeasonBracket"
+          },
+          "type": "array"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.SeasonTournament"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.SeasonBracketsResponse": {
+      "properties": {
+        "cacheResult": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/maxpreps.SeasonBracketsData"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189058,6 +189400,78 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.SeasonTournament": {
+      "properties": {
+        "allowReportedScores": {
+          "type": "boolean"
+        },
+        "city": {
+          "type": "string"
+        },
+        "defaultGameTime": {
+          "type": "string"
+        },
+        "endsOn": {
+          "type": "string"
+        },
+        "hasLogo": {
+          "type": "boolean"
+        },
+        "hideLogo": {
+          "type": "boolean"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "isPlayOff": {
+          "type": "boolean"
+        },
+        "lastModifiedOn": {
+          "type": "string"
+        },
+        "logoClickUrl": {
+          "type": "string"
+        },
+        "logoHeight": {
+          "type": "integer"
+        },
+        "logoWidth": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "splitBrackets": {
+          "type": "boolean"
+        },
+        "sportSeasonId": {
+          "type": "string"
+        },
+        "startsOn": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "tournamentId": {
+          "type": "string"
+        },
+        "tournamentOrganizationId": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -189185,6 +189599,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189333,7 +189754,26 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
+      },
+      "type": "object"
+    },
+    "maxpreps.StatsLastUpdated": {
+      "properties": {
+        "personId": {},
+        "stdOn": {},
+        "timeStamp": {
+          "type": "string"
+        },
+        "userName": {},
+        "userPosition": {}
       },
       "type": "object"
     },
@@ -189617,6 +190057,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189739,6 +190186,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189809,6 +190263,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189839,6 +190300,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189889,6 +190357,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189922,6 +190397,208 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonGameStatsData": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.TeamSeasonGameStatsGroup"
+          },
+          "type": "array"
+        },
+        "lastUpdated": {
+          "$ref": "#/definitions/maxpreps.StatsLastUpdated"
+        },
+        "sportSeasonId": {
+          "type": "string"
+        },
+        "statSupplier": {},
+        "teamId": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonGameStatsGroup": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "subgroups": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.TeamSeasonGameStatsSubgroup"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonGameStatsResponse": {
+      "properties": {
+        "cacheResult": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/maxpreps.TeamSeasonGameStatsData"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonGameStatsSubgroup": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/maxpreps.GameStatTable"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonStat": {
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "header": {
+          "type": "string"
+        },
+        "isSortedColumn": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nationalValue": {
+          "type": "string"
+        },
+        "sortDirection": {
+          "type": "integer"
+        },
+        "teamLeagueValue": {},
+        "teamOverallValue": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonStatsData": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.TeamSeasonStatsGroup"
+          },
+          "type": "array"
+        },
+        "lastUpdated": {
+          "$ref": "#/definitions/maxpreps.StatsLastUpdated"
+        },
+        "sportSeasonId": {
+          "type": "string"
+        },
+        "teamId": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonStatsGroup": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "subgroups": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.TeamSeasonStatsSubgroup"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonStatsResponse": {
+      "properties": {
+        "cacheResult": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/maxpreps.TeamSeasonStatsData"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed `data` DTO does not model,\nin the same shape as `data` (see extras.go). Absent when the DTO is complete.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "maxpreps.TeamSeasonStatsSubgroup": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/maxpreps.TeamSeasonStat"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -189981,6 +190658,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -190033,6 +190717,13 @@
         },
         "status": {
           "type": "integer"
+        },
+        "warnings": {
+          "description": "Warnings is the upstream envelope's `warnings` list; absent when empty\n(it was empty on every 2026-11-29 capture).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -206740,6 +207431,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -206893,6 +207588,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -206912,6 +207611,10 @@
         },
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -207037,6 +207740,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -207056,6 +207763,10 @@
         },
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -207292,6 +208003,10 @@
         "event": {
           "$ref": "#/definitions/nfhs.Event"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -207311,6 +208026,10 @@
             "$ref": "#/definitions/nfhs.Event"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -207387,6 +208106,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -207523,6 +208246,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -207646,6 +208373,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -207871,6 +208602,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -208114,6 +208849,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -208130,6 +208869,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -208253,6 +208996,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -208295,6 +209042,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -208344,6 +209095,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -208363,6 +209118,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field the typed DTOs do not model, in the\nsame shape as the response body (see extras.go). Absent when the DTOs are\ncomplete for the payload.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -217301,6 +218060,10 @@
     },
     "pandaexpress.Calendar": {
       "properties": {
+        "extras": {
+          "description": "Extras returns every upstream calendar key (and range key) not modelled above.",
+          "type": "object"
+        },
         "label": {
           "type": "string"
         },
@@ -217348,6 +218111,10 @@
       "properties": {
         "description": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras returns every upstream category key not modelled above (metadata,\nalcohol flag, ...), unchanged.",
+          "type": "object"
         },
         "id": {
           "type": "integer"
@@ -217438,6 +218205,10 @@
         "description": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras returns every upstream category key not modelled above (metadata,\nalcohol flag, ...), unchanged.",
+          "type": "object"
+        },
         "id": {
           "type": "integer"
         },
@@ -217504,6 +218275,10 @@
         "chain_option_id": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras returns every upstream option key not modelled above (metadata,\ntags, children, fields, availability, images, ...), unchanged.",
+          "type": "object"
+        },
         "id": {
           "type": "integer"
         },
@@ -217532,6 +218307,10 @@
         },
         "explanation": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras returns every upstream option-group key not modelled above\n(quantity limits, availability, metadata, ...), unchanged.",
+          "type": "object"
         },
         "id": {
           "type": "integer"
@@ -217573,6 +218352,10 @@
         },
         "description": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras returns every upstream product key not modelled above (metadata,\ntags, display id, basket quantity limits, hours, ...), unchanged.",
+          "type": "object"
         },
         "id": {
           "type": "integer"
@@ -217655,6 +218438,10 @@
         },
         "distance_miles": {
           "type": "number"
+        },
+        "extras": {
+          "description": "Extras returns every upstream restaurant key the typed fields above do\nnot model (see extras.go): customfields, nomnom flags, delivery areas,\ncard types, the full label list and the rest, unchanged.",
+          "type": "object"
         },
         "handoff_modes": {
           "additionalProperties": {
@@ -222573,6 +223360,10 @@
           "description": "The date window the page is showing, e.g. \"Nov 7\". Present for date\nfacets only.",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "facet": {
           "description": "The requested facet slug.",
           "example": "parties",
@@ -222628,6 +223419,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "feed_items": {
           "description": "The region's flat discover feed, twenty items on every region when\nmeasured (2026-11-08). Non-public events are dropped.",
           "items": {
@@ -222670,6 +223465,10 @@
           "example": "LA",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "label": {
           "description": "Region label as Partiful prints it, e.g. \"Los Angeles\".",
           "example": "Los Angeles",
@@ -222688,6 +223487,10 @@
           "description": "End time, ISO 8601 UTC as Partiful publishes it.",
           "example": "2026-11-08T08:00:00.000Z",
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "hosts": {
           "description": "Host display names only, in payload order.",
@@ -222763,6 +223566,10 @@
           "description": "End time, ISO 8601 UTC.",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "id": {
           "description": "Event id, usable with partiful-event.",
           "example": "Dv8UDa1p7wa2XNeiN7uY",
@@ -222808,6 +223615,10 @@
     },
     "partiful.ExploreCitiesResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "regions": {
           "items": {
             "$ref": "#/definitions/partiful.HubRegion"
@@ -222825,6 +223636,10 @@
             "$ref": "#/definitions/partiful.EventSummary"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "icon": {
           "description": "The carousel's emoji icon.",
@@ -222862,6 +223677,10 @@
           "example": "USD",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "price": {
           "description": "Advertised price. Zero means free.",
           "example": 0,
@@ -222878,6 +223697,10 @@
             "$ref": "#/definitions/partiful.EventSummary"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "description": "Section id as Partiful prints it, e.g. \"nyc-for-the-plot\".",
@@ -226262,6 +227085,10 @@
           "example": "1:41",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "has_more": {
           "example": true,
           "type": "boolean"
@@ -226288,6 +227115,10 @@
           "description": "EpisodeCount is the upstream's num_videos: how many episodes the title\nhas. It agreed with the episode panel's list length for 29 of 30 titles\nsampled on 2026-11-19.",
           "example": 81,
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "description": "ID is the title's 19-digit collection id and the value every other\nendpoint takes.",
@@ -226375,6 +227206,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "short_cut_num": {
           "description": "ShortCutNum is the upstream's short_cut_num, the episode the app offers\nas its default entry point.",
           "example": 24,
@@ -226385,6 +227220,10 @@
     },
     "pinedrama.Episode": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "has_purchased": {
           "type": "boolean"
         },
@@ -226498,6 +227337,10 @@
           "example": "safe:12",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "has_more": {
           "description": "HasMore is the upstream's own flag. It stays true past the point where\nthe endpoint stops returning items (see pagination_note).",
           "example": true,
@@ -226555,6 +227398,10 @@
     },
     "pinedrama.TaxonomyResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "filtering_note": {
           "description": "FilteringNote states which filter values actually narrow results\nanonymously, so a caller does not assume the taxonomy is a working filter.",
           "type": "string"
@@ -266311,6 +267158,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras returns every upstream page key the directory DTOs do not model,\nmirroring the Yext Pages document (`extras.document`, with per-child\nextras aligned by index under `dm_directoryChildren`) and the props next\nto it (`extras.page`).",
+          "type": "object"
+        },
         "level": {
           "type": "string"
         },
@@ -266575,6 +267426,10 @@
     },
     "sevenbrew.NearbyResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras returns every upstream key of the Yext Search response the DTOs do\nnot model (entity marketing fields, reviews, facets, highlights, ...),\nmirroring the upstream body: `extras.response.results[i].data` holds the\nextra keys of the i-th store.",
+          "type": "object"
+        },
         "has_more": {
           "type": "boolean"
         },
@@ -266814,6 +267669,9 @@
     },
     "sevenbrew.StoreResponse": {
       "properties": {
+        "extras": {
+          "type": "object"
+        },
         "store": {
           "$ref": "#/definitions/sevenbrew.Store"
         }
@@ -276362,6 +277220,10 @@
         "estimated_time": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "flight_number": {
           "type": "string"
         },
@@ -276441,6 +277303,10 @@
         },
         "direction": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -278099,6 +278965,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -278118,6 +278988,10 @@
         },
         "entity_id": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object. Absent when nothing is left over.",
+          "type": "object"
         },
         "literals": {
           "$ref": "#/definitions/skyscanner.PlaceLiterals"
@@ -310179,6 +311053,10 @@
         "album_type": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "feed_id": {
           "type": "string"
         },
@@ -310229,6 +311107,10 @@
         "end_time": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "id": {
           "type": "string"
         },
@@ -310272,6 +311154,10 @@
         },
         "contest_song": {
           "$ref": "#/definitions/suno.Song"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -310283,6 +311169,10 @@
             "$ref": "#/definitions/suno.Contest"
           },
           "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -310315,6 +311205,10 @@
         "collection": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "has_more": {
           "type": "boolean"
         },
@@ -310332,6 +311226,10 @@
     },
     "suno.FeedResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "has_more": {
           "type": "boolean"
         },
@@ -310356,6 +311254,10 @@
       "properties": {
         "description": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "id": {
           "type": "string"
@@ -310395,6 +311297,10 @@
     },
     "suno.PlaylistRef": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "image_url": {
           "type": "string"
         },
@@ -310432,6 +311338,10 @@
         "description": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "id": {
           "type": "string"
         },
@@ -310461,6 +311371,10 @@
         "added_at": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "position": {
           "type": "integer"
         },
@@ -310483,6 +311397,10 @@
         },
         "display_name": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "handle": {
           "type": "string"
@@ -310564,6 +311482,10 @@
         "description": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "feed_id": {
           "type": "string"
         },
@@ -310611,6 +311533,10 @@
         "contest": {
           "$ref": "#/definitions/suno.Contest"
         },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
+        },
         "playlist": {
           "$ref": "#/definitions/suno.PlaylistRef"
         },
@@ -310648,6 +311574,10 @@
         },
         "explicit": {
           "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this record does not model, in the\nshape of the upstream object (see extras.go). Absent when nothing is left over.",
+          "type": "object"
         },
         "has_vocal": {
           "type": "boolean"
@@ -488195,7 +489125,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one FlickReels (flickreels.net) title: the site's own title, cover, synopsis, episode count, release date and tag labels, the complete episode list (number, chapter id, title, duration in seconds and locked flag), and the detail page's own related shelf. The route is slug+id keyed, so pass both values from the same card; an id-only request or a wrong slug is a 404. Episode cover images are signed with an expiring token and are deliberately not returned, and no playable media is ever exposed.",
+        "description": "Returns one FlickReels (flickreels.net) title: the site's own title, cover, synopsis, episode count, release date and tag labels, the complete episode list (number, chapter id, title, duration in seconds and locked flag), and the detail page's own related shelf. The route is slug+id keyed, so pass both values from the same card; an id-only request or a wrong slug is a 404. Episode cover images are signed with an expiring token and are returned as the site sent them in each episode's extras; every other upstream member a typed field does not model is returned in extras too.",
         "operationId": "flickreels-movie",
         "parameters": [
           {
@@ -576836,6 +577766,143 @@
         ]
       }
     },
+    "/maxpreps/season-brackets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the tournament brackets and tournaments one state publishes for one sport season (for example Florida football Varsity 26-27): per bracket the id, name, type, team count, bracket and quadrant labels, publish and PDF dates, flags and canonical bracket URL, and per tournament the id, name, dates, city, state and flags. A state with no brackets for that season returns empty lists. The sportSeasonId comes from maxpreps-school-seasons or maxpreps-team and the stateCode from maxpreps-states; every upstream field is returned, and any field the typed data does not model is in the response extras object.",
+        "operationId": "maxpreps-season-brackets",
+        "parameters": [
+          {
+            "description": "State code from maxpreps-states",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "DC",
+              "WV",
+              "WI",
+              "WY",
+              "NN",
+              "PS"
+            ],
+            "in": "query",
+            "name": "stateCode",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Sport-season id for the gender, sport, level and year example(2286cd80-c46d-4739-8dd1-92a67ca8daa7)",
+            "in": "query",
+            "name": "sportSeasonId",
+            "required": true,
+            "type": "string",
+            "x-example": "2286cd80-c46d-4739-8dd1-92a67ca8daa7"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/maxpreps.SeasonBracketsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "MaxPreps playoff brackets for a state sport season",
+        "tags": [
+          "MaxPreps"
+        ]
+      }
+    },
     "/maxpreps/season-navigation": {
       "get": {
         "consumes": [
@@ -577642,6 +578709,172 @@
           }
         ],
         "summary": "MaxPreps team schedule and results",
+        "tags": [
+          "MaxPreps"
+        ]
+      }
+    },
+    "/maxpreps/team-season-game-stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one team season's per-game stat rollup grouped as group (for example Offense) then subgroup (for example Passing), each with a table: column descriptors (name, header, display name, season overall value, sort flag and direction, column type) and one row per contest whose cells align by index with the columns; cells carry the value, an optional contest or opponent link and an optional school acronym. Stat groups differ by sport. A team season without published stats returns not found. The teamId and sportSeasonId come from maxpreps-school-seasons, maxpreps-team or maxpreps-school-search; every upstream field is returned, and any field the typed data does not model is in the response extras object.",
+        "operationId": "maxpreps-team-season-game-stats",
+        "parameters": [
+          {
+            "description": "Team id from maxpreps-school-search or maxpreps-team example(7bdc339f-7cbf-4728-b0c8-ed898929cf68)",
+            "in": "query",
+            "name": "teamId",
+            "required": true,
+            "type": "string",
+            "x-example": "7bdc339f-7cbf-4728-b0c8-ed898929cf68"
+          },
+          {
+            "description": "Sport-season id for that exact team and level example(2286cd80-c46d-4739-8dd1-92a67ca8daa7)",
+            "in": "query",
+            "name": "sportSeasonId",
+            "required": true,
+            "type": "string",
+            "x-example": "2286cd80-c46d-4739-8dd1-92a67ca8daa7"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/maxpreps.TeamSeasonGameStatsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "MaxPreps team season per-game stats rollup",
+        "tags": [
+          "MaxPreps"
+        ]
+      }
+    },
+    "/maxpreps/team-season-stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one team season's team-level stat rollup grouped as group (for example Offense, Defense, Special Teams, Scoring) then subgroup (for example Passing, Rushing) then stat. Each stat carries its name, header, display name, the team's overall value, the league value (null when the source has none) and the national comparison value, plus the sort flag and direction, and the rollup's last-updated stamp. Stat groups differ by sport. A team season without published stats returns not found. The teamId and sportSeasonId come from maxpreps-school-seasons, maxpreps-team or maxpreps-school-search; every upstream field is returned, and any field the typed data does not model is in the response extras object.",
+        "operationId": "maxpreps-team-season-stats",
+        "parameters": [
+          {
+            "description": "Team id from maxpreps-school-search or maxpreps-team example(7bdc339f-7cbf-4728-b0c8-ed898929cf68)",
+            "in": "query",
+            "name": "teamId",
+            "required": true,
+            "type": "string",
+            "x-example": "7bdc339f-7cbf-4728-b0c8-ed898929cf68"
+          },
+          {
+            "description": "Sport-season id for that exact team and level example(2286cd80-c46d-4739-8dd1-92a67ca8daa7)",
+            "in": "query",
+            "name": "sportSeasonId",
+            "required": true,
+            "type": "string",
+            "x-example": "2286cd80-c46d-4739-8dd1-92a67ca8daa7"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/maxpreps.TeamSeasonStatsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "MaxPreps team season stats rollup",
         "tags": [
           "MaxPreps"
         ]
@@ -617254,7 +618487,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one game or event by key with its full schedule, sport, game type, gender, level, scores, status, postseason flag, participant teams and publisher identities. Broadcast ingest data, VOD keys, tickets and contact fields are not part of this contract. The site reads event detail from the echo service first and falls back to unity; this route mirrors that order. Use nfhs-events to discover the event key first.",
+        "description": "Returns one game or event by key with its full schedule, sport, game type, gender, level, scores, status, postseason flag, participant teams and publisher identities. Broadcast, VOD, ticket, ingest, payment-code and contact fields that the typed record does not model are returned unchanged in the extras object. The site reads event detail from the echo service first and falls back to unity; this route mirrors that order. Use nfhs-events to discover the event key first.",
         "operationId": "nfhs-event",
         "parameters": [
           {
@@ -617753,7 +618986,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one school by its key or slug with identity, mascot, acronym, address, city, state, coordinates, colours, logo, network/subscription flags, publisher and producer keys and share image. Contact fields, subscriber emails and Pixellot device mappings are not part of this contract. Use nfhs-schools or nfhs-suggest to discover the key or slug first.",
+        "description": "Returns one school by its key or slug with identity, mascot, acronym, address, city, state, coordinates, colours, logo, network/subscription flags, publisher and producer keys and share image. Contact fields, subscriber emails, Pixellot device mappings and the school-profile answers are returned unchanged in the extras object. Use nfhs-schools or nfhs-suggest to discover the key or slug first.",
         "operationId": "nfhs-school",
         "parameters": [
           {
@@ -637963,7 +639196,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one facet of one Partiful (partiful.com) region: the requested slug, the facet value Partiful reports for it, its label, the month and date-range labels, the facet's featured events, the date and category facets Partiful offers alongside it, and the other regions it links. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood. The slug is validated locally against the complete fifteen-value set (events, today, tomorrow, this-week, this-weekend, thanksgiving, fall, popups, food, free-events, live-music, parties, run-clubs, trivia, lgbtq) because Partiful answers an unknown slug with a 200 that silently degrades to its unfiltered ANYTIME view; the response's facet value must match the slug, or the call fails as an upstream error rather than returning the wrong list. A slug Partiful does not serve for that region is reported as a 400 naming both values. Facet availability is per-region and seasonal, which is why the response carries the arrays rather than a fixed per-region promise. Private-party data is never returned.",
+        "description": "Returns one facet of one Partiful (partiful.com) region: the requested slug, the facet value Partiful reports for it, its label, the month and date-range labels, the facet's featured events, the date and category facets Partiful offers alongside it, and the other regions it links. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood. The slug is validated locally against the complete fifteen-value set (events, today, tomorrow, this-week, this-weekend, thanksgiving, fall, popups, food, free-events, live-music, parties, run-clubs, trivia, lgbtq) because Partiful answers an unknown slug with a 200 that silently degrades to its unfiltered ANYTIME view; the response's facet value must match the slug, or the call fails as an upstream error rather than returning the wrong list. A slug Partiful does not serve for that region is reported as a 400 naming both values. Facet availability is per-region and seasonal, which is why the response carries the arrays rather than a fixed per-region promise. Every upstream field the typed shape does not model is returned in each record's extras object.",
         "operationId": "partiful-city-facets",
         "parameters": [
           {
@@ -638056,7 +639289,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one Partiful (partiful.com) region's public discover feed: the region code and label, its trending carousel, every themed carousel, a flat feed of up to twenty featured events, and the category facets Partiful currently offers for that region. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood; pass an id to partiful-event for the full public event. This is a curated discovery feed, never a complete city catalogue: Partiful publishes a fixed slab and there is no page, cursor or offset parameter, so a page parameter is not accepted and coverage is only what Partiful chose to feature. Private-party data is never returned: guest lists, attendees, invite/RSVP state, ownerIds, host contacts, exact street addresses and RSVP counters are dropped, and non-public events are filtered out. Regions come from partiful-explore-cities.",
+        "description": "Returns one Partiful (partiful.com) region's public discover feed: the region code and label, its trending carousel, every themed carousel, a flat feed of up to twenty featured events, and the category facets Partiful currently offers for that region. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood; pass an id to partiful-event for the full public event. This is a curated discovery feed, never a complete city catalogue: Partiful publishes a fixed slab and there is no page, cursor or offset parameter, so a page parameter is not accepted and coverage is only what Partiful chose to feature. Every upstream field the typed shape does not model is returned in each record's extras object; non-public events are still filtered out. Regions come from partiful-explore-cities.",
         "operationId": "partiful-city-feed",
         "parameters": [
           {
@@ -638124,7 +639357,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one publicly listed Partiful (partiful.com) event: title, host-authored description, start and end time, timezone, status, cover image, canonical URL, venue name plus approximate city and neighborhood, host display names, the page's own advertised offers with a free signal, and the public events Partiful suggests. Take event_id from partiful-city-feed, partiful-city-facets or partiful-explore-cities; ids are twenty alphanumeric characters and are validated locally. An unknown id is a 404, and an event that is not public or requires a password is answered as a 404 because it belongs to the invite-link surface. Privacy is a hard scope limit: guest lists, attendee names and phone numbers, invite/RSVP state, ownerIds, host ids and contacts, exact street addresses and aggregate RSVP counters are never returned.",
+        "description": "Returns one publicly listed Partiful (partiful.com) event: title, host-authored description, start and end time, timezone, status, cover image, canonical URL, venue name plus approximate city and neighborhood, host display names, the page's own advertised offers with a free signal, and the public events Partiful suggests. Take event_id from partiful-city-feed, partiful-city-facets or partiful-explore-cities; ids are twenty alphanumeric characters and are validated locally. An unknown id is a 404, and an event that is not public or requires a password is answered as a 404 because it belongs to the invite-link surface. Nothing is stripped: host objects, ownerIds, RSVP counters, ticketing, the street address and the rest of the page props are returned in extras, mirroring the upstream object.",
         "operationId": "partiful-event",
         "parameters": [
           {
@@ -638187,7 +639420,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the top of Partiful's (partiful.com) public Explore surface: the three regions its hub features (New York City, Los Angeles, San Francisco), each with the carousel's own title, subtitle, icon and featured events. Every event carries its id, title, start and end time, timezone, status, cover image, canonical partiful.com URL, and venue name plus approximate city and neighborhood. Private-party fields are never returned: guest lists, attendee names and phone numbers, invite/RSVP state, ownerIds, host contacts, exact street addresses and aggregate RSVP counters are dropped, and events flagged isPublic false or requiring a password are filtered out. This is also the discovery endpoint for the region parameter: its region codes are the complete nine-value set (NYC, LA, SF, CHI, ATX, BOS, DC, MIA, LON). Explore is a curated discovery feed, not a city catalogue: there is no pagination anywhere on this surface.",
+        "description": "Returns the top of Partiful's (partiful.com) public Explore surface: the three regions its hub features (New York City, Los Angeles, San Francisco), each with the carousel's own title, subtitle, icon and featured events. Every event carries its id, title, start and end time, timezone, status, cover image, canonical partiful.com URL, and venue name plus approximate city and neighborhood. Every upstream field the typed shape does not model is returned in each record's extras object; events flagged isPublic false or requiring a password are still filtered out. This is also the discovery endpoint for the region parameter: its region codes are the complete nine-value set (NYC, LA, SF, CHI, ATX, BOS, DC, MIA, LON). Explore is a curated discovery feed, not a city catalogue: there is no pagination anywhere on this surface.",
         "operationId": "partiful-explore-cities",
         "produces": [
           "application/json"
@@ -660889,7 +662122,7 @@
     },
     "/ratemyprofessors/professors/profile": {
       "get": {
-        "description": "Get a professor profile with its school, department, rating totals, rating distribution, difficulty, course references and teacher tag counts. Use professor search to find a Relay ID and the ratings route for individual reviews.",
+        "description": "Get a professor profile with its school, department, rating totals, rating distribution, difficulty, course references, teacher tag counts, the mandatory-attendance and taken-for-credit tallies, the removed-review note count and the most useful review. Use professor search to find a Relay ID and the ratings route for individual reviews.",
         "operationId": "ratemyprofessors-professor-profile",
         "parameters": [
           {
@@ -660955,7 +662188,7 @@
     },
     "/ratemyprofessors/professors/ratings": {
       "get": {
-        "description": "Read one forward page of professor ratings with the source review text, scores, class, tags and paging metadata. Use the optional exact course name from the professor courses route to scope reviews.",
+        "description": "Read one forward page of professor ratings with the source review text, scores, class, tags, course type, the professor's note on the review and paging metadata. Use the optional exact course name from the professor courses route to scope reviews.",
         "operationId": "ratemyprofessors-professor-ratings",
         "parameters": [
           {
@@ -726467,7 +727700,7 @@
     },
     "/suno/explore": {
       "get": {
-        "description": "Returns one page of a Suno discovery collection: staff-picked and editorial playlist shelves, the \"Best of\" genre shortcuts, curated collections, new albums, contests and new songs. Each shelf carries a `feed_id` for suno-feed. Song entries are public metadata only (no lyrics, prompts or audio). Follow `next_cursor` while `has_more` is true.",
+        "description": "Returns one page of a Suno discovery collection: staff-picked and editorial playlist shelves, the \"Best of\" genre shortcuts, curated collections, new albums, contests and new songs. Each shelf carries a `feed_id` for suno-feed. Song entries carry the typed catalog fields plus an `extras` object with every other upstream field (lyrics in metadata.prompt, prompt text, audio/video URLs, viewer-state flags). Follow `next_cursor` while `has_more` is true.",
         "operationId": "suno-explore",
         "parameters": [
           {
@@ -726788,7 +728021,7 @@
     },
     "/suno/song": {
       "get": {
-        "description": "Returns public catalog metadata for one Suno song: title, creator, style tags, duration, model, play/like/comment counts, cover art and albums. Lyrics, prompts and audio/video URLs are never returned.",
+        "description": "Returns public catalog metadata for one Suno song: title, creator, style tags, duration, model, play/like/comment counts, cover art and albums. Every upstream field is returned: lyrics, prompt text and audio/video URLs sit in `extras` next to the typed catalog fields.",
         "operationId": "suno-song",
         "parameters": [
           {

@@ -37853,14 +37853,16 @@ type ModelFlashscoreTournamentStandingsViewsResponseDoc struct {
 }
 
 type ModelFlickreelsCategory struct {
-	Name  string `json:"name,omitempty"`
-	Slug  string `json:"slug,omitempty"`
-	TagId int    `json:"tag_id,omitempty"`
-	Url   string `json:"url,omitempty"`
+	Extras map[string]any `json:"extras,omitempty"`
+	Name   string         `json:"name,omitempty"`
+	Slug   string         `json:"slug,omitempty"`
+	TagId  int            `json:"tag_id,omitempty"`
+	Url    string         `json:"url,omitempty"`
 }
 
 type ModelFlickreelsClassifyResponse struct {
 	Empty       bool                   `json:"empty,omitempty"`
+	Extras      map[string]any         `json:"extras,omitempty"`
 	HasNextPage bool                   `json:"has_next_page,omitempty"`
 	Name        string                 `json:"name,omitempty"`
 	Page        int                    `json:"page,omitempty"`
@@ -37872,35 +37874,40 @@ type ModelFlickreelsClassifyResponse struct {
 }
 
 type ModelFlickreelsEpisode struct {
-	DurationSeconds int    `json:"duration_seconds,omitempty"`
-	Id              int    `json:"id,omitempty"`
-	Locked          bool   `json:"locked,omitempty"`
-	Number          int    `json:"number,omitempty"`
-	Title           string `json:"title,omitempty"`
+	DurationSeconds int            `json:"duration_seconds,omitempty"`
+	Extras          map[string]any `json:"extras,omitempty"`
+	Id              int            `json:"id,omitempty"`
+	Locked          bool           `json:"locked,omitempty"`
+	Number          int            `json:"number,omitempty"`
+	Title           string         `json:"title,omitempty"`
 }
 
 type ModelFlickreelsGenresResponse struct {
 	Categories []ModelFlickreelsCategory `json:"categories,omitempty"`
+	Extras     map[string]any            `json:"extras,omitempty"`
 	Language   string                    `json:"language,omitempty"`
 	Languages  []ModelFlickreelsLanguage `json:"languages,omitempty"`
 }
 
 type ModelFlickreelsHomeResponse struct {
+	Extras   map[string]any         `json:"extras,omitempty"`
 	Language string                 `json:"language,omitempty"`
 	Shelves  []ModelFlickreelsShelf `json:"shelves,omitempty"`
 }
 
 type ModelFlickreelsLanguage struct {
-	Code   string `json:"code,omitempty"`
-	Id     string `json:"id,omitempty"`
-	Name   string `json:"name,omitempty"`
-	NameZh string `json:"name_zh,omitempty"`
+	Code   string         `json:"code,omitempty"`
+	Extras map[string]any `json:"extras,omitempty"`
+	Id     string         `json:"id,omitempty"`
+	Name   string         `json:"name,omitempty"`
+	NameZh string         `json:"name_zh,omitempty"`
 }
 
 type ModelFlickreelsMovieResponse struct {
 	Cover        string                   `json:"cover,omitempty"`
 	EpisodeCount int                      `json:"episode_count,omitempty"`
 	Episodes     []ModelFlickreelsEpisode `json:"episodes,omitempty"`
+	Extras       map[string]any           `json:"extras,omitempty"`
 	Id           int                      `json:"id,omitempty"`
 	Labels       []string                 `json:"labels,omitempty"`
 	PublishedAt  string                   `json:"published_at,omitempty"`
@@ -37912,6 +37919,7 @@ type ModelFlickreelsMovieResponse struct {
 }
 
 type ModelFlickreelsShelf struct {
+	Extras map[string]any         `json:"extras,omitempty"`
 	Id     int                    `json:"id,omitempty"`
 	Slug   string                 `json:"slug,omitempty"`
 	Title  string                 `json:"title,omitempty"`
@@ -37921,6 +37929,7 @@ type ModelFlickreelsShelf struct {
 
 type ModelFlickreelsShelfResponse struct {
 	Empty  bool                   `json:"empty,omitempty"`
+	Extras map[string]any         `json:"extras,omitempty"`
 	Id     int                    `json:"id,omitempty"`
 	Page   int                    `json:"page,omitempty"`
 	Slug   string                 `json:"slug,omitempty"`
@@ -37930,13 +37939,14 @@ type ModelFlickreelsShelfResponse struct {
 }
 
 type ModelFlickreelsTitle struct {
-	Cover        string   `json:"cover,omitempty"`
-	EpisodeCount int      `json:"episode_count,omitempty"`
-	Id           int      `json:"id,omitempty"`
-	Slug         string   `json:"slug,omitempty"`
-	Tags         []string `json:"tags,omitempty"`
-	Title        string   `json:"title,omitempty"`
-	Url          string   `json:"url,omitempty"`
+	Cover        string         `json:"cover,omitempty"`
+	EpisodeCount int            `json:"episode_count,omitempty"`
+	Extras       map[string]any `json:"extras,omitempty"`
+	Id           int            `json:"id,omitempty"`
+	Slug         string         `json:"slug,omitempty"`
+	Tags         []string       `json:"tags,omitempty"`
+	Title        string         `json:"title,omitempty"`
+	Url          string         `json:"url,omitempty"`
 }
 
 type ModelFlickreelsClassifyResponseDoc struct {
@@ -59413,6 +59423,32 @@ type ModelMaxprepsContextEnum struct {
 	Value     string `json:"value,omitempty"`
 }
 
+type ModelMaxprepsGameStatCell struct {
+	Caption           any    `json:"caption,omitempty"`
+	Href              string `json:"href,omitempty"`
+	SchoolNameAcronym string `json:"schoolNameAcronym,omitempty"`
+	Value             string `json:"value,omitempty"`
+}
+
+type ModelMaxprepsGameStatColumn struct {
+	ColumnType     int    `json:"columnType,omitempty"`
+	DisplayName    string `json:"displayName,omitempty"`
+	Header         string `json:"header,omitempty"`
+	IsSortedColumn bool   `json:"isSortedColumn,omitempty"`
+	Name           string `json:"name,omitempty"`
+	OverallValue   string `json:"overallValue,omitempty"`
+	SortDirection  int    `json:"sortDirection,omitempty"`
+}
+
+type ModelMaxprepsGameStatRow struct {
+	Columns []ModelMaxprepsGameStatCell `json:"columns,omitempty"`
+}
+
+type ModelMaxprepsGameStatTable struct {
+	Columns []ModelMaxprepsGameStatColumn `json:"columns,omitempty"`
+	Rows    []ModelMaxprepsGameStatRow    `json:"rows,omitempty"`
+}
+
 type ModelMaxprepsGenderSportGroup struct {
 	Gender string                    `json:"gender,omitempty"`
 	Sports []ModelMaxprepsSportEntry `json:"sports,omitempty"`
@@ -59579,6 +59615,7 @@ type ModelMaxprepsRankingsGroupingsResponse struct {
 	Message     string                             `json:"message,omitempty"`
 	SourceUrl   string                             `json:"source_url,omitempty"`
 	Status      int                                `json:"status,omitempty"`
+	Warnings    []string                           `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsRequestEnumsData struct {
@@ -59602,6 +59639,7 @@ type ModelMaxprepsRequestEnumsResponse struct {
 	Message     string                        `json:"message,omitempty"`
 	SourceUrl   string                        `json:"source_url,omitempty"`
 	Status      int                           `json:"status,omitempty"`
+	Warnings    []string                      `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsScheduleEntry struct {
@@ -59699,6 +59737,7 @@ type ModelMaxprepsSchoolContestsResponse struct {
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
 	Status      int                          `json:"status,omitempty"`
+	Warnings    []string                     `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsSchoolDetail struct {
@@ -59763,6 +59802,7 @@ type ModelMaxprepsSchoolProximalResponse struct {
 	Message     string                `json:"message,omitempty"`
 	SourceUrl   string                `json:"source_url,omitempty"`
 	Status      int                   `json:"status,omitempty"`
+	Warnings    []string              `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsSchoolResponse struct {
@@ -59774,6 +59814,7 @@ type ModelMaxprepsSchoolResponse struct {
 	Message     string                    `json:"message,omitempty"`
 	SourceUrl   string                    `json:"source_url,omitempty"`
 	Status      int                       `json:"status,omitempty"`
+	Warnings    []string                  `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsSchoolSearchResponse struct {
@@ -59785,6 +59826,7 @@ type ModelMaxprepsSchoolSearchResponse struct {
 	Message     string                `json:"message,omitempty"`
 	SourceUrl   string                `json:"source_url,omitempty"`
 	Status      int                   `json:"status,omitempty"`
+	Warnings    []string              `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsSchoolSeason struct {
@@ -59821,6 +59863,7 @@ type ModelMaxprepsSchoolSeasonsResponse struct {
 	Message     string                      `json:"message,omitempty"`
 	SourceUrl   string                      `json:"source_url,omitempty"`
 	Status      int                         `json:"status,omitempty"`
+	Warnings    []string                    `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsSchoolTeamRef struct {
@@ -59842,6 +59885,7 @@ type ModelMaxprepsSchoolZipSearchResponse struct {
 	Message     string                `json:"message,omitempty"`
 	SourceUrl   string                `json:"source_url,omitempty"`
 	Status      int                   `json:"status,omitempty"`
+	Warnings    []string              `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsScoreboardData struct {
@@ -59860,6 +59904,66 @@ type ModelMaxprepsScoreboardResponse struct {
 	Message     string                      `json:"message,omitempty"`
 	SourceUrl   string                      `json:"source_url,omitempty"`
 	Status      int                         `json:"status,omitempty"`
+	Warnings    []string                    `json:"warnings,omitempty"`
+}
+
+type ModelMaxprepsSeasonBracket struct {
+	AutoAdvanceMatchupSeeding bool   `json:"autoAdvanceMatchupSeeding,omitempty"`
+	BracketLevel              string `json:"bracketLevel,omitempty"`
+	CanonicalUrl              string `json:"canonicalUrl,omitempty"`
+	ChampionshipText          string `json:"championshipText,omitempty"`
+	City                      string `json:"city,omitempty"`
+	FinalFourText             string `json:"finalFourText,omitempty"`
+	GamesInMatchup            int    `json:"gamesInMatchup,omitempty"`
+	GuaranteedGameCount       int    `json:"guaranteedGameCount,omitempty"`
+	HasLogo                   bool   `json:"hasLogo,omitempty"`
+	HideGameNumbers           bool   `json:"hideGameNumbers,omitempty"`
+	HideLogo                  bool   `json:"hideLogo,omitempty"`
+	Index                     int    `json:"index,omitempty"`
+	IsPublished               bool   `json:"isPublished,omitempty"`
+	LastModifiedOn            string `json:"lastModifiedOn,omitempty"`
+	LockGameDetails           bool   `json:"lockGameDetails,omitempty"`
+	LogoClickUrl              string `json:"logoClickUrl,omitempty"`
+	LogoHeight                int    `json:"logoHeight,omitempty"`
+	LogoWidth                 int    `json:"logoWidth,omitempty"`
+	LosersBracketMustWinTwice bool   `json:"losersBracketMustWinTwice,omitempty"`
+	LosersPlayBackIn          bool   `json:"losersPlayBackIn,omitempty"`
+	Name                      string `json:"name,omitempty"`
+	Notes                     string `json:"notes,omitempty"`
+	PdfDate                   string `json:"pdfDate,omitempty"`
+	PdfFileName               string `json:"pdfFileName,omitempty"`
+	PublishedOn               any    `json:"publishedOn,omitempty"`
+	QuadName1                 string `json:"quadName1,omitempty"`
+	QuadName2                 string `json:"quadName2,omitempty"`
+	QuadName3                 string `json:"quadName3,omitempty"`
+	QuadName4                 string `json:"quadName4,omitempty"`
+	SortOrder                 int    `json:"sortOrder,omitempty"`
+	SportSeasonId             string `json:"sportSeasonId,omitempty"`
+	TeamCount                 int    `json:"teamCount,omitempty"`
+	TimeZone                  any    `json:"timeZone,omitempty"`
+	TournamentBracketId       string `json:"tournamentBracketId,omitempty"`
+	TournamentId              string `json:"tournamentId,omitempty"`
+	TournamentOrganizationId  string `json:"tournamentOrganizationId,omitempty"`
+	Type                      string `json:"type,omitempty"`
+	VictoryPlacement          any    `json:"victoryPlacement,omitempty"`
+	VictoryPlacementCount     int    `json:"victoryPlacementCount,omitempty"`
+}
+
+type ModelMaxprepsSeasonBracketsData struct {
+	Brackets    []ModelMaxprepsSeasonBracket    `json:"brackets,omitempty"`
+	Tournaments []ModelMaxprepsSeasonTournament `json:"tournaments,omitempty"`
+}
+
+type ModelMaxprepsSeasonBracketsResponse struct {
+	CacheResult string                          `json:"cacheResult,omitempty"`
+	Count       int                             `json:"count,omitempty"`
+	Data        ModelMaxprepsSeasonBracketsData `json:"data,omitempty"`
+	Extras      map[string]any                  `json:"extras,omitempty"`
+	FetchedAt   string                          `json:"fetched_at,omitempty"`
+	Message     string                          `json:"message,omitempty"`
+	SourceUrl   string                          `json:"source_url,omitempty"`
+	Status      int                             `json:"status,omitempty"`
+	Warnings    []string                        `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsSeasonNavigationData struct {
@@ -59877,6 +59981,30 @@ type ModelMaxprepsSeasonNavigationResponse struct {
 	Message     string                            `json:"message,omitempty"`
 	SourceUrl   string                            `json:"source_url,omitempty"`
 	Status      int                               `json:"status,omitempty"`
+	Warnings    []string                          `json:"warnings,omitempty"`
+}
+
+type ModelMaxprepsSeasonTournament struct {
+	AllowReportedScores      bool   `json:"allowReportedScores,omitempty"`
+	City                     string `json:"city,omitempty"`
+	DefaultGameTime          string `json:"defaultGameTime,omitempty"`
+	EndsOn                   string `json:"endsOn,omitempty"`
+	HasLogo                  bool   `json:"hasLogo,omitempty"`
+	HideLogo                 bool   `json:"hideLogo,omitempty"`
+	IsDeleted                bool   `json:"isDeleted,omitempty"`
+	IsPlayOff                bool   `json:"isPlayOff,omitempty"`
+	LastModifiedOn           string `json:"lastModifiedOn,omitempty"`
+	LogoClickUrl             string `json:"logoClickUrl,omitempty"`
+	LogoHeight               int    `json:"logoHeight,omitempty"`
+	LogoWidth                int    `json:"logoWidth,omitempty"`
+	Name                     string `json:"name,omitempty"`
+	Notes                    string `json:"notes,omitempty"`
+	SplitBrackets            bool   `json:"splitBrackets,omitempty"`
+	SportSeasonId            string `json:"sportSeasonId,omitempty"`
+	StartsOn                 string `json:"startsOn,omitempty"`
+	State                    string `json:"state,omitempty"`
+	TournamentId             string `json:"tournamentId,omitempty"`
+	TournamentOrganizationId string `json:"tournamentOrganizationId,omitempty"`
 }
 
 type ModelMaxprepsSportEntry struct {
@@ -59922,6 +60050,7 @@ type ModelMaxprepsSportsResponse struct {
 	Message     string                          `json:"message,omitempty"`
 	SourceUrl   string                          `json:"source_url,omitempty"`
 	Status      int                             `json:"status,omitempty"`
+	Warnings    []string                        `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsStandingsBlock struct {
@@ -59974,6 +60103,15 @@ type ModelMaxprepsStatesResponse struct {
 	Message     string               `json:"message,omitempty"`
 	SourceUrl   string               `json:"source_url,omitempty"`
 	Status      int                  `json:"status,omitempty"`
+	Warnings    []string             `json:"warnings,omitempty"`
+}
+
+type ModelMaxprepsStatsLastUpdated struct {
+	PersonId     any    `json:"personId,omitempty"`
+	StdOn        any    `json:"stdOn,omitempty"`
+	TimeStamp    string `json:"timeStamp,omitempty"`
+	UserName     any    `json:"userName,omitempty"`
+	UserPosition any    `json:"userPosition,omitempty"`
 }
 
 type ModelMaxprepsSupportingMaterial struct {
@@ -60072,6 +60210,7 @@ type ModelMaxprepsTeamContextResponse struct {
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
 	Status      int                          `json:"status,omitempty"`
+	Warnings    []string                     `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsTeamDataAvailability struct {
@@ -60117,6 +60256,7 @@ type ModelMaxprepsTeamNextContestResponse struct {
 	Message     string                           `json:"message,omitempty"`
 	SourceUrl   string                           `json:"source_url,omitempty"`
 	Status      int                              `json:"status,omitempty"`
+	Warnings    []string                         `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsTeamRankingSummary struct {
@@ -60142,6 +60282,7 @@ type ModelMaxprepsTeamRankingsResponse struct {
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
 	Status      int                          `json:"status,omitempty"`
+	Warnings    []string                     `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsTeamResponse struct {
@@ -60153,6 +60294,7 @@ type ModelMaxprepsTeamResponse struct {
 	Message     string            `json:"message,omitempty"`
 	SourceUrl   string            `json:"source_url,omitempty"`
 	Status      int               `json:"status,omitempty"`
+	Warnings    []string          `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsTeamRosterSummaryData struct {
@@ -60172,6 +60314,7 @@ type ModelMaxprepsTeamRosterSummaryResponse struct {
 	Message     string                             `json:"message,omitempty"`
 	SourceUrl   string                             `json:"source_url,omitempty"`
 	Status      int                                `json:"status,omitempty"`
+	Warnings    []string                           `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsTeamScheduleResponse struct {
@@ -60183,6 +60326,77 @@ type ModelMaxprepsTeamScheduleResponse struct {
 	Message     string                       `json:"message,omitempty"`
 	SourceUrl   string                       `json:"source_url,omitempty"`
 	Status      int                          `json:"status,omitempty"`
+	Warnings    []string                     `json:"warnings,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonGameStatsData struct {
+	Groups        []ModelMaxprepsTeamSeasonGameStatsGroup `json:"groups,omitempty"`
+	LastUpdated   ModelMaxprepsStatsLastUpdated           `json:"lastUpdated,omitempty"`
+	SportSeasonId string                                  `json:"sportSeasonId,omitempty"`
+	StatSupplier  any                                     `json:"statSupplier,omitempty"`
+	TeamId        string                                  `json:"teamId,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonGameStatsGroup struct {
+	Name      string                                     `json:"name,omitempty"`
+	Subgroups []ModelMaxprepsTeamSeasonGameStatsSubgroup `json:"subgroups,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonGameStatsResponse struct {
+	CacheResult string                               `json:"cacheResult,omitempty"`
+	Count       int                                  `json:"count,omitempty"`
+	Data        ModelMaxprepsTeamSeasonGameStatsData `json:"data,omitempty"`
+	Extras      map[string]any                       `json:"extras,omitempty"`
+	FetchedAt   string                               `json:"fetched_at,omitempty"`
+	Message     string                               `json:"message,omitempty"`
+	SourceUrl   string                               `json:"source_url,omitempty"`
+	Status      int                                  `json:"status,omitempty"`
+	Warnings    []string                             `json:"warnings,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonGameStatsSubgroup struct {
+	Name  string                     `json:"name,omitempty"`
+	Stats ModelMaxprepsGameStatTable `json:"stats,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonStat struct {
+	DisplayName      string `json:"displayName,omitempty"`
+	Header           string `json:"header,omitempty"`
+	IsSortedColumn   bool   `json:"isSortedColumn,omitempty"`
+	Name             string `json:"name,omitempty"`
+	NationalValue    string `json:"nationalValue,omitempty"`
+	SortDirection    int    `json:"sortDirection,omitempty"`
+	TeamLeagueValue  any    `json:"teamLeagueValue,omitempty"`
+	TeamOverallValue string `json:"teamOverallValue,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonStatsData struct {
+	Groups        []ModelMaxprepsTeamSeasonStatsGroup `json:"groups,omitempty"`
+	LastUpdated   ModelMaxprepsStatsLastUpdated       `json:"lastUpdated,omitempty"`
+	SportSeasonId string                              `json:"sportSeasonId,omitempty"`
+	TeamId        string                              `json:"teamId,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonStatsGroup struct {
+	Name      string                                 `json:"name,omitempty"`
+	Subgroups []ModelMaxprepsTeamSeasonStatsSubgroup `json:"subgroups,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonStatsResponse struct {
+	CacheResult string                           `json:"cacheResult,omitempty"`
+	Count       int                              `json:"count,omitempty"`
+	Data        ModelMaxprepsTeamSeasonStatsData `json:"data,omitempty"`
+	Extras      map[string]any                   `json:"extras,omitempty"`
+	FetchedAt   string                           `json:"fetched_at,omitempty"`
+	Message     string                           `json:"message,omitempty"`
+	SourceUrl   string                           `json:"source_url,omitempty"`
+	Status      int                              `json:"status,omitempty"`
+	Warnings    []string                         `json:"warnings,omitempty"`
+}
+
+type ModelMaxprepsTeamSeasonStatsSubgroup struct {
+	Name  string                        `json:"name,omitempty"`
+	Stats []ModelMaxprepsTeamSeasonStat `json:"stats,omitempty"`
 }
 
 type ModelMaxprepsTeamStatLeadersData struct {
@@ -60202,6 +60416,7 @@ type ModelMaxprepsTeamStatLeadersResponse struct {
 	Message     string                           `json:"message,omitempty"`
 	SourceUrl   string                           `json:"source_url,omitempty"`
 	Status      int                              `json:"status,omitempty"`
+	Warnings    []string                         `json:"warnings,omitempty"`
 }
 
 type ModelMaxprepsTournamentSport struct {
@@ -60222,6 +60437,7 @@ type ModelMaxprepsTournamentSportsResponse struct {
 	Message     string                            `json:"message,omitempty"`
 	SourceUrl   string                            `json:"source_url,omitempty"`
 	Status      int                               `json:"status,omitempty"`
+	Warnings    []string                          `json:"warnings,omitempty"`
 }
 
 type ModelMcdonaldsCategoriesResponse struct {
@@ -65288,6 +65504,7 @@ type ModelNewyorkerHeadlineItem struct {
 type ModelNfhsActivitiesResponse struct {
 	Activities []ModelNfhsActivity `json:"activities,omitempty"`
 	Count      int                 `json:"count,omitempty"`
+	Extras     map[string]any      `json:"extras,omitempty"`
 	FetchedAt  string              `json:"fetched_at,omitempty"`
 	SourceUrl  string              `json:"source_url,omitempty"`
 }
@@ -65342,6 +65559,7 @@ type ModelNfhsAffiliate struct {
 type ModelNfhsAffiliateResponse struct {
 	Affiliate ModelNfhsAffiliate `json:"affiliate,omitempty"`
 	Count     int                `json:"count,omitempty"`
+	Extras    map[string]any     `json:"extras,omitempty"`
 	FetchedAt string             `json:"fetched_at,omitempty"`
 	SourceUrl string             `json:"source_url,omitempty"`
 }
@@ -65349,6 +65567,7 @@ type ModelNfhsAffiliateResponse struct {
 type ModelNfhsAffiliatesResponse struct {
 	Affiliates    []ModelNfhsAffiliate `json:"affiliates,omitempty"`
 	Count         int                  `json:"count,omitempty"`
+	Extras        map[string]any       `json:"extras,omitempty"`
 	FetchedAt     string               `json:"fetched_at,omitempty"`
 	NextCursor    string               `json:"next_cursor,omitempty"`
 	Size          int                  `json:"size,omitempty"`
@@ -65392,6 +65611,7 @@ type ModelNfhsAssociation struct {
 type ModelNfhsAssociationResponse struct {
 	Association ModelNfhsAssociation `json:"association,omitempty"`
 	Count       int                  `json:"count,omitempty"`
+	Extras      map[string]any       `json:"extras,omitempty"`
 	FetchedAt   string               `json:"fetched_at,omitempty"`
 	SourceUrl   string               `json:"source_url,omitempty"`
 }
@@ -65399,6 +65619,7 @@ type ModelNfhsAssociationResponse struct {
 type ModelNfhsAssociationsResponse struct {
 	Associations  []ModelNfhsAssociation `json:"associations,omitempty"`
 	Count         int                    `json:"count,omitempty"`
+	Extras        map[string]any         `json:"extras,omitempty"`
 	FetchedAt     string                 `json:"fetched_at,omitempty"`
 	NextCursor    string                 `json:"next_cursor,omitempty"`
 	Size          int                    `json:"size,omitempty"`
@@ -65477,6 +65698,7 @@ type ModelNfhsEventExtension struct {
 type ModelNfhsEventResponse struct {
 	Count     int            `json:"count,omitempty"`
 	Event     ModelNfhsEvent `json:"event,omitempty"`
+	Extras    map[string]any `json:"extras,omitempty"`
 	FetchedAt string         `json:"fetched_at,omitempty"`
 	SourceUrl string         `json:"source_url,omitempty"`
 }
@@ -65484,6 +65706,7 @@ type ModelNfhsEventResponse struct {
 type ModelNfhsEventsResponse struct {
 	Count         int              `json:"count,omitempty"`
 	Events        []ModelNfhsEvent `json:"events,omitempty"`
+	Extras        map[string]any   `json:"extras,omitempty"`
 	FetchedAt     string           `json:"fetched_at,omitempty"`
 	NextCursor    string           `json:"next_cursor,omitempty"`
 	Size          int              `json:"size,omitempty"`
@@ -65505,6 +65728,7 @@ type ModelNfhsFilterValues struct {
 
 type ModelNfhsFiltersResponse struct {
 	Count     int                   `json:"count,omitempty"`
+	Extras    map[string]any        `json:"extras,omitempty"`
 	FetchedAt string                `json:"fetched_at,omitempty"`
 	Filters   ModelNfhsFilterValues `json:"filters,omitempty"`
 	SourceUrl string                `json:"source_url,omitempty"`
@@ -65552,6 +65776,7 @@ type ModelNfhsHighlightBadge struct {
 
 type ModelNfhsHighlightsResponse struct {
 	Count         int                  `json:"count,omitempty"`
+	Extras        map[string]any       `json:"extras,omitempty"`
 	FetchedAt     string               `json:"fetched_at,omitempty"`
 	Highlights    []ModelNfhsHighlight `json:"highlights,omitempty"`
 	NextCursor    string               `json:"next_cursor,omitempty"`
@@ -65592,6 +65817,7 @@ type ModelNfhsProducerProfile struct {
 
 type ModelNfhsProducerResponse struct {
 	Count     int                      `json:"count,omitempty"`
+	Extras    map[string]any           `json:"extras,omitempty"`
 	FetchedAt string                   `json:"fetched_at,omitempty"`
 	Producer  ModelNfhsProducerProfile `json:"producer,omitempty"`
 	SourceUrl string                   `json:"source_url,omitempty"`
@@ -65666,6 +65892,7 @@ type ModelNfhsPublisherProfile struct {
 
 type ModelNfhsPublisherResponse struct {
 	Count     int                       `json:"count,omitempty"`
+	Extras    map[string]any            `json:"extras,omitempty"`
 	FetchedAt string                    `json:"fetched_at,omitempty"`
 	Publisher ModelNfhsPublisherProfile `json:"publisher,omitempty"`
 	SourceUrl string                    `json:"source_url,omitempty"`
@@ -65751,6 +65978,7 @@ type ModelNfhsSchool struct {
 
 type ModelNfhsSchoolResponse struct {
 	Count     int             `json:"count,omitempty"`
+	Extras    map[string]any  `json:"extras,omitempty"`
 	FetchedAt string          `json:"fetched_at,omitempty"`
 	School    ModelNfhsSchool `json:"school,omitempty"`
 	SourceUrl string          `json:"source_url,omitempty"`
@@ -65758,6 +65986,7 @@ type ModelNfhsSchoolResponse struct {
 
 type ModelNfhsSchoolsResponse struct {
 	Count         int               `json:"count,omitempty"`
+	Extras        map[string]any    `json:"extras,omitempty"`
 	FetchedAt     string            `json:"fetched_at,omitempty"`
 	NextCursor    string            `json:"next_cursor,omitempty"`
 	Schools       []ModelNfhsSchool `json:"schools,omitempty"`
@@ -65800,6 +66029,7 @@ type ModelNfhsSearchItem struct {
 
 type ModelNfhsSearchResponse struct {
 	Count         int                   `json:"count,omitempty"`
+	Extras        map[string]any        `json:"extras,omitempty"`
 	FetchedAt     string                `json:"fetched_at,omitempty"`
 	Items         []ModelNfhsSearchItem `json:"items,omitempty"`
 	NextCursor    string                `json:"next_cursor,omitempty"`
@@ -65816,6 +66046,7 @@ type ModelNfhsSportFlags struct {
 
 type ModelNfhsSportsResponse struct {
 	Count     int                            `json:"count,omitempty"`
+	Extras    map[string]any                 `json:"extras,omitempty"`
 	FetchedAt string                         `json:"fetched_at,omitempty"`
 	SourceUrl string                         `json:"source_url,omitempty"`
 	Sports    map[string]ModelNfhsSportFlags `json:"sports,omitempty"`
@@ -65835,6 +66066,7 @@ type ModelNfhsStateRef struct {
 
 type ModelNfhsStatesResponse struct {
 	Count     int              `json:"count,omitempty"`
+	Extras    map[string]any   `json:"extras,omitempty"`
 	FetchedAt string           `json:"fetched_at,omitempty"`
 	SourceUrl string           `json:"source_url,omitempty"`
 	States    []ModelNfhsState `json:"states,omitempty"`
@@ -65842,6 +66074,7 @@ type ModelNfhsStatesResponse struct {
 
 type ModelNfhsSuggestResponse struct {
 	Count         int               `json:"count,omitempty"`
+	Extras        map[string]any    `json:"extras,omitempty"`
 	FetchedAt     string            `json:"fetched_at,omitempty"`
 	Items         []ModelNfhsSchool `json:"items,omitempty"`
 	NextCursor    string            `json:"next_cursor,omitempty"`
@@ -68834,6 +69067,7 @@ type ModelPandaexpressAvailability struct {
 }
 
 type ModelPandaexpressCalendar struct {
+	Extras map[string]any                   `json:"extras,omitempty"`
 	Label  string                           `json:"label,omitempty"`
 	Ranges []ModelPandaexpressCalendarRange `json:"ranges,omitempty"`
 	Type   string                           `json:"type,omitempty"`
@@ -68851,13 +69085,14 @@ type ModelPandaexpressCategoriesResponse struct {
 }
 
 type ModelPandaexpressCategory struct {
-	Description  string `json:"description,omitempty"`
-	Id           int    `json:"id,omitempty"`
-	ImageUrl     string `json:"image_url,omitempty"`
-	Name         string `json:"name,omitempty"`
-	ProductCount int    `json:"product_count,omitempty"`
-	SingleUse    bool   `json:"single_use,omitempty"`
-	Slug         string `json:"slug,omitempty"`
+	Description  string         `json:"description,omitempty"`
+	Extras       map[string]any `json:"extras,omitempty"`
+	Id           int            `json:"id,omitempty"`
+	ImageUrl     string         `json:"image_url,omitempty"`
+	Name         string         `json:"name,omitempty"`
+	ProductCount int            `json:"product_count,omitempty"`
+	SingleUse    bool           `json:"single_use,omitempty"`
+	Slug         string         `json:"slug,omitempty"`
 }
 
 type ModelPandaexpressCountryFacet struct {
@@ -68883,6 +69118,7 @@ type ModelPandaexpressItemResponse struct {
 
 type ModelPandaexpressMenuCategory struct {
 	Description  string                     `json:"description,omitempty"`
+	Extras       map[string]any             `json:"extras,omitempty"`
 	Id           int                        `json:"id,omitempty"`
 	ImageUrl     string                     `json:"image_url,omitempty"`
 	Name         string                     `json:"name,omitempty"`
@@ -68906,6 +69142,7 @@ type ModelPandaexpressOption struct {
 	AdjustsParentPrice    bool                           `json:"adjusts_parent_price,omitempty"`
 	BaseCalories          float64                        `json:"base_calories,omitempty"`
 	ChainOptionId         int                            `json:"chain_option_id,omitempty"`
+	Extras                map[string]any                 `json:"extras,omitempty"`
 	Id                    int                            `json:"id,omitempty"`
 	IsDefault             bool                           `json:"is_default,omitempty"`
 	Name                  string                         `json:"name,omitempty"`
@@ -68916,6 +69153,7 @@ type ModelPandaexpressOption struct {
 type ModelPandaexpressOptionGroup struct {
 	ChainModifierId int                       `json:"chain_modifier_id,omitempty"`
 	Explanation     string                    `json:"explanation,omitempty"`
+	Extras          map[string]any            `json:"extras,omitempty"`
 	Id              int                       `json:"id,omitempty"`
 	Mandatory       bool                      `json:"mandatory,omitempty"`
 	MaxSelects      int                       `json:"max_selects,omitempty"`
@@ -68930,6 +69168,7 @@ type ModelPandaexpressProduct struct {
 	CategoryId              int                           `json:"category_id,omitempty"`
 	ChainProductId          int                           `json:"chain_product_id,omitempty"`
 	Description             string                        `json:"description,omitempty"`
+	Extras                  map[string]any                `json:"extras,omitempty"`
 	Id                      int                           `json:"id,omitempty"`
 	ImageUrl                string                        `json:"image_url,omitempty"`
 	Labels                  []string                      `json:"labels,omitempty"`
@@ -68958,6 +69197,7 @@ type ModelPandaexpressStore struct {
 	CustomerMessage      string                   `json:"customer_message,omitempty"`
 	DeliveryFee          float64                  `json:"delivery_fee,omitempty"`
 	DistanceMiles        float64                  `json:"distance_miles,omitempty"`
+	Extras               map[string]any           `json:"extras,omitempty"`
 	HandoffModes         map[string]string        `json:"handoff_modes,omitempty"`
 	Id                   int                      `json:"id,omitempty"`
 	IsAvailable          bool                     `json:"is_available,omitempty"`
@@ -70474,6 +70714,7 @@ type ModelPartifulCityFacetsResponse struct {
 	AvailableCategoryFacets []string                    `json:"available_category_facets,omitempty"`
 	AvailableDateFacets     []string                    `json:"available_date_facets,omitempty"`
 	DateRangeLabel          string                      `json:"date_range_label,omitempty"`
+	Extras                  map[string]any              `json:"extras,omitempty"`
 	Facet                   string                      `json:"facet,omitempty"`
 	FacetLabel              string                      `json:"facet_label,omitempty"`
 	FacetValue              string                      `json:"facet_value,omitempty"`
@@ -70486,6 +70727,7 @@ type ModelPartifulCityFacetsResponse struct {
 
 type ModelPartifulCityFeedResponse struct {
 	ActiveCategoryFacets []string                    `json:"active_category_facets,omitempty"`
+	Extras               map[string]any              `json:"extras,omitempty"`
 	FeedItems            []ModelPartifulEventSummary `json:"feed_items,omitempty"`
 	Region               string                      `json:"region,omitempty"`
 	RegionLabel          string                      `json:"region_label,omitempty"`
@@ -70494,13 +70736,15 @@ type ModelPartifulCityFeedResponse struct {
 }
 
 type ModelPartifulCityRef struct {
-	Code  string `json:"code,omitempty"`
-	Label string `json:"label,omitempty"`
+	Code   string         `json:"code,omitempty"`
+	Extras map[string]any `json:"extras,omitempty"`
+	Label  string         `json:"label,omitempty"`
 }
 
 type ModelPartifulEventResponse struct {
 	Description   string                      `json:"description,omitempty"`
 	EndDate       string                      `json:"end_date,omitempty"`
+	Extras        map[string]any              `json:"extras,omitempty"`
 	Hosts         []string                    `json:"hosts,omitempty"`
 	Id            string                      `json:"id,omitempty"`
 	ImageUrl      string                      `json:"image_url,omitempty"`
@@ -70517,6 +70761,7 @@ type ModelPartifulEventResponse struct {
 
 type ModelPartifulEventSummary struct {
 	EndDate   string             `json:"end_date,omitempty"`
+	Extras    map[string]any     `json:"extras,omitempty"`
 	Id        string             `json:"id,omitempty"`
 	ImageUrl  string             `json:"image_url,omitempty"`
 	StartDate string             `json:"start_date,omitempty"`
@@ -70528,11 +70773,13 @@ type ModelPartifulEventSummary struct {
 }
 
 type ModelPartifulExploreCitiesResponse struct {
+	Extras  map[string]any           `json:"extras,omitempty"`
 	Regions []ModelPartifulHubRegion `json:"regions,omitempty"`
 }
 
 type ModelPartifulHubRegion struct {
 	Events      []ModelPartifulEventSummary `json:"events,omitempty"`
+	Extras      map[string]any              `json:"extras,omitempty"`
 	Icon        string                      `json:"icon,omitempty"`
 	Region      string                      `json:"region,omitempty"`
 	RegionLabel string                      `json:"region_label,omitempty"`
@@ -70541,13 +70788,15 @@ type ModelPartifulHubRegion struct {
 }
 
 type ModelPartifulOffer struct {
-	Availability string  `json:"availability,omitempty"`
-	Currency     string  `json:"currency,omitempty"`
-	Price        float64 `json:"price,omitempty"`
+	Availability string         `json:"availability,omitempty"`
+	Currency     string         `json:"currency,omitempty"`
+	Extras       map[string]any `json:"extras,omitempty"`
+	Price        float64        `json:"price,omitempty"`
 }
 
 type ModelPartifulSection struct {
 	Events   []ModelPartifulEventSummary `json:"events,omitempty"`
+	Extras   map[string]any              `json:"extras,omitempty"`
 	Id       string                      `json:"id,omitempty"`
 	Region   string                      `json:"region,omitempty"`
 	Subtitle string                      `json:"subtitle,omitempty"`
@@ -71567,6 +71816,7 @@ type ModelPinedramaBanner struct {
 type ModelPinedramaBrowseResponse struct {
 	Collections []ModelPinedramaCollection `json:"collections,omitempty"`
 	Cursor      string                     `json:"cursor,omitempty"`
+	Extras      map[string]any             `json:"extras,omitempty"`
 	HasMore     bool                       `json:"has_more,omitempty"`
 }
 
@@ -71574,6 +71824,7 @@ type ModelPinedramaCollection struct {
 	Categories   string              `json:"categories,omitempty"`
 	Cover        ModelPinedramaCover `json:"cover,omitempty"`
 	EpisodeCount int                 `json:"episode_count,omitempty"`
+	Extras       map[string]any      `json:"extras,omitempty"`
 	Id           string              `json:"id,omitempty"`
 	LabelHot     bool                `json:"label_hot,omitempty"`
 	LabelNew     bool                `json:"label_new,omitempty"`
@@ -71596,17 +71847,19 @@ type ModelPinedramaDramaResponse struct {
 	CreatorUid   string                  `json:"creator_uid,omitempty"`
 	EpisodeCount int                     `json:"episode_count,omitempty"`
 	Episodes     []ModelPinedramaEpisode `json:"episodes,omitempty"`
+	Extras       map[string]any          `json:"extras,omitempty"`
 	ShortCutNum  int                     `json:"short_cut_num,omitempty"`
 }
 
 type ModelPinedramaEpisode struct {
-	HasPurchased bool   `json:"has_purchased,omitempty"`
-	IsIntro      bool   `json:"is_intro,omitempty"`
-	IsPaid       bool   `json:"is_paid,omitempty"`
-	LimitedFree  bool   `json:"limited_free,omitempty"`
-	Num          int    `json:"num,omitempty"`
-	SeqId        int    `json:"seq_id,omitempty"`
-	VideoId      string `json:"video_id,omitempty"`
+	Extras       map[string]any `json:"extras,omitempty"`
+	HasPurchased bool           `json:"has_purchased,omitempty"`
+	IsIntro      bool           `json:"is_intro,omitempty"`
+	IsPaid       bool           `json:"is_paid,omitempty"`
+	LimitedFree  bool           `json:"limited_free,omitempty"`
+	Num          int            `json:"num,omitempty"`
+	SeqId        int            `json:"seq_id,omitempty"`
+	VideoId      string         `json:"video_id,omitempty"`
 }
 
 type ModelPinedramaFilter struct {
@@ -71628,6 +71881,7 @@ type ModelPinedramaHomeResponse struct {
 	Banner         ModelPinedramaBanner       `json:"banner,omitempty"`
 	Collections    []ModelPinedramaCollection `json:"collections,omitempty"`
 	Cursor         string                     `json:"cursor,omitempty"`
+	Extras         map[string]any             `json:"extras,omitempty"`
 	HasMore        bool                       `json:"has_more,omitempty"`
 	PaginationNote string                     `json:"pagination_note,omitempty"`
 	Scene          int                        `json:"scene,omitempty"`
@@ -71646,6 +71900,7 @@ type ModelPinedramaTag struct {
 }
 
 type ModelPinedramaTaxonomyResponse struct {
+	Extras        map[string]any              `json:"extras,omitempty"`
 	FilteringNote string                      `json:"filtering_note,omitempty"`
 	Groups        []ModelPinedramaFilterGroup `json:"groups,omitempty"`
 	TotalValues   int                         `json:"total_values,omitempty"`
@@ -84028,6 +84283,7 @@ type ModelSevenbrewDirectoryEntry struct {
 type ModelSevenbrewDirectoryResponse struct {
 	City       string                         `json:"city,omitempty"`
 	Entries    []ModelSevenbrewDirectoryEntry `json:"entries,omitempty"`
+	Extras     map[string]any                 `json:"extras,omitempty"`
 	Level      string                         `json:"level,omitempty"`
 	Name       string                         `json:"name,omitempty"`
 	State      string                         `json:"state,omitempty"`
@@ -84121,6 +84377,7 @@ type ModelSevenbrewNameCount struct {
 }
 
 type ModelSevenbrewNearbyResponse struct {
+	Extras           map[string]any                 `json:"extras,omitempty"`
 	HasMore          bool                           `json:"has_more,omitempty"`
 	Limit            int                            `json:"limit,omitempty"`
 	Mode             string                         `json:"mode,omitempty"`
@@ -84198,7 +84455,8 @@ type ModelSevenbrewStore struct {
 }
 
 type ModelSevenbrewStoreResponse struct {
-	Store ModelSevenbrewStore `json:"store,omitempty"`
+	Extras map[string]any      `json:"extras,omitempty"`
+	Store  ModelSevenbrewStore `json:"store,omitempty"`
 }
 
 type ModelSevenbrewStoreReview struct {
@@ -86994,6 +87252,7 @@ type ModelSkyscannerFlightBoardFlight struct {
 	DepartureAirportName        string                                `json:"departure_airport_name,omitempty"`
 	EstimatedDepartureTime      string                                `json:"estimated_departure_time,omitempty"`
 	EstimatedTime               string                                `json:"estimated_time,omitempty"`
+	Extras                      map[string]any                        `json:"extras,omitempty"`
 	FlightNumber                string                                `json:"flight_number,omitempty"`
 	FlightTrackerUrl            string                                `json:"flight_tracker_url,omitempty"`
 	Gate                        string                                `json:"gate,omitempty"`
@@ -87023,6 +87282,7 @@ type ModelSkyscannerFlightBoardPlace struct {
 type ModelSkyscannerFlightBoardResponse struct {
 	Airport                  ModelSkyscannerFlightBoardAirport  `json:"airport,omitempty"`
 	Direction                string                             `json:"direction,omitempty"`
+	Extras                   map[string]any                     `json:"extras,omitempty"`
 	FetchedAt                string                             `json:"fetched_at,omitempty"`
 	Flights                  []ModelSkyscannerFlightBoardFlight `json:"flights,omitempty"`
 	IncludeFlightTrackerUrls bool                               `json:"include_flight_tracker_urls,omitempty"`
@@ -87569,6 +87829,7 @@ type ModelSkyscannerPlace struct {
 
 type ModelSkyscannerPlaceEntitiesResponse struct {
 	Entities  []ModelSkyscannerPlaceEntity `json:"entities,omitempty"`
+	Extras    map[string]any               `json:"extras,omitempty"`
 	FetchedAt string                       `json:"fetched_at,omitempty"`
 	Locale    string                       `json:"locale,omitempty"`
 	Total     int                          `json:"total,omitempty"`
@@ -87577,6 +87838,7 @@ type ModelSkyscannerPlaceEntitiesResponse struct {
 type ModelSkyscannerPlaceEntity struct {
 	CountryCode string                       `json:"country_code,omitempty"`
 	EntityId    string                       `json:"entity_id,omitempty"`
+	Extras      map[string]any               `json:"extras,omitempty"`
 	Literals    ModelSkyscannerPlaceLiterals `json:"literals,omitempty"`
 	Type        string                       `json:"type,omitempty"`
 }
@@ -97730,44 +97992,48 @@ type ModelSunoAlbumRef struct {
 }
 
 type ModelSunoAlbumSummary struct {
-	AlbumType            string `json:"album_type,omitempty"`
-	FeedId               string `json:"feed_id,omitempty"`
-	Id                   string `json:"id,omitempty"`
-	ImageUrl             string `json:"image_url,omitempty"`
-	Name                 string `json:"name,omitempty"`
-	OwnerDisplayName     string `json:"owner_display_name,omitempty"`
-	OwnerHandle          string `json:"owner_handle,omitempty"`
-	OwnerIsVerified      bool   `json:"owner_is_verified,omitempty"`
-	SongCount            int    `json:"song_count,omitempty"`
-	TotalDurationSeconds int    `json:"total_duration_seconds,omitempty"`
-	Url                  string `json:"url,omitempty"`
+	AlbumType            string         `json:"album_type,omitempty"`
+	Extras               map[string]any `json:"extras,omitempty"`
+	FeedId               string         `json:"feed_id,omitempty"`
+	Id                   string         `json:"id,omitempty"`
+	ImageUrl             string         `json:"image_url,omitempty"`
+	Name                 string         `json:"name,omitempty"`
+	OwnerDisplayName     string         `json:"owner_display_name,omitempty"`
+	OwnerHandle          string         `json:"owner_handle,omitempty"`
+	OwnerIsVerified      bool           `json:"owner_is_verified,omitempty"`
+	SongCount            int            `json:"song_count,omitempty"`
+	TotalDurationSeconds int            `json:"total_duration_seconds,omitempty"`
+	Url                  string         `json:"url,omitempty"`
 }
 
 type ModelSunoContest struct {
-	BaseSongIds           []string `json:"base_song_ids,omitempty"`
-	Category              string   `json:"category,omitempty"`
-	Description           string   `json:"description,omitempty"`
-	EndTime               string   `json:"end_time,omitempty"`
-	Id                    string   `json:"id,omitempty"`
-	JudgingEnd            string   `json:"judging_end,omitempty"`
-	JudgingStart          string   `json:"judging_start,omitempty"`
-	Name                  string   `json:"name,omitempty"`
-	Slug                  string   `json:"slug,omitempty"`
-	StartTime             string   `json:"start_time,omitempty"`
-	SubmissionsPlaylistId string   `json:"submissions_playlist_id,omitempty"`
-	SubmissionsVisibility string   `json:"submissions_visibility,omitempty"`
-	Type                  string   `json:"type,omitempty"`
-	WinnersAnnouncedDate  string   `json:"winners_announced_date,omitempty"`
-	WinnersPlaylistId     string   `json:"winners_playlist_id,omitempty"`
+	BaseSongIds           []string       `json:"base_song_ids,omitempty"`
+	Category              string         `json:"category,omitempty"`
+	Description           string         `json:"description,omitempty"`
+	EndTime               string         `json:"end_time,omitempty"`
+	Extras                map[string]any `json:"extras,omitempty"`
+	Id                    string         `json:"id,omitempty"`
+	JudgingEnd            string         `json:"judging_end,omitempty"`
+	JudgingStart          string         `json:"judging_start,omitempty"`
+	Name                  string         `json:"name,omitempty"`
+	Slug                  string         `json:"slug,omitempty"`
+	StartTime             string         `json:"start_time,omitempty"`
+	SubmissionsPlaylistId string         `json:"submissions_playlist_id,omitempty"`
+	SubmissionsVisibility string         `json:"submissions_visibility,omitempty"`
+	Type                  string         `json:"type,omitempty"`
+	WinnersAnnouncedDate  string         `json:"winners_announced_date,omitempty"`
+	WinnersPlaylistId     string         `json:"winners_playlist_id,omitempty"`
 }
 
 type ModelSunoContestResponse struct {
 	Contest     ModelSunoContest `json:"contest,omitempty"`
 	ContestSong ModelSunoSong    `json:"contest_song,omitempty"`
+	Extras      map[string]any   `json:"extras,omitempty"`
 }
 
 type ModelSunoContestsResponse struct {
 	Contests []ModelSunoContest `json:"contests,omitempty"`
+	Extras   map[string]any     `json:"extras,omitempty"`
 }
 
 type ModelSunoCreator struct {
@@ -97781,12 +98047,14 @@ type ModelSunoCreator struct {
 
 type ModelSunoExploreResponse struct {
 	Collection string           `json:"collection,omitempty"`
+	Extras     map[string]any   `json:"extras,omitempty"`
 	HasMore    bool             `json:"has_more,omitempty"`
 	NextCursor string           `json:"next_cursor,omitempty"`
 	Shelves    []ModelSunoShelf `json:"shelves,omitempty"`
 }
 
 type ModelSunoFeedResponse struct {
+	Extras  map[string]any `json:"extras,omitempty"`
 	HasMore bool           `json:"has_more,omitempty"`
 	Shelf   ModelSunoShelf `json:"shelf,omitempty"`
 }
@@ -97797,6 +98065,7 @@ type ModelSunoGenresResponse struct {
 
 type ModelSunoPlaylist struct {
 	Description string                   `json:"description,omitempty"`
+	Extras      map[string]any           `json:"extras,omitempty"`
 	Id          string                   `json:"id,omitempty"`
 	ImageUrl    string                   `json:"image_url,omitempty"`
 	Name        string                   `json:"name,omitempty"`
@@ -97810,13 +98079,14 @@ type ModelSunoPlaylist struct {
 }
 
 type ModelSunoPlaylistRef struct {
-	ImageUrl         string `json:"image_url,omitempty"`
-	Name             string `json:"name,omitempty"`
-	OwnerDisplayName string `json:"owner_display_name,omitempty"`
-	OwnerHandle      string `json:"owner_handle,omitempty"`
-	PlaylistId       string `json:"playlist_id,omitempty"`
-	SongCount        int    `json:"song_count,omitempty"`
-	Url              string `json:"url,omitempty"`
+	Extras           map[string]any `json:"extras,omitempty"`
+	ImageUrl         string         `json:"image_url,omitempty"`
+	Name             string         `json:"name,omitempty"`
+	OwnerDisplayName string         `json:"owner_display_name,omitempty"`
+	OwnerHandle      string         `json:"owner_handle,omitempty"`
+	PlaylistId       string         `json:"playlist_id,omitempty"`
+	SongCount        int            `json:"song_count,omitempty"`
+	Url              string         `json:"url,omitempty"`
 }
 
 type ModelSunoPlaylistResponse struct {
@@ -97824,20 +98094,22 @@ type ModelSunoPlaylistResponse struct {
 }
 
 type ModelSunoPlaylistSummary struct {
-	Description string `json:"description,omitempty"`
-	Id          string `json:"id,omitempty"`
-	ImageUrl    string `json:"image_url,omitempty"`
-	Name        string `json:"name,omitempty"`
-	PlayCount   int    `json:"play_count,omitempty"`
-	TrackCount  int    `json:"track_count,omitempty"`
-	UpvoteCount int    `json:"upvote_count,omitempty"`
-	Url         string `json:"url,omitempty"`
+	Description string         `json:"description,omitempty"`
+	Extras      map[string]any `json:"extras,omitempty"`
+	Id          string         `json:"id,omitempty"`
+	ImageUrl    string         `json:"image_url,omitempty"`
+	Name        string         `json:"name,omitempty"`
+	PlayCount   int            `json:"play_count,omitempty"`
+	TrackCount  int            `json:"track_count,omitempty"`
+	UpvoteCount int            `json:"upvote_count,omitempty"`
+	Url         string         `json:"url,omitempty"`
 }
 
 type ModelSunoPlaylistTrack struct {
-	AddedAt  string        `json:"added_at,omitempty"`
-	Position int           `json:"position,omitempty"`
-	Song     ModelSunoSong `json:"song,omitempty"`
+	AddedAt  string         `json:"added_at,omitempty"`
+	Extras   map[string]any `json:"extras,omitempty"`
+	Position int            `json:"position,omitempty"`
+	Song     ModelSunoSong  `json:"song,omitempty"`
 }
 
 type ModelSunoProfile struct {
@@ -97845,6 +98117,7 @@ type ModelSunoProfile struct {
 	ClipsSortBy    string                     `json:"clips_sort_by,omitempty"`
 	Description    string                     `json:"description,omitempty"`
 	DisplayName    string                     `json:"display_name,omitempty"`
+	Extras         map[string]any             `json:"extras,omitempty"`
 	Handle         string                     `json:"handle,omitempty"`
 	HasMore        bool                       `json:"has_more,omitempty"`
 	IsVerified     bool                       `json:"is_verified,omitempty"`
@@ -97872,6 +98145,7 @@ type ModelSunoShelf struct {
 	ContainerId   string               `json:"container_id,omitempty"`
 	ContainerType string               `json:"container_type,omitempty"`
 	Description   string               `json:"description,omitempty"`
+	Extras        map[string]any       `json:"extras,omitempty"`
 	FeedId        string               `json:"feed_id,omitempty"`
 	ImageUrl      string               `json:"image_url,omitempty"`
 	ItemCount     int                  `json:"item_count,omitempty"`
@@ -97888,6 +98162,7 @@ type ModelSunoShelfItem struct {
 	ContentId   string                `json:"content_id,omitempty"`
 	ContentType string                `json:"content_type,omitempty"`
 	Contest     ModelSunoContest      `json:"contest,omitempty"`
+	Extras      map[string]any        `json:"extras,omitempty"`
 	Playlist    ModelSunoPlaylistRef  `json:"playlist,omitempty"`
 	Shelf       ModelSunoShelf        `json:"shelf,omitempty"`
 	Song        ModelSunoSong         `json:"song,omitempty"`
@@ -97901,6 +98176,7 @@ type ModelSunoSong struct {
 	DisplayTags       string              `json:"display_tags,omitempty"`
 	DurationSeconds   float64             `json:"duration_seconds,omitempty"`
 	Explicit          bool                `json:"explicit,omitempty"`
+	Extras            map[string]any      `json:"extras,omitempty"`
 	HasVocal          bool                `json:"has_vocal,omitempty"`
 	Id                string              `json:"id,omitempty"`
 	ImageLargeUrl     string              `json:"image_large_url,omitempty"`
@@ -114508,7 +114784,7 @@ type ModelZomatoSearchResponseDoc struct {
 	Msg  any                       `json:"msg,omitempty"`
 }
 
-const operationCount = 5608
+const operationCount = 5611
 
 const (
 	OperationAbcNewsAbcnewsArticle                                                = "abcnews-article"
@@ -117246,6 +117522,7 @@ const (
 	OperationMaxPrepsMaxprepsSchoolSeasons                                        = "maxpreps-school-seasons"
 	OperationMaxPrepsMaxprepsSchoolZipSearch                                      = "maxpreps-school-zip-search"
 	OperationMaxPrepsMaxprepsScoreboard                                           = "maxpreps-scoreboard"
+	OperationMaxPrepsMaxprepsSeasonBrackets                                       = "maxpreps-season-brackets"
 	OperationMaxPrepsMaxprepsSeasonNavigation                                     = "maxpreps-season-navigation"
 	OperationMaxPrepsMaxprepsSports                                               = "maxpreps-sports"
 	OperationMaxPrepsMaxprepsStates                                               = "maxpreps-states"
@@ -117255,6 +117532,8 @@ const (
 	OperationMaxPrepsMaxprepsTeamRankings                                         = "maxpreps-team-rankings"
 	OperationMaxPrepsMaxprepsTeamRosterSummary                                    = "maxpreps-team-roster-summary"
 	OperationMaxPrepsMaxprepsTeamSchedule                                         = "maxpreps-team-schedule"
+	OperationMaxPrepsMaxprepsTeamSeasonGameStats                                  = "maxpreps-team-season-game-stats"
+	OperationMaxPrepsMaxprepsTeamSeasonStats                                      = "maxpreps-team-season-stats"
 	OperationMaxPrepsMaxprepsTeamStatLeaders                                      = "maxpreps-team-stat-leaders"
 	OperationMaxPrepsMaxprepsTournamentSports                                     = "maxpreps-tournament-sports"
 	OperationMcDonaldsMcdonaldsCategories                                         = "mcdonalds-categories"
@@ -122911,6 +123190,7 @@ var operations = map[string]operationDefinition{
 	"maxpreps-school-seasons":                         operationDefinition{Method: "GET", Path: "/maxpreps/school-seasons", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "schoolId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-school-zip-search":                      operationDefinition{Method: "GET", Path: "/maxpreps/school-zip-search", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "zipCode", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "searchText", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "maxDistance", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "allSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "searchByState", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "searchCity", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "includeDeleted", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "historicalOnly", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "publishedOnly", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "startFrom", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-scoreboard":                             operationDefinition{Method: "GET", Path: "/maxpreps/scoreboard", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "context", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"National", "State", "Section", "StateDivision", "Association", "League", "DMA"}}, parameterDefinition{Name: "id", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "genderSport", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "level", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"Varsity", "JV", "Freshman"}}, parameterDefinition{Name: "excludeTbaDate", In: "query", CollectionFormat: "", Type: "boolean", Required: false, Enum: []string{}}, parameterDefinition{Name: "nationalTeamCount", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"maxpreps-season-brackets":                        operationDefinition{Method: "GET", Path: "/maxpreps/season-brackets", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "stateCode", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "DC", "WV", "WI", "WY", "NN", "PS"}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-season-navigation":                      operationDefinition{Method: "GET", Path: "/maxpreps/season-navigation", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "allSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "season", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-sports":                                 operationDefinition{Method: "GET", Path: "/maxpreps/sports", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-states":                                 operationDefinition{Method: "GET", Path: "/maxpreps/states", PathParams: []string{}, QueryParams: nil, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -122920,6 +123200,8 @@ var operations = map[string]operationDefinition{
 	"maxpreps-team-rankings":                          operationDefinition{Method: "GET", Path: "/maxpreps/team-rankings", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "type", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{"national", "state", "section"}}, parameterDefinition{Name: "allSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "stateCode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "DC", "WV", "WI", "WY", "NN", "PS"}}, parameterDefinition{Name: "sectionId", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{}}, parameterDefinition{Name: "count", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "teamSize", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}, parameterDefinition{Name: "page", In: "query", CollectionFormat: "", Type: "integer", Required: false, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}, Paginatable: true},
 	"maxpreps-team-roster-summary":                    operationDefinition{Method: "GET", Path: "/maxpreps/team-roster-summary", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-team-schedule":                          operationDefinition{Method: "GET", Path: "/maxpreps/team-schedule", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"maxpreps-team-season-game-stats":                 operationDefinition{Method: "GET", Path: "/maxpreps/team-season-game-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"maxpreps-team-season-stats":                      operationDefinition{Method: "GET", Path: "/maxpreps/team-season-stats", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-team-stat-leaders":                      operationDefinition{Method: "GET", Path: "/maxpreps/team-stat-leaders", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}, parameterDefinition{Name: "sportSeasonId", In: "query", CollectionFormat: "", Type: "string", Required: true, Enum: []string{}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"maxpreps-tournament-sports":                      operationDefinition{Method: "GET", Path: "/maxpreps/tournament-sports", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "stateCode", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "DC", "WV", "WI", "WY", "NN", "PS"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"mcdonalds-categories":                            operationDefinition{Method: "GET", Path: "/mcdonalds/categories", PathParams: []string{}, QueryParams: []parameterDefinition{parameterDefinition{Name: "country", In: "query", CollectionFormat: "", Type: "string", Required: false, Enum: []string{"us", "ca", "gb", "au", "ie", "nz", "ch", "se"}}}, FormParams: nil, BodyParam: "", BodyRequired: false, Consumes: []string{"application/json"}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -171907,6 +172189,21 @@ func (s *MaxPrepsService) MaxprepsScoreboardTyped(ctx context.Context, params Ma
 	return requestTyped[MaxPrepsMaxprepsScoreboardResponse](s.client, ctx, "maxpreps-scoreboard", paramsFromStruct(params), opts...)
 }
 
+func (s *MaxPrepsService) MaxprepsSeasonBrackets(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "maxpreps-season-brackets", params, opts...)
+}
+
+type MaxPrepsMaxprepsSeasonBracketsParams struct {
+	StateCode     string `crawlora:"stateCode"`
+	SportSeasonId string `crawlora:"sportSeasonId"`
+}
+
+type MaxPrepsMaxprepsSeasonBracketsResponse = any
+
+func (s *MaxPrepsService) MaxprepsSeasonBracketsTyped(ctx context.Context, params MaxPrepsMaxprepsSeasonBracketsParams, opts ...RequestOption) (MaxPrepsMaxprepsSeasonBracketsResponse, error) {
+	return requestTyped[MaxPrepsMaxprepsSeasonBracketsResponse](s.client, ctx, "maxpreps-season-brackets", paramsFromStruct(params), opts...)
+}
+
 func (s *MaxPrepsService) MaxprepsSeasonNavigation(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
 	return s.client.Request(ctx, "maxpreps-season-navigation", params, opts...)
 }
@@ -172042,6 +172339,36 @@ type MaxPrepsMaxprepsTeamScheduleResponse = any
 
 func (s *MaxPrepsService) MaxprepsTeamScheduleTyped(ctx context.Context, params MaxPrepsMaxprepsTeamScheduleParams, opts ...RequestOption) (MaxPrepsMaxprepsTeamScheduleResponse, error) {
 	return requestTyped[MaxPrepsMaxprepsTeamScheduleResponse](s.client, ctx, "maxpreps-team-schedule", paramsFromStruct(params), opts...)
+}
+
+func (s *MaxPrepsService) MaxprepsTeamSeasonGameStats(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "maxpreps-team-season-game-stats", params, opts...)
+}
+
+type MaxPrepsMaxprepsTeamSeasonGameStatsParams struct {
+	TeamId        string `crawlora:"teamId"`
+	SportSeasonId string `crawlora:"sportSeasonId"`
+}
+
+type MaxPrepsMaxprepsTeamSeasonGameStatsResponse = any
+
+func (s *MaxPrepsService) MaxprepsTeamSeasonGameStatsTyped(ctx context.Context, params MaxPrepsMaxprepsTeamSeasonGameStatsParams, opts ...RequestOption) (MaxPrepsMaxprepsTeamSeasonGameStatsResponse, error) {
+	return requestTyped[MaxPrepsMaxprepsTeamSeasonGameStatsResponse](s.client, ctx, "maxpreps-team-season-game-stats", paramsFromStruct(params), opts...)
+}
+
+func (s *MaxPrepsService) MaxprepsTeamSeasonStats(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
+	return s.client.Request(ctx, "maxpreps-team-season-stats", params, opts...)
+}
+
+type MaxPrepsMaxprepsTeamSeasonStatsParams struct {
+	TeamId        string `crawlora:"teamId"`
+	SportSeasonId string `crawlora:"sportSeasonId"`
+}
+
+type MaxPrepsMaxprepsTeamSeasonStatsResponse = any
+
+func (s *MaxPrepsService) MaxprepsTeamSeasonStatsTyped(ctx context.Context, params MaxPrepsMaxprepsTeamSeasonStatsParams, opts ...RequestOption) (MaxPrepsMaxprepsTeamSeasonStatsResponse, error) {
+	return requestTyped[MaxPrepsMaxprepsTeamSeasonStatsResponse](s.client, ctx, "maxpreps-team-season-stats", paramsFromStruct(params), opts...)
 }
 
 func (s *MaxPrepsService) MaxprepsTeamStatLeaders(ctx context.Context, params Params, opts ...RequestOption) (any, error) {
