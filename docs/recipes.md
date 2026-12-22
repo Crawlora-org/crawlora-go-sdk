@@ -374,3 +374,28 @@ The current contract includes NASCAR race schedules, PGA Tour player records, Mo
 tracks, err := client.Request(ctx, "nascar-tracks", crawlora.Params{})
 players, err := client.Request(ctx, "wta-player-search", crawlora.Params{"q": "Iga Swiatek"})
 ```
+
+
+## Additional Platform Catalogs
+
+Yahoo Flea catalog relation lookup:
+
+```go
+related, err := client.Request(ctx, "yahooflea-catalog-related-catalogs", crawlora.Params{"catalog_id": "catalog-id"})
+```
+
+
+```go
+arenaClub, err := client.Request(ctx, "arenaclub-auction-wins", crawlora.Params{})
+refurbished, err := client.Request(ctx, "backmarket-categories", crawlora.Params{"market": "us"})
+beckett, err := client.Request(ctx, "beckett-pop-report-card", crawlora.Params{"master_item_id": 12345, "grade_value": "10"})
+bunjang, err := client.Request(ctx, "bunjang-categories", crawlora.Params{})
+cardTrader, err := client.Request(ctx, "cardtrader-blueprint", crawlora.Params{"id": 123, "game": "magic"})
+collectr, err := client.Request(ctx, "collectr-filters", crawlora.Params{"kind": "categories"})
+dlsite, err := client.Request(ctx, "dlsite-genres", crawlora.Params{"site": "maniax"})
+kream, err := client.Request(ctx, "kream-brand-products", crawlora.Params{"slug": "brand-slug"})
+vividSeats, err := client.Request(ctx, "vividseats-categories", crawlora.Params{"category_id": "2"})
+auctions, err := client.Request(ctx, "yahooauctions-categories", crawlora.Params{})
+flea, err := client.Request(ctx, "yahooflea-barter-fan-favorites", crawlora.Params{"q": "cards"})
+yuyutei, err := client.Request(ctx, "yuyutei-card", crawlora.Params{"game": "ws", "set": "set-id", "card_id": "card-id"})
+```

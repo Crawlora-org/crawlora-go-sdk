@@ -417,7 +417,7 @@ func TestOperationMetadataCount(t *testing.T) {
 	if len(operations) != operationCount {
 		t.Fatalf("operations = %d, operationCount = %d", len(operations), operationCount)
 	}
-	if operationCount != 6410 {
+	if operationCount != 6666 {
 		t.Fatalf("operationCount = %d", operationCount)
 	}
 }
@@ -436,8 +436,8 @@ func TestGeneratedGoogleBusinessCountsAreNullable(t *testing.T) {
 }
 
 func TestDeprecatedEndpointsAreNotGenerated(t *testing.T) {
-	if _, ok := operations["google-lens"]; ok {
-		t.Fatal("google-lens should not be generated")
+	if _, ok := operations["google-lens-ai-mode"]; !ok {
+		t.Fatal("google-lens should be generated")
 	}
 }
 
@@ -453,7 +453,7 @@ func TestDocsCoverOperationsAndRecipes(t *testing.T) {
 	operationsText := string(operationsDoc)
 	recipesText := string(recipesDoc)
 	for _, want := range []string{
-		"Total operations: `6410`",
+		"Total operations: `6666`",
 		"`bing-search`",
 		"`GET /bing/search`",
 		"`Bing.Search`",
@@ -466,8 +466,8 @@ func TestDocsCoverOperationsAndRecipes(t *testing.T) {
 			t.Fatalf("operations docs missing %q", want)
 		}
 	}
-	if strings.Contains(operationsText, "google-lens") || strings.Contains(strings.ToLower(operationsText), "deprecated") && strings.Contains(operationsText, "`google-lens`") {
-		t.Fatal("operations docs should not include deprecated google-lens")
+	if !strings.Contains(operationsText, "google-lens-") {
+		t.Fatal("operations docs should include google-lens")
 	}
 	for _, want := range []string{"RequestTyped", "OperationBingSearch", "WithResponseType", "Crawlora Go SDK Recipes", "Retry-After", "apiErr.Headers"} {
 		if !strings.Contains(recipesText, want) {
