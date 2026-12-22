@@ -1,3 +1,7 @@
+## v1.55.0
+
+- Regenerated from the public API contract (6666 operations).
+
 # Changelog
 
 ## v1.54.0
