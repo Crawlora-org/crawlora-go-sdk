@@ -399,3 +399,15 @@ auctions, err := client.Request(ctx, "yahooauctions-categories", crawlora.Params
 flea, err := client.Request(ctx, "yahooflea-barter-fan-favorites", crawlora.Params{"q": "cards"})
 yuyutei, err := client.Request(ctx, "yuyutei-card", crawlora.Params{"game": "ws", "set": "set-id", "card_id": "card-id"})
 ```
+
+```go
+crunchbase, err := client.Request(ctx, "crunchbase-filters", crawlora.Params{})
+hackernews, err := client.Request(ctx, "hackernews-maxitem", crawlora.Params{})
+kworb, err := client.Request(ctx, "kworb-radio", crawlora.Params{})
+linkme, err := client.Request(ctx, "linkme-page", crawlora.Params{})
+pillar, err := client.Request(ctx, "pillar-page", crawlora.Params{})
+stan, err := client.Request(ctx, "stan-page", crawlora.Params{})
+steamcharts, err := client.Request(ctx, "steamcharts-search", crawlora.Params{"q": "dota 2"})
+taplink, err := client.Request(ctx, "taplink-page", crawlora.Params{})
+tcdb, err := client.Request(ctx, "tcdb-card-of-the-day", crawlora.Params{})
+```
