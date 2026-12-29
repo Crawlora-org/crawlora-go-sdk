@@ -1,3 +1,8 @@
+## v1.56.0
+
+- Regenerated from the public API contract (6889 operations).
+- Added Crunchbase, Hacker News, Kworb, Linkme, Pillar, Stan, SteamCharts, Taplink and TCDB operations.
+
 ## v1.55.0
 
 - Regenerated from the public API contract (6666 operations).
